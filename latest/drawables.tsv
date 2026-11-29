@@ -1,6 +1,6 @@
 # Drawable resources (name, qualifiers, type) in the base APK. Type is the root element of an XML
 # drawable, or the file's format. Source: resources.arsc and each file's binary XML. Status: extracted.
-# 595 entries, 593 names, 9 named ic_mana_*.
+# 606 entries, 604 names, 10 named ic_mana_*.
 $avd_hide_password__0	-	vector
 $avd_hide_password__1	-	objectAnimator
 $avd_hide_password__2	-	objectAnimator
@@ -231,6 +231,7 @@ gift_intent_card_foreground	-	shape
 gift_intent_cta_background	-	shape
 gifting_prompt_icon_background	-	shape
 guild_profile_empty_state	-	vector
+hexagon_campaign_hero_background	xhdpi	webp
 ic_app_icon_default	-	vector
 ic_arrow_back_black_24	-	vector
 ic_arrow_left_10dp	-	vector
@@ -250,6 +251,7 @@ ic_keyboard_black_24dp	-	vector
 ic_link_icon_24dp	-	vector
 ic_m3_chip_checked_circle	-	vector
 ic_m3_chip_close	-	vector
+ic_mana_broken_image	-	vector
 ic_mana_flower_star	-	vector
 ic_mana_headphones	-	reference
 ic_mana_headphones_slash	-	reference
@@ -343,6 +345,10 @@ images_native_gifting_standard_chest_idle	mdpi	png
 images_native_gifting_standard_coffee_idle	mdpi	png
 images_native_gifting_standard_confetti	mdpi	png
 images_native_icongroup	mdpi	png
+images_native_icons_ic_add_circle	xhdpi	png
+images_native_icons_ic_rulebook_16px	xhdpi	png
+images_native_icons_voice_calls_voice_bar_phone	xhdpi	png
+images_native_icons_voice_calls_voice_bar_speaker_new	xhdpi	png
 images_native_invitebg	xxhdpi	png
 images_native_main_tabs_examplesketchheadsactivity	mdpi	png
 images_native_main_tabs_examplevoicechatactivity	mdpi	png
@@ -469,6 +475,7 @@ modules_main_tabs_v2_native_images_gameemptystatecontroller	mdpi	png
 modules_mfa_native_images_img_keychain	mdpi	png
 modules_mfa_native_images_img_register_header	mdpi	webp
 modules_notifications_images_ic_bell_on	mdpi	png
+modules_nuf_native_components_notification_notification_upsell	xhdpi	png
 modules_parent_tools_images_family_center_chat_check_icon	mdpi	png
 modules_parent_tools_images_sunbeam_gradient_mobile	mdpi	png
 modules_premium_native_images_gift_box	mdpi	png
@@ -544,6 +551,9 @@ rn_gift_premium	-	reference
 rn_gift_premium_classic	-	reference
 rn_gifting_blocked_dark	-	reference
 rn_gifting_blocked_light	-	reference
+rn_gifting_premium	-	reference
+rn_gifting_premium_basic	-	reference
+rn_gifting_premium_classic	-	reference
 rn_ic_check_24px	-	reference
 rn_img_discord_nitro_logo_left	-	reference
 rn_notif_preview_voice	-	reference
@@ -556,6 +566,7 @@ rn_premium_img_tier_0_clouds	-	reference
 rn_premium_img_tier_0_mobile	-	reference
 rn_premium_img_tier_2_clouds	-	reference
 rn_premium_img_wumpus_nitro	-	reference
+rn_safety_shield	-	reference
 rn_scrollbar_thumb	-	shape
 round_button	-	shape
 rounded_pill_background	-	shape

@@ -2,6 +2,506 @@
 
 Each entry is `python -I extract/diff.py <previous build> <this build>`.
 
+## android 357206
+
+357.6 - Alpha. The wire format, value tags, element kinds, guest models,
+gateway events and cache tables are unchanged. 35 PropIds are appended,
+`sharedPresenter` (907) to `anchorInset` (941); no existing id moved. Some
+existing props gain a type in `propid-types.tsv` where the platform now reads
+them at one: `activeRadius` and its four corners as `Number`, and `from` and
+`to` also as `Any`. `textInputState` is no longer read.
+
+The host links ECDSA signing (`const-oid`, `der`, `ecdsa`, `sec1`, `subtle`)
+and gains the OTA verification calls (`Ota.checkStart`, `Ota.fetchStep`,
+`Ota.verified` and the rest), the `@secureAvailable` and `@kept` events, and
+crash-reporter, media-picker and host-rules methods. It exports the call-hold
+(`ldh_answer_hold_*`) and guest-slot (`ldh_guest_slot_*`) native entry points
+and the soundboard trim and waveform functions, and drops `nativeOggOpus`. The
+guest gains the `wasm-app-quickswitcher` and `wasm-app-workspace` modules, and
+the `guild_admin` reducer gains `GUILD_INTEGRATIONS_UPDATE`. Only the host and
+`libdiscore-rn-jsi-module` changed among the native libraries.
+
+```
+abi/arm64-v8a/crates.txt
+  added    const-oid@0.9.6
+  added    der@0.7.10
+  added    ecdsa@0.16.9
+  added    sec1@0.7.3
+  added    subtle@2.6.1
+
+abi/arm64-v8a/libs.tsv
+  changed  libappmodules.so	2935488	13fedb3bd3e48fff2e00d924a66a188cee12f0fc183008c5b51b75f7c976be72
+        -> libappmodules.so	2936112	03e0608e36cba2d02156a6e905e153a6d2110768112ee22770d0b2de65674905
+  changed  liblibdiscord_wasm_host.so	112845168	fbf67d6c673b8378aa9c159c64926c3366ce0ffd5bc3cc2361f40721d66414f4
+        -> liblibdiscord_wasm_host.so	113633472	716731e3d4caef525e891f0fff8a77f7ccc52c8dd672554359bebae698337dc4
+  changed  liblibdiscore-rn-jsi-module.so	3713536	7538727a26b3d57a77e9751de77319e7ca2cc76188ab4da2aaba02c3ca44fafc
+        -> liblibdiscore-rn-jsi-module.so	3555176	f136a0ae8772d2a3bc7a93b6e450c043cb762dbe45398264b49c2ff977c47024
+
+abi/armeabi-v7a/crates.txt
+  added    const-oid@0.9.6
+  added    der@0.7.10
+  added    ecdsa@0.16.9
+  added    sec1@0.7.3
+  added    subtle@2.6.1
+
+abi/armeabi-v7a/libs.tsv
+  changed  libappmodules.so	2149744	38069eb1a60d403d00ac9ad9d1efbe57b9f0fc658d1c74712fddcfb3e8956197
+        -> libappmodules.so	2150224	53bf3db71be90f525e76d8bdadff67d342d7fecf0cdd9c6447e251bf0a96d85e
+  changed  liblibdiscord_wasm_host.so	74556060	d22fc8475189669039287aafe7876b2b627804293d2f5bd54d4a7db1094c83fd
+        -> liblibdiscord_wasm_host.so	74970692	1f42b015ba351e2fd3d4ee8a7a75ac3e652bd779e1660693c8fc2227498d1c7a
+  changed  liblibdiscore-rn-jsi-module.so	2579764	327f18392f24a8a3c3ad8d6a72d7e4215a74844b9c5ab0b596d3127bdc6427cc
+        -> liblibdiscore-rn-jsi-module.so	2466720	5b39fc307848f924e921ac7ab0f45871dab6b2834ba7d317e56be4cf23e573d6
+
+abi/x86/libs.tsv
+  changed  libappmodules.so	3292372	49bb58f615770baee59f4fff14fd2b1221adc72c6bc3fecad587775baa578d8c
+        -> libappmodules.so	3293236	e7f746d90081bb497ff276b4ddf87bc6a67ca1ee5b2438753033cf2ef9df5122
+  changed  liblibdiscore-rn-jsi-module.so	3976980	f45cd2c268e549cadd51faae0b356a7edc5b29a6a6c5d5728fdafc32424dbd01
+        -> liblibdiscore-rn-jsi-module.so	3815324	2c563d3aadc8af2ae2251e737cca80878ed46d31631df4bb36ae2438031c3684
+
+abi/x86_64/crates.txt
+  added    const-oid@0.9.6
+  added    der@0.7.10
+  added    ecdsa@0.16.9
+  added    sec1@0.7.3
+  added    subtle@2.6.1
+
+abi/x86_64/libs.tsv
+  changed  libappmodules.so	3131328	89889edd2217100d6724209ce81d8f7c7750e4923b6c0c60252b4c8ba8be9974
+        -> libappmodules.so	3131952	592e99e4ebbbc0c0ec49435449b43432c076742a1441948bc70bf747db997460
+  changed  liblibdiscord_wasm_host.so	126762664	b8788f38e53d40f08a03a1973b431697000c382a7975c711651019d2e30fe0c8
+        -> liblibdiscord_wasm_host.so	127520080	6594c4aa3563e30963b07671ad21c8f72ad6b5256f075e936fcdc893af5948fd
+  changed  liblibdiscore-rn-jsi-module.so	4170632	946a7ad1f16dbb4f18e1909398a8f48058cc1470ebc6da71e79e75effabd369c
+        -> liblibdiscore-rn-jsi-module.so	4003632	ed4783f4b9bb57aa1efc939456eee2269fb1cda16086f2e975c25eabaf03a9cb
+
+atoms.tsv
+  added    1536	stiffness
+  added    1543	headBytes
+  added    1554	isNetworkRoaming
+  added    1559	quest
+  added    1577	callStyle
+  added    1595	privateKb
+  added    1608	applicationBuildVersion
+  added    1621	trainOverride
+  added    1623	rnVersion
+  added    1641	pausedAt
+  added    1644	beginMs
+  added    1650	downloadBytesReceived
+  added    1678	maxDimension
+  added    1682	locked
+  added    1698	moment
+  added    1707	done
+  added    1712	fromGateway
+  added    1716	deliver
+  added    1725	holder
+  added    1734	exceptionName
+  added    1787	refresh
+  added    1793	inCall
+  added    1800	clear
+  added    1809	trackerPublicKeys
+  added    1816	links
+  added    1831	disarm
+  added    1832	tapMaxDurationMs
+  added    1857	downloadNumRequests
+  added    1867	fullScreenGranted
+  added    1869	addedTimes
+  added    1874	mediaDrag
+  added    1884	shownTimes
+  added    1894	sheetRestDisplacement
+  added    1896	sdk
+  added    1927	stillPx
+  added    1966	maxPanVelocity
+  added    1967	uidReceiveBytes
+  added    1983	fsiDenied
+  added    1989	close
+  added    2001	replyFailed
+  added    2002	notices
+  added    2006	broadcastNotInVoice
+  added    2018	sheet
+  added    2053	phoenix
+  added    2107	showing
+  added    2118	progress
+  added    2128	otaBytesReceived
+  added    2149	tapMaxDistance
+  added    2154	damping
+  added    2168	steps
+  added    2179	closeVelocity
+  added    2210	stale
+  added    2250	callerNamed
+  added    2255	plain
+  added    2284	priceMicros
+  added    2286	pause
+  added    2287	insistent
+  added    2288	ownAt
+  added    2343	armed
+  added    2347	windowBackground
+  added    2366	recheckInMs
+  added    2368	audio_channels
+  added    2372	refreshed
+  added    2375	display_name
+  added    2406	mass
+  added    2409	causes
+  added    2414	premultiplied
+  added    2415	flingOvershootPerSpeed
+  added    2458	order
+  added    2480	dismissActiveOffsetY
+  added    2488	oneButton
+  added    2493	psnrMs
+  added    2501	entries
+  added    2518	audio_bitrate
+  added    2549	embedded
+  added    2552	endsAuthSession
+  added    2561	originalPremultiplied
+  added    2562	look
+  added    2571	frameColor
+  added    2579	check
+  added    2588	fullScreen
+  added    2618	maxFlingOvershoot
+  added    2621	button
+  added    2625	publish
+  added    2629	panDeceleration
+  added    2661	positive
+  added    2667	mock
+  added    2693	thread
+  added    2703	cellularReceiveBytes
+  added    2710	lines
+  added    2717	trackerBase
+  added    2726	suggested
+  added    2742	oneLink
+  added    2764	rule
+  added    2797	pid
+  added    2818	mediaPlayerBytesReceived
+  added    2829	saving
+  added    2851	drop
+  added    2859	decoding
+  added    2871	interactive
+  added    2875	uploadedPremultiplied
+  added    2876	openedAt
+  added    2884	shownFromGateway
+  added    2980	reported
+  added    3010	outcome
+  added    3013	otaNumRequests
+  added    3042	publicKeys
+  added    3048	ssimMs
+  added    3062	manifestTemplate
+  added    3064	broadcastFailed
+  added    3101	stream
+  added    3107	stills
+  added    3132	step
+  added    3133	otherShowing
+  added    3143	totalReceiveBytes
+  added    3146	newMessage
+  added    3148	sheetRestSpeed
+  added    3151	ended
+  added    3182	tapMaxDelayMs
+  added    3183	imageBytesReceived
+  added    3187	uidSendBytes
+  added    3253	dismissFailOffsetX
+  added    3262	reached
+  added    3266	closesBrowser
+  added    3267	sample
+  added    3275	keeps
+  added    3295	fullScreenPermitted
+  added    3300	acronymColor
+  added    3339	imageNumRequests
+  added    3363	mixed
+  added    3376	totalSendBytes
+  added    3417	spent
+  added    3433	conditional
+  added    3447	replacementMode
+  added    3452	acknowledged
+  added    3475	detail
+  added    3484	pick
+  added    3492	stops
+  added    3493	panEdgeResistance
+  added    3495	debug
+  added    3497	cellularSendBytes
+  added    3574	others
+  added    3578	clamp
+  added    4834	authorization
+  added    4835	salt
+  added    4837	mainFrame
+  added    4838	holds
+  added    4842	scheme
+  added    4843	authority
+  added    4844	lastSegment
+  added    4845	originalScheme
+  added    4846	pixelWidth
+  added    4847	pixelHeight
+  added    4848	hasLocation
+  added    4849	ageS
+  added    4850	hasAdjustments
+  added    4853	fallbackType
+  added    4858	audiovisual
+  added    4859	pdf
+  added    4860	plainText
+  added    4861	excluded
+  added    4862	load
+  added    5124	owner
+  added    5125	live
+  added    5344	jankStats
+  added    5857	textSize
+  added    6144	sides
+  added    6145	hosts
+  added    6147	typeExtension
+  added    6148	extensionType
+
+build.txt
+  added    version-name	357.6 - Alpha
+  added    version-code	357206
+  removed  version-name	357.5 - Alpha
+  removed  version-code	357205
+  changed  apk	base	discord-357205-base.apk	sha256:4ff62b1348e689f13e13798a70c35d4d375f318c671edee32dd62fcc5a0883e5
+        -> apk	base	discord-357206-base.apk	sha256:a3acd82a437c96f1656d09ca4f3946044444cb71c06176fa7c311ff2e803fdd5
+  changed  apk	config.arm64_v8a	discord-357205-config.arm64_v8a.apk	sha256:09a95e14e9dbe636aac282bba1e126d54e31bd4d7c55a29d83293fef67cce874
+        -> apk	config.arm64_v8a	discord-357206-config.arm64_v8a.apk	sha256:56f2fcccd597196a8c0f10545bfe5f21347ff276e6a32952ee6697e664703aa8
+  changed  apk	config.armeabi_v7a	discord-357205-config.armeabi_v7a.apk	sha256:1f2d3131c5b026fa8bad30aea103d1fceef56831c74993f5efbb7f67d170cf51
+        -> apk	config.armeabi_v7a	discord-357206-config.armeabi_v7a.apk	sha256:afc3451905577a6a4fd78ba0590ff344ed86f80f946139507d2e5aa12d93b0fa
+  changed  apk	config.x86	discord-357205-config.x86.apk	sha256:4456a5269d5c1519f1987b92275e1acbb795ffa3734096608c0be163b30085b7
+        -> apk	config.x86	discord-357206-config.x86.apk	sha256:8128439b9c75f891e80313e624e09040848db205739452c347db9920e750c929
+  changed  apk	config.x86_64	discord-357205-config.x86_64.apk	sha256:196c7f31541a1bff7b26eb03320ac38e0ed7a8babed83576d33560525970b955
+        -> apk	config.x86_64	discord-357206-config.x86_64.apk	sha256:0894071dc2bb543e79b979b2e951b9d02acafc041046a05e9286b85453ac1802
+
+drawables.tsv
+  added    hexagon_campaign_hero_background	xhdpi	webp
+  added    ic_mana_broken_image	-	vector
+  added    images_native_icons_ic_add_circle	xhdpi	png
+  added    images_native_icons_ic_rulebook_16px	xhdpi	png
+  added    images_native_icons_voice_calls_voice_bar_phone	xhdpi	png
+  added    images_native_icons_voice_calls_voice_bar_speaker_new	xhdpi	png
+  added    modules_nuf_native_components_notification_notification_upsell	xhdpi	png
+  added    rn_gifting_premium	-	reference
+  added    rn_gifting_premium_basic	-	reference
+  added    rn_gifting_premium_classic	-	reference
+  added    rn_safety_shield	-	reference
+
+events.txt
+  added    5123	@kept
+  added    5728	@secureAvailable
+
+experiments.txt
+  added    2026-01-bug-reporter	bundle
+  added    2026-11-reaction-menu-redesign	host
+  removed  2026-01-bug-reporter	bundle,host
+
+exports.txt
+  added    Java_com_discord_media_MobileMediaHost_nativeSoundboardDurationMs
+  added    Java_com_discord_media_MobileMediaHost_nativeSoundboardTooLong
+  added    Java_com_discord_media_MobileMediaHost_nativeSoundboardTrim
+  added    Java_com_discord_media_MobileMediaHost_nativeSoundboardWaveform
+  added    Java_com_discord_media_MobileMediaHost_nativeSystemCallEvent
+  added    Java_com_discord_media_MobileMediaHost_nativeVoiceMessageWav
+  added    Java_com_discord_nativeapp_modules_Mp4FastStart_nativeFastStartFd
+  added    Java_com_discord_nativeapp_push_AnswerHoldNative_nativeCreate
+  added    Java_com_discord_nativeapp_push_AnswerHoldNative_nativeDestroy
+  added    Java_com_discord_nativeapp_push_AnswerHoldNative_nativeInput
+  added    Java_com_discord_nativeapp_push_AnswerHoldNative_nativeNextDeadlineMs
+  added    Java_com_discord_nativeapp_push_AnswerHoldNative_nativeNextEffect
+  added    Java_com_discord_nativeapp_push_AnswerHoldNative_nativeState
+  added    Java_com_discord_nativeapp_push_GuestSlotNative_nativeCreate
+  added    Java_com_discord_nativeapp_push_GuestSlotNative_nativeDestroy
+  added    Java_com_discord_nativeapp_push_GuestSlotNative_nativeInput
+  added    Java_com_discord_nativeapp_push_GuestSlotNative_nativeNextDeadlineMs
+  added    Java_com_discord_nativeapp_push_GuestSlotNative_nativeNextEffect
+  added    Java_com_discord_nativeapp_push_GuestSlotNative_nativeQuery
+  added    dme_mobile_host_idle_audio_session
+  added    dme_mobile_host_proximity_step
+  added    dme_mobile_host_soundboard_preview
+  added    dme_mobile_host_soundboard_too_long
+  added    dme_mobile_host_soundboard_trim
+  added    dme_mobile_host_system_call_event
+  added    dme_mobile_host_voice_message_wav
+  added    ldh_answer_hold_free
+  added    ldh_answer_hold_input
+  added    ldh_answer_hold_new
+  added    ldh_answer_hold_next_deadline_ms
+  added    ldh_answer_hold_next_effect
+  added    ldh_answer_hold_state
+  added    ldh_guest_slot_free
+  added    ldh_guest_slot_input
+  added    ldh_guest_slot_new
+  added    ldh_guest_slot_next_deadline_ms
+  added    ldh_guest_slot_next_effect
+  added    ldh_guest_slot_query
+  removed  Java_com_discord_media_MobileMediaHost_nativeOggOpus
+
+first-party-crates.txt
+  added    wasm-app-quickswitcher
+  added    wasm-app-workspace
+
+guest-modules.txt
+  added    wasm-app-quickswitcher
+  added    wasm-app-workspace
+
+host-calls.txt
+  added    1544	HostRules.zoomGesture
+  added    1643	HostRules.playBillingRetry
+  added    1649	HostRules.pushKey
+  added    1662	HostRules.inboxStaged
+  added    1667	PushContent.replyFailed
+  added    1740	HostRules.browserLink
+  added    1742	CrashReporter.previousBreadcrumbs
+  added    1778	CrashReporter.dropStaleMarkers
+  added    1789	HostRules.cellularPrewarmStep
+  added    1803	Ota.fetchStart
+  added    1823	HostRules.playBillingMock
+  added    1835	HostRules.imageQualitySample
+  added    1847	Perf.networkUsage
+  added    1936	Ota.verified
+  added    2011	HostRules.playBillingReports
+  added    2042	HostRules.videoStill
+  added    2043	HostRules.nowPlayingStep
+  added    2048	PushContent.conversationMessages
+  added    2077	HostRules.springs
+  added    2079	HostRules.inboxDrainOrder
+  added    2110	Ota.checkProgress
+  added    2111	CrashReporter.startProcess
+  added    2199	Ota.checkStep
+  added    2224	CrashReporter.breadcrumb
+  added    2257	WebFrame.warm
+  added    2293	AppState.setLinkHints
+  added    2312	PushContent.conversationWithdraw
+  added    2328	CrashReporter.markReported
+  added    2361	CrashReporter.metrickitExit
+  added    2509	CrashReporter.androidExit
+  added    2560	HostRules.mediaSaveName
+  added    2659	HostRules.imageQualityDrawSize
+  added    2685	PushContent.conversationJoin
+  added    2776	AppIcon.list
+  added    2886	Ota.developerMode
+  added    2903	HostRules.imageQuality
+  added    3018	CrashReporter.takeReported
+  added    3038	Ota.loadFailed
+  added    3050	CrashReporter.javaCrash
+  added    3075	Ota.checkStart
+  added    3089	HostRules.videoHandoffPick
+  added    3116	CrashReporter.saveBreadcrumbs
+  added    3277	HostRules.playBillingReadyWait
+  added    3278	CrashReporter.breadcrumbs
+  added    3284	PushContent.appendedReply
+  added    3411	HostRules.imageQualityLimits
+  added    3423	PushContent.shadeImage
+  added    3442	Ota.schedule
+  added    3454	PushContent.notificationLook
+  added    3491	Ota.fetchStep
+  added    3501	HostRules.ringLook
+  added    3510	HostRules.videoHandoffStep
+  added    3583	Perf.asleepMs
+  added    4320	CrashReporter.noteBackgroundWork
+  added    4352	CrashReports.noteBackgroundWork
+  added    4832	HostRules.apiStoreName
+  added    4833	HostRules.apiStoresKept
+  added    4836	HostRules.webFrameNavigation
+  added    4839	HostRules.mediaOriginAndroid
+  added    4840	HostRules.mediaOriginIosFile
+  added    4841	HostRules.mediaOriginIosAsset
+  added    4851	HostRules.conversationLink
+  added    4852	HostRules.mediaSaveType
+  added    4854	HostRules.imageDecodeSides
+  added    4855	HostRules.soundCacheFiles
+  added    4856	HostRules.shareItemLoad
+  added    4857	HostRules.launchSettleBound
+  added    4863	HostRules.http3Hosts
+  added    5120	MediaPicker.keep
+  added    5121	MediaPicker.forget
+  added    5122	MediaPicker.sweepKept
+  added    5126	MediaPicker.keepBytes
+  added    5856	TextMetrics.emojiWidth
+  added    6146	HostRules.mediaSaveExtension
+
+propid-types.tsv
+  added    907	sharedPresenter	by-id	com.discord.nativeapp.modules.yj
+  added    908	unraisedLines	-	unread
+  added    909	drawOffsetY	key:Any	com.discord.nativeapp.modules.props.b
+  added    910	bgBand	key:List	com.discord.nativeapp.modules.props.b
+  added    911	rise	key:Any	com.discord.nativeapp.modules.props.b
+  added    912	chatInput	Bool	n0.i
+  added    913	focusHidesKeyboard	-	unread
+  added    914	endAt	String	n0.i
+  added    915	accessibilityItem	List	n0.i
+  added    916	rowActionsOmit	List	n0.i
+  added    917	oblique	key:Bool	com.discord.nativeapp.modules.props.b
+  added    918	emoji	-	unread
+  added    919	textGradientWidth	Number	oh.o3
+  added    920	gradientWidth	key:Double	com.discord.nativeapp.modules.props.b
+  added    921	swipeShape	List	oh.x
+  added    922	disableFullscreenUi	Bool	n0.i
+  added    923	spaceRoundUp	key:Any	com.discord.nativeapp.modules.props.b
+  added    924	viewRoundUp	key:Any	com.discord.nativeapp.modules.props.b
+  added    925	strut	key:Any	com.discord.nativeapp.modules.props.b
+  added    926	accessibilityTraversalAfter	String	n0.i
+  added    927	accessibilityTraversalBefore	String	n0.i
+  added    928	hintedCode	Bool	oh.o3
+  added    929	textEmoji	-	unread
+  added    930	hintedSize	String	oh.o3
+  added    931	unitSpace	-	unread
+  added    932	bgLineStart	key:Bool	com.discord.nativeapp.modules.props.b
+  added    933	fetched	-	unread
+  added    934	voiceOverLeads	Any	n0.i
+  added    935	voiceOverFocusLead	Any	n0.i
+  added    936	fontless	-	unread
+  added    937	advanceLine	-	unread
+  added    938	boxRounding	Bool	n0.i
+  added    939	firstItemOffset	-	unread
+  added    940	footerRows	-	unread
+  added    941	anchorInset	-	unread
+  changed  52	activeRadius	- -> Number
+  changed  53	activeRadiusBottomLeft	- -> Number
+  changed  54	activeRadiusBottomRight	- -> Number
+  changed  55	activeRadiusTopLeft	- -> Number
+  changed  56	activeRadiusTopRight	- -> Number
+  changed  213	from	key:Int -> key:Int/key:Any
+  changed  505	textInputState	Bool -> -
+  changed  524	to	key:Int -> key:Int/key:Any
+  changed  687	all	- -> key:Any
+  385 props read by other classes (jadx names; usually renaming)
+
+propids.tsv
+  added    907	sharedPresenter
+  added    908	unraisedLines
+  added    909	drawOffsetY
+  added    910	bgBand
+  added    911	rise
+  added    912	chatInput
+  added    913	focusHidesKeyboard
+  added    914	endAt
+  added    915	accessibilityItem
+  added    916	rowActionsOmit
+  added    917	oblique
+  added    918	emoji
+  added    919	textGradientWidth
+  added    920	gradientWidth
+  added    921	swipeShape
+  added    922	disableFullscreenUi
+  added    923	spaceRoundUp
+  added    924	viewRoundUp
+  added    925	strut
+  added    926	accessibilityTraversalAfter
+  added    927	accessibilityTraversalBefore
+  added    928	hintedCode
+  added    929	textEmoji
+  added    930	hintedSize
+  added    931	unitSpace
+  added    932	bgLineStart
+  added    933	fetched
+  added    934	voiceOverLeads
+  added    935	voiceOverFocusLead
+  added    936	fontless
+  added    937	advanceLine
+  added    938	boxRounding
+  added    939	firstItemOffset
+  added    940	footerRows
+  added    941	anchorInset
+
+reducers.tsv
+  added    guild_admin	GUILD_INTEGRATIONS_UPDATE
+
+wire.txt
+  added    propid-count	942	-	extracted	the host's PropId table and the platform's name array
+  removed  propid-count	907	-	extracted	the host's PropId table and the platform's name array
+
+
+```
+
 ## android 357205
 
 357.5 - Alpha. The wire format, kinds, models, exports, gateway events,

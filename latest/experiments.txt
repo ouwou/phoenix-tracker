@@ -35,7 +35,7 @@
 2025-12-wmf-gpu-encode	bundle,host
 2025-12-zoomed-analytics	bundle,host
 2026-01-android-rmle	bundle,dex
-2026-01-bug-reporter	bundle,host
+2026-01-bug-reporter	bundle
 2026-01-chat-loading-indicator	bundle,host
 2026-01-friends-in-server	host
 2026-01-image-optimized-encoding-ladder	bundle,host
@@ -456,6 +456,7 @@
 2026-11-quest-home-tile-single-elements	bundle,host
 2026-11-quest-home-tile-single-elements-pt-2	bundle,host
 2026-11-quest-home-tile-single-elements-pt-3	bundle,host
+2026-11-reaction-menu-redesign	host
 2026-11-return-full-quest-status-in-decision	bundle,host
 2026-11-screen-share-dtx	bundle,host
 2026-11-shop-pdp-similar-items	host

@@ -1,14 +1,14 @@
 # Build identity, APKs and ABIs. Status: extracted.
 package	com.discord
-version-name	357.5 - Alpha
-version-code	357205
+version-name	357.6 - Alpha
+version-code	357206
 libdiscord-version	90.0.42-dave-pairwise-fingerprint
 compile-sdk	36
-apk	base	discord-357205-base.apk	sha256:4ff62b1348e689f13e13798a70c35d4d375f318c671edee32dd62fcc5a0883e5
-apk	config.arm64_v8a	discord-357205-config.arm64_v8a.apk	sha256:09a95e14e9dbe636aac282bba1e126d54e31bd4d7c55a29d83293fef67cce874
-apk	config.armeabi_v7a	discord-357205-config.armeabi_v7a.apk	sha256:1f2d3131c5b026fa8bad30aea103d1fceef56831c74993f5efbb7f67d170cf51
-apk	config.x86	discord-357205-config.x86.apk	sha256:4456a5269d5c1519f1987b92275e1acbb795ffa3734096608c0be163b30085b7
-apk	config.x86_64	discord-357205-config.x86_64.apk	sha256:196c7f31541a1bff7b26eb03320ac38e0ed7a8babed83576d33560525970b955
+apk	base	discord-357206-base.apk	sha256:a3acd82a437c96f1656d09ca4f3946044444cb71c06176fa7c311ff2e803fdd5
+apk	config.arm64_v8a	discord-357206-config.arm64_v8a.apk	sha256:56f2fcccd597196a8c0f10545bfe5f21347ff276e6a32952ee6697e664703aa8
+apk	config.armeabi_v7a	discord-357206-config.armeabi_v7a.apk	sha256:afc3451905577a6a4fd78ba0590ff344ed86f80f946139507d2e5aa12d93b0fa
+apk	config.x86	discord-357206-config.x86.apk	sha256:8128439b9c75f891e80313e624e09040848db205739452c347db9920e750c929
+apk	config.x86_64	discord-357206-config.x86_64.apk	sha256:0894071dc2bb543e79b979b2e951b9d02acafc041046a05e9286b85453ac1802
 hermes-bytecode-version	98
 abi	arm64-v8a	45 libs	host
 abi	armeabi-v7a	45 libs	host
