@@ -1,0 +1,32 @@
+# Keybind actions (keybind, value, name) from the protobuf enum's name table, and the built-in
+# slash commands (slash, name) from the &[&str] tables a typed command is checked against.
+keybind	0	UNASSIGNED
+keybind	1	PUSH_TO_TALK
+keybind	2	PUSH_TO_TALK_PRIORITY
+keybind	3	PUSH_TO_MUTE
+keybind	4	VAD_PRIORITY
+keybind	5	TOGGLE_MUTE
+keybind	6	TOGGLE_DEAFEN
+keybind	7	TOGGLE_VOICE_MODE
+keybind	8	TOGGLE_STREAMER_MODE
+keybind	9	TOGGLE_VOICE_CHANNEL_CHAT
+keybind	10	TOGGLE_CAMERA
+keybind	11	TOGGLE_OVERLAY_INPUT_LOCK
+keybind	12	OVERLAY_ACTIVATE_REGION_TEXT_WIDGET
+keybind	13	TOGGLE_GO_LIVE_STREAMING
+keybind	14	NAVIGATE_BACK
+keybind	15	NAVIGATE_FORWARD
+keybind	16	SWITCH_TO_VOICE_CHANNEL
+keybind	17	DISCONNECT_FROM_VOICE_CHANNEL
+keybind	18	SOUNDBOARD
+keybind	19	SOUNDBOARD_HOLD
+keybind	20	SAVE_CLIP
+keybind	21	SAVE_SCREENSHOT
+slash	gif
+slash	me
+slash	nick
+slash	shrug
+slash	spoiler
+slash	tableflip
+slash	tts
+slash	unflip
