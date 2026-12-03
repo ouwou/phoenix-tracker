@@ -19,6 +19,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import pe  # noqa: E402
+import wintables  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 EXE = "Discord.exe"
@@ -90,6 +91,8 @@ def tables(unpacked, target, update=None, hashes=None):
         f"build\t{version.rsplit('.', 1)[1]}",
         f"file-version\t{version}",
     ]
+    code = wintables.Reader(img)
+    build += wintables.build_identity(code)
     if update:
         full = update["full"]
         build += [
@@ -106,7 +109,8 @@ def tables(unpacked, target, update=None, hashes=None):
         if got != want:
             raise SystemExit(f"{name}: sha256 {got}, delta_manifest.json says {want}")
         build.append(f"file\t{name}\tsha256:{want}")
-    out["build.txt"] = (["Build identity, the update manifest and every file with its sha256."], build)
+    out["build.txt"] = (["Build identity (git-sha and build-timestamp from the version string the build embeds),",
+                         "the update manifest and every file with its sha256."], build)
 
     pes = []
     for name in sorted(files):
@@ -137,6 +141,27 @@ def tables(unpacked, target, update=None, hashes=None):
         [f"{EXE}'s imports: DLL and function."],
         sorted(f"{dll}\t{fn}" for dll, fn in set(img.imports())))
     out["exports.txt"] = ([f"{EXE}'s exports, names only."], sorted(set(img.exports())))
+
+    out["routes.txt"] = (
+        [f"Route templates: the format strings in {EXE} that start with / and read as a path, each argument as {{}}."],
+        wintables.routes(code))
+    out["hosts.txt"] = (
+        [f"Host names in {EXE}'s URLs, and bare host names under a domain those URLs name."],
+        wintables.hosts(code))
+    ops = wintables.opcodes(code)
+    if ops is not None:
+        out["gateway.txt"] = (
+            ["Gateway opcodes (op, number, name), from the client's opcode-indexed name table."], ops)
+    out["gateway-events.txt"] = (
+        ["Dispatch events the client registers a handler for (event, table, domain). reducer: the",
+         "32-byte domain records; handler: the 40-byte ones. An event can be in both."],
+        wintables.gateway_events(code))
+    keys = wintables.settings(code)
+    if keys is not None:
+        out["settings.tsv"] = (
+            ["Setting keys in the client's list of them (key, kind, id). bool settings have their id",
+             "in the client's table of boolean setting names; the other kinds aren't named in the build."],
+            keys)
     return out
 
 

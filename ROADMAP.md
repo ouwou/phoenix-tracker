@@ -7,17 +7,24 @@ resources. A raw dump of every string fills the diffs with noise, so the
 tracker doesn't use one. The Android tables use the same file names where
 both platforms have the data, so the two can be compared.
 
-## First
+## Done
 
 | Table | Contents |
 |-------|----------|
-| `routes.txt`, `hosts.txt` | REST route templates (`/channels/{}/messages`) and every hostname: API, gateway, CDN, media, updates, `dl2`, crash and bug reporting |
-| `gateway.txt` | gateway opcodes, the gateway version, encoding and compression, and the identify capability flags |
-| `gateway-events.txt` | dispatch event names (`MESSAGE_CREATE`), read from the serde variant names and the dispatcher's string match, one event at a time |
-| `actions.txt` | the client's internal dispatcher and store action names, which plugin events map onto |
-| `settings.tsv` | setting keys with their kind (bool, int, enum) and id, such as `status.show_current_game` |
-| `element-ids.txt` | GPUI element ids and view names, the strings rekindle's element paths and selectors depend on |
-| `build.txt` additions | git sha, build timestamp and build expiry date |
+| `routes.txt`, `hosts.txt` | route templates with their arguments, and host names |
+| `gateway.txt` | gateway opcodes |
+| `gateway-events.txt` | dispatch events, from the client's two tables of `{name, handler}` entries per domain |
+| `settings.tsv` | setting keys, with the ids of the boolean ones |
+| `build.txt` additions | git sha and build timestamp |
+
+Left out, for now:
+
+- Routes without arguments: they're plain literals, and the length the code passes with each one is read differently between builds.
+- The gateway version, encoding, compression and identify capability flags: the code builds them from immediates, with no names or table to read.
+- Setting kinds other than bool: the build has no table naming them.
+- `actions.txt`: the client has no dispatcher or store action names apart from the gateway events.
+- `element-ids.txt`: element ids are literals passed one call site at a time, with no table, so a list would be as unreliable as the routes without arguments.
+- The build expiry: nothing in the build states it. The build info block holds the sha, the timestamp, the version and the build number.
 
 ## Next
 

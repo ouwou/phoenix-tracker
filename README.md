@@ -71,7 +71,7 @@ against `delta_manifest.json` before anything is written.
 
 | File | Contents |
 |------|----------|
-| `build.txt` | target, channel, build and FileVersion, the host version, the package's sha256 and size, and every file with its sha256 |
+| `build.txt` | target, channel, build and FileVersion, the git sha and build timestamp, the host version, the package's sha256 and size, and every file with its sha256 |
 | `file-versions.tsv` | each `.exe` and `.dll` with its FileVersion |
 | `crates.txt` | crates.io crates as `name@version`, from `Discord.exe`'s source paths |
 | `first-party-crates.txt` | every `crates/<name>` that `Discord.exe`'s source paths name |
@@ -80,14 +80,44 @@ against `delta_manifest.json` before anything is written.
 | `experiments.txt` | date-prefixed experiment names |
 | `imports.tsv` | `Discord.exe`'s imports, DLL and function |
 | `exports.txt` | `Discord.exe`'s exports, if any |
+| `routes.txt` | route templates with their arguments as `{}` (`/channels/{}/messages`) |
+| `hosts.txt` | host names in URLs, and bare host names under the same domains |
+| `gateway.txt` | gateway opcodes, number and name |
+| `gateway-events.txt` | dispatch events the client registers a handler for, with the table and domain that register it |
+| `settings.tsv` | setting keys, with the id of each boolean setting |
 
 Experiment names are read from `&str` slices in `.rdata` and `.data`, each
 a pointer into `.rdata` and a length. Rust packs its string literals
 without separators, so a plain string search would run neighbouring names
 together. The slices give each name's exact extent.
 
+The other tables are read the same way, from what the code points at:
+
+- `routes.txt` holds the `format!` templates that start with `/`. rustc
+  1.98 stores a template as one byte string, literal runs prefixed by their
+  length and `0xc0` for each argument, so each template is exact. A route
+  without arguments is a plain literal, and the code passes its length in
+  ways that differ between builds, so those aren't listed.
+- `hosts.txt` takes hosts from templates and stored slices, plus literals
+  passed in registers whose host ends the string or a `/`, `:` or `?`
+  follows it and whose top-level domain an exact URL also uses. Bare names
+  count only under a domain a URL names.
+- `gateway.txt` is the client's opcode-indexed table of names: a pointer
+  per opcode, null for unused numbers, after a table of their lengths.
+- `gateway-events.txt` comes from two tables of domain records. Each
+  record holds a domain name and a slice of `{name, handler}` entries. The
+  records are 32 bytes (`reducer`) or 40 bytes (`handler`). Build 2208
+  carries the 40-byte table twice, and it's listed once.
+- `settings.tsv` lists the static `&[&str]` of setting keys. The ids of the
+  boolean settings come from the function that maps that enum to its key,
+  compiled to a table of lengths and a table of offsets. Build 2498's
+  `status.show_current_game` is 22, as on Android.
+- `git-sha` and `build-timestamp` in `build.txt` come from the version
+  string the build embeds (`0.1.0-dev.20261202182935.gd033504`) and the
+  full sha it abbreviates.
+
 `extract/desktop.py` writes the tables from a `.distro` unpacked by hand.
-It takes about 4 seconds on build 2498:
+It takes about 18 seconds on build 2498:
 
 ```sh
 python -I extract/desktop.py --dir unpacked --target win-x64 --manifest latest.json

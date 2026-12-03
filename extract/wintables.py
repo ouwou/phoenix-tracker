@@ -1,0 +1,206 @@
+"""The tables read from Discord.exe's code: routes, hosts, the gateway,
+settings and the build's identity. See README.md for what each holds."""
+
+import datetime
+import re
+import struct
+
+import pecode
+
+UPPER = re.compile(rb"[A-Z][A-Z0-9_]*[A-Z0-9]")
+DOMAIN = re.compile(rb"[a-z][a-z0-9_]*")
+ROUTE = re.compile(r"(?:/(?:[a-z0-9@][a-z0-9@_.-]*|\{\}))+(?:\?[a-z0-9_]+=[^\s]*)?")
+URL_HOST = re.compile(r"(?:https?|wss?)://([a-z0-9-]+(?:\.[a-z0-9-]+)+)(.?)")
+HOSTNAME = re.compile(r"[a-z0-9-]+(?:\.[a-z0-9-]+)+")
+SETTING = re.compile(rb"[a-z_]+\.[a-z0-9_.]+")
+VERSION = re.compile(r"\d+\.\d+\.\d+-[a-z]+\.(\d{14})\.g([0-9a-f]{7,12})")
+
+
+class Reader:
+    def __init__(self, img):
+        self.code = pecode.Code(img)
+        self._args = self._templates = self._slices = None
+
+    def args(self):
+        if self._args is None:
+            self._args = self.code.arg_strs()
+        return self._args
+
+    def templates(self):
+        if self._templates is None:
+            self._templates = self.code.fmt_templates()
+        return self._templates
+
+    def slices(self):
+        if self._slices is None:
+            self._slices = pecode.slices(self.code)
+        return self._slices
+
+
+def routes(r):
+    """Route templates: format strings that start with / and read as a path."""
+    return sorted(t for t in r.templates() if t.startswith("/") and ROUTE.fullmatch(t))
+
+
+def hosts(r):
+    """Host names in URLs, and bare host names under a domain those URLs name.
+
+    Templates and stored slices have exact extents. A literal passed in
+    registers can carry the wrong length, so a URL from one counts only when
+    its host ends the string or a /, : or ? follows it, and its last label is
+    a top-level domain that an exact URL uses."""
+    exact = r.templates() | set(r.slices().values())
+    found = {}
+    for s in exact:
+        for m in URL_HOST.finditer(s):
+            found.setdefault(m.group(1), []).append(m.group(2) == "")
+    tlds = {h.rsplit(".", 1)[1] for h in found}
+    for s in r.args():
+        for m in URL_HOST.finditer(s):
+            if m.group(1).rsplit(".", 1)[1] in tlds and (not m.group(2) or m.group(2) in "/:?"):
+                found.setdefault(m.group(1), []).append(m.group(2) == "")
+    out = set()
+    for h, ends in found.items():
+        # A string that ends at the host may be a prefix the code compares against.
+        if all(ends) and any(o != h and o.startswith(h) for o in found):
+            continue
+        out.add(h)
+    domains = {".".join(h.split(".")[-2:]) for h in out}
+    out |= {s for s in exact if HOSTNAME.fullmatch(s) and not s[0].isdigit()
+            and ".".join(s.split(".")[-2:]) in domains}
+    return sorted(out)
+
+
+def _entry(c, off):
+    """A {name: &str, handler: fn} registry entry at file offset off: (name) or None."""
+    p, n, h = struct.unpack_from("<QQQ", c.d, off)
+    name = c.str_at(p, n, UPPER)
+    return name if name and (h - c.img.base) in c.text else None
+
+
+def _record(c, off, stride):
+    """A domain record: &str domain, (a u64 when stride is 40), then &[entry]."""
+    p, n = struct.unpack_from("<QQ", c.d, off)
+    dom = c.str_at(p, n, DOMAIN)
+    if dom is None:
+        return None
+    ptr, count = struct.unpack_from("<QQ", c.d, off + stride - 16)
+    if count == 0:
+        return dom, []
+    if count > 1024 or (ptr - c.img.base) not in c.rdata:
+        return None
+    eo = c.roff(ptr - c.img.base)
+    names = [_entry(c, eo + 24 * i) for i in range(count)]
+    return (dom, names) if all(names) else None
+
+
+def gateway_tables(r):
+    """The domain tables that register a handler per dispatch event, as
+    [(stride, [(domain, [events])])]. Two shapes: 32-byte records (domain,
+    entries) and 40-byte records (domain, a u64, entries). Identical copies
+    are kept once."""
+    c = r.code
+    tables, seen = [], set()
+    for stride in (32, 40):
+        starts = sorted(o for o, s in r.slices().items() if DOMAIN.fullmatch(s.encode())
+                        and _record(c, o, stride) is not None)
+        recs = {o: _record(c, o, stride) for o in starts}
+        done = set()
+        for o in starts:
+            if o in done:
+                continue
+            run = []
+            while o in recs:
+                run.append(recs[o])
+                done.add(o)
+                o += stride
+            if len(run) >= 5 and sum(len(e) for _, e in run) >= 20:
+                key = tuple((d, tuple(e)) for d, e in run)
+                if key not in seen:
+                    seen.add(key)
+                    tables.append((stride, run))
+    return tables
+
+
+def gateway_events(r):
+    rows = set()
+    for stride, run in gateway_tables(r):
+        kind = "reducer" if stride == 32 else "handler"
+        rows |= {f"{ev}\t{kind}\t{dom}" for dom, evs in run for ev in evs}
+    return sorted(rows)
+
+
+def opcodes(r):
+    """Gateway opcodes from the opcode-indexed name table: a pointer per
+    opcode (null for unused ones), after a table of their lengths. The
+    lengths start with DISPATCH's 8; the table ends at the first entry that
+    isn't a name."""
+    c = r.code
+    found = set()
+    for va in c.literal_vas(b"DISPATCHHEARTBEAT"):
+        for p in c.find_qwords(va):
+            for n in range(1, 257):
+                lens = p - 8 * n
+                if c.qword(lens) != 8:
+                    continue
+                ops = []
+                for i in range(n):
+                    ptr, ln = c.qword(p + 8 * i), c.qword(lens + 8 * i)
+                    if ptr == 0 and ln == 0:
+                        continue
+                    name = c.str_at(ptr, ln, UPPER) if ptr and ln else None
+                    if name is None:
+                        break
+                    ops.append((i, name))
+                if len(ops) >= 10:
+                    found.add(tuple(ops))
+                    break
+    if len(found) != 1:
+        return None
+    return [f"op\t{i}\t{name}" for i, name in found.pop()]
+
+
+def settings(r):
+    """Setting keys from the static &[&str] of every key, with the boolean
+    kinds' ids from the enum-to-name table that holds only keys."""
+    c = r.code
+    sl = r.slices()
+    keys = None
+    for o, s in sl.items():
+        if s != "status.show_current_game":
+            continue
+        start = o
+        while sl.get(start - 16) is not None and SETTING.fullmatch(sl[start - 16].encode()):
+            start -= 16
+        names = []
+        while sl.get(start + 16 * len(names)) is not None and SETTING.fullmatch(sl[start + 16 * len(names)].encode()):
+            names.append(sl[start + 16 * len(names)])
+        # The array is the target of a &[&str] whose length is its count.
+        if c.find_qwords(c.img.base + c.rva_of(start), len(names)):
+            if keys is not None and keys != names:
+                return None
+            keys = names
+    if keys is None:
+        return None
+    bools = [names for names in c.str_luts().values() if len(names) > 4 and set(names) <= set(keys)]
+    if len(bools) != 1:
+        return None
+    kind = {k: i for i, k in enumerate(bools[0])}
+    return [f"{k}\tbool\t{kind[k]}" if k in kind else f"{k}\t-\t-" for k in keys]
+
+
+def build_identity(r):
+    """git-sha and build-timestamp from the build's version string
+    (0.1.0-dev.<yyyymmddhhmmss>.g<sha>) and the full sha it abbreviates."""
+    strs = r.args()
+    versions = {m.groups() for s in strs if (m := VERSION.fullmatch(s))}
+    if len(versions) != 1:
+        return []
+    stamp, short = versions.pop()
+    shas = {s for s in strs if re.fullmatch(r"[0-9a-f]{40}", s) and s.startswith(short)}
+    t = datetime.datetime.strptime(stamp, "%Y%m%d%H%M%S")
+    out = []
+    if len(shas) == 1:
+        out.append(f"git-sha\t{shas.pop()}")
+    out.append(f"build-timestamp\t{t.strftime('%Y-%m-%dT%H:%M:%SZ')}")
+    return out
