@@ -38,3 +38,4 @@ Left out, for now:
 - `discord://` deep-link routes and the in-app shortcuts (`mod+shift+m`): each is a literal at its own call site, with no table.
 - Shader, font and sound names: they aren't in the asset table. Sound paths are built with `format!` (`sounds/{}.mp3`), and the few shader and font names are single literals.
 - `media.txt`: WebRTC and the codecs are C and C++ in `discord_media.exe`, with no version in a table or a version resource. Its FileVersion is the build's, in `file-versions.tsv`, and its crates.io crates are `Discord.exe`'s apart from `pico-args`.
+- `models.txt`: serde's `&[&str]` of field names survives only where `deserialize_struct` isn't inlined, 1837 tables in 2208 and 985 in 2498, while each build names about 1960 types (`struct User`). A diff would mostly list inlining changes.
