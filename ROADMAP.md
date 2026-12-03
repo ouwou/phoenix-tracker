@@ -23,6 +23,7 @@ both platforms have the data, so the two can be compared.
 | `commands.txt` | keybind actions and built-in slash commands |
 | `assets.txt` | the files in the embedded asset table |
 | `sources.txt`, `gpui-sources.txt` | Discord's own source files and the GPUI fork's, from panic locations and tracing callsites |
+| `tokens.tsv` | design tokens, their offsets in the theme table and their dark and light values |
 
 Left out, for now:
 

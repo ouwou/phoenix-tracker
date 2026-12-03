@@ -26,6 +26,7 @@ import i18n  # noqa: E402
 import injected  # noqa: E402
 import pe  # noqa: E402
 import sources  # noqa: E402
+import tokens  # noqa: E402
 import wintables  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -209,6 +210,11 @@ def tables(unpacked, target, update=None, hashes=None):
         out["assets.txt"] = (
             ["Files in the client's embedded asset table (SVG icons, Lottie animations and the rest),",
              "apart from the translation files."], embedded)
+    colours = tokens.read(code)
+    if colours is not None:
+        out["tokens.tsv"] = (
+            ["Design tokens from the client's token file (token, offset, dark, light). The offset is the",
+             "token's in each theme's table of 0xRRGGBBAA words, four times its index in the file."], colours)
     msgs = i18n.read(code)
     if msgs is not None:
         keys, locales, entries = msgs

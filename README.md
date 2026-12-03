@@ -104,6 +104,7 @@ against `delta_manifest.json` before anything is written.
 | `flags.tsv` | permission, message, user and channel flag bits, and the channel types |
 | `commands.txt` | keybind actions with their values, and the built-in slash commands |
 | `assets.txt` | the files in the embedded asset table, apart from the translation files |
+| `tokens.tsv` | design tokens with their offset in the theme table and their dark and light values |
 
 Source files are read from the file `&str` of each panic location and
 tracing callsite, with `/` separators and no line numbers, since lines move
@@ -184,6 +185,13 @@ The other tables are read the same way, from what the code points at:
 - `assets.txt` lists the names in the asset table that holds the
   translation files: SVG icons, Lottie animations, JSON and the
   Windows icons, 515 in 2498.
+- `tokens.tsv` reads the client's token file, the one JSON document in
+  `.rdata` with a `themes` array, each theme holding `colors` by token.
+  The client parses it into one table per theme of `0xRRGGBBAA` words in
+  the file's sorted order, so a token's offset is four times its index.
+  The slider thumb's `white` is token 748, loaded from `+0xbb0`. The file
+  also has `midnight` and `darker`, which aren't listed. 2208 and 2498
+  have the same 749 tokens and values.
 - `git-sha` and `build-timestamp` in `build.txt` come from the version
   string the build embeds (`0.1.0-dev.20261202182935.gd033504`) and the
   full sha it abbreviates.
