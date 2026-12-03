@@ -1,0 +1,9 @@
+# Crates the desktop build keeps in its own vendor/ directory (gpui-pre and the rest), from Discord's paths.
+accesskit_consumer
+accesskit_macos
+gpui-base
+gpui-pre
+gpui-pre-apple
+gpui-pre-http-client
+gpui-pre-macos
+gpui-pre-scheduler

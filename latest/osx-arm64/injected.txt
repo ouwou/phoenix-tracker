@@ -1,0 +1,15 @@
+# The crash reporter's known injected mods, one record each: the name, then each pattern as
+# kind:pattern. thread: thread-name patterns, module: module file names, dir: parent-directory
+# names, path: directory components joined by /, glob: file-name globs.
+bennu	thread:bennu-	module:bennu_core.dll
+betterdiscord	module:libbetterdiscord.	module:libbetterdiscord_	module:libbetterdiscord-	path:betterdiscord.app
+chaincord	module:chaincord_pages2.dll
+discribe	thread:discribe-	path:appdata/roaming/discribe	path:appdata/local/discribe	path:application support/discribe	path:.local/share/discribe	path:.config/discribe
+frida	thread:gum-js-loop	module:frida-
+nyx	module:libnyx_*.so
+phoenixmod	module:phoenixmod.dll
+redink	thread:redink-	module:redink
+rekindle	module:rekindle_phoenix_host-*.dll
+snowcord	module:libsnowcord*.dll	module:libsnowcord*.so	module:libsnowcord*.dylib
+sunbird	thread:sunbird-	module:libphoenix.so	module:libphoenix.dylib	dir:sunbird	dir:gumicord	path:sunbird.app	path:application support/sunbird	glob:*phoenix*.dll
+windhawk	module:windhawk
