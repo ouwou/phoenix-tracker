@@ -24,6 +24,7 @@ both platforms have the data, so the two can be compared.
 | `assets.txt` | the files in the embedded asset table |
 | `sources.txt`, `gpui-sources.txt` | Discord's own source files and the GPUI fork's, from panic locations and tracing callsites |
 | `tokens.tsv` | design tokens, their offsets in the theme table and their dark and light values |
+| `components.txt` | UI component types from mana-html, mana-gpui, mana-foundation and discord-desktop-kit |
 
 Left out, for now:
 

@@ -105,6 +105,7 @@ against `delta_manifest.json` before anything is written.
 | `commands.txt` | keybind actions with their values, and the built-in slash commands |
 | `assets.txt` | the files in the embedded asset table, apart from the translation files |
 | `tokens.tsv` | design tokens with their offset in the theme table and their dark and light values |
+| `components.txt` | UI component types from mana-html, mana-gpui, mana-foundation and discord-desktop-kit |
 
 Source files are read from the file `&str` of each panic location and
 tracing callsite, with `/` separators and no line numbers, since lines move
@@ -192,6 +193,13 @@ The other tables are read the same way, from what the code points at:
   The slider thumb's `white` is token 748, loaded from `+0xbb0`. The file
   also has `midnight` and `darker`, which aren't listed. 2208 and 2498
   have the same 749 tokens and values.
+- `components.txt` lists the type names the code passes as `&str`
+  (`mana_html::hosted::Switch`), for GPUI's entity map and debug labels.
+  A type is listed under `mana_html`, `mana_gpui::components`,
+  `mana_foundation::components` or `discord_desktop_kit`. A component
+  whose type name the code never passes isn't listed. Between 2208 and
+  2498 the badges moved from `mana_gpui::components::badge` to
+  `mana_html::badge::native`.
 - `git-sha` and `build-timestamp` in `build.txt` come from the version
   string the build embeds (`0.1.0-dev.20261202182935.gd033504`) and the
   full sha it abbreviates.

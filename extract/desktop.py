@@ -21,6 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import analytics  # noqa: E402
 import assets  # noqa: E402
 import commands  # noqa: E402
+import components  # noqa: E402
 import flags  # noqa: E402
 import i18n  # noqa: E402
 import injected  # noqa: E402
@@ -210,6 +211,11 @@ def tables(unpacked, target, update=None, hashes=None):
         out["assets.txt"] = (
             ["Files in the client's embedded asset table (SVG icons, Lottie animations and the rest),",
              "apart from the translation files."], embedded)
+    types = components.read(code)
+    if types is not None:
+        out["components.txt"] = (
+            ["UI component types: the type names the code passes as &str under mana-html, the components",
+             "modules of mana-gpui and mana-foundation, and discord-desktop-kit."], types)
     colours = tokens.read(code)
     if colours is not None:
         out["tokens.tsv"] = (
