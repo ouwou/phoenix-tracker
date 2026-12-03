@@ -18,6 +18,7 @@ import sys
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+import analytics  # noqa: E402
 import i18n  # noqa: E402
 import injected  # noqa: E402
 import pe  # noqa: E402
@@ -184,6 +185,12 @@ def tables(unpacked, target, update=None, hashes=None):
             injected.lines(entries))
         out["dll-proxy.txt"] = (
             ["The crash reporter's dll-proxy list of DLL names, a table of its own."], dlls)
+    events = analytics.read(code)
+    if events is not None:
+        names, always = events
+        out["analytics.txt"] = (
+            ["Analytics events, from the literals passed to the check the client runs before it tracks one.",
+             f"While tracking is restricted, the check lets through only {', '.join(always)}."], names)
     msgs = i18n.read(code)
     if msgs is not None:
         keys, locales, entries = msgs

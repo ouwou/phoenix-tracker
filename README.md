@@ -91,6 +91,7 @@ against `delta_manifest.json` before anything is written.
 | `locales.txt` | the locales with a translation file |
 | `injected.txt` | the crash reporter's known injected mods, each with its patterns |
 | `dll-proxy.txt` | the crash reporter's dll-proxy list of DLL names |
+| `analytics.txt` | analytics event names |
 
 Source files are read from the file `&str` of each panic location and
 tracing callsite, with `/` separators and no line numbers, since lines move
@@ -149,12 +150,19 @@ The other tables are read the same way, from what the code points at:
   (`systemroot`, `system32` and others) are single literals, not a table,
   and aren't listed. `dll-proxy.txt` is a separate `&[&str]`, loaded by code
   among that file's other statics.
+- `analytics.txt` lists the names passed to the function the client
+  calls before it tracks an event. Each call site loads the name and its
+  length as constants. The function is the callee whose body also loads a
+  `&[&str]` of five names (`app_opened`, `gateway_connected` and three
+  more), the only ones it lets through while tracking is restricted. Those
+  five are listed too. An event whose name reaches the check any other way
+  isn't listed.
 - `git-sha` and `build-timestamp` in `build.txt` come from the version
   string the build embeds (`0.1.0-dev.20261202182935.gd033504`) and the
   full sha it abbreviates.
 
 `extract/desktop.py` writes the tables from a `.distro` unpacked by hand.
-It takes about 26 seconds on build 2498:
+It takes about 32 seconds on build 2498:
 
 ```sh
 python -I extract/desktop.py --dir unpacked --target win-x64 --manifest latest.json
