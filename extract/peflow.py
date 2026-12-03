@@ -46,12 +46,6 @@ for _i in range(8, 16):
         R64[f"r{_i}{_s}"] = f"r{_i}"
 
 
-def _functions(img):
-    rva, size = img.dirs[3]
-    o = img.off(rva)
-    return sorted(struct.unpack_from("<II", img.data, o + 12 * i) for i in range(size // 12))
-
-
 def _sites(code, first):
     """Addresses of the instructions that load (lea) or read (mov, movups)
     an .rdata address whose first byte is `first`."""
@@ -181,8 +175,8 @@ class _Flow:
 def literal_uses(code, first=0x2F):
     """{literal rva: [(length, address of the use)]} for every literal
     starting with the byte `first` whose length a use pairs with it."""
-    img, d, text = code.img, code.d, code.text
-    funcs = _functions(img)
+    d, text = code.d, code.text
+    funcs = code.functions()
     starts = [f[0] for f in funcs]
     by_func = collections.defaultdict(list)
     for s in _sites(code, first):
@@ -222,7 +216,8 @@ def literals(code, rx, first=0x2F):
     """({str}, {rva: [lengths]}): the literals whose every use agrees on one
     length and whose text fullmatches rx, and the ones whose uses disagree."""
     found, conflicts = set(), {}
-    for rva, ls in literal_uses(code, first).items():
+    uses = code.literal_uses(first) if code.arch == "arm64" else literal_uses(code, first)
+    for rva, ls in uses.items():
         lens = sorted({n for n, _ in ls})
         if len(lens) > 1:
             conflicts[rva] = lens

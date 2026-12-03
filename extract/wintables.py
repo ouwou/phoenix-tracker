@@ -5,6 +5,7 @@ import datetime
 import re
 import struct
 
+import pearm64
 import pecode
 import peflow
 
@@ -21,7 +22,7 @@ VERSION = re.compile(r"\d+\.\d+\.\d+-[a-z]+\.(\d{14})\.g([0-9a-f]{7,12})")
 
 class Reader:
     def __init__(self, img):
-        self.code = pecode.Code(img)
+        self.code = pearm64.Code(img) if img.arch == "arm64" else pecode.Code(img)
         self._args = self._templates = self._slices = self._literals = None
 
     def args(self):
@@ -194,10 +195,11 @@ def settings(r):
             keys = names
     if keys is None:
         return None
-    bools = [names for names in c.str_luts().values() if len(names) > 4 and set(names) <= set(keys)]
+    # A build can hold the same table twice, from two copies of the function.
+    bools = {tuple(names) for names in c.str_luts().values() if len(names) > 4 and set(names) <= set(keys)}
     if len(bools) != 1:
         return None
-    kind = {k: i for i, k in enumerate(bools[0])}
+    kind = {k: i for i, k in enumerate(bools.pop())}
     return [f"{k}\tbool\t{kind[k]}" if k in kind else f"{k}\t-\t-" for k in keys]
 
 

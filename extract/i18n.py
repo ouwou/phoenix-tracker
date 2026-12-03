@@ -166,8 +166,11 @@ def read(reader):
             key = s.rsplit(".", 1)[-1]
             names[xxh64(key.encode())] = key
     # Hashes the code passes at a call site, for finding the table.
-    lo, hi = code._text_span()
-    passed = {struct.unpack("<Q", m.group(1))[0] for m in HASH_ARG.finditer(d, lo, hi)}
+    if code.arch == "arm64":
+        passed = code.imm64s()
+    else:
+        lo, hi = code._text_span()
+        passed = {struct.unpack("<Q", m.group(1))[0] for m in HASH_ARG.finditer(d, lo, hi)}
     table = hash_table(code, [h for h in names if h in passed])
     if table is None:
         return None

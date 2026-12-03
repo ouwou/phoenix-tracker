@@ -71,6 +71,8 @@ def _stored_len(d, lea, end):
 
 
 class Code:
+    arch = "x64"
+
     def __init__(self, img):
         self.img = img
         self.d = img.data
@@ -87,6 +89,22 @@ class Code:
 
     def _text_rva(self, off):
         return off - self.text.raw + self.text.va
+
+    def functions(self):
+        """(start, end) rvas of every function in .pdata, sorted."""
+        rva, size = self.img.dirs[3]
+        o = self.img.off(rva)
+        return sorted(struct.unpack_from("<II", self.d, o + 12 * i)[:2] for i in range(size // 12))
+
+    def lea_sites(self):
+        """{.rdata rva: [rva of each lea in .text that loads it]}."""
+        out = {}
+        lo, hi = self._text_span()
+        for m in LEA.finditer(self.d, lo, hi):
+            rva = self._text_rva(m.end()) + struct.unpack("<i", m.group(1))[0]
+            if rva in self.rdata:
+                out.setdefault(rva, []).append(self._text_rva(m.start()))
+        return out
 
     def leas(self):
         """Every .rdata address a lea in .text loads."""
@@ -171,22 +189,28 @@ class Code:
         for m in STR_LUT.finditer(d, lo, hi):
             lens = self._text_rva(m.start() + 7) + struct.unpack("<i", m.group(1))[0]
             rel = self._text_rva(m.start() + 18) + struct.unpack("<i", m.group(2))[0]
-            n, r = divmod(rel - lens, 8)
-            if r or not 1 < n < 5000 or lens not in self.rdata or rel not in self.rdata:
-                continue
-            names = []
-            for i in range(n):
-                ln = struct.unpack_from("<Q", d, self.roff(lens) + 8 * i)[0]
-                at = rel + struct.unpack_from("<i", d, self.roff(rel) + 4 * i)[0]
-                if not 0 < ln < 256 or at not in self.rdata:
-                    break
-                try:
-                    names.append(d[self.roff(at):self.roff(at) + ln].decode())
-                except UnicodeDecodeError:
-                    break
-            if len(names) == n:
+            names = self.lut(lens, rel)
+            if names is not None:
                 found[rel] = names
         return found
+
+    def lut(self, lens, rel):
+        """The names of an enum-to-&str table pair, or None if lens and rel aren't one."""
+        d = self.d
+        n, r = divmod(rel - lens, 8)
+        if r or not 1 < n < 5000 or lens not in self.rdata or rel not in self.rdata:
+            return None
+        names = []
+        for i in range(n):
+            ln = struct.unpack_from("<Q", d, self.roff(lens) + 8 * i)[0]
+            at = rel + struct.unpack_from("<i", d, self.roff(rel) + 4 * i)[0]
+            if not 0 < ln < 256 or at not in self.rdata:
+                return None
+            try:
+                names.append(d[self.roff(at):self.roff(at) + ln].decode())
+            except UnicodeDecodeError:
+                return None
+        return names
 
     # Pointer tables in .rdata
 

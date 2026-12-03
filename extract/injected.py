@@ -5,9 +5,6 @@ import bisect
 import re
 import struct
 
-import pecode
-import peflow
-
 SOURCE = re.compile(r".*crash-reporter[/\\]src[/\\]injected\.rs")
 # A record is a name and then these slices, in order. path holds sequences of
 # directory components; the rest hold &str patterns. Older builds stop after module.
@@ -62,17 +59,6 @@ class _Reader:
         return out
 
 
-def _leas(code):
-    """{.rdata rva: [rva of each lea in .text that loads it]}."""
-    out = {}
-    lo, hi = code._text_span()
-    for m in pecode.LEA.finditer(code.d, lo, hi):
-        rva = code._text_rva(m.end()) + struct.unpack("<i", m.group(1))[0]
-        if rva in code.rdata:
-            out.setdefault(rva, []).append(code._text_rva(m.start()))
-    return out
-
-
 def read(r):
     """(entries, dll_proxy) or None. entries are (name, [(kind, [pattern])]).
 
@@ -84,8 +70,8 @@ def read(r):
     locs = [code.rva_of(o) for o, s in r.slices().items() if SOURCE.fullmatch(s)]
     if not locs:
         return None
-    leas = _leas(code)
-    fns = peflow._functions(code.img)
+    leas = code.lea_sites()
+    fns = code.functions()
     starts = [f[0] for f in fns]
 
     def fn(rva):

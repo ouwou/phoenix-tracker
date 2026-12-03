@@ -61,6 +61,8 @@ def read(reader):
     """(names, always) or None: every event name the check is called with,
     plus the ones in its list, and that list."""
     code = reader.code
+    if code.arch != "x64":
+        return None
     found = [(fn, names, _always(code, fn)) for fn, names in _calls(code).items() if len(names) > 1]
     found = [f for f in found if f[2] is not None]
     if len(found) != 1:
