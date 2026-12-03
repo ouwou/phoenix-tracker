@@ -32,7 +32,6 @@ Left out, for now:
 
 | Table | Contents |
 |-------|----------|
-| `check-build.txt` | rekindle's check-build report: which integration points resolve. Run once the resolvers find build 2498 |
 | `error-codes.tsv` | JSON error codes and gateway close codes |
 | `configs.txt` | dynamic configs and access names (`phoenix-access`, `phoenix-testing-controls`), apart from the experiments |
 | `analytics.txt` | the names of tracked analytics events |

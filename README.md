@@ -60,7 +60,7 @@ that isn't enabled.
 python -I extract/poll.py --package full.distro
 ```
 
-TODO: run rekindle's check-build on each new desktop build from CI.
+rekindle's check-build isn't run here. Its resolvers are in a private repository, so it runs on a local machine when a new build is tagged.
 
 ## Desktop tables
 
