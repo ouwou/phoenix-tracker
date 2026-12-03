@@ -35,9 +35,4 @@ Left out, for now:
 - `configs.txt`: the build names no dynamic configs. `phoenix-access` is a crate, in `first-party-crates.txt`, and `phoenix-testing-controls` is the experiment `2026-11-phoenix-testing-controls`, in `experiments.txt`.
 - `discord://` deep-link routes and the in-app shortcuts (`mod+shift+m`): each is a literal at its own call site, with no table.
 - Shader, font and sound names: they aren't in the asset table. Sound paths are built with `format!` (`sounds/{}.mp3`), and the few shader and font names are single literals.
-
-## Next
-
-| Table | Contents |
-|-------|----------|
-| `media.txt` | libdiscord, WebRTC and codec versions |
+- `media.txt`: WebRTC and the codecs are C and C++ in `discord_media.exe`, with no version in a table or a version resource. Its FileVersion is the build's, in `file-versions.tsv`, and its crates.io crates are `Discord.exe`'s apart from `pico-args`.
