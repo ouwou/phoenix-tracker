@@ -26,6 +26,7 @@ import flags  # noqa: E402
 import i18n  # noqa: E402
 import injected  # noqa: E402
 import pe  # noqa: E402
+import settingsproto  # noqa: E402
 import sources  # noqa: E402
 import tokens  # noqa: E402
 import wintables  # noqa: E402
@@ -180,6 +181,12 @@ def tables(unpacked, target, update=None, hashes=None):
             ["Setting keys in the client's list of them (key, kind, id). bool settings have their id",
              "in the client's table of boolean setting names; the other kinds aren't named in the build."],
             keys)
+    schema = settingsproto.read(code.code)
+    if schema is not None:
+        out["settings-proto.tsv"] = (
+            ["Discord's user-settings protobuf schema (message, field, number, type), read from the prost",
+             "code that decodes it. varint32 and varint64 are any varint type of that width."],
+            ["\t".join(map(str, row)) for row in schema])
     found = injected.read(code)
     if found is not None:
         entries, dlls = found

@@ -96,6 +96,7 @@ against `delta_manifest.json` before anything is written.
 | `gateway.txt` | gateway opcodes, number and name |
 | `gateway-events.txt` | dispatch events the client registers a handler for, with the table and domain that register it |
 | `settings.tsv` | setting keys, with the id of each boolean setting |
+| `settings-proto.tsv` | the user-settings protobuf schema: message, field, number and type |
 | `i18n-keys.tsv` | message keys, each with its en-GB text |
 | `locales.txt` | the locales with a translation file |
 | `injected.txt` | the crash reporter's known injected mods, each with its patterns |
@@ -145,6 +146,23 @@ The other tables are read the same way, from what the code points at:
   boolean settings come from the function that maps that enum to its key,
   compiled to a table of lengths and a table of offsets. Build 2498's
   `status.show_current_game` is 22, as on Android.
+- `settings-proto.tsv` is the schema of `PreloadedUserSettings` and
+  `FrecencyUserSettings` and every message they reach. The build has no
+  descriptor for them, so it's read from prost's generated decoders. Each
+  message's `merge_field` matches on the field number, and each arm passes
+  its message and field name to `DecodeError::push` on error. The number
+  is the match value on the path to that push, read through the jump table
+  or compare chain. The type comes from what the arm calls: a message's own
+  decoder, a map entry's (whose key and value are arms 1 and 2), a Vec
+  push for `repeated`, or a scalar decoder told apart by the wire type it
+  accepts and the value it stores. int32, uint32 and enums decode the same
+  way, as do int64 and uint64, so the table writes `varint32` and
+  `varint64`. A google.protobuf wrapper is `wrapper<bool>` and so on. A
+  oneof is listed by its own name, one row per member number, since the
+  build doesn't name the members. The numbers are protobuf field numbers,
+  a different space from the ids in `settings.tsv`:
+  `status.show_current_game` is field 3 of `StatusSettings`, which is
+  field 11 of `PreloadedUserSettings`.
 - `i18n-keys.tsv` and `locales.txt` come from the translation files
   embedded in the asset table, `locales/<module>/<locale>.slots`: each
   module's messages as NUL-terminated strings in slot order. 2208
