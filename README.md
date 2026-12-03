@@ -16,7 +16,7 @@ A target is an OS, an architecture and a release channel, listed in
 | Target | Channel | Source | Polled |
 |--------|---------|--------|--------|
 | `win-x64` | development | update manifest | yes |
-| `win-arm64` | development | update manifest | no |
+| `win-arm64` | development | update manifest | yes |
 | `win-x64-canary`, `-ptb`, `-stable` | canary, ptb, stable | update manifest | no |
 | `android` | alpha | APKs, by hand | no, paused |
 
@@ -24,6 +24,15 @@ The manifests for canary, ptb and stable answer 500 ("could not build
 manifest") for now. To track another target, set `enabled` to `true` in
 `targets.json`. A desktop target for another OS needs its executable's
 format read in `extract/desktop.py`, which only reads PE files today.
+
+`win-arm64` has every `win-x64` table except `analytics.txt`, whose reader
+only knows the x64 call sites. Its code is read in `extract/pearm64.py`:
+an address is an adrp and an add, and a literal's length is the constant
+stored or passed beside it. The same build gives a few routes, hosts and
+message keys on one architecture that the other's code shapes hide, so
+`routes.txt`, `hosts.txt` and `i18n-keys.tsv` differ between the two
+targets by about 1 to 5 percent. The other tables match, apart from what
+each architecture compiles in (`fearless_neon.rs`, a few crates).
 
 Every build is one commit that rewrites `latest/<target>/`, with a message
 naming the target and build (`win-x64 2498`), and a tag of the same name
@@ -204,7 +213,7 @@ numbers. `git diff HEAD~1 -- latest/` shows the same changes line by line.
 
 ## Android (paused)
 
-Android isn't polled. Its builds come from the APKs, fetched by hand, and
+Android isn't polled because no public source lists new alpha version codes without a login, and CI can't find a new build without one. Its builds come from the APKs, fetched by hand, and
 the last one recorded is 357206. `extract/extract.py` still works. Pass it
 `--out latest/android`.
 
