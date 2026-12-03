@@ -19,6 +19,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import analytics  # noqa: E402
+import assets  # noqa: E402
 import commands  # noqa: E402
 import flags  # noqa: E402
 import i18n  # noqa: E402
@@ -203,6 +204,11 @@ def tables(unpacked, target, update=None, hashes=None):
         out["commands.txt"] = (
             ["Keybind actions (keybind, value, name) from the protobuf enum's name table, and the built-in",
              "slash commands (slash, name) from the &[&str] tables a typed command is checked against."], cmds)
+    embedded = assets.read(code)
+    if embedded is not None:
+        out["assets.txt"] = (
+            ["Files in the client's embedded asset table (SVG icons, Lottie animations and the rest),",
+             "apart from the translation files."], embedded)
     msgs = i18n.read(code)
     if msgs is not None:
         keys, locales, entries = msgs

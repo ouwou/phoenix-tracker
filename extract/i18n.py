@@ -67,15 +67,10 @@ def xxh64(b, seed=0):
     return h ^ (h >> 32)
 
 
-def assets(code):
-    """{name: bytes} for the uncompressed .slots files in the asset table.
-
-    The table is (name pointer, name length, index) entries sorted by name,
-    then one record per index: start, end, size (u32 each) and the
-    compression (0 none, 1 zstd, 0x101 zstd with the shared dictionary).
-    The data follows the records. A build with a dictionary puts its start
-    and end (u32 each) between the records and the data, and the
-    dictionary first in the data."""
+def table(code):
+    """The asset table's entries as [(name, index)] sorted by name, and the
+    file offset just past them, where the records start. None if the build
+    has no table with .slots files in it."""
     d, r = code.d, code.rdata
     m = SLOTS.search(d, r.raw, r.raw + r.rsize)
     if m is None:
@@ -94,9 +89,24 @@ def assets(code):
         lo -= 24
     while entry(hi + 24):
         hi += 24
-    ents = [entry(o) for o in range(lo, hi + 24, 24)]
+    return [entry(o) for o in range(lo, hi + 24, 24)], hi + 24
+
+
+def assets(code):
+    """{name: bytes} for the uncompressed .slots files in the asset table.
+
+    The table is (name pointer, name length, index) entries sorted by name,
+    then one record per index: start, end, size (u32 each) and the
+    compression (0 none, 1 zstd, 0x101 zstd with the shared dictionary).
+    The data follows the records. A build with a dictionary puts its start
+    and end (u32 each) between the records and the data, and the
+    dictionary first in the data."""
+    d = code.d
+    found = table(code)
+    if found is None:
+        return None
+    ents, recs = found
     count = max(i for _, i in ents) + 1
-    recs = hi + 24
     data = recs + 16 * count
     dctx = None
     lo_d, hi_d = struct.unpack_from("<II", d, data)

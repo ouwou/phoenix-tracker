@@ -94,6 +94,7 @@ against `delta_manifest.json` before anything is written.
 | `analytics.txt` | analytics event names |
 | `flags.tsv` | permission, message, user and channel flag bits, and the channel types |
 | `commands.txt` | keybind actions with their values, and the built-in slash commands |
+| `assets.txt` | the files in the embedded asset table, apart from the translation files |
 
 Source files are read from the file `&str` of each panic location and
 tracing callsite, with `/` separators and no line numbers, since lines move
@@ -171,6 +172,9 @@ The other tables are read the same way, from what the code points at:
   every `&[&str]` in `.rdata` that holds `tableflip`. 2498 has two: the
   one a typed command is checked against (`gif`, `tts`, `me` and five
   more) and the same list without `gif`.
+- `assets.txt` lists the names in the asset table that holds the
+  translation files: SVG icons, Lottie animations, JSON and the
+  Windows icons, 515 in 2498.
 - `git-sha` and `build-timestamp` in `build.txt` come from the version
   string the build embeds (`0.1.0-dev.20261202182935.gd033504`) and the
   full sha it abbreviates.
