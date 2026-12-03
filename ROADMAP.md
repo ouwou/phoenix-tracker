@@ -20,6 +20,7 @@ both platforms have the data, so the two can be compared.
 | `injected.txt`, `dll-proxy.txt` | the crash reporter's known injected mods and its dll-proxy names |
 | `analytics.txt` | the names of tracked analytics events |
 | `flags.tsv` | permission, message, user and channel flag names with their bits, and the channel types |
+| `commands.txt` | keybind actions and built-in slash commands |
 | `sources.txt`, `gpui-sources.txt` | Discord's own source files and the GPUI fork's, from panic locations and tracing callsites |
 
 Left out, for now:
@@ -31,11 +32,11 @@ Left out, for now:
 - The build expiry: nothing in the build states it. The build info block holds the sha, the timestamp, the version and the build number.
 - `error-codes.tsv`: each JSON error code is an immediate compared at its own call site (`cmp rdx, 50001`), with no table. The gateway close reasons are an enum whose names are a table (`AuthenticationFailed`, `InvalidSeq` and eight more), but the close codes reach it through code with no table either.
 - `configs.txt`: the build names no dynamic configs. `phoenix-access` is a crate, in `first-party-crates.txt`, and `phoenix-testing-controls` is the experiment `2026-11-phoenix-testing-controls`, in `experiments.txt`.
+- `discord://` deep-link routes and the in-app shortcuts (`mod+shift+m`): each is a literal at its own call site, with no table.
 
 ## Next
 
 | Table | Contents |
 |-------|----------|
-| `commands.txt` | keybind and command actions, built-in slash commands and `discord://` deep-link routes |
 | `assets.txt` | embedded shader, font, icon and sound names |
 | `media.txt` | libdiscord, WebRTC and codec versions |
