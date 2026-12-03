@@ -19,6 +19,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import analytics  # noqa: E402
+import flags  # noqa: E402
 import i18n  # noqa: E402
 import injected  # noqa: E402
 import pe  # noqa: E402
@@ -191,6 +192,11 @@ def tables(unpacked, target, update=None, hashes=None):
         out["analytics.txt"] = (
             ["Analytics events, from the literals passed to the check the client runs before it tracks one.",
              f"While tracking is restricted, the check lets through only {', '.join(always)}."], names)
+    bits = flags.read(code)
+    if bits is not None:
+        out["flags.tsv"] = (
+            ["Flag bits (table, bit, name) from the permission, message, user and channel bitflags tables,",
+             "and the channel types (channel-type, value, name) from the enum's value-indexed name table."], bits)
     msgs = i18n.read(code)
     if msgs is not None:
         keys, locales, entries = msgs

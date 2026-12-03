@@ -19,6 +19,7 @@ both platforms have the data, so the two can be compared.
 | `i18n-keys.tsv`, `locales.txt` | message keys with their en-GB text, and the locales with a translation file |
 | `injected.txt`, `dll-proxy.txt` | the crash reporter's known injected mods and its dll-proxy names |
 | `analytics.txt` | the names of tracked analytics events |
+| `flags.tsv` | permission, message, user and channel flag names with their bits, and the channel types |
 | `sources.txt`, `gpui-sources.txt` | Discord's own source files and the GPUI fork's, from panic locations and tracing callsites |
 
 Left out, for now:
@@ -35,7 +36,6 @@ Left out, for now:
 
 | Table | Contents |
 |-------|----------|
-| `flags.tsv` | permission, message, user and channel flag names with their bits, and the channel types |
 | `commands.txt` | keybind and command actions, built-in slash commands and `discord://` deep-link routes |
 | `assets.txt` | embedded shader, font, icon and sound names |
 | `media.txt` | libdiscord, WebRTC and codec versions |

@@ -92,6 +92,7 @@ against `delta_manifest.json` before anything is written.
 | `injected.txt` | the crash reporter's known injected mods, each with its patterns |
 | `dll-proxy.txt` | the crash reporter's dll-proxy list of DLL names |
 | `analytics.txt` | analytics event names |
+| `flags.tsv` | permission, message, user and channel flag bits, and the channel types |
 
 Source files are read from the file `&str` of each panic location and
 tracing callsite, with `/` separators and no line numbers, since lines move
@@ -157,6 +158,12 @@ The other tables are read the same way, from what the code points at:
   more), the only ones it lets through while tracking is restricted. Those
   five are listed too. An event whose name reaches the check any other way
   isn't listed.
+- `flags.tsv` reads the `bitflags!` tables of the four flag types. Each
+  is a run of 24-byte entries, a name and a value with one bit set, and
+  carries no type name. The table is picked by a flag only it has:
+  `ADMINISTRATOR`, `CROSSPOSTED`, `STAFF` or `REQUIRE_TAG`. The channel
+  types are their enum's `Debug` names (`GuildText`), from a table
+  indexed by the wire value, null for the unused 7 to 9.
 - `git-sha` and `build-timestamp` in `build.txt` come from the version
   string the build embeds (`0.1.0-dev.20261202182935.gd033504`) and the
   full sha it abbreviates.
