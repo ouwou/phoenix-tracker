@@ -180,7 +180,7 @@ The other tables are read the same way, from what the code points at:
   full sha it abbreviates.
 
 `extract/desktop.py` writes the tables from a `.distro` unpacked by hand.
-It takes about 32 seconds on build 2498:
+It takes about 34 seconds on build 2498:
 
 ```sh
 python -I extract/desktop.py --dir unpacked --target win-x64 --manifest latest.json
