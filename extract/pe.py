@@ -1,5 +1,9 @@
-"""A minimal PE reader: sections, the version resource and imports."""
+"""A minimal PE reader: sections, the version resource and imports. Also the
+pieces the ELF and Mach-O readers share with it: a section made of several
+ranges, and the &str pattern for an image's base."""
 
+import functools
+import re
 import struct
 
 MACHINES = {0x8664: "x64", 0xAA64: "arm64", 0x14C: "x86"}
@@ -11,6 +15,46 @@ class Section:
 
     def __contains__(self, rva):
         return self.va <= rva < self.va + min(self.vsize, self.rsize)
+
+
+class Spans(Section):
+    """Several ranges [(rva, size)] read as one section, in an image whose
+    file offsets are its rvas (the flat images of elf.Image and macho.Image).
+    va and vsize cover them all, and the gaps between them are not in it."""
+
+    def __init__(self, name, parts):
+        self.parts = sorted(p for p in parts if p[1])
+        lo, hi = self.parts[0][0], max(v + n for v, n in self.parts)
+        super().__init__(name, lo, hi - lo, lo, hi - lo)
+
+    def __contains__(self, rva):
+        return any(v <= rva < v + n for v, n in self.parts)
+
+
+def spans(sec):
+    """[(start, end)] file offsets of a section's bytes."""
+    parts = getattr(sec, "parts", None) or [(sec.va, min(sec.vsize, sec.rsize))]
+    return [(v - sec.va + sec.raw, v - sec.va + sec.raw + n) for v, n in parts]
+
+
+def mask(sec, rvas):
+    """Which of a numpy array of rvas are in the section."""
+    parts = getattr(sec, "parts", None) or [(sec.va, sec.vsize)]
+    out = (rvas >= parts[0][0]) & (rvas < parts[0][0] + parts[0][1])
+    for v, n in parts[1:]:
+        out |= (rvas >= v) & (rvas < v + n)
+    return out
+
+
+@functools.lru_cache
+def _slice_re(high, tail):
+    return re.compile(rb"(?s)(.{4})" + re.escape(struct.pack("<I", high)) + tail)
+
+
+def slice_re(img, tail=rb"([\x01-\xff])\x00{7}"):
+    """A &str: an 8-byte absolute pointer into the image (its high half is the
+    image base's), then the length, by default one under 256."""
+    return _slice_re(img.base >> 32, tail)
 
 
 class Pe:

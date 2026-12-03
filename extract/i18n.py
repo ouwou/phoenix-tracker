@@ -15,14 +15,17 @@ import struct
 
 import zstandard
 
+import pe
+
 ZSTD_DICT = b"\x37\xa4\x30\xec"
 M64 = (1 << 64) - 1
 P1, P2, P3, P4, P5 = (0x9E3779B185EBCA87, 0xC2B2AE3D27D4EB4F, 0x165667B19E3779F9,
                       0x85EBCA77C2B2AE63, 0x27D4EB2F165667C5)
 SLOTS = re.compile(rb"locales/([a-z0-9_]+)/([A-Za-z0-9-]+)\.slots")
 KEY = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.]*")
-# movabs r9, imm64: the key's hash, passed beside the key at each call site.
+# movabs r9, imm64 (rcx under System V): the key's hash, passed beside the key at each call site.
 HASH_ARG = re.compile(rb"(?s)\x49\xb9(.{8})")
+SYSV_HASH_ARG = re.compile(rb"(?s)\x48\xb9(.{8})")
 TEXT_LOCALE = "en-GB"
 
 
@@ -72,7 +75,7 @@ def table(code):
     file offset just past them, where the records start. None if the build
     has no table with .slots files in it."""
     d, r = code.d, code.rdata
-    m = SLOTS.search(d, r.raw, r.raw + r.rsize)
+    m = next((m for lo, hi in pe.spans(r) if (m := SLOTS.search(d, lo, hi))), None)
     if m is None:
         return None
     hits = code.find_qwords(code.img.base + code.rva_of(m.start()))
@@ -81,7 +84,7 @@ def table(code):
 
     def entry(o):
         p, n, i = struct.unpack_from("<QQQ", d, o)
-        name = code.str_at(p, n) if 0 < n < 512 else None
+        name = code.str_at(p, n) if 0 < n < 512 and i < 1 << 20 else None
         return None if name is None else (name, i)
 
     lo = hi = hits[0]
@@ -89,7 +92,16 @@ def table(code):
         lo -= 24
     while entry(hi + 24):
         hi += 24
-    return [entry(o) for o in range(lo, hi + 24, 24)], hi + 24
+    count = (hi + 24 - lo) // 24
+    # The table's descriptor: the entries as a slice, then the records. In a
+    # PE the records follow the entries; in an ELF they are in .rodata.
+    recs = hi + 24
+    for o in code.find_qwords(code.img.base + code.rva_of(lo), count):
+        at = code.img.off(struct.unpack_from("<Q", d, o + 16)[0] - code.img.base)
+        if at is not None:
+            recs = at
+            break
+    return [entry(o) for o in range(lo, hi + 24, 24)], recs
 
 
 def assets(code):
@@ -139,7 +151,7 @@ def hash_table(code, known):
         return struct.unpack_from("<QHHI", d, o)
 
     for h in known:
-        at = d.find(struct.pack("<Q", h), r.raw, r.raw + r.rsize)
+        at = next((a for lo, hi in pe.spans(r) if (a := d.find(struct.pack("<Q", h), lo, hi)) >= 0), -1)
         if at < 0 or rec(at)[3]:
             continue
         lo = hi = at
@@ -170,7 +182,7 @@ def read(reader):
         passed = code.imm64s()
     else:
         lo, hi = code._text_span()
-        passed = {struct.unpack("<Q", m.group(1))[0] for m in HASH_ARG.finditer(d, lo, hi)}
+        passed = {struct.unpack("<Q", m.group(1))[0] for m in (SYSV_HASH_ARG if code.sysv else HASH_ARG).finditer(d, lo, hi)}
     table = hash_table(code, [h for h in names if h in passed])
     if table is None:
         return None

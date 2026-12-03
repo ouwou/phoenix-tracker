@@ -1,6 +1,10 @@
 [
   {"id": "win-x64", "os": "win", "arch": "x64", "channel": "development", "source": "updates", "enabled": true},
   {"id": "win-arm64", "os": "win", "arch": "arm64", "channel": "development", "source": "updates", "enabled": true},
+  {"id": "linux-x64", "os": "linux", "arch": "x64", "channel": "development", "source": "updates", "enabled": true},
+  {"id": "osx-arm64", "os": "osx", "arch": "arm64", "channel": "development", "source": "updates", "enabled": true},
+  {"id": "linux-arm64", "os": "linux", "arch": "arm64", "channel": "development", "source": "updates", "enabled": true},
+  {"id": "osx-x64", "os": "osx", "arch": "x64", "channel": "development", "source": "updates", "enabled": true},
   {"id": "win-x64-canary", "os": "win", "arch": "x64", "channel": "canary", "source": "updates", "enabled": false},
   {"id": "win-x64-ptb", "os": "win", "arch": "x64", "channel": "ptb", "source": "updates", "enabled": false},
   {"id": "win-x64-stable", "os": "win", "arch": "x64", "channel": "stable", "source": "updates", "enabled": false},

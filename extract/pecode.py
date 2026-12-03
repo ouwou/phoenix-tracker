@@ -8,6 +8,8 @@ with no separators, so only a pointer and a length give a literal's extent.
 import re
 import struct
 
+import pe
+
 # lea r64, [rip+disp32]
 LEA = re.compile(rb"(?s)[\x48\x4c]\x8d[\x05\x0d\x15\x1d\x25\x2d\x35\x3d](.{4})")
 # After a lea into rcx, rdx or r8 (keyed by REX and modrm): the load of the next argument register.
@@ -16,6 +18,15 @@ ARG_LEN = {
     (0x48, 0x15): re.compile(rb"(?s)\x41\xb8(.{4})|\x6a(.)\x41\x58"),      # rdx; r8d
     (0x4C, 0x05): re.compile(rb"(?s)\x41\xb9(.{4})|\x6a(.)\x41\x59"),      # r8; r9d
 }
+# The same for the System V ABI (Linux and macOS): rdi, rsi, rdx, rcx, r8, r9.
+SYSV_ARG_LEN = {
+    (0x48, 0x3D): re.compile(rb"(?s)\xbe(.{4})|\x6a(.)\x5e"),              # rdi; esi
+    (0x48, 0x35): ARG_LEN[(0x48, 0x0D)],                                   # rsi; edx
+    (0x48, 0x15): re.compile(rb"(?s)\xb9(.{4})|\x6a(.)\x59"),              # rdx; ecx
+    (0x48, 0x0D): ARG_LEN[(0x48, 0x15)],                                   # rcx; r8d
+    (0x4C, 0x05): ARG_LEN[(0x4C, 0x05)],                                   # r8; r9d
+}
+PRINTABLE = re.compile(rb"[ -~]*")
 # A &str lookup: lea lens; mov r, [lens+i*8]; lea rel; movsxd r, [rel+i*4]
 STR_LUT = re.compile(rb"(?s)\x48\x8d[\x05\x0d\x15\x1d\x35\x3d](.{4})[\x48\x49\x4c]\x8b.[\xc0-\xff]"
                      rb"\x48\x8d[\x05\x0d\x15\x1d\x35\x3d](.{4})[\x48\x49\x4c]\x63.[\x80-\xbf]")
@@ -78,6 +89,7 @@ class Code:
         self.d = img.data
         self.text = img.section(".text")
         self.rdata = img.section(".rdata")
+        self.sysv = getattr(img, "abi", "win") == "sysv"
         self._leas = None
 
     def roff(self, rva):
@@ -92,6 +104,8 @@ class Code:
 
     def functions(self):
         """(start, end) rvas of every function in .pdata, sorted."""
+        if not hasattr(self.img, "dirs"):
+            return self.img.functions()
         rva, size = self.img.dirs[3]
         o = self.img.off(rva)
         return sorted(struct.unpack_from("<II", self.d, o + 12 * i)[:2] for i in range(size // 12))
@@ -121,7 +135,7 @@ class Code:
     def arg_strs(self):
         """&str literals the code builds as (pointer, length): a lea of the
         pointer, then either the length in the next argument register
-        (rcx/rdx, rdx/r8, r8/r9) or the pointer stored to memory with the
+        (rcx/rdx, rdx/r8, r8/r9; rdi/rsi and on under System V) or the pointer stored to memory with the
         length stored 8 bytes after it."""
         out = set()
         lo, hi = self._text_span()
@@ -131,7 +145,7 @@ class Code:
             if rva not in self.rdata:
                 continue
             n = None
-            pat = ARG_LEN.get((d[m.start()], d[m.start() + 2]))
+            pat = (SYSV_ARG_LEN if self.sysv else ARG_LEN).get((d[m.start()], d[m.start() + 2]))
             if pat is not None:
                 w = pat.search(d, m.end(), m.end() + 16)
                 if w:
@@ -155,7 +169,33 @@ class Code:
         any other byte (arguments with options) are skipped."""
         d = self.d
         out = set()
+        # Where the walk from an offset ends, kept per offset: 0 not at a 0,
+        # 1 at a 0, 2 at a 0 after an argument. The string pool is runs of
+        # printable bytes that many loads walk through to the same end.
+        memo = {}
         for rva in self.leas():
+            o = self.roff(rva)
+            path = []
+            while o not in memo:
+                b = d[o]
+                if b == 0:
+                    memo[o] = 1
+                elif b < 0x80 and PRINTABLE.fullmatch(d, o + 1, o + 1 + b):
+                    path.append((o, 0))
+                    o += 1 + b
+                    continue
+                elif b == 0xC0:
+                    path.append((o, 1))
+                    o += 1
+                    continue
+                else:
+                    memo[o] = 0
+            res = memo[o]
+            for p, arg in reversed(path):
+                res = res and (2 if arg else res)
+                memo[p] = res
+            if memo[self.roff(rva)] != 2:
+                continue
             o = self.roff(rva)
             parts, args = [], 0
             while True:
@@ -232,32 +272,29 @@ class Code:
 
     def find_qwords(self, *values):
         """File offsets in .rdata, 8-aligned, where the given qwords sit in a row."""
-        r = self.rdata
-        pat = re.escape(struct.pack(f"<{len(values)}Q", *values))
-        return [r.raw + m.start() for m in re.finditer(pat, self.d[r.raw:r.raw + r.rsize]) if m.start() % 8 == 0]
+        pat = re.compile(re.escape(struct.pack(f"<{len(values)}Q", *values)))
+        return [m.start() for lo, hi in pe.spans(self.rdata) for m in pat.finditer(self.d, lo, hi)
+                if (m.start() - lo) % 8 == 0]
 
     def literal_vas(self, lit):
         """Absolute addresses of every copy of the bytes `lit` in .rdata."""
-        r = self.rdata
-        base = self.img.base + r.va
-        return [base + m.start() for m in re.finditer(re.escape(lit), self.d[r.raw:r.raw + r.rsize])]
+        pat = re.compile(re.escape(lit))
+        return [self.img.base + self.rva_of(m.start()) for lo, hi in pe.spans(self.rdata)
+                for m in pat.finditer(self.d, lo, hi)]
 
     def rva_of(self, off):
         return off - self.rdata.raw + self.rdata.va
-
-
-# A &str in .rdata: an 8-aligned absolute pointer into the image, then a length under 256.
-SLICE = re.compile(rb"(?s)(.{4})\x01\x00\x00\x00([\x01-\xff])\x00{7}")
 
 
 def slices(code, rx=None):
     """{file offset: str} for every &str stored in .rdata whose text matches rx."""
     d, r, base = code.d, code.rdata, code.img.base
     out = {}
-    for m in SLICE.finditer(d, r.raw, r.raw + min(r.vsize, r.rsize)):
-        if (m.start() - r.raw) % 8:
-            continue
-        s = code.str_at(struct.unpack_from("<Q", d, m.start())[0], m.group(2)[0], rx)
-        if s is not None:
-            out[m.start()] = s
+    for lo, hi in pe.spans(r):
+        for m in pe.slice_re(code.img).finditer(d, lo, hi):
+            if (m.start() - lo) % 8:
+                continue
+            s = code.str_at(struct.unpack_from("<Q", d, m.start())[0], m.group(2)[0], rx)
+            if s is not None:
+                out[m.start()] = s
     return out

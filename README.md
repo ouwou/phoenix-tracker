@@ -17,13 +17,22 @@ A target is an OS, an architecture and a release channel, listed in
 |--------|---------|--------|--------|
 | `win-x64` | development | update manifest | yes |
 | `win-arm64` | development | update manifest | yes |
+| `linux-x64`, `linux-arm64` | development | update manifest | yes |
+| `osx-arm64`, `osx-x64` | development | update manifest | yes |
 | `win-x64-canary`, `-ptb`, `-stable` | canary, ptb, stable | update manifest | no |
 | `android` | alpha | APKs, by hand | no, paused |
 
 The manifests for canary, ptb and stable answer 500 ("could not build
 manifest") for now. To track another target, set `enabled` to `true` in
-`targets.json`. A desktop target for another OS needs its executable's
-format read in `extract/desktop.py`, which only reads PE files today.
+`targets.json`.
+
+`extract/desktop.py` reads the client's executable as a PE (`extract/pe.py`),
+an ELF (`extract/elf.py`) or a Mach-O (`extract/macho.py`, thin or
+universal). The ELF and Mach-O readers lay the file out as it sits in
+memory, with its relative relocations or chained fixups applied, so the
+table readers find a pointer's target the same way on every OS. On Linux
+the &str tables are in `.data.rel.ro` and the bytes they point at in
+`.rodata`. The readers treat the two as one `.rdata`.
 
 `win-arm64` has every `win-x64` table except `analytics.txt`, whose reader
 only knows the x64 call sites. Its code is read in `extract/pearm64.py`:
@@ -33,6 +42,37 @@ message keys on one architecture that the other's code shapes hide, so
 `routes.txt`, `hosts.txt` and `i18n-keys.tsv` differ between the two
 targets by about 1 to 5 percent. The other tables match, apart from what
 each architecture compiles in (`fearless_neon.rs`, a few crates).
+
+The Linux and macOS targets read `bin/discord-phoenix` and
+`Discord Phoenix.app/Contents/MacOS/Discord`. A macOS build takes its number
+from `CFBundleVersion` in the app's `Info.plist`. The Linux package has no
+build number anywhere, so a Linux build is named by the timestamp in its
+version string: `linux-x64 20261202182935` is the build Windows calls 2498.
+x64 code on both follows the System V calling convention, and the x64
+readers know its argument registers.
+
+None of the four has `file-versions.tsv` or `dll-proxy.txt`, which are
+Windows things, or `analytics.txt`, `flags.tsv`, `gateway.txt` and
+`settings-proto.tsv`, whose
+readers only know the Windows code and table shapes. `tokens.tsv` is only on
+Linux, and `osx-arm64` has no `settings.tsv` or `commands.txt` either. Beyond those, these tables are left out because their readers miss
+or misread entries in that target's code:
+
+| Target | Left out |
+|--------|----------|
+| `linux-x64` | `commands.txt` (12 of the 30 lines, 3 of them wrong) |
+| `linux-arm64`, `osx-arm64` | `routes.txt` (a fifth of the routes), `i18n-keys.tsv` (a third or more of the keys), `components.txt` (type names cut short) |
+
+`assets.txt`, `experiments.txt`, `gateway-events.txt`, `injected.txt`,
+`locales.txt`, `rustc.txt`, `settings.tsv` and `tokens.tsv` match `win-x64`
+2498 line for line where a target has them. `routes.txt`, `hosts.txt` and `i18n-keys.tsv` differ by
+up to 12 percent. Most of it is code only one OS has: `/proc/{}/maps`,
+`/etc/os-release` and D-Bus object paths in Linux's routes, and
+`dbus.freedesktop.org` in its hosts. The rest is code shapes, as between the
+two Windows targets. The crate and source lists differ by what each OS
+compiles in: `accesskit_atspi_common`, `gpui-pre-linux` and `cosmic-text` on
+Linux, `accesskit_macos` and `gpui-pre-macos` on macOS, and `crash-wer`,
+`hook-inject`, `overlay-proto` and `wumpus-hook` only on Windows.
 
 Every build is one commit that rewrites `latest/<target>/`, with a message
 naming the target and build (`win-x64 2498`), and a tag of the same name

@@ -6,10 +6,11 @@ capstone and the length is followed through registers and stack slots to
 where it meets the pointer:
 
 - a call or tail jump: the pointer in rcx, rdx or r8 and the length in the
-  next argument register, or the pointer in r9 and the length at [rsp+0x20];
+  next argument register, or the pointer in r9 and the length at [rsp+0x20]
+  (System V: rdi to r8, and r9 with [rsp]);
 - a store: the pointer at [base+disp] and the length at [base+disp+8];
 - a return: the pointer in rax and the length in rdx;
-- an inlined copy: a buffer allocated by a call whose rcx is a constant,
+- an inlined copy: a buffer allocated by a call whose rcx (rdi) is a constant,
   filled with 8- or 16-byte loads from the literal. The allocation size is
   the length.
 
@@ -30,8 +31,10 @@ import pecode
 # movdqu, movups or mov r64 from [rip+disp32]
 LOAD = re.compile(rb"(?s)(?:\xf3[\x40-\x4f]?\x0f\x6f|[\x40-\x4f]?\x0f\x10|[\x48\x4c]\x8b)"
                   rb"[\x05\x0d\x15\x1d\x25\x2d\x35\x3d](.{4})")
-ARGS = ("rcx", "rdx", "r8", "r9")
-VOLATILE = ("rax", "rcx", "rdx", "r8", "r9", "r10", "r11")
+# Argument registers, the stack slot of the next argument, and the registers a call clobbers.
+WIN = (("rcx", "rdx", "r8", "r9"), 0x20, ("rax", "rcx", "rdx", "r8", "r9", "r10", "r11"))
+SYSV = (("rdi", "rsi", "rdx", "rcx", "r8", "r9"), 0,
+        ("rax", "rcx", "rdx", "rsi", "rdi", "r8", "r9", "r10", "r11"))
 BEFORE, AFTER = 0xC0, 0x100
 
 R64 = {}
@@ -66,6 +69,7 @@ class _Flow:
         self.code, self.first, self.uses = code, first, uses
         self.regs, self.mem = {}, {}
         self.push = None
+        self.args, self.stack, self.volatile = SYSV if code.sysv else WIN
 
     def starts(self, rva):
         return rva in self.code.rdata and self.code.d[self.code.roff(rva)] == self.first
@@ -138,15 +142,17 @@ class _Flow:
             regs[rn(o0.reg)], self.push = self.push, None
             return
         if mn == "call" or (mn == "jmp" and o0.type == x86.X86_OP_IMM):
-            for i, r in enumerate(ARGS):
+            args = self.args
+            for i, r in enumerate(args):
                 p = regs.get(r)
                 if p and p[0] == "ptr":
-                    self.pair(p, regs.get(ARGS[i + 1]) if i < 3 else mem.get(("rsp", 0x20)), ins.address)
-            n = regs.get("rcx")
+                    self.pair(p, regs.get(args[i + 1]) if i < len(args) - 1 else mem.get(("rsp", self.stack)),
+                              ins.address)
+            n = regs.get(args[0])
             if mn == "jmp":
                 self.forget()
                 return
-            for r in VOLATILE:
+            for r in self.volatile:
                 regs.pop(r, None)
             if n and n[0] == "imm" and 0 < n[1] < 4096:
                 regs["rax"] = regs["rdx"] = ("buf", n[1])

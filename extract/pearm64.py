@@ -9,6 +9,7 @@ import struct
 
 import numpy as np
 
+import pe
 import pecode
 
 LOOK = 12  # instructions searched after an adrp for the adds of its page
@@ -143,8 +144,7 @@ class Code(pecode.Code):
             n = len(w)
             tgt = self._targets()
             ai, ar, av = self.adds()
-            r = self.rdata
-            keep = (av >= r.va) & (av < r.va + r.vsize)
+            keep = pe.mask(self.rdata, av)
             ai, ar, av = ai[keep], ar[keep], av[keep]
             ev_at, ev_reg, ev_p = [], [], []
             st_at, st_base, st_off, st_p = [], [], [], []
@@ -187,8 +187,7 @@ class Code(pecode.Code):
     def leas(self):
         if self._leas is None:
             v = self.adds()[2]
-            r = self.rdata
-            self._leas = {int(x) for x in v[(v >= r.va) & (v < r.va + r.vsize)]}
+            self._leas = {int(x) for x in v[pe.mask(self.rdata, v)]}
         return self._leas
 
     def arg_strs(self):
@@ -217,6 +216,8 @@ class Code(pecode.Code):
         """(start, end) rvas of every function in .pdata, sorted. An ARM64
         entry is the start and either packed unwind data, which holds the
         length, or the rva of .xdata, whose first word holds it."""
+        if not hasattr(self.img, "dirs"):
+            return self.img.functions()
         rva, size = self.img.dirs[3]
         e = np.frombuffer(self.d, dtype="<u4", count=size // 4, offset=self.img.off(rva)).reshape(-1, 2)
         out = []
@@ -231,8 +232,7 @@ class Code(pecode.Code):
     def lea_sites(self):
         """{.rdata rva: [rva of each add in .text that makes it]}."""
         ai, _, av = self.adds()
-        r = self.rdata
-        keep = (av >= r.va) & (av < r.va + r.vsize)
+        keep = pe.mask(self.rdata, av)
         out = {}
         for i, v in zip(ai[keep].tolist(), av[keep].tolist()):
             out.setdefault(v, []).append(self.ins_rva(i))
@@ -243,8 +243,7 @@ class Code(pecode.Code):
         before relative offsets (i32), whose addresses the code makes a few
         instructions apart. Returns {table rva: [names]}."""
         ai, _, av = self.adds()
-        r = self.rdata
-        keep = (av >= r.va) & (av < r.va + r.vsize)
+        keep = pe.mask(self.rdata, av)
         ai, av = ai[keep], av[keep]
         found = {}
         for k in range(1, 4):

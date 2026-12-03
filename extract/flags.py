@@ -13,9 +13,10 @@ table of their own a qword or two before it.
 import re
 import struct
 
+import pe
+
 UPPER = re.compile(rb"[A-Z][A-Z0-9_]*[A-Z0-9]")
 CAMEL = re.compile(rb"[A-Z][A-Za-z0-9]*")
-SLICE = re.compile(rb"(?s)(.{4})\x01\x00\x00\x00([\x01-\xff])\x00{7}")
 # The flag only that type names.
 FLAGS = {"permission": "ADMINISTRATOR", "message": "CROSSPOSTED", "user": "STAFF", "channel": "REQUIRE_TAG"}
 STRIDE = 24
@@ -27,9 +28,9 @@ def _bit_tables(code):
     """Every run of {&str, single-bit u64} entries in .rdata and .data, as [(name, bit)]."""
     d = code.d
     names = {}
-    for sec in (code.rdata, code.img.section(".data")):
-        for m in SLICE.finditer(d, sec.raw, sec.raw + min(sec.vsize, sec.rsize)):
-            if (m.start() - sec.raw) % 8:
+    for lo, hi in pe.spans(code.rdata) + pe.spans(code.img.section(".data")):
+        for m in pe.slice_re(code.img).finditer(d, lo, hi):
+            if (m.start() - lo) % 8:
                 continue
             s = code.str_at(struct.unpack_from("<Q", d, m.start())[0], m.group(2)[0], UPPER)
             if s is not None:

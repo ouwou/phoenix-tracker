@@ -8,28 +8,30 @@ bytes are a .rs path; every such slice is read here."""
 import re
 import struct
 
-# A pointer into the image (high half 1, image base 0x140000000) and a length under 64 KiB.
-SLICE = re.compile(rb"(?s)(.{4})\x01\x00\x00\x00(..)\x00{6}")
+import pe
+
+# The length of a &str here is under 64 KiB.
+LEN = rb"(..)\x00{6}"
 
 
 def files(img):
     """Every .rs path an 8-aligned &str in .rdata names, with / separators."""
     d = img.data
     rdata = img.section(".rdata")
-    lo, hi = rdata.raw, rdata.raw + min(rdata.vsize, rdata.rsize)
     seen = {}
-    for m in SLICE.finditer(d, lo, hi):
-        s = m.start()
-        if (s - lo) & 7:
-            continue
-        key = m.group(0)
-        if key in seen:
-            continue
-        rva = struct.unpack_from("<Q", d, s)[0] - img.base
-        o = rva - rdata.va + rdata.raw
-        n = struct.unpack_from("<H", d, s + 8)[0]
-        b = d[o:o + n] if rva in rdata else b""
-        seen[key] = b.decode().replace("\\", "/") if b.endswith(b".rs") and b.isascii() else None
+    for lo, hi in pe.spans(rdata):
+        for m in pe.slice_re(img, LEN).finditer(d, lo, hi):
+            s = m.start()
+            if (s - lo) & 7:
+                continue
+            key = m.group(0)
+            if key in seen:
+                continue
+            rva = struct.unpack_from("<Q", d, s)[0] - img.base
+            o = rva - rdata.va + rdata.raw
+            n = struct.unpack_from("<H", d, s + 8)[0]
+            b = d[o:o + n] if rva in rdata else b""
+            seen[key] = b.decode().replace("\\", "/") if b.endswith(b".rs") and b.isascii() else None
     return {f for f in seen.values() if f}
 
 

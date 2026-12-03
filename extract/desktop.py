@@ -10,6 +10,7 @@ import argparse
 import hashlib
 import json
 import os
+import plistlib
 import re
 import shutil
 import struct
@@ -21,10 +22,12 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import analytics  # noqa: E402
 import assets  # noqa: E402
 import commands  # noqa: E402
+import elf  # noqa: E402
 import components  # noqa: E402
 import flags  # noqa: E402
 import i18n  # noqa: E402
 import injected  # noqa: E402
+import macho  # noqa: E402
 import pe  # noqa: E402
 import settingsproto  # noqa: E402
 import sources  # noqa: E402
@@ -32,7 +35,9 @@ import tokens  # noqa: E402
 import wintables  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-EXE = "Discord.exe"
+# The client's executable in each OS's package, and macOS's Info.plist.
+EXES = {"win": "Discord.exe", "linux": "bin/discord-phoenix", "osx": "Discord Phoenix.app/Contents/MacOS/Discord"}
+PLIST = "Discord Phoenix.app/Contents/Info.plist"
 
 SEP = rb"[/\\]"
 CRATE = re.compile(rb"(?:index\.crates\.io-[0-9a-f]+" + SEP + rb"|_crates__)([A-Za-z0-9_.-]+?)-"
@@ -41,8 +46,19 @@ FIRST_PARTY = re.compile(rb"crates" + SEP + rb"([a-z0-9][a-z0-9_-]*)" + SEP + rb
 VENDORED = re.compile(rb"desktop" + SEP + rb"vendor" + SEP + rb"([A-Za-z0-9][A-Za-z0-9_.-]*)" + SEP + rb"src" + SEP)
 RUSTC = re.compile(rb"/rustc/([0-9a-f]{40})/")
 EXPERIMENT = re.compile(r"20\d\d-\d\d-[a-z][a-z0-9_-]*[a-z0-9]")
-# A &str in .rdata or .data: an 8-aligned pointer into the image, then a length under 256.
-SLICE = re.compile(rb"(?s)(.{4})\x01\x00\x00\x00([\x01-\xff])\x00{7}")
+
+
+# Tables whose reader misses or misreads entries in a target's code shapes. README.md, "Targets".
+LEFT_OUT = {
+    "linux-x64": {"commands.txt"},
+    "linux-arm64": {"routes.txt", "i18n-keys.tsv", "components.txt"},
+    "osx-arm64": {"routes.txt", "i18n-keys.tsv", "components.txt"},
+}
+IMPORTS = {
+    "win": "DLL and function.",
+    "linux": "the library the symbol's version names (- for an unversioned symbol) and the symbol.",
+    "osx": "dylib and symbol, from the chained fixups.",
+}
 
 
 def load_targets():
@@ -55,10 +71,9 @@ def str_slices(img):
     d = img.data
     rdata = img.section(".rdata")
     out = set()
-    for sec in (rdata, img.section(".data")):
-        end = sec.raw + min(sec.vsize, sec.rsize)
-        for m in SLICE.finditer(d, sec.raw, end):
-            if (m.start() - sec.raw) % 8:
+    for lo, hi in pe.spans(rdata) + pe.spans(img.section(".data")):
+        for m in pe.slice_re(img).finditer(d, lo, hi):
+            if (m.start() - lo) % 8:
                 continue
             rva = struct.unpack_from("<Q", d, m.start())[0] - img.base
             if rva not in rdata:
@@ -79,30 +94,56 @@ def sha256_file(path):
     return h.hexdigest()
 
 
+def load(path, arch):
+    """The executable at path as a pe.Pe, elf.Image or macho.Image."""
+    with open(path, "rb") as f:
+        data = f.read()
+    if data[:2] == b"MZ":
+        return pe.Pe(data)
+    if data[:4] == b"\x7fELF":
+        return elf.Image(data)
+    return macho.Image(data, arch)
+
+
 def tables(unpacked, target, update=None, hashes=None):
     """The tables of one build as {name: [lines]}. `hashes` maps a file to the
     sha256 measured while unpacking; without it the files are hashed here."""
     with open(os.path.join(unpacked, "delta_manifest.json"), encoding="utf-8") as f:
         files = json.load(f)["files"]
     files_dir = os.path.join(unpacked, "files")
-    with open(os.path.join(files_dir, EXE), "rb") as f:
-        img = pe.Pe(f.read())
+    path = EXES[target["os"]]
+    EXE = os.path.basename(path)
+    img = load(os.path.join(files_dir, *path.split("/")), target["arch"])
     data = img.data
-    version = img.file_version()
     if img.arch != target["arch"]:
         raise SystemExit(f"{EXE} is {img.arch}, target {target['id']} is {target['arch']}")
 
     out = {}
+    code = wintables.Reader(img)
+    identity = wintables.build_identity(code)
+    if target["os"] == "win":
+        version = img.file_version()
+        number, versions = version.rsplit(".", 1)[1], [f"file-version\t{version}"]
+    elif target["os"] == "osx":
+        with open(os.path.join(files_dir, *PLIST.split("/")), "rb") as f:
+            plist = plistlib.load(f)
+        number = plist["CFBundleVersion"]
+        versions = [f"bundle-version\t{plist['CFBundleShortVersionString']} ({number})"]
+    else:
+        # The Linux package names no build number, so the build is named by its build timestamp.
+        stamp = next((x.split("\t")[1] for x in identity if x.startswith("build-timestamp\t")), None)
+        if stamp is None:
+            raise SystemExit(f"{EXE} has no version string to name the build by")
+        number, versions = re.sub(r"\D", "", stamp), []
     build = [
         f"target\t{target['id']}",
         f"os\t{target['os']}",
         f"arch\t{target['arch']}",
         f"channel\t{target['channel']}",
-        f"build\t{version.rsplit('.', 1)[1]}",
-        f"file-version\t{version}",
+        f"build\t{number}",
+        *versions,
     ]
-    code = wintables.Reader(img)
-    build += wintables.build_identity(code)
+    build += identity
     if update:
         full = update["full"]
         build += [
@@ -122,13 +163,14 @@ def tables(unpacked, target, update=None, hashes=None):
     out["build.txt"] = (["Build identity (git-sha and build-timestamp from the version string the build embeds),",
                          "the update manifest and every file with its sha256."], build)
 
-    pes = []
-    for name in sorted(files):
-        if name.lower().endswith((".exe", ".dll")):
-            with open(os.path.join(files_dir, *name.split("/")), "rb") as f:
-                v = pe.Pe(f.read()).file_version() or "none"
-            pes.append(f"{name}\t{v}")
-    out["file-versions.tsv"] = (["Each executable and DLL with its FileVersion."], pes)
+    if target["os"] == "win":
+        pes = []
+        for name in sorted(files):
+            if name.lower().endswith((".exe", ".dll")):
+                with open(os.path.join(files_dir, *name.split("/")), "rb") as f:
+                    v = pe.Pe(f.read()).file_version() or "none"
+                pes.append(f"{name}\t{v}")
+        out["file-versions.tsv"] = (["Each executable and DLL with its FileVersion."], pes)
 
     out["crates.txt"] = (
         [f"Vendored crates (name@version) from {EXE}'s source paths."],
@@ -155,15 +197,16 @@ def tables(unpacked, target, update=None, hashes=None):
         [f"Date-prefixed experiment names, from &str slices in {EXE}."],
         sorted(s for s in slices if EXPERIMENT.fullmatch(s)))
     out["imports.tsv"] = (
-        [f"{EXE}'s imports: DLL and function."],
+        [f"{EXE}'s imports: {IMPORTS[target['os']]}"],
         sorted(f"{dll}\t{fn}" for dll, fn in set(img.imports())))
     out["exports.txt"] = ([f"{EXE}'s exports, names only."], sorted(set(img.exports())))
 
-    out["routes.txt"] = (
-        [f"Routes: the format strings and plain literals in {EXE} that start with / and read as a path, each argument as {{}}."],
-        wintables.routes(code))
-    for rva, lens in sorted(code.literals()[1].items()):
-        print(f"routes.txt: left out the literal at {rva:#x}, its uses pass lengths {lens}", file=sys.stderr)
+    if "routes.txt" not in LEFT_OUT.get(target["id"], ()):
+        out["routes.txt"] = (
+            [f"Routes: the format strings and plain literals in {EXE} that start with / and read as a path, each argument as {{}}."],
+            wintables.routes(code))
+        for rva, lens in sorted(code.literals()[1].items()):
+            print(f"routes.txt: left out the literal at {rva:#x}, its uses pass lengths {lens}", file=sys.stderr)
     out["hosts.txt"] = (
         [f"Host names in {EXE}'s URLs, and bare host names under a domain those URLs name."],
         wintables.hosts(code))
@@ -195,8 +238,9 @@ def tables(unpacked, target, update=None, hashes=None):
              "kind:pattern. thread: thread-name patterns, module: module file names, dir: parent-directory",
              "names, path: directory components joined by /, glob: file-name globs."],
             injected.lines(entries))
-        out["dll-proxy.txt"] = (
-            ["The crash reporter's dll-proxy list of DLL names, a table of its own."], dlls)
+        if dlls:
+            out["dll-proxy.txt"] = (
+                ["The crash reporter's dll-proxy list of DLL names, a table of its own."], dlls)
     events = analytics.read(code)
     if events is not None:
         names, always = events
@@ -237,6 +281,8 @@ def tables(unpacked, target, update=None, hashes=None):
              "and backslashes in the text are escaped."], keys)
         out["locales.txt"] = (
             ["Locales with a translation file in the build. en-US is compiled in and has none."], locales)
+    for name in LEFT_OUT.get(target["id"], ()):
+        out.pop(name, None)
     return out
 
 
