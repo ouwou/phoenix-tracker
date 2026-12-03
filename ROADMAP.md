@@ -17,6 +17,7 @@ both platforms have the data, so the two can be compared.
 | `settings.tsv` | setting keys, with the ids of the boolean ones |
 | `build.txt` additions | git sha and build timestamp |
 | `i18n-keys.tsv`, `locales.txt` | message keys with their en-GB text, and the locales with a translation file |
+| `injected.txt`, `dll-proxy.txt` | the crash reporter's known injected mods and its dll-proxy names |
 
 Left out, for now:
 

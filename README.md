@@ -87,6 +87,8 @@ against `delta_manifest.json` before anything is written.
 | `settings.tsv` | setting keys, with the id of each boolean setting |
 | `i18n-keys.tsv` | message keys, each with its en-GB text |
 | `locales.txt` | the locales with a translation file |
+| `injected.txt` | the crash reporter's known injected mods, each with its patterns |
+| `dll-proxy.txt` | the crash reporter's dll-proxy list of DLL names |
 
 Experiment names are read from `&str` slices in `.rdata` and `.data`, each
 a pointer into `.rdata` and a length. Rust packs its string literals
@@ -131,6 +133,16 @@ The other tables are read the same way, from what the code points at:
   the code passes hashes to an entry, which names 18899 of 2498's 19895
   messages. US English is passed at each call site and has no file, so
   the text is en-GB's, empty where en-GB has no translation yet.
+- `injected.txt` reads the crash reporter's table of known mods
+  (`crash-reporter/src/injected.rs`), found as the run of records a
+  function holding one of that file's panic locations loads. In 2498 a
+  record is 96 bytes: a name, then five slices of patterns (thread,
+  module, dir, path, glob). A path is a `&[&[&str]]` of directory
+  components, written joined by `/`. 2208's records are 48 bytes and stop
+  after module. The directory names the matcher checks besides these
+  (`systemroot`, `system32` and others) are single literals, not a table,
+  and aren't listed. `dll-proxy.txt` is a separate `&[&str]`, loaded by code
+  among that file's other statics.
 - `git-sha` and `build-timestamp` in `build.txt` come from the version
   string the build embeds (`0.1.0-dev.20261202182935.gd033504`) and the
   full sha it abbreviates.

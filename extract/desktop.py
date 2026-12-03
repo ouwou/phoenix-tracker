@@ -19,6 +19,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import i18n  # noqa: E402
+import injected  # noqa: E402
 import pe  # noqa: E402
 import wintables  # noqa: E402
 
@@ -165,6 +166,16 @@ def tables(unpacked, target, update=None, hashes=None):
             ["Setting keys in the client's list of them (key, kind, id). bool settings have their id",
              "in the client's table of boolean setting names; the other kinds aren't named in the build."],
             keys)
+    found = injected.read(code)
+    if found is not None:
+        entries, dlls = found
+        out["injected.txt"] = (
+            ["The crash reporter's known injected mods, one record each: the name, then each pattern as",
+             "kind:pattern. thread: thread-name patterns, module: module file names, dir: parent-directory",
+             "names, path: directory components joined by /, glob: file-name globs."],
+            injected.lines(entries))
+        out["dll-proxy.txt"] = (
+            ["The crash reporter's dll-proxy list of DLL names, a table of its own."], dlls)
     msgs = i18n.read(code)
     if msgs is not None:
         keys, locales, entries = msgs
