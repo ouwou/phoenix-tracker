@@ -143,8 +143,10 @@ def tables(unpacked, target, update=None, hashes=None):
     out["exports.txt"] = ([f"{EXE}'s exports, names only."], sorted(set(img.exports())))
 
     out["routes.txt"] = (
-        [f"Route templates: the format strings in {EXE} that start with / and read as a path, each argument as {{}}."],
+        [f"Routes: the format strings and plain literals in {EXE} that start with / and read as a path, each argument as {{}}."],
         wintables.routes(code))
+    for rva, lens in sorted(code.literals()[1].items()):
+        print(f"routes.txt: left out the literal at {rva:#x}, its uses pass lengths {lens}", file=sys.stderr)
     out["hosts.txt"] = (
         [f"Host names in {EXE}'s URLs, and bare host names under a domain those URLs name."],
         wintables.hosts(code))

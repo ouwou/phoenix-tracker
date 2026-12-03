@@ -51,7 +51,7 @@ If the manifest's `package_sha256` equals the one in
 writes the tables, then commits and tags the build and pushes. Runs never
 overlap.
 
-To run it locally, install `requirements.txt` (brotli) and leave out
+To run it locally, install `requirements.txt` (brotli, capstone) and leave out
 `--commit` to only rewrite the tables. `--package` reads a `.distro` that is
 already on disk instead of downloading it, and `--target` checks a target
 that isn't enabled.
@@ -80,7 +80,7 @@ against `delta_manifest.json` before anything is written.
 | `experiments.txt` | date-prefixed experiment names |
 | `imports.tsv` | `Discord.exe`'s imports, DLL and function |
 | `exports.txt` | `Discord.exe`'s exports, if any |
-| `routes.txt` | route templates with their arguments as `{}` (`/channels/{}/messages`) |
+| `routes.txt` | route templates with their arguments as `{}` (`/channels/{}/messages`), and routes without arguments (`/users/@me`) |
 | `hosts.txt` | host names in URLs, and bare host names under the same domains |
 | `gateway.txt` | gateway opcodes, number and name |
 | `gateway-events.txt` | dispatch events the client registers a handler for, with the table and domain that register it |
@@ -96,8 +96,16 @@ The other tables are read the same way, from what the code points at:
 - `routes.txt` holds the `format!` templates that start with `/`. rustc
   1.98 stores a template as one byte string, literal runs prefixed by their
   length and `0xc0` for each argument, so each template is exact. A route
-  without arguments is a plain literal, and the code passes its length in
-  ways that differ between builds, so those aren't listed.
+  without arguments is a plain literal with no length in `.rdata`, so its
+  length is read from the code that uses it. Each use is disassembled with
+  capstone and the length is followed through registers and stack slots
+  to where it meets the pointer: the next argument register of a call, the
+  slot 8 bytes after a stored pointer, or the size of a buffer the literal
+  is copied into. 2208 copies about 150 of them inline, where 2498 passes
+  them to a call. A literal is listed only if every use gives the same length, and
+  the extract prints the ones whose uses disagree (none in 2208 or 2498).
+  Literals that read as a path but aren't routes are listed too
+  (`/bin/sh`, `/thumbnails/high/url`).
 - `hosts.txt` takes hosts from templates and stored slices, plus literals
   passed in registers whose host ends the string or a `/`, `:` or `?`
   follows it and whose top-level domain an exact URL also uses. Bare names

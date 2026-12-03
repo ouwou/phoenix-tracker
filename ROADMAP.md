@@ -11,7 +11,7 @@ both platforms have the data, so the two can be compared.
 
 | Table | Contents |
 |-------|----------|
-| `routes.txt`, `hosts.txt` | route templates with their arguments, and host names |
+| `routes.txt`, `hosts.txt` | route templates with their arguments, routes without arguments, and host names |
 | `gateway.txt` | gateway opcodes |
 | `gateway-events.txt` | dispatch events, from the client's two tables of `{name, handler}` entries per domain |
 | `settings.tsv` | setting keys, with the ids of the boolean ones |
@@ -19,11 +19,10 @@ both platforms have the data, so the two can be compared.
 
 Left out, for now:
 
-- Routes without arguments: they're plain literals, and the length the code passes with each one is read differently between builds.
 - The gateway version, encoding, compression and identify capability flags: the code builds them from immediates, with no names or table to read.
 - Setting kinds other than bool: the build has no table naming them.
 - `actions.txt`: the client has no dispatcher or store action names apart from the gateway events.
-- `element-ids.txt`: element ids are literals passed one call site at a time, with no table, so a list would be as unreliable as the routes without arguments.
+- `element-ids.txt`: element ids are literals passed one call site at a time, with no table. The reader the routes without arguments use (`extract/peflow.py`) could list them.
 - The build expiry: nothing in the build states it. The build info block holds the sha, the timestamp, the version and the build number.
 
 ## Next

@@ -6,10 +6,13 @@ import re
 import struct
 
 import pecode
+import peflow
 
 UPPER = re.compile(rb"[A-Z][A-Z0-9_]*[A-Z0-9]")
 DOMAIN = re.compile(rb"[a-z][a-z0-9_]*")
 ROUTE = re.compile(r"(?:/(?:[a-z0-9@][a-z0-9@_.-]*|\{\}))+(?:\?[a-z0-9_]+=[^\s]*)?")
+# A route without arguments. No API path starts with a digit, but "/0" is a literal too.
+LITERAL_ROUTE = re.compile(r"(?=/[a-z@])" + ROUTE.pattern)
 URL_HOST = re.compile(r"(?:https?|wss?)://([a-z0-9-]+(?:\.[a-z0-9-]+)+)(.?)")
 HOSTNAME = re.compile(r"[a-z0-9-]+(?:\.[a-z0-9-]+)+")
 SETTING = re.compile(rb"[a-z_]+\.[a-z0-9_.]+")
@@ -19,7 +22,7 @@ VERSION = re.compile(r"\d+\.\d+\.\d+-[a-z]+\.(\d{14})\.g([0-9a-f]{7,12})")
 class Reader:
     def __init__(self, img):
         self.code = pecode.Code(img)
-        self._args = self._templates = self._slices = None
+        self._args = self._templates = self._slices = self._literals = None
 
     def args(self):
         if self._args is None:
@@ -31,6 +34,13 @@ class Reader:
             self._templates = self.code.fmt_templates()
         return self._templates
 
+    def literals(self):
+        """Literals starting with / whose uses agree on their length, and the
+        ones whose uses disagree."""
+        if self._literals is None:
+            self._literals = peflow.literals(self.code, LITERAL_ROUTE)
+        return self._literals
+
     def slices(self):
         if self._slices is None:
             self._slices = pecode.slices(self.code)
@@ -38,8 +48,10 @@ class Reader:
 
 
 def routes(r):
-    """Route templates: format strings that start with / and read as a path."""
-    return sorted(t for t in r.templates() if t.startswith("/") and ROUTE.fullmatch(t))
+    """Route templates: format strings that start with / and read as a path,
+    and literals that do, whose uses all pass the same length."""
+    found = {t for t in r.templates() if t.startswith("/") and ROUTE.fullmatch(t)}
+    return sorted(found | r.literals()[0])
 
 
 def hosts(r):
