@@ -40,3 +40,4 @@ Left out, for now:
 - `media.txt`: WebRTC and the codecs are C and C++ in `discord_media.exe`, with no version in a table or a version resource. Its FileVersion is the build's, in `file-versions.tsv`, and its crates.io crates are `Discord.exe`'s apart from `pico-args`.
 - `models.txt`: serde's `&[&str]` of field names survives only where `deserialize_struct` isn't inlined, 1837 tables in 2208 and 985 in 2498, while each build names about 1960 types (`struct User`). A diff would mostly list inlining changes.
 - `guild-features.txt`: the client keeps guild features as strings. Each name (`COMMUNITY`, `VANITY_URL`) is a literal at its own call site or in a short list such as the boost perks, with no enum table.
+- `experiments.tsv`: the build stores no experiment kind and no treatment names. The records that name an experiment hold the treatment numbers the client checks (`0,1`), and some also the web client's `.tsx` file and a location.
