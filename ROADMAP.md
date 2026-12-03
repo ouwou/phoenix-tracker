@@ -41,3 +41,4 @@ Left out, for now:
 - `models.txt`: serde's `&[&str]` of field names survives only where `deserialize_struct` isn't inlined, 1837 tables in 2208 and 985 in 2498, while each build names about 1960 types (`struct User`). A diff would mostly list inlining changes.
 - `guild-features.txt`: the client keeps guild features as strings. Each name (`COMMUNITY`, `VANITY_URL`) is a literal at its own call site or in a short list such as the boost perks, with no enum table.
 - `experiments.tsv`: the build stores no experiment kind and no treatment names. The records that name an experiment hold the treatment numbers the client checks (`0,1`), and some also the web client's `.tsx` file and a location.
+- `settings-proto.tsv`: the build carries no descriptor for Discord's protos, only ONNX's and `google/protobuf/descriptor.proto`. The message and field names are literals of the generated code in `crates/proto/src/gen/`, with no numbers or types beside them.
