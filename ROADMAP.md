@@ -27,12 +27,12 @@ Left out, for now:
 - `actions.txt`: the client has no dispatcher or store action names apart from the gateway events.
 - `element-ids.txt`: element ids are literals passed one call site at a time, with no table. The reader the routes without arguments use (`extract/peflow.py`) could list them.
 - The build expiry: nothing in the build states it. The build info block holds the sha, the timestamp, the version and the build number.
+- `error-codes.tsv`: each JSON error code is an immediate compared at its own call site (`cmp rdx, 50001`), with no table. The gateway close reasons are an enum whose names are a table (`AuthenticationFailed`, `InvalidSeq` and eight more), but the close codes reach it through code with no table either.
 
 ## Next
 
 | Table | Contents |
 |-------|----------|
-| `error-codes.tsv` | JSON error codes and gateway close codes |
 | `configs.txt` | dynamic configs and access names (`phoenix-access`, `phoenix-testing-controls`), apart from the experiments |
 | `analytics.txt` | the names of tracked analytics events |
 | `flags.tsv` | permission, message, user and channel flag names with their bits, and the channel types |
