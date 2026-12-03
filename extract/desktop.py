@@ -18,6 +18,7 @@ import sys
 sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
+import i18n  # noqa: E402
 import pe  # noqa: E402
 import wintables  # noqa: E402
 
@@ -164,6 +165,15 @@ def tables(unpacked, target, update=None, hashes=None):
             ["Setting keys in the client's list of them (key, kind, id). bool settings have their id",
              "in the client's table of boolean setting names; the other kinds aren't named in the build."],
             keys)
+    msgs = i18n.read(code)
+    if msgs is not None:
+        keys, locales, entries = msgs
+        out["i18n-keys.tsv"] = (
+            [f"Message keys, each with its en-GB text (empty where en-GB has none yet). {len(keys)} of the",
+             f"{entries} messages in the client's table are named by a key the code passes. Tabs, newlines",
+             "and backslashes in the text are escaped."], keys)
+        out["locales.txt"] = (
+            ["Locales with a translation file in the build. en-US is compiled in and has none."], locales)
     return out
 
 

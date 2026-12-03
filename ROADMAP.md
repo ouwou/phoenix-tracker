@@ -16,6 +16,7 @@ both platforms have the data, so the two can be compared.
 | `gateway-events.txt` | dispatch events, from the client's two tables of `{name, handler}` entries per domain |
 | `settings.tsv` | setting keys, with the ids of the boolean ones |
 | `build.txt` additions | git sha and build timestamp |
+| `i18n-keys.tsv`, `locales.txt` | message keys with their en-GB text, and the locales with a translation file |
 
 Left out, for now:
 
@@ -35,7 +36,6 @@ Left out, for now:
 | `analytics.txt` | the names of tracked analytics events |
 | `flags.tsv` | permission, message, user and channel flag names with their bits, and the channel types |
 | `commands.txt` | keybind and command actions, built-in slash commands and `discord://` deep-link routes |
-| `i18n-keys.txt`, `locales.txt` | message keys and the shipped locales. A key often shows up before its UI ships |
 | `sources.txt` | source files named by panic locations, including Discord's own GPUI modules (`discord_surfaces.rs`) |
 | `assets.txt` | embedded shader, font, icon and sound names |
 | `media.txt` | libdiscord, WebRTC and codec versions |

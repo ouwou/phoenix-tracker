@@ -85,6 +85,8 @@ against `delta_manifest.json` before anything is written.
 | `gateway.txt` | gateway opcodes, number and name |
 | `gateway-events.txt` | dispatch events the client registers a handler for, with the table and domain that register it |
 | `settings.tsv` | setting keys, with the id of each boolean setting |
+| `i18n-keys.tsv` | message keys, each with its en-GB text |
+| `locales.txt` | the locales with a translation file |
 
 Experiment names are read from `&str` slices in `.rdata` and `.data`, each
 a pointer into `.rdata` and a length. Rust packs its string literals
@@ -120,12 +122,21 @@ The other tables are read the same way, from what the code points at:
   boolean settings come from the function that maps that enum to its key,
   compiled to a table of lengths and a table of offsets. Build 2498's
   `status.show_current_game` is 22, as on Android.
+- `i18n-keys.tsv` and `locales.txt` come from the translation files
+  embedded in the asset table, `locales/<module>/<locale>.slots`: each
+  module's messages as NUL-terminated strings in slot order. 2208
+  compresses them with zstd and a shared dictionary, 2498 stores them
+  as they are. A table sorted by the xxh64 of each key maps it to a
+  module and slot, and holds no names. A key is listed when a literal
+  the code passes hashes to an entry, which names 18899 of 2498's 19895
+  messages. US English is passed at each call site and has no file, so
+  the text is en-GB's, empty where en-GB has no translation yet.
 - `git-sha` and `build-timestamp` in `build.txt` come from the version
   string the build embeds (`0.1.0-dev.20261202182935.gd033504`) and the
   full sha it abbreviates.
 
 `extract/desktop.py` writes the tables from a `.distro` unpacked by hand.
-It takes about 18 seconds on build 2498:
+It takes about 26 seconds on build 2498:
 
 ```sh
 python -I extract/desktop.py --dir unpacked --target win-x64 --manifest latest.json
