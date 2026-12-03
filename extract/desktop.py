@@ -21,6 +21,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import i18n  # noqa: E402
 import injected  # noqa: E402
 import pe  # noqa: E402
+import sources  # noqa: E402
 import wintables  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -131,6 +132,13 @@ def tables(unpacked, target, update=None, hashes=None):
     out["vendored-crates.txt"] = (
         [f"Crates the desktop build keeps in its own vendor/ directory (gpui-pre and the rest), from {EXE}'s paths."],
         sorted({m.group(1).decode() for m in VENDORED.finditer(data)}))
+    own, fork = sources.split(sources.files(img))
+    out["sources.txt"] = (
+        [f"Discord's own source files, from the file &str of each panic location and tracing callsite in {EXE}."],
+        own)
+    out["gpui-sources.txt"] = (
+        [f"Source files of the GPUI fork and the other crates in desktop/vendor/, from the same records in {EXE}."],
+        fork)
     out["rustc.txt"] = (
         [f"The /rustc/<commit>/ paths in {EXE}."],
         sorted({f"rustc-commit\t{m.group(1).decode()}" for m in RUSTC.finditer(data)}))

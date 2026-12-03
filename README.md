@@ -76,6 +76,8 @@ against `delta_manifest.json` before anything is written.
 | `crates.txt` | crates.io crates as `name@version`, from `Discord.exe`'s source paths |
 | `first-party-crates.txt` | every `crates/<name>` that `Discord.exe`'s source paths name |
 | `vendored-crates.txt` | the crates under the desktop build's own `vendor/` (`gpui-pre` and the rest) |
+| `sources.txt` | Discord's own source files, from `libdiscord/` |
+| `gpui-sources.txt` | the source files of the GPUI fork and the other crates in `desktop/vendor/` (`gpui-pre/src/window/discord_surfaces.rs`) |
 | `rustc.txt` | the compiler commits in `/rustc/<commit>/` paths |
 | `experiments.txt` | date-prefixed experiment names |
 | `imports.tsv` | `Discord.exe`'s imports, DLL and function |
@@ -89,6 +91,10 @@ against `delta_manifest.json` before anything is written.
 | `locales.txt` | the locales with a translation file |
 | `injected.txt` | the crash reporter's known injected mods, each with its patterns |
 | `dll-proxy.txt` | the crash reporter's dll-proxy list of DLL names |
+
+Source files are read from the file `&str` of each panic location and
+tracing callsite, with `/` separators and no line numbers, since lines move
+every build. Crates.io crates and the standard library are left out.
 
 Experiment names are read from `&str` slices in `.rdata` and `.data`, each
 a pointer into `.rdata` and a length. Rust packs its string literals
