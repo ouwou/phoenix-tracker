@@ -1,0 +1,10 @@
+# Crates the desktop build keeps in its own vendor/ directory (gpui-pre and the rest), from discord-phoenix's paths.
+accesskit_atspi_common
+accesskit_consumer
+cosmic-text
+gpui-base
+gpui-pre
+gpui-pre-http-client
+gpui-pre-linux
+gpui-pre-scheduler
+gpui-pre-wgpu

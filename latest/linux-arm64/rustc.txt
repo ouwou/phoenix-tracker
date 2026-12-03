@@ -1,0 +1,2 @@
+# The /rustc/<commit>/ paths in discord-phoenix.
+rustc-commit	73dc9167f1cd099e525c9ade2e068d1907b78564
