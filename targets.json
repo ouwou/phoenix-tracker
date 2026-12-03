@@ -1,0 +1,8 @@
+[
+  {"id": "win-x64", "os": "win", "arch": "x64", "channel": "development", "source": "updates", "enabled": true},
+  {"id": "win-arm64", "os": "win", "arch": "arm64", "channel": "development", "source": "updates", "enabled": false},
+  {"id": "win-x64-canary", "os": "win", "arch": "x64", "channel": "canary", "source": "updates", "enabled": false},
+  {"id": "win-x64-ptb", "os": "win", "arch": "x64", "channel": "ptb", "source": "updates", "enabled": false},
+  {"id": "win-x64-stable", "os": "win", "arch": "x64", "channel": "stable", "source": "updates", "enabled": false},
+  {"id": "android", "os": "android", "arch": "all", "channel": "alpha", "source": "apk", "enabled": false}
+]

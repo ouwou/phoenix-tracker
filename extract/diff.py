@@ -1,6 +1,6 @@
 """Prints a changelog between two builds' tables.
 
-    python -I extract/diff.py OLD NEW [--path latest] [--repo .]
+    python -I extract/diff.py OLD NEW [--path latest/win-x64] [--repo .]
 
 OLD and NEW are two directories of tables, or two git revisions (tags,
 commits, HEAD~1), in which case the tables are read from --path at each
@@ -176,7 +176,7 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("old")
     ap.add_argument("new")
-    ap.add_argument("--path", default="latest", help="table directory inside the repository (revision mode)")
+    ap.add_argument("--path", default="latest/win-x64", help="table directory inside the repository (revision mode); the tags up to android-357206 keep their tables in latest/")
     ap.add_argument("--repo", default=".", help="git repository (revision mode)")
     args = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")

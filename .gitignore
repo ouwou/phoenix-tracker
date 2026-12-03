@@ -23,3 +23,8 @@
 
 __pycache__/
 *.pyc
+*.distro
+*.exe
+*.dll
+*.pdb
+*.kef

@@ -1,22 +1,119 @@
 # phoenix-tracker
 
-The vocabulary of each Discord Phoenix build that rekindle depends on: the
-wire's constants, the PropId table, element kinds, host modules and
-methods, platform events, exports, the guest's data models, experiment
-names and crate versions. Each is a sorted text table with one entry per
-line, so `git diff` between two builds reads as a changelog. Addresses,
-disassembly and struct offsets don't belong here.
+The vocabulary of each Discord Phoenix build that rekindle depends on:
+crate versions, first-party crates, experiment names, imports and file
+hashes for the desktop client, and the wire's constants, the PropId table,
+host methods and the guest's data models for Android. Each is a sorted text
+table with one entry per line, so `git diff` between two builds reads as a
+changelog. Addresses, disassembly and struct offsets don't belong here, and
+neither does any Discord binary or code.
 
-This repository is private and has no license.
+## Targets
 
-## Layout
+A target is an OS, an architecture and a release channel, listed in
+`targets.json`. Its tables are in `latest/<target>/`.
 
-`latest/` holds the tables of the newest build. Every build is one commit
-that rewrites `latest/`, with a message naming the build
-(`android 356207`), and a tag of the same name with a dash
-(`android-356207`). There is no per-build copy of the tables. A tag already
-freezes them, and a second copy would double every diff. To read an older
-build, check out its tag or run `git show android-356207:latest/propids.tsv`.
+| Target | Channel | Source | Polled |
+|--------|---------|--------|--------|
+| `win-x64` | development | update manifest | yes |
+| `win-arm64` | development | update manifest | no |
+| `win-x64-canary`, `-ptb`, `-stable` | canary, ptb, stable | update manifest | no |
+| `android` | alpha | APKs, by hand | no, paused |
+
+The manifests for canary, ptb and stable answer 500 ("could not build
+manifest") for now. To track another target, set `enabled` to `true` in
+`targets.json`. A desktop target for another OS needs its executable's
+format read in `extract/desktop.py`, which only reads PE files today.
+
+Every build is one commit that rewrites `latest/<target>/`, with a message
+naming the target and build (`win-x64 2498`), and a tag of the same name
+with a dash (`win-x64-2498`). If Discord republishes a build number as a new
+package, the tag gets the package's short sha256 appended. There is no
+per-build copy of the tables. A tag already freezes them. To read an older
+build, run `git show win-x64-2498:latest/win-x64/crates.txt`.
+
+At the tags up to `android-357206`, the Android tables are in `latest/`
+itself, not `latest/android/`.
+
+## Polling
+
+`.github/workflows/poll.yml` runs every 15 minutes and on demand. It runs
+`extract/poll.py --commit`, which fetches the update manifest of each
+enabled target:
+
+```
+https://updates.discord.com/distributions/phoenix/manifests/latest?channel=development&platform=win&arch=x64
+```
+
+If the manifest's `package_sha256` equals the one in
+`latest/<target>/build.txt`, the run stops there. Otherwise it downloads the
+`.distro`, checks its sha256 and size, unpacks it to a temporary directory,
+writes the tables, then commits and tags the build and pushes. Runs never
+overlap.
+
+To run it locally, install `requirements.txt` (brotli) and leave out
+`--commit` to only rewrite the tables. `--package` reads a `.distro` that is
+already on disk instead of downloading it, and `--target` checks a target
+that isn't enabled.
+
+```sh
+python -I extract/poll.py --package full.distro
+```
+
+TODO: run rekindle's check-build on each new desktop build from CI.
+
+## Desktop tables
+
+A `.distro` is a brotli-compressed tar of `delta_manifest.json`, which
+lists each file with its sha256, and `files/`. The build number is the last
+part of `Discord.exe`'s FileVersion (`0.1.0.2498`). Every file is checked
+against `delta_manifest.json` before anything is written.
+
+| File | Contents |
+|------|----------|
+| `build.txt` | target, channel, build and FileVersion, the host version, the package's sha256 and size, and every file with its sha256 |
+| `file-versions.tsv` | each `.exe` and `.dll` with its FileVersion |
+| `crates.txt` | crates.io crates as `name@version`, from `Discord.exe`'s source paths |
+| `first-party-crates.txt` | every `crates/<name>` that `Discord.exe`'s source paths name |
+| `vendored-crates.txt` | the crates under the desktop build's own `vendor/` (`gpui-pre` and the rest) |
+| `rustc.txt` | the compiler commits in `/rustc/<commit>/` paths |
+| `experiments.txt` | date-prefixed experiment names |
+| `imports.tsv` | `Discord.exe`'s imports, DLL and function |
+| `exports.txt` | `Discord.exe`'s exports, if any |
+
+Experiment names are read from `&str` slices in `.rdata` and `.data`, each
+a pointer into `.rdata` and a length. Rust packs its string literals
+without separators, so a plain string search would run neighbouring names
+together. The slices give each name's exact extent.
+
+`extract/desktop.py` writes the tables from a `.distro` unpacked by hand.
+It takes about 4 seconds on build 2498:
+
+```sh
+python -I extract/desktop.py --dir unpacked --target win-x64 --manifest latest.json
+```
+
+## Diffing two builds
+
+```sh
+python -I extract/diff.py HEAD~1 HEAD
+python -I extract/diff.py win-x64-2498 win-x64-2510
+python -I extract/diff.py android-356207 android-357206 --path latest
+python -I extract/diff.py some/dir other/dir
+```
+
+Two revisions are read from `latest/win-x64/` at each (`--path` changes
+that). Two directories are compared as they are. The report lists added and
+removed entries per table. For the Android id tables it also lists renames
+(an id whose name changed) and calls out renumbering, a name whose PropId,
+method id or kind index moved, because rekindle's anchors key on those
+numbers. `git diff HEAD~1 -- latest/` shows the same changes line by line.
+
+## Android (paused)
+
+Android isn't polled. Its builds come from the APKs, fetched by hand, and
+the last one recorded is 357206. `extract/extract.py` still works. Pass it
+`--out latest/android`.
 
 | File | Contents |
 |------|----------|
@@ -62,10 +159,10 @@ A build with no Phoenix host in any split (357202) changes only
 `build.txt`, the ABI tables, `drawables.tsv` and `experiments.txt`. The
 extractor deletes the Phoenix tables and rewrites `wire.txt` for it.
 Before staging anything, restore them with `git ls-files -d | xargs git
-checkout --` and `git checkout -- latest/wire.txt`, so the next Phoenix
+checkout --` and `git checkout -- latest/android/wire.txt`, so the next Phoenix
 build diffs against the last one that had them.
 
-## Running the extractor
+### Running the extractor
 
 The extractor needs Python 3.10 or later and nothing outside the standard
 library. Pass the base APK and every ABI split:
@@ -77,7 +174,7 @@ python -I extract/extract.py \
   --apk discord-356207-config.armeabi_v7a.apk \
   --apk discord-356207-config.x86.apk \
   --apk discord-356207-config.x86_64.apk \
-  --out latest
+  --out latest/android
 ```
 
 It reads the APKs as zip files, parses their members as bytes and never
@@ -101,22 +198,7 @@ The extractor prints its cross-checks, and a failed one fails the run:
 - the host's id table equals the platform's method table;
 - every kind the platform interns occurs in the host.
 
-## Diffing two builds
-
-```sh
-python -I extract/diff.py HEAD~1 HEAD
-python -I extract/diff.py android-356207 android-357000
-python -I extract/diff.py some/dir other/dir
-```
-
-Two revisions are read from `latest/` at each (`--path` changes that). Two
-directories are compared as they are. The report lists added and removed
-entries per table. For the id tables it also lists renames (an id whose
-name changed) and calls out renumbering, a name whose PropId, method id or
-kind index moved, because rekindle's anchors key on those numbers.
-`git diff HEAD~1 -- latest/` shows the same changes line by line.
-
-## What is extracted and what comes from the spec
+### What is extracted and what comes from the spec
 
 Everything except `wire.txt` and the names in `ui-events.tsv` is read from
 the build. In `wire.txt` each line says `extracted` or `spec`, and a check
@@ -193,11 +275,3 @@ The value variant the guest writes for each PropId isn't recorded. Reading
 it takes disassembly of the guest's setter calls, which this extractor
 avoids. `propid-types.tsv` records the reading side, which accepts a
 narrower set of tags than the guest could send.
-
-## CI later
-
-The intended shape: a scheduled job fetches each new build from the
-mobile build tracker, runs the extractor over `latest/`, and opens a pull
-request whose diff is that rewrite of `latest/`. The PR body and the new
-`CHANGELOG.md` entry are `diff.py HEAD~1 HEAD` on the result. Merging it is
-the build's one commit, and the tag follows.
