@@ -12,6 +12,7 @@ apps.apple.com
 bandcamp.com
 braintreegateway.com
 bsky.app
+c61286f0e8f34f8abfd58b0f2d440f99.k2.cloudflarestorage.com
 calendar.google.com
 calendar.yahoo.com
 canary.discord.com
@@ -38,6 +39,7 @@ discordapp.com
 discordapp.net
 discordstatus.com
 docs.discord.com
+docs.stripe.com
 embed.music.apple.com
 etsy.com
 example.com
@@ -64,6 +66,7 @@ login.cloudflareaccess.org
 maps.googleapis.com
 marvelrivals.com
 media.discordapp.net
+merchant-ui-api.stripe.com
 music.apple.com
 myaccount.ea.com
 ns.adobe.com
@@ -88,9 +91,12 @@ reddit.com
 remote-auth-gateway.discord.co
 remote-auth-gateway.discord.gg
 roblox.com
+router-stg.discordapp.net
+router.discordapp.net
 sandbox.kit.cash.app
 shockbyte.com
 shop-asset-preview.libdiscord.invalid
+sketchfab.com
 soundcloud.com
 staging-cdn.discord.co
 staging-gateway.discord.co
@@ -112,6 +118,7 @@ support.google.com
 tiktok.com
 twitch.tv
 twitter.com
+updates.discord.com
 upload.libdiscord.invalid
 vrchat.com
 webview2-streams.check.invalid

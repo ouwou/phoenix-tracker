@@ -9,7 +9,6 @@ accesskit_windows/src/text.rs
 accesskit_windows/src/util.rs
 gpui-base/src/auto_scroll.rs
 gpui-base/src/focus_trap.rs
-gpui-base/src/global_state.rs
 gpui-base/src/root.rs
 gpui-base/src/scrollbar.rs
 gpui-base/src/text/inline.rs
@@ -23,7 +22,6 @@ gpui-pre-util/src/lib.rs
 gpui-pre-windows/src/clipboard.rs
 gpui-pre-windows/src/clipboard/discord_clipboard_owner.rs
 gpui-pre-windows/src/clipboard/discord_text_drops.rs
-gpui-pre-windows/src/destination_list.rs
 gpui-pre-windows/src/dialog.rs
 gpui-pre-windows/src/direct_manipulation.rs
 gpui-pre-windows/src/direct_manipulation/discord_gesture_clock.rs
@@ -55,6 +53,7 @@ gpui-pre-windows/src/directx_renderer/discord_surfaces/video_color.rs
 gpui-pre-windows/src/directx_renderer/discord_swap_chain_lifecycle.rs
 gpui-pre-windows/src/directx_renderer/discord_video_layers.rs
 gpui-pre-windows/src/directx_renderer/discord_video_layers/e3.rs
+gpui-pre-windows/src/directx_renderer/discord_video_layers/shared_pass.rs
 gpui-pre-windows/src/discord_display_pacing.rs
 gpui-pre-windows/src/discord_idle_frames.rs
 gpui-pre-windows/src/discord_vsync_park.rs
@@ -85,12 +84,14 @@ gpui-pre/src/app/entity_map.rs
 gpui-pre/src/app/entity_map/discord_read_scopes.rs
 gpui-pre/src/arena.rs
 gpui-pre/src/asset_cache.rs
+gpui-pre/src/asset_cache/discord_lost_load.rs
 gpui-pre/src/damage.rs
 gpui-pre/src/damage/discord_render_effects.rs
 gpui-pre/src/debug_overlay.rs
 gpui-pre/src/discord_bounds_tree.rs
 gpui-pre/src/discord_scene_sort.rs
 gpui-pre/src/element.rs
+gpui-pre/src/element/discord_request_layout_diag.rs
 gpui-pre/src/elements/animation.rs
 gpui-pre/src/elements/canvas.rs
 gpui-pre/src/elements/deferred.rs
@@ -99,8 +100,10 @@ gpui-pre/src/elements/div/discord_cached_views.rs
 gpui-pre/src/elements/div/discord_hover_recheck.rs
 gpui-pre/src/elements/image_cache.rs
 gpui-pre/src/elements/img.rs
+gpui-pre/src/elements/nv12.rs
 gpui-pre/src/elements/svg.rs
 gpui-pre/src/elements/text.rs
+gpui-pre/src/elements/text/discord_natural_width.rs
 gpui-pre/src/elements/text/discord_text_model.rs
 gpui-pre/src/elements/video.rs
 gpui-pre/src/gestures.rs
@@ -109,6 +112,7 @@ gpui-pre/src/hdr.rs
 gpui-pre/src/hdr/diagnostics.rs
 gpui-pre/src/hdr/e3.rs
 gpui-pre/src/hdr/media_layers.rs
+gpui-pre/src/hdr/media_layers/region_content.rs
 gpui-pre/src/hdr/trigger.rs
 gpui-pre/src/hdr/whole_window.rs
 gpui-pre/src/key_dispatch.rs
@@ -156,6 +160,7 @@ gpui-pre/src/window/a11y/discord_a11y_listener.rs
 gpui-pre/src/window/a11y/discord_a11y_listener/discord_a11y_segments.rs
 gpui-pre/src/window/a11y/discord_a11y_listener/discord_a11y_splice.rs
 gpui-pre/src/window/a11y/discord_a11y_repair.rs
+gpui-pre/src/window/a11y/discord_a11y_throttle.rs
 gpui-pre/src/window/discord_a11y_adapters.rs
 gpui-pre/src/window/discord_a11y_popup.rs
 gpui-pre/src/window/discord_cached_views.rs
@@ -169,3 +174,4 @@ gpui-pre/src/window/discord_invalidation.rs
 gpui-pre/src/window/discord_layer_transforms.rs
 gpui-pre/src/window/discord_surfaces.rs
 gpui-pre/src/window/discord_text_model.rs
+gpui-pre/src/window/discord_width_invariance.rs

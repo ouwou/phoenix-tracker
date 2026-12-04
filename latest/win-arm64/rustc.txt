@@ -1,2 +1,2 @@
 # The /rustc/<commit>/ paths in DiscordDevelopment.exe.
-rustc-commit	73dc9167f1cd099e525c9ade2e068d1907b78564
+rustc-commit	739adecd444342128b4ef32cbbd8352856cb1651

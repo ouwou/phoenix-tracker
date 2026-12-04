@@ -97,6 +97,7 @@
 /billing/orders/{}/entitlements
 /billing/orders/{}/sign
 /billing/popup-bridge/{}
+/billing/popup-bridge/{}/callback
 /billing/premium/manage?deep_link_type=mobile-web-redirect-checkout&load_id={}
 /billing/premium/past-due?load_id={}
 /billing/premium/subscribe?plan_id={}&gift=false&load_id={}&deep_link_type=mobile-web-redirect-checkout
@@ -204,11 +205,14 @@
 /conjure/projects/{}/server
 /conjure/projects/{}/unpublish
 /conjure/projects/{}/ws-ticket
+/conjure/users/@me/projects
 /conjure/{}
 /conjuring/projects/{}/ack/{}
 /connections/{}/authorize
 /connections/{}/callback
 /connections/{}/error
+/connections/{}/link-dispatch-auth-callback
+/connections/{}/success
 /consoles/connect-request
 /consoles/connect-request/{}
 /consoles/{}/devices
@@ -472,6 +476,7 @@
 /library/{}/test-mode
 /library/{}/{}
 /login
+/max_resolution/height
 /me
 /me/notifications/player?connection_id={}
 /me/player/devices
@@ -493,6 +498,7 @@
 /mod
 /mod-report/{}/close
 /mod-report/{}/reopen
+/networking/token
 /oauth2/@me
 /oauth2/account-linking-campaigns
 /oauth2/account-linking-campaigns/detectable-apps
@@ -657,6 +663,7 @@
 /users/@me/achievements/unread-state
 /users/@me/achievements/{}/claim
 /users/@me/activities/statistics/applications
+/users/@me/activities/subscribe
 /users/@me/affinities/guilds
 /users/@me/affinities/v2/channels
 /users/@me/affinities/v2/users
@@ -668,6 +675,7 @@
 /users/@me/applications/role-connections
 /users/@me/applications/{}/entitlement-ticket
 /users/@me/applications/{}/entitlements
+/users/@me/applications/{}/ticket
 /users/@me/avatars
 /users/@me/avatars/{}
 /users/@me/badges
@@ -689,6 +697,7 @@
 /users/@me/billing/payments/{}
 /users/@me/billing/payments/{}/void
 /users/@me/billing/paypal/billing-agreement-tokens
+/users/@me/billing/stripe/payment-elements/setup-intents
 /users/@me/billing/stripe/payment-intents/payments/{}
 /users/@me/billing/stripe/setup-intents
 /users/@me/billing/subscriptions
@@ -724,6 +733,7 @@
 /users/@me/custom-themes
 /users/@me/developer-portal/onboarding
 /users/@me/devices
+/users/@me/devices/sync
 /users/@me/devices/sync-token
 /users/@me/email
 /users/@me/email-settings
@@ -746,7 +756,6 @@
 /users/@me/gift-intents/dismissals/{}
 /users/@me/gift-intents/dismissals/{}/{}
 /users/@me/gravity-icymi
-/users/@me/guilds/@me/settings
 /users/@me/guilds/integration-application-ids
 /users/@me/guilds/premium/subscription-slots
 /users/@me/guilds/premium/subscription-slots/{}/cancel
@@ -826,6 +835,8 @@
 /users/@me/wishlists/{}
 /users/@me/wishlists/{}/items/{}
 /users/@me/{}/{}/ack
+/users/disable-email-notifications
+/users/disable-server-highlight-notifications
 /users/{}
 /users/{}/application-identities
 /users/{}/badges
