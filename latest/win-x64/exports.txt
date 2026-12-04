@@ -1,1 +1,1 @@
-# Discord.exe's exports, names only.
+# DiscordDevelopment.exe's exports, names only.
