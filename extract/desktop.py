@@ -108,6 +108,36 @@ def runtime_executable(files_dir):
     return None
 
 
+def mac_app(files_dir):
+    """The macOS package's bundle as {"exe": path under files/, "plist": dict},
+    or None. The bundle's name changes between releases ("Discord Phoenix.app"
+    up to 2.0.1), so it is found as the one .app in files/."""
+    try:
+        apps = [d for d in os.listdir(files_dir) if d.endswith(".app")]
+    except OSError:
+        return None
+    if len(apps) != 1:
+        return None
+    try:
+        with open(os.path.join(files_dir, apps[0], "Contents", "Info.plist"), "rb") as f:
+            plist = plistlib.load(f)
+    except (OSError, ValueError):
+        return None
+    return {"exe": f"{apps[0]}/Contents/MacOS/{plist['CFBundleExecutable']}", "plist": plist}
+
+
+def win_build_number(version, update):
+    """The build's name on Windows: the last part of the FileVersion
+    (0.1.0.2498) while it carries one, otherwise the manifest's host version.
+    From 2.0.2 the FileVersion is the host version (2.0.2.0)."""
+    parts = version.split(".")
+    if len(parts) == 4 and parts[3] != "0":
+        return parts[3]
+    if update:
+        return ".".join(map(str, update["full"]["host_version"]))
+    return version
+
+
 def load(path, arch):
     """The executable at path as a pe.Pe, elf.Image or macho.Image."""
     with open(path, "rb") as f:
@@ -125,7 +155,8 @@ def tables(unpacked, target, update=None, hashes=None):
     with open(os.path.join(unpacked, "delta_manifest.json"), encoding="utf-8") as f:
         files = json.load(f)["files"]
     files_dir = os.path.join(unpacked, "files")
-    path = runtime_executable(files_dir) or EXES[target["os"]]
+    app = mac_app(files_dir) if target["os"] == "osx" else None
+    path = runtime_executable(files_dir) or (app and app["exe"]) or EXES[target["os"]]
     EXE = os.path.basename(path)
     img = load(os.path.join(files_dir, *path.split("/")), target["arch"])
     data = img.data
@@ -137,10 +168,12 @@ def tables(unpacked, target, update=None, hashes=None):
     identity = wintables.build_identity(code)
     if target["os"] == "win":
         version = img.file_version()
-        number, versions = version.rsplit(".", 1)[1], [f"file-version\t{version}"]
+        number, versions = win_build_number(version, update), [f"file-version\t{version}"]
     elif target["os"] == "osx":
-        with open(os.path.join(files_dir, *PLIST.split("/")), "rb") as f:
-            plist = plistlib.load(f)
+        plist = app["plist"] if app else None
+        if plist is None:
+            with open(os.path.join(files_dir, *PLIST.split("/")), "rb") as f:
+                plist = plistlib.load(f)
         number = plist["CFBundleVersion"]
         versions = [f"bundle-version\t{plist['CFBundleShortVersionString']} ({number})"]
     else:
