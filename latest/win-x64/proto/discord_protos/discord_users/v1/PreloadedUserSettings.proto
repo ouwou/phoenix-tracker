@@ -1,0 +1,484 @@
+// Reconstructed from the prost code that decodes it in DiscordDevelopment.exe. The build has no
+// descriptor, so these are not Discord's files. Names, numbers and types are
+// read from the decoders. int32 and int64 stand for any varint type of that
+// width (int32, uint32 or an enum; int64 or uint64), and Int32Value and
+// Int64Value for the matching wrappers. A oneof's members are named
+// <oneof>_<number>, since the build doesn't name them. Field presence
+// (proto3 optional) isn't recovered.
+
+syntax = "proto3";
+
+package discord_protos.discord_users.v1;
+
+import "google/protobuf/wrappers.proto";
+import "discord_protos/discord_users/v1/common.proto";
+
+message PreloadedUserSettings {
+  Versions versions = 1;
+  InboxSettings inbox = 2;
+  AllGuildSettings guilds = 3;
+  UserContentSettings user_content = 4;
+  VoiceAndVideoSettings voice_and_video = 5;
+  TextAndImagesSettings text_and_images = 6;
+  NotificationSettings notifications = 7;
+  PrivacySettings privacy = 8;
+  DebugSettings debug = 9;
+  GameLibrarySettings game_library = 10;
+  StatusSettings status = 11;
+  LocalizationSettings localization = 12;
+  AppearanceSettings appearance = 13;
+  GuildFolders guild_folders = 14;
+  Favorites favorites = 15;
+  AudioSettings audio_context_settings = 16;
+  CommunitiesSettings communities = 17;
+  BroadcastSettings broadcast = 18;
+  ClipsSettings clips = 19;
+  ForLaterSettings for_later = 20;
+  SafetySettings safety_settings = 21;
+  IcymiSettings icymi_settings = 22;
+  AllApplicationSettings applications = 23;
+  AdsSettings ads = 24;
+  InAppFeedbackSettings in_app_feedback_settings = 25;
+  AppVersionSettings app_version_settings = 26;
+  ConjureSettings conjure = 27;
+}
+
+message AdsSettings {
+  bool always_deliver = 1;
+}
+
+message AllApplicationSettings {
+  map<fixed64, ApplicationSettings> app_settings = 1;
+}
+
+message AllGuildSettings {
+  map<fixed64, GuildSettings> guilds = 1;
+}
+
+message AppVersionSettings {
+  bool is_using_outdated_mobile_version = 1;
+}
+
+message AppearanceSettings {
+  int32 theme = 1;
+  bool developer_mode = 2;
+  ClientThemeSettings client_theme_settings = 3;
+  bool mobile_redesign_disabled = 4;
+  google.protobuf.StringValue channel_list_layout = 6;
+  google.protobuf.StringValue message_previews = 7;
+  google.protobuf.BoolValue search_result_exact_count_enabled = 8;
+  int32 timestamp_hour_cycle = 9;
+  google.protobuf.BoolValue happening_now_cards_disabled = 10;
+  int32 launch_pad_mode = 11;
+  int32 ui_density = 12;
+  int32 swipe_right_to_left_mode = 13;
+  int32 default_guild_theme_preference = 14;
+  bool dark_sidebar = 15;
+}
+
+message ApplicationDmSettings {
+  bool allow_mobile_push = 2;
+}
+
+message ApplicationSettings {
+  ApplicationDmSettings app_dm_settings = 1;
+  ApplicationSharingSettings app_sharing_settings = 2;
+}
+
+message ApplicationSharingSettings {
+  bool disable_application_activity_sharing = 1;
+}
+
+message AudioContextSetting {
+  bool muted = 1;
+  float volume = 2;
+  fixed64 modified_at = 3;
+  bool soundboard_muted = 4;
+}
+
+message AudioSettings {
+  map<fixed64, AudioContextSetting> user = 1;
+  map<fixed64, AudioContextSetting> stream = 2;
+}
+
+message BroadcastSettings {
+  google.protobuf.BoolValue allow_friends = 1;
+  repeated fixed64 allowed_guild_ids = 2;
+  repeated fixed64 allowed_user_ids = 3;
+  google.protobuf.BoolValue auto_broadcast = 4;
+}
+
+message ChannelIconEmoji {
+  google.protobuf.Int64Value id = 1;
+  google.protobuf.StringValue name = 2;
+  google.protobuf.Int64Value color = 3;
+}
+
+message ChannelListSettings {
+  google.protobuf.StringValue layout = 1;
+  google.protobuf.StringValue message_previews = 2;
+}
+
+message ChannelSettings {
+  bool collapsed_in_inbox = 1;
+  ChannelIconEmoji icon_emoji = 2;
+  CustomNotificationSoundConfig custom_notification_sound_config = 3;
+}
+
+message ClientThemeSettings {
+  google.protobuf.Int32Value background_gradient_preset_id = 2;
+  CustomUserThemeSettings custom_user_theme_settings = 4;
+}
+
+message ClipsSettings {
+  google.protobuf.BoolValue allow_voice_recording = 1;
+}
+
+message CommunitiesSettings {
+  google.protobuf.BoolValue disable_home_auto_nav = 1;
+}
+
+message ConjureProjectSettings {
+  bool muted = 1;
+  int64 sidebar_dismissed_at = 2;
+}
+
+message ConjureSettings {
+  map<fixed64, ConjureProjectSettings> projects = 1;
+}
+
+message CustomCallSound {
+  fixed64 sound_id = 1;
+  fixed64 guild_id = 2;
+}
+
+message CustomNotificationSoundConfig {
+  google.protobuf.StringValue notification_sound_pack_id = 1;
+}
+
+message CustomStatus {
+  string text = 1;
+  fixed64 emoji_id = 2;
+  string emoji_name = 3;
+  fixed64 expires_at_ms = 4;
+  fixed64 created_at_ms = 5;
+  google.protobuf.StringValue label = 6;
+}
+
+message CustomUserThemeSettings {
+  repeated string colors = 1;
+  repeated float gradient_color_stops = 2;
+  int32 gradient_angle = 3;
+  int32 base_mix = 4;
+}
+
+message DebugSettings {
+  google.protobuf.BoolValue rtc_panel_show_voice_states = 1;
+}
+
+message DefaultReactionEmoji {
+  google.protobuf.Int64Value emoji_id = 1;
+  google.protobuf.StringValue emoji_name = 2;
+  google.protobuf.BoolValue animated = 3;
+  google.protobuf.BoolValue disable_double_tap = 4;
+}
+
+message ExplicitContentSettings {
+  int32 explicit_content_guilds = 1;
+  int32 explicit_content_friend_dm = 2;
+  int32 explicit_content_non_friend_dm = 3;
+}
+
+message FavoriteChannel {
+  string nickname = 1;
+  int32 type = 2;
+  int32 position = 3;
+  fixed64 parent_id = 4;
+  google.protobuf.Int32Value channel_type = 5;
+  bool collapsed = 6;
+}
+
+message Favorites {
+  map<fixed64, FavoriteChannel> favorite_channels = 1;
+  bool muted = 2;
+  google.protobuf.BoolValue guild_visible = 3;
+  bool auto_add_joined_threads = 4;
+  google.protobuf.BoolValue prune_inactive_threads = 5;
+  int32 prune_inactive_threads_days = 6;
+  bool prune_all_favorited_threads = 7;
+  bool auto_add_joined_threads_per_guild = 8;
+}
+
+message ForLaterSettings {
+  int32 current_tab = 1;
+}
+
+message GameLibrarySettings {
+  google.protobuf.BoolValue install_shortcut_desktop = 1;
+  google.protobuf.BoolValue install_shortcut_start_menu = 2;
+  google.protobuf.BoolValue disable_games_tab = 3;
+}
+
+message GoreContentSettings {
+  int32 gore_content_guilds = 1;
+  int32 gore_content_friend_dm = 2;
+  int32 gore_content_non_friend_dm = 3;
+}
+
+message GuildDismissibleContentState {
+  bool dismissed = 1;
+  int32 last_dismissed_version = 2;
+  int64 last_dismissed_at_ms = 3;
+  int64 last_dismissed_object_id = 4;
+  int32 num_times_dismissed = 5;
+}
+
+message GuildFolder {
+  repeated fixed64 guild_ids = 1;
+  google.protobuf.Int64Value id = 2;
+  google.protobuf.StringValue name = 3;
+  google.protobuf.Int64Value color = 4;
+}
+
+message GuildFolders {
+  repeated GuildFolder folders = 1;
+  repeated fixed64 guild_positions = 2;
+}
+
+message GuildSettings {
+  map<fixed64, ChannelSettings> channels = 1;
+  int32 hub_progress = 2;
+  int32 guild_onboarding_progress = 3;
+  Timestamp guild_recents_dismissed_at = 4;
+  bytes dismissed_guild_content = 5;
+  CustomCallSound join_sound = 6;
+  ChannelListSettings mobile_redesign_channel_list_settings = 7;
+  bool disable_raid_alert_push = 8;
+  bool disable_raid_alert_nag = 9;
+  CustomNotificationSoundConfig custom_notification_sound_config = 10;
+  bool leaderboards_disabled = 11;
+  map<int32, GuildDismissibleContentState> guild_dismissible_content_states = 12;
+  int32 guild_theme_source_preference = 13;
+}
+
+message IcymiSettings {
+  fixed64 feed_generated_at = 1;
+}
+
+message InAppFeedbackSettings {
+  map<int32, InAppFeedbackState> in_app_feedback_states = 1;
+}
+
+message InAppFeedbackState {
+  google.protobuf.Int64Value last_impression_time = 1;
+  google.protobuf.Int64Value opt_out_expiry_time = 2;
+}
+
+message InboxSettings {
+  int32 current_tab = 1;
+  bool viewed_tutorial = 2;
+}
+
+message KeywordFilterSettings {
+  google.protobuf.BoolValue profanity = 1;
+  google.protobuf.BoolValue sexual_content = 2;
+  google.protobuf.BoolValue slurs = 3;
+}
+
+message LocalizationSettings {
+  google.protobuf.StringValue locale = 1;
+  google.protobuf.Int32Value timezone_offset = 2;
+  google.protobuf.StringValue timezone_name = 3;
+}
+
+message NotificationSettings {
+  google.protobuf.BoolValue show_in_app_notifications = 1;
+  google.protobuf.BoolValue notify_friends_on_go_live = 2;
+  fixed64 notification_center_acked_before_id = 3;
+  google.protobuf.BoolValue enable_burst_reaction_notifications = 4;
+  google.protobuf.BoolValue quiet_mode = 5;
+  fixed64 focus_mode_expires_at_ms = 6;
+  int32 reaction_notifications = 7;
+  int32 game_activity_notifications = 8;
+  int32 custom_status_push_notifications = 9;
+  google.protobuf.BoolValue game_activity_exclude_steam_notifications = 10;
+  google.protobuf.BoolValue enable_voice_activity_notifications = 11;
+  google.protobuf.BoolValue enable_friend_online_notifications = 12;
+  google.protobuf.BoolValue enable_user_resurrection_notifications = 13;
+  google.protobuf.BoolValue enable_friend_anniversary_notifications = 14;
+  google.protobuf.BoolValue enable_game_update_notifications = 15;
+  google.protobuf.BoolValue enable_profile_updates_notifications = 16;
+  google.protobuf.BoolValue enable_server_trending_notifications = 17;
+  google.protobuf.BoolValue enable_dm_reply_nudge_reminders = 18;
+  google.protobuf.BoolValue enable_summary_reminder_notifications = 19;
+  google.protobuf.BoolValue enable_gdm_all_reaction_notifications = 20;
+  google.protobuf.BoolValue enable_friend_gaming_activity_notifications = 21;
+  google.protobuf.BoolValue enable_upcoming_server_event_notifications = 22;
+  google.protobuf.BoolValue enable_screen_downtime_schedule_notifications = 23;
+  google.protobuf.BoolValue notify_friends_on_profile_update = 24;
+  google.protobuf.BoolValue notify_friends_on_come_online = 25;
+  google.protobuf.BoolValue notify_server_members_on_go_live = 26;
+  google.protobuf.BoolValue notify_friends_on_custom_status_update = 27;
+}
+
+message PrivacySettings {
+  google.protobuf.BoolValue allow_activity_party_privacy_friends = 1;
+  google.protobuf.BoolValue allow_activity_party_privacy_voice_channel = 2;
+  repeated fixed64 restricted_guild_ids = 3;
+  bool default_guilds_restricted = 4;
+  bool allow_accessibility_detection = 7;
+  google.protobuf.BoolValue detect_platform_accounts = 8;
+  google.protobuf.BoolValue passwordless = 9;
+  google.protobuf.BoolValue contact_sync_enabled = 10;
+  google.protobuf.Int32Value friend_source_flags = 11;
+  google.protobuf.Int32Value friend_discovery_flags = 12;
+  repeated fixed64 activity_restricted_guild_ids = 13;
+  int32 default_guilds_activity_restricted = 14;
+  repeated fixed64 activity_joining_restricted_guild_ids = 15;
+  repeated fixed64 message_request_restricted_guild_ids = 16;
+  google.protobuf.BoolValue default_message_request_restricted = 17;
+  google.protobuf.BoolValue drops_opted_out = 18;
+  google.protobuf.BoolValue non_spam_retraining_opt_in = 19;
+  google.protobuf.BoolValue family_center_enabled = 20;
+  google.protobuf.BoolValue family_center_enabled_v2 = 21;
+  google.protobuf.BoolValue hide_legacy_username = 22;
+  google.protobuf.BoolValue inappropriate_conversation_warnings = 23;
+  google.protobuf.BoolValue recent_games_enabled = 24;
+  int32 guilds_leaderboard_opt_out_default = 25;
+  google.protobuf.BoolValue allow_game_friend_dms_in_discord = 26;
+  google.protobuf.BoolValue default_guilds_restricted_v2 = 27;
+  int32 slayer_sdk_receive_dms_in_game = 28;
+  int32 default_guilds_activity_restricted_v2 = 29;
+  google.protobuf.BoolValue quests_3p_data_opted_out = 30;
+  google.protobuf.BoolValue show_local_time = 31;
+  int32 profile_visibility = 32;
+  google.protobuf.BoolValue hide_friend_request_notes = 33;
+  repeated int32 ad_topic_opt_outs = 34;
+  google.protobuf.BoolValue swp_message_promotion_opted_out = 35;
+  google.protobuf.BoolValue personal_access_opted_out = 36;
+}
+
+message RecurringDismissibleContentState {
+  int32 last_dismissed_version = 1;
+  int64 last_dismissed_at_ms = 2;
+  int64 last_dismissed_object_id = 3;
+  int32 num_times_dismissed = 4;
+}
+
+message SafetySettings {
+  int32 safety_settings_preset = 1;
+  bool ignore_profile_speedbump_disabled = 2;
+  SpendingLimitSettings spending_limit_settings = 3;
+  google.protobuf.BoolValue subscription_purchases_allowed = 4;
+}
+
+message SelfHarmContentSettings {
+  int32 self_harm_content_guilds = 1;
+  int32 self_harm_content_friend_dm = 2;
+  int32 self_harm_content_non_friend_dm = 3;
+}
+
+message SoundboardSettings {
+  float volume = 1;
+}
+
+message SpendingLimit {
+  int64 amount = 1;
+  string currency = 2;
+}
+
+message SpendingLimitSettings {
+  SpendingLimit one_time_purchase_limit = 1;
+}
+
+message StatusSettings {
+  google.protobuf.StringValue status = 1;
+  CustomStatus custom_status = 2;
+  google.protobuf.BoolValue show_current_game = 3;
+  fixed64 status_expires_at_ms = 4;
+  google.protobuf.Int64Value status_created_at_ms = 5;
+}
+
+message TextAndImagesSettings {
+  google.protobuf.StringValue diversity_surrogate = 1;
+  google.protobuf.BoolValue use_rich_chat_input = 2;
+  google.protobuf.BoolValue use_thread_sidebar = 3;
+  google.protobuf.StringValue render_spoilers = 4;
+  repeated string emoji_picker_collapsed_sections = 5;
+  repeated string sticker_picker_collapsed_sections = 6;
+  google.protobuf.BoolValue view_image_descriptions = 7;
+  google.protobuf.BoolValue show_command_suggestions = 8;
+  google.protobuf.BoolValue inline_attachment_media = 9;
+  google.protobuf.BoolValue inline_embed_media = 10;
+  google.protobuf.BoolValue gif_auto_play = 11;
+  google.protobuf.BoolValue render_embeds = 12;
+  google.protobuf.BoolValue render_reactions = 13;
+  google.protobuf.BoolValue animate_emoji = 14;
+  google.protobuf.Int32Value animate_stickers = 15;
+  google.protobuf.BoolValue enable_tts_command = 16;
+  google.protobuf.BoolValue message_display_compact = 17;
+  google.protobuf.Int32Value explicit_content_filter = 19;
+  google.protobuf.BoolValue view_nsfw_guilds = 20;
+  google.protobuf.BoolValue convert_emoticons = 21;
+  google.protobuf.BoolValue expression_suggestions_enabled = 22;
+  google.protobuf.BoolValue view_nsfw_commands = 23;
+  google.protobuf.BoolValue use_legacy_chat_input = 24;
+  repeated string soundboard_picker_collapsed_sections = 25;
+  google.protobuf.Int32Value dm_spam_filter = 26;
+  int32 dm_spam_filter_v2 = 27;
+  google.protobuf.BoolValue include_stickers_in_autocomplete = 28;
+  ExplicitContentSettings explicit_content_settings = 29;
+  KeywordFilterSettings keyword_filter_settings = 30;
+  google.protobuf.BoolValue include_soundmoji_in_autocomplete = 31;
+  GoreContentSettings gore_content_settings = 32;
+  DefaultReactionEmoji default_reaction_emoji = 33;
+  google.protobuf.BoolValue show_mention_suggestions = 34;
+  SelfHarmContentSettings self_harm_content_settings = 35;
+  google.protobuf.BoolValue is_cross_dm_search_enabled = 36;
+  int32 search_provider = 37;
+  google.protobuf.StringValue custom_search_url = 38;
+  google.protobuf.BoolValue include_game_mentions_in_autocomplete = 39;
+  google.protobuf.BoolValue inline_emoji_suggestions_enabled = 40;
+  google.protobuf.BoolValue display_compact_avatars = 41;
+}
+
+message Timestamp {
+  int64 seconds = 1;
+  int32 nanos = 2;
+}
+
+message UserContentSettings {
+  bytes dismissed_contents = 1;
+  google.protobuf.StringValue last_dismissed_outbound_promotion_start_date = 2;
+  Timestamp premium_tier_0_modal_dismissed_at = 3;
+  Timestamp guild_onboarding_upsell_dismissed_at = 4;
+  Timestamp safety_user_sentiment_notice_dismissed_at = 5;
+  fixed64 last_received_changelog_id = 6;
+  map<int32, RecurringDismissibleContentState> recurring_dismissible_content_states = 7;
+  fixed64 last_gift_intent_dismissed_at_ms = 8;
+  fixed64 contextual_referral_upsell_dismissals_version = 9;
+}
+
+message VideoFilterAsset {
+  fixed64 id = 1;
+  string asset_hash = 2;
+}
+
+message VideoFilterBackgroundBlur {
+  bool use_blur = 1;
+}
+
+message VoiceAndVideoSettings {
+  oneof video_background_filter_desktop {
+    VideoFilterBackgroundBlur video_background_filter_desktop_1 = 1;
+    int32 video_background_filter_desktop_2 = 2;
+    VideoFilterAsset video_background_filter_desktop_3 = 3;
+  }
+  google.protobuf.BoolValue always_preview_video = 5;
+  google.protobuf.Int32Value afk_timeout = 6;
+  google.protobuf.BoolValue stream_notifications_enabled = 7;
+  google.protobuf.BoolValue native_phone_integration_enabled = 8;
+  SoundboardSettings soundboard_settings = 9;
+  google.protobuf.BoolValue disable_stream_previews = 10;
+  google.protobuf.FloatValue soundmoji_volume = 11;
+}

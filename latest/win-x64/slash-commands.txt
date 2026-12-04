@@ -1,0 +1,9 @@
+# Built-in slash commands, from the &[&str] tables a typed command is checked against.
+gif
+me
+nick
+shrug
+spoiler
+tableflip
+tts
+unflip
