@@ -164,7 +164,7 @@ def hash_table(code, known):
 
 
 def read(reader):
-    """(keys, locales, entries): keys as ["KEY\\ttext"], locales as codes,
+    """(keys, locales, entries): keys as {KEY: text}, locales as codes,
     entries the number of messages in the table. None if the build doesn't
     have this shape."""
     code = reader.code
@@ -198,9 +198,5 @@ def read(reader):
         if msgs[-1] != b"" or len(msgs) - 1 != counts[i]:
             raise SystemExit(f"i18n: {mod}/{TEXT_LOCALE}.slots holds {len(msgs) - 1} messages, the table {counts[i]}")
         text.append([m.decode() for m in msgs[:-1]])
-    keys = []
-    for h, (mod, slot) in table.items():
-        if h in names:
-            t = text[mod][slot].replace("\\", "\\\\").replace("\t", "\\t").replace("\r", "\\r").replace("\n", "\\n")
-            keys.append(f"{names[h]}\t{t}")
-    return sorted(keys), locales, len(table)
+    keys = {names[h]: text[mod][slot] for h, (mod, slot) in table.items() if h in names}
+    return dict(sorted(keys.items())), locales, len(table)

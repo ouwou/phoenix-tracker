@@ -3,11 +3,16 @@
     python -I extract/poll.py [--target ID] [--package FILE] [--commit]
 
 For each enabled target with source "updates", fetches the update manifest.
-If its package_sha256 differs from latest/<target>/build.txt, downloads the
+If its package_sha256 differs from latest/<target>/build.json, downloads the
 .distro (or reads --package), unpacks it to a temporary directory, rewrites
 latest/<target>/ and, with --commit, commits "<target> <build>" and tags
 "<target>-<build>" (with the package's short sha256 appended if that tag
 exists). Prints one line per target. Never pushes.
+
+A table the previous build of a target has but this one's reader didn't
+find is kept as it was, and the run exits with an error after committing,
+so a reader that broke on a new build fails the run instead of deleting
+its table.
 """
 
 import argparse
@@ -63,8 +68,15 @@ def fetch_manifest(t):
 
 
 def recorded_sha(target_id):
+    d = os.path.join(ROOT, "latest", target_id)
     try:
-        with open(os.path.join(ROOT, "latest", target_id, "build.txt"), encoding="utf-8") as f:
+        with open(os.path.join(d, "build.json"), encoding="utf-8") as f:
+            return json.load(f).get("package", {}).get("sha256")
+    except FileNotFoundError:
+        pass
+    # A target last written before build.json.
+    try:
+        with open(os.path.join(d, "build.txt"), encoding="utf-8") as f:
             for line in f:
                 k, _, v = line.rstrip("\n").partition("\t")
                 if k == "package-sha256":

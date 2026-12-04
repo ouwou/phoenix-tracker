@@ -101,13 +101,3 @@ def read(r):
         if len(names) >= 2 and all(s.lower().endswith(".dll") for s in names):
             dlls.update(names)
     return entries, sorted(dlls)
-
-
-def lines(entries):
-    """One line per entry: the name, then kind:pattern for each pattern, with
-    a path's components joined by /."""
-    out = []
-    for name, fields in entries:
-        pats = [f"{kind}:{'/'.join(p) if kind == 'path' else p}" for kind, ps in fields for p in ps]
-        out.append("\t".join([name] + pats))
-    return out

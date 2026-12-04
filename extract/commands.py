@@ -76,7 +76,8 @@ def slash_commands(code):
 
 
 def read(reader):
-    """Lines of commands.txt, or None if either table isn't found."""
+    """Rows of keybinds.json ("keybind<TAB>value<TAB>name") and
+    slash-commands.txt ("slash<TAB>name"), or None if either table isn't found."""
     code = reader.code
     keys, cmds = keybind_actions(code), slash_commands(code)
     if keys is None or cmds is None:

@@ -48,16 +48,22 @@ RUSTC = re.compile(rb"/rustc/([0-9a-f]{40})/")
 EXPERIMENT = re.compile(r"20\d\d-\d\d-[a-z][a-z0-9_-]*[a-z0-9]")
 
 
+# Every table file the extractor writes, apart from the .proto files under proto/.
+TABLES = (
+    "build.json", "crates.txt", "first-party-crates.txt", "vendored-crates.txt", "sources.txt",
+    "gpui-sources.txt", "experiments.txt", "imports.json", "exports.txt", "routes.txt", "hosts.txt",
+    "gateway-opcodes.json", "gateway-events.json", "settings.json", "crash-reporter.json",
+    "analytics.json", "flags.json", "channel-types.json", "keybinds.json", "slash-commands.txt",
+    "assets.txt", "components.txt", "tokens.json", "i18n/en-GB.json", "locales.txt",
+)
+# JSON files whose entries hold containers that are themselves tables, written one entry per line.
+INLINE = {"imports.json": 2, "analytics.json": 2, "flags.json": 2, "gateway-events.json": 3}
+
 # Tables whose reader misses or misreads entries in a target's code shapes. README.md, "Targets".
 LEFT_OUT = {
-    "linux-x64": {"commands.txt"},
-    "linux-arm64": {"routes.txt", "i18n-keys.tsv", "components.txt"},
-    "osx-arm64": {"routes.txt", "i18n-keys.tsv", "components.txt"},
-}
-IMPORTS = {
-    "win": "DLL and function.",
-    "linux": "the library the symbol's version names (- for an unversioned symbol) and the symbol.",
-    "osx": "dylib and symbol, from the chained fixups.",
+    "linux-x64": {"keybinds.json", "slash-commands.txt"},
+    "linux-arm64": {"routes.txt", "i18n/en-GB.json", "components.txt"},
+    "osx-arm64": {"routes.txt", "i18n/en-GB.json", "components.txt"},
 }
 
 
@@ -150,8 +156,10 @@ def load(path, arch):
 
 
 def tables(unpacked, target, update=None, hashes=None):
-    """The tables of one build as {name: [lines]}. `hashes` maps a file to the
-    sha256 measured while unpacking; without it the files are hashed here."""
+    """The tables of one build as {path: table}. A .txt table is (header lines,
+    lines), a .json one the object to write and a .proto one its text.
+    `hashes` maps a file to the sha256 measured while unpacking; without it
+    the files are hashed here."""
     with open(os.path.join(unpacked, "delta_manifest.json"), encoding="utf-8") as f:
         files = json.load(f)["files"]
     files_dir = os.path.join(unpacked, "files")
@@ -165,59 +173,52 @@ def tables(unpacked, target, update=None, hashes=None):
 
     out = {}
     code = wintables.Reader(img)
-    identity = wintables.build_identity(code)
+    identity = dict(x.split("\t", 1) for x in wintables.build_identity(code))
+    build = {"target": target["id"], "os": target["os"], "arch": target["arch"], "channel": target["channel"]}
     if target["os"] == "win":
         version = img.file_version()
-        number, versions = win_build_number(version, update), [f"file-version\t{version}"]
+        build["build"] = win_build_number(version, update)
+        build["file_version"] = version
     elif target["os"] == "osx":
         plist = app["plist"] if app else None
         if plist is None:
             with open(os.path.join(files_dir, *PLIST.split("/")), "rb") as f:
                 plist = plistlib.load(f)
-        number = plist["CFBundleVersion"]
-        versions = [f"bundle-version\t{plist['CFBundleShortVersionString']} ({number})"]
+        build["build"] = plist["CFBundleVersion"]
+        build["bundle_version"] = plist["CFBundleShortVersionString"]
     else:
         # The Linux package names no build number, so the build is named by its build timestamp.
-        stamp = next((x.split("\t")[1] for x in identity if x.startswith("build-timestamp\t")), None)
+        stamp = identity.get("build-timestamp")
         if stamp is None:
             raise SystemExit(f"{EXE} has no version string to name the build by")
-        number, versions = re.sub(r"\D", "", stamp), []
-    build = [
-        f"target\t{target['id']}",
-        f"os\t{target['os']}",
-        f"arch\t{target['arch']}",
-        f"channel\t{target['channel']}",
-        f"build\t{number}",
-        *versions,
-    ]
-    build += identity
+        build["build"] = re.sub(r"\D", "", stamp)
+    if "git-sha" in identity:
+        build["git_sha"] = identity["git-sha"]
+    if "build-timestamp" in identity:
+        build["build_timestamp"] = identity["build-timestamp"]
+    build["rustc_commits"] = sorted({m.group(1).decode() for m in RUSTC.finditer(data)})
     if update:
         full = update["full"]
-        build += [
-            f"host-version\t{'.'.join(map(str, full['host_version']))}",
-            f"package-sha256\t{full['package_sha256']}",
-            f"package-size\t{full['package_size']}",
-        ]
+        build["host_version"] = ".".join(map(str, full["host_version"]))
+        build["package"] = {"sha256": full["package_sha256"], "size": full["package_size"]}
+    build["files"] = {}
     for name in sorted(files):
         entry = files[name]
         want = entry.get("New", {}).get("Sha256")
         if want is None:
             raise SystemExit(f"delta_manifest.json: {name} is not a New entry: {entry}")
-        got = (hashes or {}).get(name) or sha256_file(os.path.join(files_dir, *name.split("/")))
+        path_ = os.path.join(files_dir, *name.split("/"))
+        got = (hashes or {}).get(name) or sha256_file(path_)
         if got != want:
             raise SystemExit(f"{name}: sha256 {got}, delta_manifest.json says {want}")
-        build.append(f"file\t{name}\tsha256:{want}")
-    out["build.txt"] = (["Build identity (git-sha and build-timestamp from the version string the build embeds),",
-                         "the update manifest and every file with its sha256."], build)
-
-    if target["os"] == "win":
-        pes = []
-        for name in sorted(files):
-            if name.lower().endswith((".exe", ".dll")):
-                with open(os.path.join(files_dir, *name.split("/")), "rb") as f:
-                    v = pe.Pe(f.read()).file_version() or "none"
-                pes.append(f"{name}\t{v}")
-        out["file-versions.tsv"] = (["Each executable and DLL with its FileVersion."], pes)
+        build["files"][name] = {"sha256": want}
+        if target["os"] == "win" and name.lower().endswith((".exe", ".dll")):
+            with open(path_, "rb") as f:
+                build["files"][name]["file_version"] = pe.Pe(f.read()).file_version()
+    # The build's identity (git_sha and build_timestamp from the version string the build embeds,
+    # rustc_commits from its /rustc/<commit>/ paths), the update manifest's host version and
+    # package, and every file with its sha256 and, on Windows, each executable's FileVersion.
+    out["build.json"] = build
 
     out["crates.txt"] = (
         [f"Vendored crates (name@version) from {EXE}'s source paths."],
@@ -235,17 +236,17 @@ def tables(unpacked, target, update=None, hashes=None):
     out["gpui-sources.txt"] = (
         [f"Source files of the GPUI fork and the other crates in desktop/vendor/, from the same records in {EXE}."],
         fork)
-    out["rustc.txt"] = (
-        [f"The /rustc/<commit>/ paths in {EXE}."],
-        sorted({f"rustc-commit\t{m.group(1).decode()}" for m in RUSTC.finditer(data)}))
 
     slices = str_slices(img)
     out["experiments.txt"] = (
         [f"Date-prefixed experiment names, from &str slices in {EXE}."],
         sorted(s for s in slices if EXPERIMENT.fullmatch(s)))
-    out["imports.tsv"] = (
-        [f"{EXE}'s imports: {IMPORTS[target['os']]}"],
-        sorted(f"{dll}\t{fn}" for dll, fn in set(img.imports())))
+    # The executable's import table: each library with the functions (Windows, macOS) or
+    # versioned symbols (Linux, keyed by the version's library, "-" for unversioned) imported from it.
+    imports = {}
+    for dll, fn in set(img.imports()):
+        imports.setdefault(dll, []).append(fn)
+    out["imports.json"] = {dll: sorted(fns) for dll, fns in sorted(imports.items())}
     out["exports.txt"] = ([f"{EXE}'s exports, names only."], sorted(set(img.exports())))
 
     if "routes.txt" not in LEFT_OUT.get(target["id"], ()):
@@ -259,51 +260,59 @@ def tables(unpacked, target, update=None, hashes=None):
         wintables.hosts(code))
     ops = wintables.opcodes(code)
     if ops is not None:
-        out["gateway.txt"] = (
-            ["Gateway opcodes (op, number, name), from the client's opcode-indexed name table."], ops)
-    out["gateway-events.txt"] = (
-        ["Dispatch events the client registers a handler for (event, table, domain). reducer: the",
-         "32-byte domain records; handler: the 40-byte ones. An event can be in both."],
-        wintables.gateway_events(code))
+        # Gateway opcodes, name to number, from the client's opcode-indexed name table.
+        out["gateway-opcodes.json"] = {name: int(op) for _, op, name in (x.split("\t") for x in ops)}
+    # Dispatch events by the table that registers them, then domain. reducer: the 32-byte domain
+    # records; handler: the 40-byte ones. An event can be in both.
+    events = {"reducer": {}, "handler": {}}
+    for ev, kind, dom in (x.split("\t") for x in wintables.gateway_events(code)):
+        events[kind].setdefault(dom, []).append(ev)
+    out["gateway-events.json"] = {k: dict(sorted(v.items())) for k, v in events.items()}
     keys = wintables.settings(code)
     if keys is not None:
-        out["settings.tsv"] = (
-            ["Setting keys in the client's list of them (key, kind, id). bool settings have their id",
-             "in the client's table of boolean setting names; the other kinds aren't named in the build."],
-            keys)
+        # Setting keys in the order of the client's list of them. A bool setting has its id in the
+        # client's table of boolean setting names; the other kinds aren't named in the build (null).
+        out["settings.json"] = {k: ({"kind": "bool", "id": int(i)} if kind == "bool" else None)
+                                for k, kind, i in (x.split("\t") for x in keys)}
     schema = settingsproto.read(code.code)
     if schema is not None:
-        out["settings-proto.tsv"] = (
-            ["Discord's user-settings protobuf schema (message, field, number, type), read from the prost",
-             "code that decodes it. varint32 and varint64 are any varint type of that width."],
-            ["\t".join(map(str, row)) for row in schema])
+        # Discord's user-settings protobuf schema, reconstructed from the prost code that decodes it.
+        out.update(settingsproto.protos(schema, EXE))
     found = injected.read(code)
     if found is not None:
         entries, dlls = found
-        out["injected.txt"] = (
-            ["The crash reporter's known injected mods, one record each: the name, then each pattern as",
-             "kind:pattern. thread: thread-name patterns, module: module file names, dir: parent-directory",
-             "names, path: directory components joined by /, glob: file-name globs."],
-            injected.lines(entries))
+        # The crash reporter's known injected mods, each with its patterns by kind (thread: thread-name
+        # patterns, module: module file names, dir: parent-directory names, path: directory components,
+        # glob: file-name globs), and its dll-proxy list of DLL names.
+        report = {"injected": {name: {kind: ps for kind, ps in fields if ps} for name, fields in entries}}
         if dlls:
-            out["dll-proxy.txt"] = (
-                ["The crash reporter's dll-proxy list of DLL names, a table of its own."], dlls)
-    events = analytics.read(code)
-    if events is not None:
-        names, always = events
-        out["analytics.txt"] = (
-            ["Analytics events, from the literals passed to the check the client runs before it tracks one.",
-             f"While tracking is restricted, the check lets through only {', '.join(always)}."], names)
+            report["dll_proxy"] = dlls
+        out["crash-reporter.json"] = report
+    tracked = analytics.read(code)
+    if tracked is not None:
+        names, always = tracked
+        # Analytics events, from the literals passed to the check the client runs before it tracks
+        # one, and the ones that check lets through while tracking is restricted.
+        out["analytics.json"] = {"events": names, "allowed_while_restricted": always}
     bits = flags.read(code)
     if bits is not None:
-        out["flags.tsv"] = (
-            ["Flag bits (table, bit, name) from the permission, message, user and channel bitflags tables,",
-             "and the channel types (channel-type, value, name) from the enum's value-indexed name table."], bits)
+        # Flag bits (name to bit number) of the permission, message, user and channel bitflags tables,
+        # and the channel types (name to value) from the enum's value-indexed name table.
+        tabs, types = {}, {}
+        for table, v, name in (x.split("\t") for x in bits):
+            if table == "channel-type":
+                types[name] = int(v)
+            else:
+                tabs.setdefault(table, {})[name] = int(v)
+        out["flags.json"] = tabs
+        out["channel-types.json"] = types
     cmds = commands.read(code)
     if cmds is not None:
-        out["commands.txt"] = (
-            ["Keybind actions (keybind, value, name) from the protobuf enum's name table, and the built-in",
-             "slash commands (slash, name) from the &[&str] tables a typed command is checked against."], cmds)
+        # Keybind actions (name to value) from the protobuf enum's name table.
+        out["keybinds.json"] = {x[2]: int(x[1]) for x in (c.split("\t") for c in cmds) if x[0] == "keybind"}
+        out["slash-commands.txt"] = (
+            ["Built-in slash commands, from the &[&str] tables a typed command is checked against."],
+            [x.split("\t")[1] for x in cmds if x.startswith("slash\t")])
     embedded = assets.read(code)
     if embedded is not None:
         out["assets.txt"] = (
@@ -316,30 +325,85 @@ def tables(unpacked, target, update=None, hashes=None):
              "modules of mana-gpui and mana-foundation, and discord-desktop-kit."], types)
     colours = tokens.read(code)
     if colours is not None:
-        out["tokens.tsv"] = (
-            ["Design tokens from the client's token file (token, offset, dark, light). The offset is the",
-             "token's in each theme's table of 0xRRGGBBAA words, four times its index in the file."], colours)
+        # Design tokens in the token file's order, each with its dark and light value and its offset
+        # in each theme's table of 0xRRGGBBAA words (four times its index in the file).
+        out["tokens.json"] = {name: {"dark": dark, "light": light, "offset": off}
+                              for name, off, dark, light in (x.split("\t") for x in colours)}
     msgs = i18n.read(code)
     if msgs is not None:
         keys, locales, entries = msgs
-        out["i18n-keys.tsv"] = (
-            [f"Message keys, each with its en-GB text (empty where en-GB has none yet). {len(keys)} of the",
-             f"{entries} messages in the client's table are named by a key the code passes. Tabs, newlines",
-             "and backslashes in the text are escaped."], keys)
+        # Message keys with their en-GB text ("" where en-GB has none yet): the messages of the
+        # client's table that a key the code passes names.
+        out["i18n/en-GB.json"] = keys
         out["locales.txt"] = (
-            ["Locales with a translation file in the build. en-US is compiled in and has none."], locales)
+            ["Locales with a translation file in the build. en-US is compiled in and has none.",
+             f"{len(keys)} of the {entries} messages are named by a key the code passes (i18n/en-GB.json)."],
+            locales)
     for name in LEFT_OUT.get(target["id"], ()):
         out.pop(name, None)
     return out
 
 
+def _json(v, depth, inline):
+    """v as JSON: containers at depth `inline` or deeper on one line when they
+    hold only scalars and fit, everything else one entry per line."""
+    flat = json.dumps(v, ensure_ascii=False)
+    if not isinstance(v, (dict, list)) or not v:
+        return flat
+    if depth >= inline and len(flat) <= 100 and not any(
+            isinstance(x, (dict, list)) and x for x in (v.values() if isinstance(v, dict) else v)):
+        return flat
+    pad = "  " * (depth + 1)
+    if isinstance(v, dict):
+        items = [f"{pad}{json.dumps(k, ensure_ascii=False)}: {_json(x, depth + 1, inline)}" for k, x in v.items()]
+        return "{\n" + ",\n".join(items) + "\n" + "  " * depth + "}"
+    items = [f"{pad}{_json(x, depth + 1, inline)}" for x in v]
+    return "[\n" + ",\n".join(items) + "\n" + "  " * depth + "]"
+
+
+def render(name, table):
+    """The text of one table file."""
+    if name.endswith(".json"):
+        return _json(table, 0, INLINE.get(name, 1)) + "\n"
+    if name.endswith(".proto"):
+        return table
+    header, lines = table
+    return "".join(f"# {h}\n" for h in header) + "".join(f"{x}\n" for x in lines)
+
+
+def carry_over(out_dir, tabs, target_id):
+    """Tables a reader found in the build out_dir holds but not in this one.
+    Each is put back into tabs from out_dir as it is, so a reader that broke
+    on a new build doesn't delete its table, and the names are returned for
+    the caller to report. A table is only carried over under a name this
+    extractor writes."""
+    names = set(TABLES) - set(LEFT_OUT.get(target_id, ()))
+    # The .proto files come and go together.
+    if not any(n.startswith("proto/") for n in tabs):
+        for dirpath, _, files in os.walk(os.path.join(out_dir, "proto")):
+            names |= {os.path.relpath(os.path.join(dirpath, f), out_dir).replace(os.sep, "/") for f in files}
+    missing = []
+    for name in sorted(names - set(tabs)):
+        path = os.path.join(out_dir, *name.split("/"))
+        if os.path.isfile(path):
+            with open(path, encoding="utf-8") as f:
+                tabs[name] = KEPT(f.read())
+            missing.append(name)
+    return missing
+
+
+class KEPT(str):
+    """A table's previous text, written back unchanged."""
+
+
 def write(out_dir, tabs):
     if os.path.isdir(out_dir):
         shutil.rmtree(out_dir)
-    os.makedirs(out_dir)
-    for name, (header, lines) in sorted(tabs.items()):
-        with open(os.path.join(out_dir, name), "w", encoding="utf-8", newline="\n") as f:
-            f.write("".join(f"# {h}\n" for h in header) + "".join(f"{x}\n" for x in lines))
+    for name, table in sorted(tabs.items()):
+        path = os.path.join(out_dir, *name.split("/"))
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        with open(path, "w", encoding="utf-8", newline="\n") as f:
+            f.write(table if isinstance(table, KEPT) else render(name, table))
 
 
 def main():
@@ -355,9 +419,15 @@ def main():
         with open(args.manifest, encoding="utf-8") as f:
             update = json.load(f)
     tabs = tables(args.dir, target, update)
-    write(args.out or os.path.join(ROOT, "latest", args.target), tabs)
-    for name, (_, lines) in sorted(tabs.items()):
-        print(f"{name}: {len(lines)}")
+    out = args.out or os.path.join(ROOT, "latest", args.target)
+    kept = carry_over(out, tabs, args.target)
+    write(out, tabs)
+    for name, table in sorted(tabs.items()):
+        n = render(name, table).count("\n") if not isinstance(table, KEPT) else "kept"
+        print(f"{name}: {n}")
+    if kept:
+        print(f"WARNING: no table found for {', '.join(kept)}; kept the previous build's", file=sys.stderr)
+        sys.exit(2)
 
 
 if __name__ == "__main__":

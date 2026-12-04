@@ -3,8 +3,10 @@
 The vocabulary of each Discord Phoenix build that rekindle depends on:
 crate versions, first-party crates, experiment names, imports and file
 hashes for the desktop client, and the wire's constants, the PropId table,
-host methods and the guest's data models for Android. Each is a sorted text
-table with one entry per line, so `git diff` between two builds reads as a
+host methods and the guest's data models for Android. Each table is
+written in the form its source has: the settings schema as `.proto` files,
+enums, flags and keyed tables as JSON, plain lists as text. Every file has
+one entry per line, so `git diff` between two builds reads as a
 changelog. Addresses, disassembly and struct offsets don't belong here, and
 neither does any Discord binary or code.
 
@@ -34,12 +36,12 @@ table readers find a pointer's target the same way on every OS. On Linux
 the &str tables are in `.data.rel.ro` and the bytes they point at in
 `.rodata`. The readers treat the two as one `.rdata`.
 
-`win-arm64` has every `win-x64` table except `analytics.txt`, whose reader
-only knows the x64 call sites. Its code is read in `extract/pearm64.py`:
+`win-arm64` has every `win-x64` table except `analytics.json` and the
+settings schema (`proto/`), whose readers only know the x64 code. Its code is read in `extract/pearm64.py`:
 an address is an adrp and an add, and a literal's length is the constant
 stored or passed beside it. The same build gives a few routes, hosts and
 message keys on one architecture that the other's code shapes hide, so
-`routes.txt`, `hosts.txt` and `i18n-keys.tsv` differ between the two
+`routes.txt`, `hosts.txt` and `i18n/en-GB.json` differ between the two
 targets by about 1 to 5 percent. The other tables match, apart from what
 each architecture compiles in (`fearless_neon.rs`, a few crates).
 
@@ -51,22 +53,23 @@ version string: `linux-x64 20261202182935` is the build Windows calls 2498.
 x64 code on both follows the System V calling convention, and the x64
 readers know its argument registers.
 
-None of the four has `file-versions.tsv` or `dll-proxy.txt`, which are
-Windows things, or `analytics.txt`, `flags.tsv`, `gateway.txt` and
-`settings-proto.tsv`, whose
-readers only know the Windows code and table shapes. `tokens.tsv` is only on
-Linux, and `osx-arm64` has no `settings.tsv` or `commands.txt` either. Beyond those, these tables are left out because their readers miss
-or misread entries in that target's code:
+None of the four has FileVersions in `build.json` or `dll_proxy` in
+`crash-reporter.json`, which are Windows things, or `analytics.json`,
+`flags.json`, `channel-types.json`, `gateway-opcodes.json` and `proto/`,
+whose readers only know the Windows code and table shapes. `tokens.json` is
+only on Linux, and `osx-arm64` has no `settings.json`, `keybinds.json` or
+`slash-commands.txt` either. Beyond those, these tables are left out
+because their readers miss or misread entries in that target's code:
 
 | Target | Left out |
 |--------|----------|
-| `linux-x64` | `commands.txt` (12 of the 30 lines, 3 of them wrong) |
-| `linux-arm64`, `osx-arm64` | `routes.txt` (a fifth of the routes), `i18n-keys.tsv` (a third or more of the keys), `components.txt` (type names cut short) |
+| `linux-x64` | `keybinds.json` and `slash-commands.txt` (12 of the 30 entries, 3 of them wrong) |
+| `linux-arm64`, `osx-arm64` | `routes.txt` (a fifth of the routes), `i18n/en-GB.json` (a third or more of the keys), `components.txt` (type names cut short) |
 
-`assets.txt`, `experiments.txt`, `gateway-events.txt`, `injected.txt`,
-`locales.txt`, `rustc.txt`, `settings.tsv` and `tokens.tsv` match `win-x64`
-2498 line for line where a target has them. `routes.txt`, `hosts.txt` and `i18n-keys.tsv` differ by
-up to 12 percent. Most of it is code only one OS has: `/proc/{}/maps`,
+`assets.txt`, `experiments.txt`, `gateway-events.json`,
+`crash-reporter.json`, `locales.txt`, the rustc commit, `settings.json` and
+`tokens.json` match `win-x64` 2498 entry for entry where a target has them.
+`routes.txt`, `hosts.txt` and `i18n/en-GB.json` differ by up to 12 percent. Most of it is code only one OS has: `/proc/{}/maps`,
 `/etc/os-release` and D-Bus object paths in Linux's routes, and
 `dbus.freedesktop.org` in its hosts. The rest is code shapes, as between the
 two Windows targets. The crate and source lists differ by what each OS
@@ -82,7 +85,10 @@ per-build copy of the tables. A tag already freezes them. To read an older
 build, run `git show win-x64-2498:latest/win-x64/crates.txt`.
 
 At the tags up to `android-357206`, the Android tables are in `latest/`
-itself, not `latest/android/`.
+itself, not `latest/android/`. The desktop tables were tab-separated text
+(`build.txt`, `flags.tsv`, `settings-proto.tsv` and so on) up to the
+`win-x64` and `win-arm64` 2.0.3 tags. A target keeps that layout until its
+next build is recorded.
 
 ## Polling
 
@@ -95,10 +101,16 @@ https://updates.discord.com/distributions/phoenix/manifests/latest?channel=devel
 ```
 
 If the manifest's `package_sha256` equals the one in
-`latest/<target>/build.txt`, the run stops there. Otherwise it downloads the
+`latest/<target>/build.json`, the run stops there. Otherwise it downloads the
 `.distro`, checks its sha256 and size, unpacks it to a temporary directory,
 writes the tables, then commits and tags the build and pushes. Runs never
 overlap.
+
+If a reader finds nothing in a new build but the previous build has its
+table, the previous file is kept as it is and the run fails after
+committing, so a table never disappears because its reader broke. Fix the
+reader and rewrite that build's tables by hand. `desktop.py` does the same
+and exits with status 2.
 
 To run it locally, install `requirements.txt` (brotli, capstone) and leave out
 `--commit` to only rewrite the tables. `--package` reads a `.distro` that is
@@ -114,39 +126,50 @@ rekindle's check-build isn't run here. Its resolvers are in a private repository
 ## Desktop tables
 
 A `.distro` is a brotli-compressed tar of `delta_manifest.json`, which
-lists each file with its sha256, and `files/`. The build number is the last
-part of `Discord.exe`'s FileVersion (`0.1.0.2498`). From host 2.0.2 the Windows exe is named after the channel (`DiscordDevelopment.exe`); the extractor takes the name from the package's `discord-packaging.json` (`runtime_executable`) when it has one. Every file is checked
+lists each file with its sha256, and `files/`. Up to build 2498 the build
+number is the last part of `Discord.exe`'s FileVersion (`0.1.0.2498`), and
+from 2.0.2 it's the host version. From host 2.0.2 the Windows exe is named after the channel (`DiscordDevelopment.exe`); the extractor takes the name from the package's `discord-packaging.json` (`runtime_executable`) when it has one. Every file is checked
 against `delta_manifest.json` before anything is written.
 
 | File | Contents |
 |------|----------|
-| `build.txt` | target, channel, build and FileVersion, the git sha and build timestamp, the host version, the package's sha256 and size, and every file with its sha256 |
-| `file-versions.tsv` | each `.exe` and `.dll` with its FileVersion |
-| `crates.txt` | crates.io crates as `name@version`, from `Discord.exe`'s source paths |
-| `first-party-crates.txt` | every `crates/<name>` that `Discord.exe`'s source paths name |
+| `build.json` | target, channel, build and FileVersion, the git sha, build timestamp and rustc commit, the host version, the package's sha256 and size, and every file with its sha256 and, on Windows, its FileVersion |
+| `crates.txt` | crates.io crates as `name@version`, from the executable's source paths |
+| `first-party-crates.txt` | every `crates/<name>` the source paths name |
 | `vendored-crates.txt` | the crates under the desktop build's own `vendor/` (`gpui-pre` and the rest) |
 | `sources.txt` | Discord's own source files, from `libdiscord/` |
 | `gpui-sources.txt` | the source files of the GPUI fork and the other crates in `desktop/vendor/` (`gpui-pre/src/window/discord_surfaces.rs`) |
-| `rustc.txt` | the compiler commits in `/rustc/<commit>/` paths |
 | `experiments.txt` | date-prefixed experiment names |
-| `imports.tsv` | `Discord.exe`'s imports, DLL and function |
-| `exports.txt` | `Discord.exe`'s exports, if any |
+| `imports.json` | the executable's imports, functions by DLL |
+| `exports.txt` | the executable's exports, if any |
 | `routes.txt` | route templates with their arguments as `{}` (`/channels/{}/messages`), and routes without arguments (`/users/@me`) |
 | `hosts.txt` | host names in URLs, and bare host names under the same domains |
-| `gateway.txt` | gateway opcodes, number and name |
-| `gateway-events.txt` | dispatch events the client registers a handler for, with the table and domain that register it |
-| `settings.tsv` | setting keys, with the id of each boolean setting |
-| `settings-proto.tsv` | the user-settings protobuf schema: message, field, number and type |
-| `i18n-keys.tsv` | message keys, each with its en-GB text |
+| `gateway-opcodes.json` | gateway opcodes, name to number |
+| `gateway-events.json` | dispatch events the client registers a handler for, by table and domain |
+| `settings.json` | setting keys in the client's order, with the id of each boolean setting |
+| `proto/discord_protos/discord_users/v1/*.proto` | the user-settings protobuf schema |
+| `i18n/en-GB.json` | message keys with their en-GB text |
 | `locales.txt` | the locales with a translation file |
-| `injected.txt` | the crash reporter's known injected mods, each with its patterns |
-| `dll-proxy.txt` | the crash reporter's dll-proxy list of DLL names |
-| `analytics.txt` | analytics event names |
-| `flags.tsv` | permission, message, user and channel flag bits, and the channel types |
-| `commands.txt` | keybind actions with their values, and the built-in slash commands |
+| `crash-reporter.json` | the crash reporter's known injected mods with their patterns, and its dll-proxy list of DLL names |
+| `analytics.json` | analytics event names, and the ones let through while tracking is restricted |
+| `flags.json` | permission, message, user and channel flags, name to bit number |
+| `channel-types.json` | the channel types, name to value |
+| `keybinds.json` | keybind actions, name to value |
+| `slash-commands.txt` | the built-in slash commands |
 | `assets.txt` | the files in the embedded asset table, apart from the translation files |
-| `tokens.tsv` | design tokens with their offset in the theme table and their dark and light values |
+| `tokens.json` | design tokens with their dark and light values and their offset in the theme table |
 | `components.txt` | UI component types from mana-html, mana-gpui, mana-foundation and discord-desktop-kit |
+
+The formats follow the sources. The settings schema is protobuf, so it's
+written as `.proto` files in the package the build's generated code names
+(`discord_protos.discord_users.v1`), one file per top-level message and
+`common.proto` for `Versions`, which both use. They compile with `protoc`.
+Enums, flags and anything keyed are JSON objects in the build's order, the
+message keys are a JSON messages file like the client's own locale files,
+and `build.json` follows the update manifest. Lists of names, paths and
+routes stay text, one per line, with a `#` header. JSON is written with one
+entry per line, and a short record of scalars on one line, so a diff shows
+each changed entry.
 
 Source files are read from the file `&str` of each panic location and
 tracing callsite, with `/` separators and no line numbers, since lines move
@@ -176,17 +199,20 @@ The other tables are read the same way, from what the code points at:
   passed in registers whose host ends the string or a `/`, `:` or `?`
   follows it and whose top-level domain an exact URL also uses. Bare names
   count only under a domain a URL names.
-- `gateway.txt` is the client's opcode-indexed table of names: a pointer
-  per opcode, null for unused numbers, after a table of their lengths.
-- `gateway-events.txt` comes from two tables of domain records. Each
+- `gateway-opcodes.json` is the client's opcode-indexed table of names: a
+  pointer per opcode, null for unused numbers, after a table of their
+  lengths. From 2.0.3 the lengths are bytes and the table starts with
+  `UNKNOWN` for opcode -1, which isn't listed.
+- `gateway-events.json` comes from two tables of domain records. Each
   record holds a domain name and a slice of `{name, handler}` entries. The
   records are 32 bytes (`reducer`) or 40 bytes (`handler`). Build 2208
   carries the 40-byte table twice, and it's listed once.
-- `settings.tsv` lists the static `&[&str]` of setting keys. The ids of the
+- `settings.json` lists the static `&[&str]` of setting keys. The ids of the
   boolean settings come from the function that maps that enum to its key,
-  compiled to a table of lengths and a table of offsets. Build 2498's
+  compiled to a table of lengths (u64 up to 2.0.2, bytes from 2.0.3) and a
+  table of offsets. A key of another kind is `null`. Build 2498's
   `status.show_current_game` is 22, as on Android.
-- `settings-proto.tsv` is the schema of `PreloadedUserSettings` and
+- `proto/` is the schema of `PreloadedUserSettings` and
   `FrecencyUserSettings` and every message they reach. The build has no
   descriptor for them, so it's read from prost's generated decoders. Each
   message's `merge_field` matches on the field number, and each arm passes
@@ -196,14 +222,18 @@ The other tables are read the same way, from what the code points at:
   decoder, a map entry's (whose key and value are arms 1 and 2), a Vec
   push for `repeated`, or a scalar decoder told apart by the wire type it
   accepts and the value it stores. int32, uint32 and enums decode the same
-  way, as do int64 and uint64, so the table writes `varint32` and
-  `varint64`. A google.protobuf wrapper is `wrapper<bool>` and so on. A
-  oneof is listed by its own name, one row per member number, since the
-  build doesn't name the members. The numbers are protobuf field numbers,
-  a different space from the ids in `settings.tsv`:
+  way, as do int64 and uint64, so the files write `int32` and `int64` for
+  either, and `Int32Value` and `Int64Value` for the wrappers. The build
+  doesn't name a oneof's members, so they're `<oneof>_<number>`. Whether a
+  scalar field is proto3 `optional` isn't recovered. From 2.0.3 the compiler
+  outlines parts of some decoders, and the copies of a decoder can read as
+  different types. The type with the strongest evidence wins: `bytes` loses
+  to anything else, a varint to a float or a wrapper, and `int32` to
+  `int64`. The numbers are protobuf field numbers, a different space from
+  the ids in `settings.json`:
   `status.show_current_game` is field 3 of `StatusSettings`, which is
   field 11 of `PreloadedUserSettings`.
-- `i18n-keys.tsv` and `locales.txt` come from the translation files
+- `i18n/en-GB.json` and `locales.txt` come from the translation files
   embedded in the asset table, `locales/<module>/<locale>.slots`: each
   module's messages as NUL-terminated strings in slot order. 2208
   compresses them with zstd and a shared dictionary, 2498 stores them
@@ -212,39 +242,43 @@ The other tables are read the same way, from what the code points at:
   the code passes hashes to an entry, which names 18899 of 2498's 19895
   messages. US English is passed at each call site and has no file, so
   the text is en-GB's, empty where en-GB has no translation yet.
-- `injected.txt` reads the crash reporter's table of known mods
+- `crash-reporter.json` reads the crash reporter's table of known mods
   (`crash-reporter/src/injected.rs`), found as the run of records a
   function holding one of that file's panic locations loads. In 2498 a
   record is 96 bytes: a name, then five slices of patterns (thread,
   module, dir, path, glob). A path is a `&[&[&str]]` of directory
-  components, written joined by `/`. 2208's records are 48 bytes and stop
+  components, written as a list. 2208's records are 48 bytes and stop
   after module. The directory names the matcher checks besides these
   (`systemroot`, `system32` and others) are single literals, not a table,
-  and aren't listed. `dll-proxy.txt` is a separate `&[&str]`, loaded by code
+  and aren't listed. `dll_proxy` is a separate `&[&str]`, loaded by code
   among that file's other statics.
-- `analytics.txt` lists the names passed to the function the client
+- `analytics.json` lists the names passed to the function the client
   calls before it tracks an event. Each call site loads the name and its
   length as constants. The function is the callee whose body also loads a
   `&[&str]` of five names (`app_opened`, `gateway_connected` and three
   more), the only ones it lets through while tracking is restricted. Those
   five are listed too. An event whose name reaches the check any other way
   isn't listed.
-- `flags.tsv` reads the `bitflags!` tables of the four flag types. Each
+- `flags.json` reads the `bitflags!` tables of the four flag types. Each
   is a run of 24-byte entries, a name and a value with one bit set, and
   carries no type name. The table is picked by a flag only it has:
-  `ADMINISTRATOR`, `CROSSPOSTED`, `STAFF` or `REQUIRE_TAG`. The channel
-  types are their enum's variant names (`GuildText`), from a table
-  indexed by the wire value, null for the unused 7 to 9.
-- `commands.txt` lists the keybind actions, a protobuf enum whose names
-  compile to a table of lengths and a table of offsets from the second
-  table's start, indexed by value. The built-in slash commands come from
+  `ADMINISTRATOR`, `CROSSPOSTED`, `STAFF` or `REQUIRE_TAG`.
+- `channel-types.json` holds the channel type enum's variant names
+  (`GuildText`). Up to 2.0.2 they come from a table indexed by the wire
+  value, null for the unused 7 to 9. From 2.0.3 the names are one string
+  separated by spaces, and a byte table indexed by the value holds each
+  name's offset in it.
+- `keybinds.json` lists the keybind actions, a protobuf enum whose names
+  compile to a table of lengths (u64, or bytes from 2.0.3) and a table of
+  offsets from the second table's start, indexed by value.
+- `slash-commands.txt` comes from
   every `&[&str]` in `.rdata` that holds `tableflip`. 2498 has two: the
   one a typed command is checked against (`gif`, `tts`, `me` and five
   more) and the same list without `gif`.
 - `assets.txt` lists the names in the asset table that holds the
   translation files: SVG icons, Lottie animations, JSON and the
   Windows icons, 515 in 2498.
-- `tokens.tsv` reads the client's token file, the one JSON document in
+- `tokens.json` reads the client's token file, the one JSON document in
   `.rdata` with a `themes` array, each theme holding `colors` by token.
   The client parses it into one table per theme of `0xRRGGBBAA` words in
   the file's sorted order, so a token's offset is four times its index.
@@ -258,7 +292,7 @@ The other tables are read the same way, from what the code points at:
   whose type name the code never passes isn't listed. Between 2208 and
   2498 the badges moved from `mana_gpui::components::badge` to
   `mana_html::badge::native`.
-- `git-sha` and `build-timestamp` in `build.txt` come from the version
+- `git_sha` and `build_timestamp` in `build.json` come from the version
   string the build embeds (`0.1.0-dev.20261202182935.gd033504`) and the
   full sha it abbreviates.
 

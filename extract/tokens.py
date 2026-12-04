@@ -32,7 +32,8 @@ def _documents(d):
 
 
 def read(reader):
-    """Lines of tokens.tsv, or None unless exactly one token file has a dark and a light theme."""
+    """Rows of tokens.json (token, offset, dark, light, tab-separated), or
+    None unless exactly one token file has a dark and a light theme."""
     found = list(_documents(reader.code.d))
     if len(found) != 1:
         return None

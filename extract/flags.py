@@ -124,7 +124,8 @@ def _channel_words(reader):
 
 
 def read(reader):
-    """Lines of flags.tsv: table, bit or value, name. None if a table isn't found once."""
+    """Rows of flags.json and channel-types.json as "table<TAB>bit or
+    value<TAB>name". None if a table isn't found once."""
     code = reader.code
     runs = _bit_tables(code)
     out = []

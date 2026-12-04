@@ -513,3 +513,103 @@ def read(code):
             for name in re.findall(r"[A-Z]\w*", kind):
                 todo.append(name)
     return sorted(rows, key=lambda x: (x[0], x[2]))
+
+
+PACKAGE = "discord_protos.discord_users.v1"
+PROTO_DIR = PACKAGE.replace(".", "/")
+SCALARS = {"varint32": "int32", "varint64": "int64"}
+WRAPPERS = {"bool": "BoolValue", "string": "StringValue", "bytes": "BytesValue", "float": "FloatValue",
+            "double": "DoubleValue", "varint32": "Int32Value", "varint64": "Int64Value"}
+
+
+def _type(kind):
+    """The .proto type of a recovered kind, or None for one that can't be written."""
+    if kind.startswith("repeated "):
+        inner = _type(kind[len("repeated "):])
+        return inner and "repeated " + inner
+    m = re.fullmatch(r"map<(\w+), (\w+(?:<\w+>)?)>", kind)
+    if m:
+        k, v = _type(m.group(1)), _type(m.group(2))
+        return k and v and f"map<{k}, {v}>"
+    m = re.fullmatch(r"wrapper<(\w+)>", kind)
+    if m:
+        w = WRAPPERS.get(m.group(1))
+        return w and "google.protobuf." + w
+    if kind == "-":
+        return None
+    return SCALARS.get(kind, kind)
+
+
+def _reach(fields, root):
+    seen, todo = set(), [root]
+    while todo:
+        msg = todo.pop()
+        if msg in seen or msg not in fields:
+            continue
+        seen.add(msg)
+        for _, _, kind in fields[msg]:
+            todo += re.findall(r"[A-Z]\w*", kind)
+    return seen
+
+
+def _message(name, rows):
+    """A message's text. Rows sharing a field name are a oneof."""
+    by_name = collections.defaultdict(list)
+    for field, n, kind in rows:
+        by_name[field].append((n, kind))
+    out, done = [f"message {name} {{"], set()
+    for field, n, kind in sorted(rows, key=lambda r: r[1]):
+        if field in done:
+            continue
+        members = by_name[field]
+        if len(members) > 1:
+            done.add(field)
+            out.append(f"  oneof {field} {{")
+            for mn, mk in sorted(members):
+                t = _type(mk)
+                line = f"{t} {field}_{mn} = {mn};"
+                out.append(f"    {line}" if t else f"    // {field}_{mn} = {mn}; type not recovered")
+            out.append("  }")
+            continue
+        t = _type(kind)
+        out.append(f"  {t} {field} = {n};" if t else f"  // {field} = {n}; type not recovered")
+    out.append("}")
+    return "\n".join(out)
+
+
+HEADER = """// Reconstructed from the prost code that decodes it in {exe}. The build has no
+// descriptor, so these are not Discord's files. Names, numbers and types are
+// read from the decoders. int32 and int64 stand for any varint type of that
+// width (int32, uint32 or an enum; int64 or uint64), and Int32Value and
+// Int64Value for the matching wrappers. A oneof's members are named
+// <oneof>_<number>, since the build doesn't name them. Field presence
+// (proto3 optional) isn't recovered."""
+
+
+def protos(rows, exe):
+    """{path: text} of the .proto files for rows from read(): one file per root
+    message holding the messages only it reaches, and common.proto for the
+    ones both reach, all in the package named by the build's generated file."""
+    fields = collections.defaultdict(list)
+    for msg, field, n, kind in rows:
+        # prost writes a field named after a Rust keyword as a raw identifier (r#type).
+        fields[msg].append((field.removeprefix("r#"), n, kind))
+    reach = {root: _reach(fields, root) for root in ROOTS}
+    shared = set.intersection(*reach.values())
+    files = {root: sorted(reach[root] - shared) for root in ROOTS}
+    if shared:
+        files["common"] = sorted(shared)
+    out = {}
+    for stem, msgs in files.items():
+        body = [_message(m, fields[m]) for m in ([stem] if stem in msgs else []) + [m for m in msgs if m != stem]]
+        text = "\n\n".join(body)
+        imports = []
+        if "google.protobuf." in text:
+            imports.append("google/protobuf/wrappers.proto")
+        if stem != "common" and any(re.search(rf"\b{m}\b", text) for m in shared):
+            imports.append(f"{PROTO_DIR}/common.proto")
+        head = [HEADER.format(exe=exe), "", 'syntax = "proto3";', "", f"package {PACKAGE};", ""]
+        if imports:
+            head += [f'import "{i}";' for i in imports] + [""]
+        out[f"proto/{PROTO_DIR}/{stem}.proto"] = "\n".join(head) + "\n" + text + "\n"
+    return out

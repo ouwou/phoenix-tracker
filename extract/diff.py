@@ -8,6 +8,7 @@ revision.
 """
 
 import argparse
+import json
 import os
 import subprocess
 import sys
@@ -20,7 +21,52 @@ RENUMBER_WARN = {"propids.tsv": "PropId", "host-calls.txt": "method id", "events
                  "atoms.tsv": "id", "kinds.txt": "kind index", "cache-tables.txt": "table index"}
 
 
-def lines(text):
+def _flatten(v, path, out):
+    """A JSON value as "path<TAB>value" lines: one per scalar in an object,
+    and one per item of a list, with a list inside a list joined by /."""
+    if isinstance(v, dict) and v:
+        for k, x in v.items():
+            _flatten(x, f"{path}/{k}" if path else k, out)
+    elif isinstance(v, list) and v:
+        for x in v:
+            if isinstance(x, list):
+                x = "/".join(map(str, x))
+            if isinstance(x, (dict, list)):
+                _flatten(x, path, out)
+            else:
+                out.append(f"{path}\t{x}" if path else str(x))
+    else:
+        out.append(f"{path}\t{v if isinstance(v, str) else json.dumps(v)}")
+
+
+def _proto(text):
+    """A .proto file as "message<TAB>field" lines, comments left out."""
+    out, stack = [], []
+    for x in text.splitlines():
+        x = x.strip()
+        if not x or x.startswith("//"):
+            continue
+        if x.endswith("{"):
+            stack.append(x.split()[1])
+        elif x == "}":
+            stack.pop()
+        elif stack:
+            out.append(".".join(stack) + "\t" + x)
+        else:
+            out.append(x)
+    return out
+
+
+def lines(text, name=""):
+    """The entries of one table file: lines for a text table, flattened
+    entries for JSON (each list item and object member on its own) and
+    fields by message for .proto."""
+    if name.endswith(".json"):
+        out = []
+        _flatten(json.loads(text), "", out)
+        return out
+    if name.endswith(".proto"):
+        return _proto(text)
     return [x for x in text.splitlines() if x and not x.startswith("#")]
 
 
@@ -31,7 +77,7 @@ def read_dir(root):
             path = os.path.join(dirpath, f)
             rel = os.path.relpath(path, root).replace(os.sep, "/")
             with open(path, encoding="utf-8") as fh:
-                out[rel] = lines(fh.read())
+                out[rel] = lines(fh.read(), rel)
     return out
 
 
@@ -43,7 +89,7 @@ def read_rev(repo, rev, path):
     prefix = path.rstrip("/") + "/"
     out = {}
     for name in git(repo, "ls-tree", "-r", "--name-only", rev, "--", prefix).splitlines():
-        out[name[len(prefix):]] = lines(git(repo, "show", f"{rev}:{name}"))
+        out[name[len(prefix):]] = lines(git(repo, "show", f"{rev}:{name}"), name)
     return out
 
 
@@ -83,6 +129,11 @@ def diff_ids(name, old, new):
         for n, a, b in sorted(renumbered, key=lambda r: (len(r[1]), r[1])):
             out.append(f"  renumbered {n}\t{a} -> {b}")
     return out
+
+
+def _unique_keys(entries):
+    keys = [x.split("\t", 1)[0] for x in entries if "\t" in x]
+    return len(keys) == len(entries) == len(set(keys))
 
 
 def diff_lines(old, new):
@@ -166,6 +217,9 @@ def diff_trees(old, new):
             out = diff_types(a, b)
         elif base in ("libs.tsv", "build.txt"):
             out = diff_keyed(a, b, 1 if base == "libs.tsv" else 2)
+        elif base.endswith(".json") and all(_unique_keys(x) for x in (a, b)):
+            # Each key names one value: a changed value is reported as changed.
+            out = diff_keyed(a, b, 1)
         else:
             out = diff_lines(a, b)
         report.append((name, out))
