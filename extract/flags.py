@@ -7,7 +7,11 @@ is picked by a flag only it names (`ADMINISTRATOR` for permissions).
 
 The channel types are an enum's names in a table indexed by the wire
 value: a pointer per value, null for unused ones. The lengths sit in a
-table of their own a qword or two before it.
+table of their own a qword or two before it. From 2.0.3 the names are one
+string, separated by spaces ("GuildText Dm GuildVoice ..."), and a byte
+table indexed by the value holds each name's offset in it. The code loads
+the byte table a few instructions before the string. Unused values hold
+offset 0, and value -1 is Unknown.
 """
 
 import re
@@ -22,6 +26,8 @@ FLAGS = {"permission": "ADMINISTRATOR", "message": "CROSSPOSTED", "user": "STAFF
 STRIDE = 24
 MIN_RUN = 4
 CHANNEL_TYPES = b"GuildTextDm"
+CHANNEL_WORDS = re.compile(r"GuildText Dm( [A-Z][A-Za-z0-9]*)+")
+NEAR = 32  # bytes between the code's loads of the offsets table and the names
 
 
 def _bit_tables(code):
@@ -80,6 +86,43 @@ def _channel_types(code):
     return found.pop() if len(found) == 1 else None
 
 
+def _channel_words(reader):
+    """[(value, name)] from the space-separated names and their byte table of offsets."""
+    code = reader.code
+    strs = {s for s in reader.args() if CHANNEL_WORDS.fullmatch(s)}
+    if len(strs) != 1:
+        return None
+    s = strs.pop()
+    if len(s) > 255:
+        return None
+    starts, at = {}, 0
+    for w in s.split(" "):
+        starts[at] = w
+        at += len(w) + 1
+    first = sorted(starts)[:3]
+    sites = code.lea_sites()
+    uses = [u for va in code.literal_vas(s.encode()) for u in sites.get(va - code.img.base, [])]
+    found = set()
+    for t, ls in sites.items():
+        if not any(abs(a - u) <= NEAR for a in ls for u in uses):
+            continue
+        for k in range(9):
+            o = code.roff(t) + k
+            if list(code.d[o:o + 3]) != first:
+                continue
+            rows, used = [], set()
+            for v in range(256):
+                off = code.d[o + v]
+                if off in starts and ((off == 0 and v) or starts[off] == "Unknown"):
+                    continue
+                if off not in starts or off in used:
+                    break
+                used.add(off)
+                rows.append((v, starts[off]))
+            found.add(tuple(rows))
+    return found.pop() if len(found) == 1 else None
+
+
 def read(reader):
     """Lines of flags.tsv: table, bit or value, name. None if a table isn't found once."""
     code = reader.code
@@ -90,7 +133,7 @@ def read(reader):
         if len(hits) != 1:
             return None
         out += [f"{table}\t{bit}\t{name}" for name, bit in sorted(hits[0], key=lambda e: (e[1], e[0]))]
-    types = _channel_types(code)
+    types = _channel_types(code) or _channel_words(reader)
     if types is None:
         return None
     out += [f"channel-type\t{v}\t{name}" for v, name in types]

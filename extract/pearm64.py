@@ -239,9 +239,10 @@ class Code(pecode.Code):
         return out
 
     def str_luts(self):
-        """Enum-to-&str functions compiled to two tables, lengths (u64) right
-        before relative offsets (i32), whose addresses the code makes a few
-        instructions apart. Returns {table rva: [names]}."""
+        """Enum-to-&str functions compiled to two tables, lengths (u64, or u8
+        from 2.0.3's rustc) right before relative offsets (i32), whose
+        addresses the code makes a few instructions apart. Returns {table
+        rva: [names]}."""
         ai, _, av = self.adds()
         keep = pe.mask(self.rdata, av)
         ai, av = ai[keep], av[keep]
@@ -250,7 +251,7 @@ class Code(pecode.Code):
             near = (ai[k:] - ai[:-k]) <= LUT_GAP
             for a, b in ((av[:-k], av[k:]), (av[k:], av[:-k])):
                 diff = b - a
-                cand = near & (diff > 8) & (diff < 8 * 5000) & (diff % 8 == 0)
+                cand = near & (diff > 2) & (diff < 8 * 5000) & ((diff % 8 == 0) | ((diff < 4096 + 8) & (b % 4 == 0)))
                 for lens, rel in set(zip(a[cand].tolist(), b[cand].tolist())):
                     if rel not in found and (names := self.lut(lens, rel)) is not None:
                         found[rel] = names

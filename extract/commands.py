@@ -1,10 +1,11 @@
 """Keybind actions and built-in slash commands.
 
 The keybind actions are a protobuf enum (`UNASSIGNED`, `PUSH_TO_TALK` and
-on). Its names compile to two tables: their lengths (u64), then i32
-offsets from the start of that second table, one per value. The offsets
-table follows the names in .rdata, so it is found by searching forward
-from the names for an entry that points back at the first one.
+on). Its names compile to two tables: their lengths (u64, or u8 from
+2.0.3's rustc), then i32 offsets from the start of that second table, one
+per value. The offsets table follows the names in .rdata, so it is found
+by searching forward from the names for an entry that points back at the
+first one.
 
 The built-in slash commands are `&[&str]` tables in .rdata. A typed
 command is checked against them, so every run of `&str` entries that
@@ -23,7 +24,8 @@ COMMAND = "tableflip"
 
 
 def _rel_table(code, t):
-    """Names of the lengths-then-offsets table whose offsets start at rva t."""
+    """Names of the lengths-then-offsets table whose offsets start at rva t.
+    The lengths are u64s, or u8s from 2.0.3's rustc."""
     d, to = code.d, code.roff(t)
     rel = []
     while len(rel) < 1024:
@@ -32,15 +34,11 @@ def _rel_table(code, t):
             break
         rel.append(x)
     for n in range(len(rel), 0, -1):
-        names = []
-        for i in range(n):
-            ln = struct.unpack_from("<Q", d, to - 8 * n + 8 * i)[0]
-            s = code.str_at(code.img.base + t + rel[i], ln, UPPER) if 0 < ln < 256 else None
-            if s is None:
-                break
-            names.append(s)
-        if len(names) == n and names[0] == FIRST_KEYBIND:
-            return names
+        for lens in [t - 8 * n] + [t - n - pad for pad in range(8)]:
+            names = code.lut(lens, t)
+            if names and len(names) == n and names[0] == FIRST_KEYBIND and all(
+                    UPPER.fullmatch(s.encode()) for s in names):
+                return names
     return None
 
 

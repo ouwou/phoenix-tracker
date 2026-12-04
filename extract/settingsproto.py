@@ -391,11 +391,16 @@ class _Schema:
             return ("repeated " if grow else "") + msgs.pop()
         for c, sf, subs in leaves:
             if sf["shr3"] and sf["c1"] and not sf["c2"]:
-                inner = sorted({_scalar(sf + s) for s in subs if _scalar(s)}, key=ORDER.index)
-                return "wrapper<%s>" % inner[0] if inner else None
+                # From 2.0.3 the wrapper's store and its varint read can sit in different callees.
+                inner = _scalar(sum(subs, collections.Counter(sf)))
+                return "wrapper<%s>" % inner if inner else None
         total = collections.Counter(f)
         for _, sf, _ in leaves:
             total += sf
+        # From 2.0.3 the UTF-8 check can sit one call deeper, in code the
+        # compiler outlined from the string decoder.
+        if any(x["utf8"] for _, _, subs in leaves for x in subs):
+            total["utf8"] += 1
         s = _scalar(total)
         if s is None:
             for _, _, subs in leaves:
@@ -461,6 +466,30 @@ class _Schema:
                     out[msg][(field, n)] = out[msg].get((field, n), set()) | kinds
 
 
+def _rank(kind):
+    """How weak a type's evidence is, when copies of a decoder disagree. bytes
+    is what a length-delimited arm reads as when its decoder isn't
+    recognised, varint32 and varint64 what a float or a wrapper's numeric
+    type reads as when its store is missed, and varint32 what varint64 reads
+    as when an unrelated 32-bit store is counted."""
+    for i, weak in enumerate(("bytes", "varint32", "varint64")):
+        if weak in kind:
+            return 3 - i
+    return 0
+
+
+def _pick(kinds):
+    """The type of a field from what each copy of its decoder reads it as:
+    the one with the strongest evidence, or None if two tie. From 2.0.3 the
+    compiler outlines parts of some copies, which then read as a weaker type."""
+    kinds = {k for k in kinds if k}
+    if not kinds:
+        return None
+    best = min(map(_rank, kinds))
+    top = [k for k in kinds if _rank(k) == best]
+    return top[0] if len(top) == 1 else None
+
+
 def read(code):
     """[(message, field, number, type)] for the messages reachable from the
     settings roots, or None if the build has no prost settings decoder."""
@@ -479,8 +508,7 @@ def read(code):
             continue
         done.add(msg)
         for (field, n), kinds in fields[msg].items():
-            kind = kinds.pop() if len(kinds) == 1 else None
-            kind = kind or "-"
+            kind = _pick(kinds) or "-"
             rows.append((msg, field, n, kind))
             for name in re.findall(r"[A-Z]\w*", kind):
                 todo.append(name)

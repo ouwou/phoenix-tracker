@@ -30,6 +30,9 @@ PRINTABLE = re.compile(rb"[ -~]*")
 # A &str lookup: lea lens; mov r, [lens+i*8]; lea rel; movsxd r, [rel+i*4]
 STR_LUT = re.compile(rb"(?s)\x48\x8d[\x05\x0d\x15\x1d\x35\x3d](.{4})[\x48\x49\x4c]\x8b.[\xc0-\xff]"
                      rb"\x48\x8d[\x05\x0d\x15\x1d\x35\x3d](.{4})[\x48\x49\x4c]\x63.[\x80-\xbf]")
+# The same with u8 lengths, as 2.0.3's rustc compiles it: movzx r, byte [lens+i] for the second
+STR_LUT8 = re.compile(rb"(?s)\x48\x8d[\x05\x0d\x15\x1d\x35\x3d](.{4})[\x40-\x4f]?\x0f\xb6[\x04\x0c\x14\x1c\x2c\x34\x3c]"
+                      rb"[\x00-\x3f]\x48\x8d[\x05\x0d\x15\x1d\x35\x3d](.{4})[\x48\x49\x4c]\x63.[\x80-\xbf]")
 
 
 def _modrm_mem(d, o):
@@ -221,28 +224,46 @@ class Code:
         return out
 
     def str_luts(self):
-        """Enum-to-&str functions compiled to two tables: lengths (u64) right
-        before relative offsets (i32). Returns {table rva: [names]}."""
-        d = self.d
+        """Enum-to-&str functions compiled to two tables: lengths (u64, or u8
+        from 2.0.3's rustc) right before relative offsets (i32). Returns
+        {table rva: [names]}."""
         found = {}
         lo, hi = self._text_span()
-        for m in STR_LUT.finditer(d, lo, hi):
-            lens = self._text_rva(m.start() + 7) + struct.unpack("<i", m.group(1))[0]
-            rel = self._text_rva(m.start() + 18) + struct.unpack("<i", m.group(2))[0]
-            names = self.lut(lens, rel)
-            if names is not None:
-                found[rel] = names
+        for rx in (STR_LUT, STR_LUT8):
+            for m in rx.finditer(self.d, lo, hi):
+                lens = self._text_rva(m.end(1)) + struct.unpack("<i", m.group(1))[0]
+                rel = self._text_rva(m.end(2)) + struct.unpack("<i", m.group(2))[0]
+                names = self.lut(lens, rel)
+                if names is not None:
+                    found[rel] = names
         return found
 
     def lut(self, lens, rel):
-        """The names of an enum-to-&str table pair, or None if lens and rel aren't one."""
-        d = self.d
-        n, r = divmod(rel - lens, 8)
-        if r or not 1 < n < 5000 or lens not in self.rdata or rel not in self.rdata:
+        """The names of an enum-to-&str table pair, or None if lens and rel
+        aren't one. The lengths are u64s, or u8s zero-padded to the offsets'
+        alignment."""
+        gap = rel - lens
+        if not 1 < gap < 8 * 5000 or lens not in self.rdata or rel not in self.rdata:
             return None
+        if gap % 8 == 0 and gap >= 16:
+            names = self._lut(lens, rel, gap // 8, 8)
+            if names is not None:
+                return names
+        if gap < 4096 + 8:
+            b = self.d[self.roff(lens):self.roff(lens) + gap]
+            n = len(b.rstrip(b"\0"))
+            if 1 < n and gap - n < 8 and 0 not in b[:n]:
+                return self._lut(lens, rel, n, 1)
+        return None
+
+    def _lut(self, lens, rel, n, width):
+        d = self.d
         names = []
         for i in range(n):
-            ln = struct.unpack_from("<Q", d, self.roff(lens) + 8 * i)[0]
+            if width == 8:
+                ln = struct.unpack_from("<Q", d, self.roff(lens) + 8 * i)[0]
+            else:
+                ln = d[self.roff(lens) + i]
             at = rel + struct.unpack_from("<i", d, self.roff(rel) + 4 * i)[0]
             if not 0 < ln < 256 or at not in self.rdata:
                 return None

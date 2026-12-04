@@ -145,32 +145,37 @@ def gateway_events(r):
 
 def opcodes(r):
     """Gateway opcodes from the opcode-indexed name table: a pointer per
-    opcode (null for unused ones), after a table of their lengths. The
-    lengths start with DISPATCH's 8; the table ends at the first entry that
-    isn't a name."""
+    opcode (null for unused ones), after a table of their lengths. Up to
+    2.0.2 the lengths are u64s and the table starts at DISPATCH. From 2.0.3
+    they are u8s, zero-padded to 8 bytes, and the table starts one entry
+    early with opcode -1 (UNKNOWN), which isn't listed. The lengths start
+    with the first name's; the table ends at the first entry that isn't a
+    name."""
     c = r.code
     found = set()
     for va in c.literal_vas(b"DISPATCHHEARTBEAT"):
         for p in c.find_qwords(va):
-            for n in range(1, 257):
-                lens = p - 8 * n
-                if c.qword(lens) != 8:
-                    continue
-                ops = []
-                for i in range(n):
-                    ptr, ln = c.qword(p + 8 * i), c.qword(lens + 8 * i)
-                    if ptr == 0 and ln == 0:
-                        continue
-                    name = c.str_at(ptr, ln, UPPER) if ptr and ln else None
-                    if name is None:
+            for first, width in ((0, 8), (1, 1)):
+                start = p - 8 * first
+                for n in range(1, 257):
+                    size = n if width == 8 else (n + 7) // 8 * 8
+                    lens = start - width * size
+                    ops = []
+                    for i in range(size):
+                        ptr = c.qword(start + 8 * i)
+                        ln = c.qword(lens + 8 * i) if width == 8 else c.d[lens + i]
+                        if ptr == 0 and ln == 0:
+                            continue
+                        name = c.str_at(ptr, ln, UPPER) if ptr and ln else None
+                        if name is None:
+                            break
+                        ops.append((i - first, name))
+                    if len(ops) >= 10 and ops[0][0] == -first and ops[first] == (0, "DISPATCH"):
+                        found.add(tuple(op for op in ops if op[0] >= 0))
                         break
-                    ops.append((i, name))
-                if len(ops) >= 10:
-                    found.add(tuple(ops))
-                    break
     if len(found) != 1:
         return None
-    return [f"op\t{i}\t{name}" for i, name in found.pop()]
+    return [f"op	{i}	{name}" for i, name in found.pop()]
 
 
 def settings(r):
