@@ -1,4 +1,4 @@
-# Vendored crates (name@version) from Discord's source paths.
+# Vendored crates (name@version) from Discord Development's source paths.
 accesskit@0.25.2
 addr2line@0.27.1
 aho-corasick@1.1.5

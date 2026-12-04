@@ -1,4 +1,4 @@
-# Discord's imports: dylib and symbol, from the chained fixups.
+# Discord Development's imports: dylib and symbol, from the chained fixups.
 /System/Library/Frameworks/AVFoundation.framework/Versions/A/AVFoundation	_AVCaptureDeviceWasConnectedNotification
 /System/Library/Frameworks/AVFoundation.framework/Versions/A/AVFoundation	_AVCaptureDeviceWasDisconnectedNotification
 /System/Library/Frameworks/AVFoundation.framework/Versions/A/AVFoundation	_AVCaptureSessionErrorKey

@@ -1,2 +1,2 @@
-# Discord's exports, names only.
+# Discord Development's exports, names only.
 __mh_execute_header
