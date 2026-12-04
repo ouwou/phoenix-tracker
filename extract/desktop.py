@@ -335,10 +335,10 @@ def tables(unpacked, target, update=None, hashes=None):
         # Message keys with their en-GB text ("" where en-GB has none yet): the messages of the
         # client's table that a key the code passes names.
         out["i18n/en-GB.json"] = keys
-        out["locales.txt"] = (
-            ["Locales with a translation file in the build. en-US is compiled in and has none.",
-             f"{len(keys)} of the {entries} messages are named by a key the code passes (i18n/en-GB.json)."],
-            locales)
+        header = ["Locales with a translation file in the build. en-US is compiled in and has none."]
+        if "i18n/en-GB.json" not in LEFT_OUT.get(target["id"], ()):
+            header.append(f"{len(keys)} of the {entries} messages are named by a key the code passes (i18n/en-GB.json).")
+        out["locales.txt"] = (header, locales)
     for name in LEFT_OUT.get(target["id"], ()):
         out.pop(name, None)
     return out
