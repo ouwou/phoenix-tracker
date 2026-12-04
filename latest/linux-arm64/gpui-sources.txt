@@ -1,4 +1,4 @@
-# Source files of the GPUI fork and the other crates in desktop/vendor/, from the same records in discord-phoenix.
+# Source files of the GPUI fork and the other crates in desktop/vendor/, from the same records in DiscordDevelopment.
 accesskit_atspi_common/src/adapter.rs
 accesskit_atspi_common/src/context.rs
 accesskit_atspi_common/src/node.rs

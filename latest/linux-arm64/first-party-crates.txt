@@ -1,4 +1,4 @@
-# Every first-party crate named by a crates/<name>/src/ path in discord-phoenix.
+# Every first-party crate named by a crates/<name>/src/ path in DiscordDevelopment.
 analytics
 annotate
 api
