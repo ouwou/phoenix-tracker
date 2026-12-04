@@ -1,4 +1,4 @@
-# Host names in Discord.exe's URLs, and bare host names under a domain those URLs name.
+# Host names in DiscordDevelopment.exe's URLs, and bare host names under a domain those URLs name.
 127.0.0.1
 account.1047games.com
 account.battle.net

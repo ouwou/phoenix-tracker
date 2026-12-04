@@ -1,4 +1,4 @@
-# Routes: the format strings and plain literals in Discord.exe that start with / and read as a path, each argument as {}.
+# Routes: the format strings and plain literals in DiscordDevelopment.exe that start with / and read as a path, each argument as {}.
 /activate
 /activities
 /activities/shelf
