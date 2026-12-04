@@ -1,4 +1,4 @@
-# Routes: the format strings and plain literals in discord-phoenix that start with / and read as a path, each argument as {}.
+# Routes: the format strings and plain literals in DiscordDevelopment that start with / and read as a path, each argument as {}.
 /activate
 /activities
 /activities/shelf
