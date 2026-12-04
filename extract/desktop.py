@@ -94,6 +94,20 @@ def sha256_file(path):
     return h.hexdigest()
 
 
+def runtime_executable(files_dir):
+    """The client's executable as discord-packaging.json names it, relative to
+    files/, or None for a package without one or naming a missing file. From
+    2.0.2 the Windows exe is named after the channel (DiscordDevelopment.exe)."""
+    try:
+        with open(os.path.join(files_dir, "discord-packaging.json"), encoding="utf-8") as f:
+            name = json.load(f).get("runtime_executable")
+    except (OSError, ValueError):
+        return None
+    if name and os.path.isfile(os.path.join(files_dir, *name.split("/"))):
+        return name
+    return None
+
+
 def load(path, arch):
     """The executable at path as a pe.Pe, elf.Image or macho.Image."""
     with open(path, "rb") as f:
@@ -111,7 +125,7 @@ def tables(unpacked, target, update=None, hashes=None):
     with open(os.path.join(unpacked, "delta_manifest.json"), encoding="utf-8") as f:
         files = json.load(f)["files"]
     files_dir = os.path.join(unpacked, "files")
-    path = EXES[target["os"]]
+    path = runtime_executable(files_dir) or EXES[target["os"]]
     EXE = os.path.basename(path)
     img = load(os.path.join(files_dir, *path.split("/")), target["arch"])
     data = img.data

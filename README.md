@@ -115,7 +115,7 @@ rekindle's check-build isn't run here. Its resolvers are in a private repository
 
 A `.distro` is a brotli-compressed tar of `delta_manifest.json`, which
 lists each file with its sha256, and `files/`. The build number is the last
-part of `Discord.exe`'s FileVersion (`0.1.0.2498`). Every file is checked
+part of `Discord.exe`'s FileVersion (`0.1.0.2498`). From host 2.0.2 the Windows exe is named after the channel (`DiscordDevelopment.exe`); the extractor takes the name from the package's `discord-packaging.json` (`runtime_executable`) when it has one. Every file is checked
 against `delta_manifest.json` before anything is written.
 
 | File | Contents |
