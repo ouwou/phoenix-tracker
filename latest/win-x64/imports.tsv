@@ -1,4 +1,4 @@
-# DiscordDevelopment.exe's imports: DLL and function.
+# Discord.exe's imports: DLL and function.
 advapi32.dll	AdjustTokenPrivileges
 advapi32.dll	CloseServiceHandle
 advapi32.dll	ConvertSecurityDescriptorToStringSecurityDescriptorW
