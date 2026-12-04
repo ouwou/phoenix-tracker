@@ -112,7 +112,7 @@ committing, so a table never disappears because its reader broke. Fix the
 reader and rewrite that build's tables by hand. `desktop.py` does the same
 and exits with status 2.
 
-To run it locally, install `requirements.txt` (brotli, capstone) and leave out
+To run it locally, install `requirements.txt` (brotli, capstone, Pillow) and leave out
 `--commit` to only rewrite the tables. `--package` reads a `.distro` that is
 already on disk instead of downloading it, and `--target` checks a target
 that isn't enabled.
@@ -120,6 +120,29 @@ that isn't enabled.
 ```sh
 python -I extract/poll.py --package full.distro
 ```
+
+### Announcements
+
+After the push, `extract/announce.py --since <the run's starting commit>`
+posts the builds the run tagged to the Discord webhook in the
+`DISCORD_WEBHOOK_URL` secret, all in one message. Each build gets an
+embed linking its commit and a compare with the target's previous tag,
+with the build's version, git sha and rustc commit and, per table, what
+was added, removed or changed. A target whose changes match the first
+target's says so instead of repeating them. The message carries a PNG
+synopsis with a bar per table. A failed post is printed and never fails
+the run, and without the variable nothing is posted.
+
+To announce a recorded build again, or to look at a message without
+posting it:
+
+```sh
+python -I extract/announce.py --tag win-x64-2.0.3 --tag win-arm64-2.0.3
+python -I extract/announce.py --tag win-x64-2.0.3 --out preview
+```
+
+`--out` writes `message.json` and `synopsis.png`. The image uses DejaVu,
+which the Ubuntu runner has, and Pillow's own font where it doesn't.
 
 rekindle's check-build isn't run here. Its resolvers are in a private repository, so it runs on a local machine when a new build is tagged.
 
