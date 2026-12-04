@@ -5,10 +5,12 @@ api
 app-chrome
 app-state
 apps-model
+asset-pack
 auth
 boosting-model
 channels
 chat-model
+chrono-node
 client
 cloudsync
 commands
@@ -35,6 +37,8 @@ hdr
 heartbeat-session
 hook-inject
 hook-ipc
+host-rules
+html-text
 http
 identity
 inbox
@@ -43,6 +47,7 @@ intl
 log
 lottie
 markup
+matching
 media
 members
 messaging
@@ -116,8 +121,10 @@ search
 search-query
 shop-asset-preview
 shop-model
+spellcheck
 state
 state-core
+state-model
 store
 task
 timeline
@@ -130,4 +137,5 @@ view-rules
 views
 voice
 voice-device
+ws
 wumpus-hook

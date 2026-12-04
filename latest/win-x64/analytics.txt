@@ -132,6 +132,7 @@ boosting_marketing_video_completed
 boosting_marketing_video_played
 boosting_upsell_clicked
 boosting_upsell_viewed
+browser_handoff_succeeded
 bulk_moderation_action_completed
 bulk_moderation_action_started
 call_button_clicked
@@ -140,7 +141,6 @@ call_report_problem
 call_tile_popped_out
 can_open_url_requested
 cancellation_flow_completed
-cancellation_flow_discount_offer_prompt_viewed
 cancellation_flow_started
 cancellation_flow_step
 captcha_event
@@ -317,9 +317,13 @@ explicit_media_obscurity_toggle_v2
 explicit_media_retroactive_scan_complete
 explicit_media_scan_client_timed_out
 express_checkout_amount_changed
+express_checkout_canceled
+express_checkout_clicked
 express_checkout_load_failed
 express_checkout_loaded
+express_checkout_payment_method_saved
 expression_favorited
+expression_picker_add_emoji_clicked
 expression_picker_category_collapse_toggled
 expression_picker_category_selected
 expression_picker_expression_focus
@@ -665,6 +669,7 @@ impression_role_subscription_listing_upsell_error_page
 impression_server_hub
 impression_server_hub_widget
 impression_shop_card
+impression_shop_pdp_recommended_item
 impression_shop_product_detail
 impression_soundboard_popout
 impression_stream_feedback_modal
@@ -719,6 +724,7 @@ join_voice_channel
 jump
 keyboard_mode_toggled
 launch_game
+launch_non_game_application
 leaderboard_click
 leaderboard_end_impression
 leaderboard_hover
@@ -831,6 +837,8 @@ network_action_user_verify_phone
 network_action_user_verify_resend
 network_action_webauthn_register
 network_capabilities_changed
+networking_peer_metrics
+networking_system_metrics
 new_member_mention_cta_clicked
 nitro_tab_visited
 noise_cancellation_link_clicked
@@ -1107,6 +1115,7 @@ settings_pane_viewed
 shop_card_clicked
 shop_card_hovered
 shop_collect_and_claim_takeover_promotion_action
+shop_pdp_recommended_item_clicked
 shop_product_detail_page_clicked
 shop_this_look_menu_action
 shop_this_look_row_action
@@ -1172,6 +1181,7 @@ storefront_copy_link_clicked
 storefront_purchase_clicked
 storefront_sku_message_embed_clicked
 storefront_store_message_embed_clicked
+stream_drawing_exited
 stream_report_problem
 stream_settings_update
 streamer_first_frame_encrypted

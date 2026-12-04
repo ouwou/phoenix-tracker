@@ -6,6 +6,7 @@ APPLICATION_COMMAND_AUTOCOMPLETE_RESPONSE	reducer	interactions
 APPLICATION_COMMAND_PERMISSIONS_UPDATE	reducer	interactions
 AUTHENTICATOR_CREATE	handler	users
 AUTHENTICATOR_DELETE	handler	users
+AUTHENTICATOR_UPDATE	handler	users
 AUTH_SESSION_CHANGE	reducer	session
 AUTO_MODERATION_ACTION_EXECUTION	reducer	moderation
 AUTO_MODERATION_CONTENT_DELETED	reducer	moderation
@@ -20,6 +21,7 @@ CHANNEL_CREATE	handler	channels
 CHANNEL_DELETE	handler	channels
 CHANNEL_INFO	reducer	stage
 CHANNEL_MEMBER_COUNT_UPDATE	handler	channel_member_counts
+CHANNEL_PINS_ACK	reducer	pins
 CHANNEL_PINS_UPDATE	reducer	pins
 CHANNEL_RECIPIENT_ADD	handler	group_dms
 CHANNEL_RECIPIENT_REMOVE	handler	group_dms
@@ -87,6 +89,9 @@ GUILD_SOUNDBOARD_SOUND_UPDATE	reducer	soundboard
 GUILD_STICKERS_UPDATE	reducer	stickers
 GUILD_UPDATE	handler	guilds
 INITIAL_GUILD	handler	sync
+INTEGRATION_CREATE	reducer	guild_admin
+INTEGRATION_DELETE	reducer	guild_admin
+INTEGRATION_UPDATE	reducer	guild_admin
 INTERACTION_CREATE	handler	interactions
 INTERACTION_FAILURE	handler	interactions
 INTERACTION_IFRAME_MODAL_CREATE	reducer	interactions

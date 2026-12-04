@@ -1,13 +1,12 @@
 # Each executable and DLL with its FileVersion.
-Discord Phoenix Crash Handler.exe	0.1.0.2498
-DiscordDevelopment.exe	2.0.2.0
+Discord Phoenix Crash Handler.exe	0.1.0.2590
+DiscordDevelopment.exe	2.0.3.0
 DiscordHook.dll	0.1.0.0
 DiscordHook64.dll	0.1.0.0
 DiscordHookHelper.exe	0.1.0.0
 DiscordHookHelper64.exe	0.1.0.0
-DiscordPhoenixSetup.exe	0.1.0.2498
 DiscordSystemHelper.exe	1.0.0.0
-discord_media.exe	0.1.0.2498
+discord_media.exe	0.1.0.2590
 discord_wer.dll	none
 modules/discord_clips-0/discord_clips/discord_clips.exe	1.0.0.0
 modules/discord_clips-0/discord_clips/discord_clips_wer.dll	none

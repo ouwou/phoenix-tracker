@@ -25,7 +25,7 @@ ApplicationSettings	app_dm_settings	1	ApplicationDmSettings
 ApplicationSettings	app_sharing_settings	2	ApplicationSharingSettings
 ApplicationSharingSettings	disable_application_activity_sharing	1	bool
 AudioContextSetting	muted	1	bool
-AudioContextSetting	volume	2	float
+AudioContextSetting	volume	2	-
 AudioContextSetting	modified_at	3	fixed64
 AudioContextSetting	soundboard_muted	4	bool
 AudioSettings	user	1	map<fixed64, AudioContextSetting>
@@ -34,15 +34,15 @@ BroadcastSettings	allow_friends	1	wrapper<bool>
 BroadcastSettings	allowed_guild_ids	2	repeated fixed64
 BroadcastSettings	allowed_user_ids	3	repeated fixed64
 BroadcastSettings	auto_broadcast	4	wrapper<bool>
-ChannelIconEmoji	id	1	wrapper<varint64>
+ChannelIconEmoji	id	1	-
 ChannelIconEmoji	name	2	wrapper<string>
-ChannelIconEmoji	color	3	wrapper<varint64>
+ChannelIconEmoji	color	3	-
 ChannelListSettings	layout	1	wrapper<string>
 ChannelListSettings	message_previews	2	wrapper<string>
 ChannelSettings	collapsed_in_inbox	1	bool
 ChannelSettings	icon_emoji	2	ChannelIconEmoji
 ChannelSettings	custom_notification_sound_config	3	CustomNotificationSoundConfig
-ClientThemeSettings	background_gradient_preset_id	2	wrapper<varint32>
+ClientThemeSettings	background_gradient_preset_id	2	-
 ClientThemeSettings	custom_user_theme_settings	4	CustomUserThemeSettings
 ClipsSettings	allow_voice_recording	1	wrapper<bool>
 CommunitiesSettings	disable_home_auto_nav	1	wrapper<bool>
@@ -63,7 +63,7 @@ CustomUserThemeSettings	gradient_color_stops	2	repeated float
 CustomUserThemeSettings	gradient_angle	3	varint32
 CustomUserThemeSettings	base_mix	4	varint32
 DebugSettings	rtc_panel_show_voice_states	1	wrapper<bool>
-DefaultReactionEmoji	emoji_id	1	wrapper<varint64>
+DefaultReactionEmoji	emoji_id	1	-
 DefaultReactionEmoji	emoji_name	2	wrapper<string>
 DefaultReactionEmoji	animated	3	wrapper<bool>
 DefaultReactionEmoji	disable_double_tap	4	wrapper<bool>
@@ -75,16 +75,18 @@ FavoriteChannel	nickname	1	string
 FavoriteChannel	r#type	2	varint32
 FavoriteChannel	position	3	varint32
 FavoriteChannel	parent_id	4	fixed64
-FavoriteChannel	channel_type	5	wrapper<varint32>
+FavoriteChannel	channel_type	5	-
 FavoriteChannel	collapsed	6	bool
-FavoriteEmojis	emojis	1	repeated string
+FavoriteEmojis	emojis	1	repeated varint32
 FavoriteGiFs	gifs	1	map<string, FavoriteGif>
 FavoriteGiFs	hide_tooltip	2	bool
+FavoriteGiFs	categories	3	repeated GifCategory
 FavoriteGif	format	1	varint32
 FavoriteGif	src	2	string
 FavoriteGif	width	3	varint32
 FavoriteGif	height	4	varint32
 FavoriteGif	order	5	varint32
+FavoriteGif	category_ids	6	repeated string
 FavoriteSoundboardSounds	sound_ids	1	repeated fixed64
 FavoriteSoundboardSounds	ordered_sound_ids	2	repeated fixed64
 FavoriteStickers	sticker_ids	1	repeated fixed64
@@ -118,6 +120,9 @@ FrecencyUserSettings	pinned_emoji_packs	14	PinnedEmojiPacks
 GameLibrarySettings	install_shortcut_desktop	1	wrapper<bool>
 GameLibrarySettings	install_shortcut_start_menu	2	wrapper<bool>
 GameLibrarySettings	disable_games_tab	3	wrapper<bool>
+GifCategory	id	1	string
+GifCategory	name	2	string
+GifCategory	order	3	varint32
 GoreContentSettings	gore_content_guilds	1	varint32
 GoreContentSettings	gore_content_friend_dm	2	varint32
 GoreContentSettings	gore_content_non_friend_dm	3	varint32
@@ -130,7 +135,7 @@ GuildDismissibleContentState	num_times_dismissed	5	varint32
 GuildFolder	guild_ids	1	repeated fixed64
 GuildFolder	id	2	wrapper<varint64>
 GuildFolder	name	3	wrapper<string>
-GuildFolder	color	4	wrapper<varint64>
+GuildFolder	color	4	-
 GuildFolders	folders	1	repeated GuildFolder
 GuildFolders	guild_positions	2	repeated fixed64
 GuildSettings	channels	1	map<fixed64, ChannelSettings>
@@ -149,15 +154,15 @@ GuildSettings	guild_theme_source_preference	13	varint32
 HeardSoundFrecency	heard_sounds	1	map<string, FrecencyItem>
 IcymiSettings	feed_generated_at	1	fixed64
 InAppFeedbackSettings	in_app_feedback_states	1	map<varint32, InAppFeedbackState>
-InAppFeedbackState	last_impression_time	1	wrapper<varint64>
-InAppFeedbackState	opt_out_expiry_time	2	wrapper<varint64>
+InAppFeedbackState	last_impression_time	1	-
+InAppFeedbackState	opt_out_expiry_time	2	-
 InboxSettings	current_tab	1	varint32
 InboxSettings	viewed_tutorial	2	bool
 KeywordFilterSettings	profanity	1	wrapper<bool>
 KeywordFilterSettings	sexual_content	2	wrapper<bool>
 KeywordFilterSettings	slurs	3	wrapper<bool>
 LocalizationSettings	locale	1	wrapper<string>
-LocalizationSettings	timezone_offset	2	wrapper<varint32>
+LocalizationSettings	timezone_offset	2	-
 LocalizationSettings	timezone_name	3	wrapper<string>
 NotificationSettings	show_in_app_notifications	1	wrapper<bool>
 NotificationSettings	notify_friends_on_go_live	2	wrapper<bool>
@@ -223,8 +228,8 @@ PrivacySettings	allow_accessibility_detection	7	bool
 PrivacySettings	detect_platform_accounts	8	wrapper<bool>
 PrivacySettings	passwordless	9	wrapper<bool>
 PrivacySettings	contact_sync_enabled	10	wrapper<bool>
-PrivacySettings	friend_source_flags	11	wrapper<varint32>
-PrivacySettings	friend_discovery_flags	12	wrapper<varint32>
+PrivacySettings	friend_source_flags	11	-
+PrivacySettings	friend_discovery_flags	12	-
 PrivacySettings	activity_restricted_guild_ids	13	repeated fixed64
 PrivacySettings	default_guilds_activity_restricted	14	varint32
 PrivacySettings	activity_joining_restricted_guild_ids	15	repeated fixed64
@@ -246,7 +251,7 @@ PrivacySettings	quests_3p_data_opted_out	30	wrapper<bool>
 PrivacySettings	show_local_time	31	wrapper<bool>
 PrivacySettings	profile_visibility	32	varint32
 PrivacySettings	hide_friend_request_notes	33	wrapper<bool>
-PrivacySettings	ad_topic_opt_outs	34	repeated varint32
+PrivacySettings	ad_topic_opt_outs	34	-
 PrivacySettings	swp_message_promotion_opted_out	35	wrapper<bool>
 PrivacySettings	personal_access_opted_out	36	wrapper<bool>
 RecurringDismissibleContentState	last_dismissed_version	1	varint32
@@ -256,10 +261,11 @@ RecurringDismissibleContentState	num_times_dismissed	4	varint32
 SafetySettings	safety_settings_preset	1	varint32
 SafetySettings	ignore_profile_speedbump_disabled	2	bool
 SafetySettings	spending_limit_settings	3	SpendingLimitSettings
+SafetySettings	subscription_purchases_allowed	4	wrapper<bool>
 SelfHarmContentSettings	self_harm_content_guilds	1	varint32
 SelfHarmContentSettings	self_harm_content_friend_dm	2	varint32
 SelfHarmContentSettings	self_harm_content_non_friend_dm	3	varint32
-SoundboardSettings	volume	1	float
+SoundboardSettings	volume	1	-
 SpendingLimit	amount	1	varint64
 SpendingLimit	currency	2	string
 SpendingLimitSettings	one_time_purchase_limit	1	SpendingLimit
@@ -267,7 +273,7 @@ StatusSettings	status	1	wrapper<string>
 StatusSettings	custom_status	2	CustomStatus
 StatusSettings	show_current_game	3	wrapper<bool>
 StatusSettings	status_expires_at_ms	4	fixed64
-StatusSettings	status_created_at_ms	5	wrapper<varint64>
+StatusSettings	status_created_at_ms	5	-
 StickerFrecency	stickers	1	map<fixed64, FrecencyItem>
 TextAndImagesSettings	diversity_surrogate	1	wrapper<string>
 TextAndImagesSettings	use_rich_chat_input	2	wrapper<bool>
@@ -283,17 +289,17 @@ TextAndImagesSettings	gif_auto_play	11	wrapper<bool>
 TextAndImagesSettings	render_embeds	12	wrapper<bool>
 TextAndImagesSettings	render_reactions	13	wrapper<bool>
 TextAndImagesSettings	animate_emoji	14	wrapper<bool>
-TextAndImagesSettings	animate_stickers	15	wrapper<varint32>
+TextAndImagesSettings	animate_stickers	15	-
 TextAndImagesSettings	enable_tts_command	16	wrapper<bool>
 TextAndImagesSettings	message_display_compact	17	wrapper<bool>
-TextAndImagesSettings	explicit_content_filter	19	wrapper<varint32>
+TextAndImagesSettings	explicit_content_filter	19	-
 TextAndImagesSettings	view_nsfw_guilds	20	wrapper<bool>
 TextAndImagesSettings	convert_emoticons	21	wrapper<bool>
 TextAndImagesSettings	expression_suggestions_enabled	22	wrapper<bool>
 TextAndImagesSettings	view_nsfw_commands	23	wrapper<bool>
 TextAndImagesSettings	use_legacy_chat_input	24	wrapper<bool>
 TextAndImagesSettings	soundboard_picker_collapsed_sections	25	repeated string
-TextAndImagesSettings	dm_spam_filter	26	wrapper<varint32>
+TextAndImagesSettings	dm_spam_filter	26	-
 TextAndImagesSettings	dm_spam_filter_v2	27	varint32
 TextAndImagesSettings	include_stickers_in_autocomplete	28	wrapper<bool>
 TextAndImagesSettings	explicit_content_settings	29	ExplicitContentSettings
@@ -330,9 +336,9 @@ VoiceAndVideoSettings	video_background_filter_desktop	1	VideoFilterBackgroundBlu
 VoiceAndVideoSettings	video_background_filter_desktop	2	varint32
 VoiceAndVideoSettings	video_background_filter_desktop	3	VideoFilterAsset
 VoiceAndVideoSettings	always_preview_video	5	wrapper<bool>
-VoiceAndVideoSettings	afk_timeout	6	wrapper<varint32>
+VoiceAndVideoSettings	afk_timeout	6	-
 VoiceAndVideoSettings	stream_notifications_enabled	7	wrapper<bool>
 VoiceAndVideoSettings	native_phone_integration_enabled	8	wrapper<bool>
 VoiceAndVideoSettings	soundboard_settings	9	SoundboardSettings
 VoiceAndVideoSettings	disable_stream_previews	10	wrapper<bool>
-VoiceAndVideoSettings	soundmoji_volume	11	wrapper<float>
+VoiceAndVideoSettings	soundmoji_volume	11	-
