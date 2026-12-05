@@ -1,4 +1,3 @@
-# The guest's wasm-app feature crates, from crates/<name>/src/ paths in the host. Status: extracted.
 wasm-app
 wasm-app-api
 wasm-app-apps

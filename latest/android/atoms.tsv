@@ -1,5 +1,3 @@
-# The rest of the same id table: record keys and other names ("-" is id 0).
-# Source: the host's id table. Status: extracted.
 0	-
 390	version
 391	rowid

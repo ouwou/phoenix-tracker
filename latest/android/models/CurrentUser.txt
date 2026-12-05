@@ -1,5 +1,3 @@
-# CurrentUser: fields, sorted, from the smallest Deserialize visitor naming email, mfa_enabled, purchased_flags.
-# Status: extracted (anchored by those fields).
 age_verification_status
 authenticator_types
 desktop

@@ -1,5 +1,3 @@
-# Locales with a translation file in the build. en-US is compiled in and has none.
-# 18867 of the 19998 messages are named by a key the code passes (i18n/en-GB.json).
 bg
 cs
 da

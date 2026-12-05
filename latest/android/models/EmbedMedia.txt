@@ -1,5 +1,3 @@
-# EmbedMedia: fields in declaration order, from the guest's Serialize impl.
-# Status: extracted.
 url
 proxy_url
 width

@@ -1,4 +1,3 @@
-# Compiler facts per library (armeabi-v7a): .comment lines, /rustc/<commit>/ paths, toolchain paths.
 libNitroModules.so	comment	Android (12285214, +pgo, +bolt, +lto, +mlgo, based on r522817b) clang version 18.0.2 (https://android.googlesource.com/toolchain/llvm-project d8003a456d14a3deb8054cdaa529ffbf02d9b262)
 libNitroModules.so	comment	Linker: LLD 18.0.2
 libandroidx.graphics.path.so	comment	Linker: LLD 14.0.7

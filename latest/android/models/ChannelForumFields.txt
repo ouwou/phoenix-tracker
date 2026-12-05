@@ -1,5 +1,3 @@
-# ChannelForumFields: fields in declaration order, from the guest's Serialize impl.
-# Status: extracted.
 available_tags
 default_reaction_emoji
 default_sort_order

@@ -1,6 +1,3 @@
-# Wire constants. Columns: section, code, name, status, check.
-# "extracted" means the extractor read the value from this build. "spec" lines are the recovered
-# spec (rekindle's docs/research/phoenix-wire-protocol.md); their check column says what this build confirmed.
 turn-version	1	-	extracted	the platform's turn decoder compares the first byte with 1
 turn-op	1	create	extracted	code: the platform decoder's switch; name: the platform's op-name array
 turn-op	2	update	extracted	code: the platform decoder's switch; name: the platform's op-name array

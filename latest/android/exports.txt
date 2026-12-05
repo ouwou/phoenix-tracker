@@ -1,4 +1,3 @@
-# The host's dynamic exports, names only. Source: .dynsym. Status: extracted.
 AHardwareBuffer_acquire
 AHardwareBuffer_allocate
 AHardwareBuffer_describe

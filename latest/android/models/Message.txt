@@ -1,5 +1,3 @@
-# Message: fields in declaration order, from the guest's Serialize impl.
-# Status: extracted.
 id
 channel_id
 guild_id

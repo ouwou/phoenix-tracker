@@ -1,4 +1,3 @@
-# Routes: the format strings and plain literals in Discord Canary that start with / and read as a path, each argument as {}.
 /activate
 /activities
 /activities/shelf
@@ -11,7 +10,6 @@
 /age-verification/suspended/manual-review
 /age-verification/verify
 /ai/summarize-thread/{}
-/api
 /api/guilds/{}/widget.json
 /app/features
 /application-directory-static/applications/{}
@@ -59,7 +57,6 @@
 /auth/sessions
 /auth/sessions/debug/notifications
 /auth/verify/resend
-/aws-lc/crypto/rsa_extra/rsa_asn1
 /beaker
 /billing/gift-card/create-on-demand-pin
 /billing/gift-card/redeem
@@ -78,9 +75,6 @@
 /billing/premium/subscribe?plan_id={}&gift={}
 /billing/premium/switch-plan?plan_id={}&load_id={}
 /billing/promotions/{}
-/bin/bash
-/bin/sh
-/calendar/action/compose
 /captcha/{}
 /cdn-cgi/access/authorized
 /cdn-cgi/access/login
@@ -189,9 +183,6 @@
 /content-inventory/users/@me/similar-games/{}
 /content-inventory/users/@me/spotify
 /content-inventory/users/{}/outbox
-/d
-/d/streams
-/d/token
 /debug-logs/{}/{}
 /debug/entitlements/fractional-premium/{}
 /debug/partner-subs/{}
@@ -202,7 +193,6 @@
 /debug/subscriptions/{}/send-past-due-email
 /debug/subscriptions/{}/transition
 /debug/temporal/infra-proof-of-concept
-/dev/null
 /developers/docs/resources/webhook
 /developers/servers/{}
 /discoverable-guilds/mobile-game-communities
@@ -218,7 +208,6 @@
 /entitlements/gift-codes/{}
 /entitlements/gift-codes/{}/redeem
 /entitlements/partner-promotions/{}
-/etc/localtime
 /events/{}/{}
 /events/{}/{}/{}
 /family-center
@@ -252,7 +241,6 @@
 /giphy
 /gravity-content
 /guidelines
-/guild_monetization/game_server/game_application_id
 /guilds
 /guilds/automations/email-domain-lookup
 /guilds/automations/email-domain-lookup/verify
@@ -403,9 +391,7 @@
 /guilds/{}/webhooks
 /guilds/{}/welcome-screen
 /guilds/{}/widget
-/hqdefault_live.jpg
 /hub-waitlist/signup
-/index.html
 /index/servers/{}
 /integrations/{}/join
 /interactions
@@ -419,8 +405,6 @@
 /library/{}/{}
 /login
 /login?redirect_to={}
-/max_resolution/height
-/me
 /me/notifications/player?connection_id={}
 /me/player/devices
 /me/player/pause
@@ -430,14 +414,11 @@
 /member-verification-for-hub/{}
 /member-verification-for-hub/{}/{}
 /member-verification/{}
-/memory/process
 /message-requests
-/message_reference/type
 /messages-log/guild-channels/get
 /messages-log/private-channels/get
 /metrics/v2
 /mfa/finish
-/mo.
 /mod
 /mod-report/{}/close
 /mod-report/{}/reopen
@@ -450,7 +431,6 @@
 /oauth2/tokens/{}
 /outbound-promotions/{}/claim
 /outbound/audio
-/overrides/performance_mode
 /partner-sdk/applications/{}/application-storefront
 /partner-sdk/applications/{}/storefront/skus/{}
 /partner-sdk/applications/{}/storefront/skus/{}/eligibility
@@ -484,7 +464,6 @@
 /quests/{}/video-progress
 /quests/{}/{}
 /ra/{}
-/reason/type
 /redeem?code={}
 /referrals/{}
 /releases
@@ -495,17 +474,12 @@
 /reporting/unauthenticated/{}/verify
 /reporting/{}
 /reset
-/results/0/value/events
-/rtp/outbound
 /safety-flows/task
 /safety-hub/request-review/{}
 /safety-hub/suspended/check-verification/v2
 /safety-hub/suspended/request-review/{}
 /science
-/sentry/events
 /servers
-/session/previous_exit
-/session/previous_exit/host
 /settings/advanced/activate-application-test-mode
 /settings/changelogs/{}
 /settings/connections
@@ -523,8 +497,6 @@
 /soundboard-sounds/{}/guild/{}
 /stage-instances
 /stage-instances/{}
-/state/audible
-/steamapps/common/{}
 /sticker-packs
 /sticker-packs/{}
 /stickers/{}
@@ -552,15 +524,10 @@
 /surveys/{}/session
 /surveys/{}/session/submit
 /template/{}
-/tenant_metadata/guild_monetization/game_server
-/tenant_metadata/guild_monetization/game_server/instructions/pc
 /terms
 /threads/bulk
 /thumbnails/high/url
 /tutorial/indicators/{}
-/ui/chat_list/host
-/ui/game_overlay/game/name
-/ui/game_overlay/last_error/message
 /unfurler/embed-urls
 /unique-username/username-suggestions-unauthed
 /unread
@@ -697,11 +664,6 @@
 /users/{}/relationships
 /users/{}/sessions/{}/activities/{}/metadata
 /users/{}/sessions/{}/activities/{}/{}
-/usr/bin/ditto
-/usr/bin/hdiutil
-/usr/bin/open
-/usr/bin/xattr
-/v9
 /voice/public-keys
 /voice/regions
 /voice/{}/match-public-key

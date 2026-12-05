@@ -165,8 +165,8 @@ def load(path, arch):
 
 
 def tables(unpacked, target, update=None, hashes=None):
-    """The tables of one build as {path: table}. A .txt table is (header lines,
-    lines), a .json one the object to write and a .proto one its text.
+    """The tables of one build as {path: table}. A .txt table is its lines,
+    a .json one the object to write and a .proto one its text.
     `hashes` maps a file to the sha256 measured while unpacking; without it
     the files are hashed here."""
     with open(os.path.join(unpacked, "delta_manifest.json"), encoding="utf-8") as f:
@@ -229,44 +229,28 @@ def tables(unpacked, target, update=None, hashes=None):
     # package, and every file with its sha256 and, on Windows, each executable's FileVersion.
     out["build.json"] = build
 
-    out["crates.txt"] = (
-        [f"Vendored crates (name@version) from {EXE}'s source paths."],
-        sorted({f"{m.group(1).decode()}@{m.group(2).decode()}" for m in CRATE.finditer(data)}))
-    out["first-party-crates.txt"] = (
-        [f"Every first-party crate named by a crates/<name>/src/ path in {EXE}."],
-        sorted({m.group(1).decode() for m in FIRST_PARTY.finditer(data)}))
-    out["vendored-crates.txt"] = (
-        [f"Crates the desktop build keeps in its own vendor/ directory (gpui-pre and the rest), from {EXE}'s paths."],
-        sorted({m.group(1).decode() for m in VENDORED.finditer(data)}))
+    out["crates.txt"] = sorted({f"{m.group(1).decode()}@{m.group(2).decode()}" for m in CRATE.finditer(data)})
+    out["first-party-crates.txt"] = sorted({m.group(1).decode() for m in FIRST_PARTY.finditer(data)})
+    out["vendored-crates.txt"] = sorted({m.group(1).decode() for m in VENDORED.finditer(data)})
     own, fork = sources.split(sources.files(img))
-    out["sources.txt"] = (
-        [f"Discord's own source files, from the file &str of each panic location and tracing callsite in {EXE}."],
-        own)
-    out["gpui-sources.txt"] = (
-        [f"Source files of the GPUI fork and the other crates in desktop/vendor/, from the same records in {EXE}."],
-        fork)
+    out["sources.txt"] = own
+    out["gpui-sources.txt"] = fork
 
     slices = str_slices(img)
-    out["experiments.txt"] = (
-        [f"Date-prefixed experiment names, from &str slices in {EXE}."],
-        sorted(s for s in slices if EXPERIMENT.fullmatch(s)))
+    out["experiments.txt"] = sorted(s for s in slices if EXPERIMENT.fullmatch(s))
     # The executable's import table: each library with the functions (Windows, macOS) or
     # versioned symbols (Linux, keyed by the version's library, "-" for unversioned) imported from it.
     imports = {}
     for dll, fn in set(img.imports()):
         imports.setdefault(dll, []).append(fn)
     out["imports.json"] = {dll: sorted(fns) for dll, fns in sorted(imports.items())}
-    out["exports.txt"] = ([f"{EXE}'s exports, names only."], sorted(set(img.exports())))
+    out["exports.txt"] = sorted(set(img.exports()))
 
     if "routes.txt" not in LEFT_OUT.get(target["id"], ()):
-        out["routes.txt"] = (
-            [f"Routes: the format strings and plain literals in {EXE} that start with / and read as a path, each argument as {{}}."],
-            wintables.routes(code))
+        out["routes.txt"] = wintables.routes(code)
         for rva, lens in sorted(code.literals()[1].items()):
             print(f"routes.txt: left out the literal at {rva:#x}, its uses pass lengths {lens}", file=sys.stderr)
-    out["hosts.txt"] = (
-        [f"Host names in {EXE}'s URLs, and bare host names under a domain those URLs name."],
-        wintables.hosts(code))
+    out["hosts.txt"] = wintables.hosts(code)
     ops = wintables.opcodes(code)
     if ops is not None:
         # Gateway opcodes, name to number, from the client's opcode-indexed name table.
@@ -282,7 +266,7 @@ def tables(unpacked, target, update=None, hashes=None):
     schema = settingsproto.read(code.code)
     if schema is not None:
         # Discord's user-settings protobuf schema, reconstructed from the prost code that decodes it.
-        out.update(settingsproto.protos(schema, EXE))
+        out.update(settingsproto.protos(schema))
     found = injected.read(code)
     if found is not None:
         entries, dlls = found
@@ -315,19 +299,13 @@ def tables(unpacked, target, update=None, hashes=None):
     if cmds is not None:
         # Keybind actions (name to value) from the protobuf enum's name table.
         out["keybinds.json"] = {x[2]: int(x[1]) for x in (c.split("\t") for c in cmds) if x[0] == "keybind"}
-        out["slash-commands.txt"] = (
-            ["Built-in slash commands, from the &[&str] tables a typed command is checked against."],
-            [x.split("\t")[1] for x in cmds if x.startswith("slash\t")])
+        out["slash-commands.txt"] = [x.split("\t")[1] for x in cmds if x.startswith("slash\t")]
     embedded = assets.read(code)
     if embedded is not None:
-        out["assets.txt"] = (
-            ["Files in the client's embedded asset table (SVG icons, Lottie animations and the rest),",
-             "apart from the translation files."], embedded)
+        out["assets.txt"] = embedded
     types = components.read(code)
     if types is not None:
-        out["components.txt"] = (
-            ["UI component types: the type names the code passes as &str under mana-html, the components",
-             "modules of mana-gpui and mana-foundation, and discord-desktop-kit."], types)
+        out["components.txt"] = types
     colours = tokens.read(code)
     if colours is not None:
         # Design tokens in the token file's order, each with its dark and light value and its offset
@@ -336,14 +314,11 @@ def tables(unpacked, target, update=None, hashes=None):
                               for name, off, dark, light in (x.split("\t") for x in colours)}
     msgs = i18n.read(code)
     if msgs is not None:
-        keys, locales, entries = msgs
+        keys, locales, _ = msgs
         # Message keys with their en-GB text ("" where en-GB has none yet): the messages of the
         # client's table that a key the code passes names.
         out["i18n/en-GB.json"] = keys
-        header = ["Locales with a translation file in the build. en-US is compiled in and has none."]
-        if "i18n/en-GB.json" not in LEFT_OUT.get(target["id"], ()):
-            header.append(f"{len(keys)} of the {entries} messages are named by a key the code passes (i18n/en-GB.json).")
-        out["locales.txt"] = (header, locales)
+        out["locales.txt"] = locales
     for name in LEFT_OUT.get(target["id"], ()):
         out.pop(name, None)
     return out
@@ -372,8 +347,7 @@ def render(name, table):
         return _json(table, 0, INLINE.get(name, 1)) + "\n"
     if name.endswith(".proto"):
         return table
-    header, lines = table
-    return "".join(f"# {h}\n" for h in header) + "".join(f"{x}\n" for x in lines)
+    return "".join(f"{x}\n" for x in table)
 
 
 def carry_over(out_dir, tabs, target_id):

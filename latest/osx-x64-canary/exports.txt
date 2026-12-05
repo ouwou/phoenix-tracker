@@ -1,2 +1,1 @@
-# Discord Canary's exports, names only.
 __mh_execute_header

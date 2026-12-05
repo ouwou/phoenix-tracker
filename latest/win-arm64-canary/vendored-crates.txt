@@ -1,4 +1,3 @@
-# Crates the desktop build keeps in its own vendor/ directory (gpui-pre and the rest), from DiscordCanary.exe's paths.
 accesskit_consumer
 accesskit_windows
 gpui-base

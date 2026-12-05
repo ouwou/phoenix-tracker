@@ -33,6 +33,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import diff  # noqa: E402
+import wintables  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.environ.get("GITHUB_REPOSITORY", "superempyrean/phoenix-tracker")
@@ -72,7 +73,8 @@ CATEGORIES = [
     ("Gateway events", {
         "gateway-events.json": _kv(lambda x: _second(x) or x),
         "gateway-events.txt": _kv(_first)}),
-    ("Routes", {"routes.txt": _kv(str)}),
+    # Tables up to 2.0.100809 also hold strings that aren't routes; both sides are compared without them.
+    ("Routes", {"routes.txt": lambda x: None if wintables.NOT_ROUTE.fullmatch(x) else (x, None)}),
     ("Hosts", {"hosts.txt": _kv(str)}),
     ("Settings keys", {
         "settings.json": _kv(lambda x: _first(x).split("/")[0]),
@@ -238,13 +240,16 @@ def groups(builds):
     return list(out.values())
 
 
+SHORT = {"development": "dev"}
+
+
 def _versions(b):
     new = b["new"].get("build", "?")
     if not b["prev"]:
         return f"{new}, first recorded"
     old = b["old"].get("build", "?")
     if b["old"].get("channel") not in (None, b["new"].get("channel")):
-        old = f"{b['old']['channel']} {old}"
+        old = f"{SHORT.get(b['old']['channel'], b['old']['channel'])} {old}"
     return f"{old} → {new}"
 
 
@@ -255,7 +260,8 @@ def message(builds):
     for g in groups(builds):
         b = g[0]
         link = (f" · [compare](https://github.com/{REPO}/compare/{b['prev']}...{b['tag']})" if b["prev"] else "")
-        lines.append(f"**{', '.join(x['target'] for x in g)}** · {_versions(b)}{link}")
+        same = " · same code" if b["prev"] and b["old"].get("git_sha") == b["new"].get("git_sha") else ""
+        lines.append(f"**{', '.join(x['target'] for x in g)}** · {_versions(b)}{same}{link}")
     rustc = {(tuple(b["old"].get("rustc", [])), tuple(b["new"].get("rustc", []))) for b in builds if b["prev"]}
     for old, new in sorted(rustc):
         if old != new:
@@ -367,7 +373,7 @@ def synopsis(builds):
     cw = (W - 2 * PAD - 24 - LABEL) // max(1, len(cols))
     for i, g in enumerate(cols):
         cx = x0 + LABEL + i * cw
-        names = ", ".join(b["target"] for b in g)
+        names = ", ".join(re.sub(r"-(?:canary|ptb|stable)$", "", b["target"]) for b in g)
         d.text((cx, y), _fit(d, names, f_head, cw - 16), font=f_head, fill=TEXT)
         d.text((cx, y + (42 if big else 36)), _fit(d, _versions(g[0]), f_ver, cw - 16), font=f_ver, fill=MUTED)
     y += head_h
@@ -379,6 +385,11 @@ def synopsis(builds):
         for i, g in enumerate(cols):
             cx = x0 + LABEL + i * cw
             row = next((c for c in g[0]["changes"] if c[0] == label), None)
+            if not g[0]["changes"]:
+                if label == labels[0]:
+                    same = g[0]["prev"] and g[0]["old"].get("git_sha") == g[0]["new"].get("git_sha")
+                    d.text((cx, y + 10), "same code" if same else "no table changed", font=f_label, fill=MUTED)
+                continue
             if not row:
                 d.text((cx, y + 10), "·", font=f_cell, fill=LINE)
                 continue

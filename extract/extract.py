@@ -85,7 +85,7 @@ class Table:
         self.lines = lines
 
     def text(self):
-        return "".join(f"# {h}\n" for h in self.header) + "".join(f"{x}\n" for x in self.lines)
+        return "".join(f"{x}\n" for x in self.lines)
 
     def __eq__(self, other):
         return self.lines == other.lines

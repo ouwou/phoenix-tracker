@@ -1,5 +1,3 @@
-# ChannelThreadFields: fields in declaration order, from the guest's Serialize impl.
-# Status: extracted.
 thread_metadata
 last_non_message_activity_timestamp
 member

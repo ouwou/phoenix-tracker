@@ -1,4 +1,3 @@
-# Native libraries in the arm64-v8a split: name, size, sha256.
 libNitroModules.so	684968	66f8dc3f8d1d7f889167d42dae1767d7f9472df12e76ed8848a7346d5b11592e
 libandroidx.graphics.path.so	10096	41e9a793c43a0f4fddb19e33f346bace464f30f888ba7b9eaf96294ea115bfb6
 libapng-drawable.so	663392	d8e245e7a21e25e61bd967a030b476c84602c701dc71155ce728dd314e75ccfe

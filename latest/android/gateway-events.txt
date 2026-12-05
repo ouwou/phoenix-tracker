@@ -1,6 +1,3 @@
-# Gateway dispatch events the host registers a handler for, in registry order (index, name).
-# Source: the host's {name ptr, name len, handler} array, found from its MESSAGE_CREATE entry and
-# walked both ways while entries hold an upper-case name and a .text handler. Status: extracted.
 0	USER_APPLICATION_IDENTITY_REMOVE
 1	USER_APPLICATION_IDENTITY_UPDATE
 2	CHANNEL_MEMBER_COUNT_UPDATE

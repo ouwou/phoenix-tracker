@@ -1,4 +1,3 @@
-# Date-prefixed experiment and flag names, and where they occur (host, bundle, dex). Status: extracted.
 2025-04-desktop-refresh-fast-follows	host
 2025-04-native-markdown	bundle,host
 2025-08-animated-keyboard-android	bundle

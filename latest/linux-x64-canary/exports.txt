@@ -1,4 +1,3 @@
-# discord-phoenix's exports, names only.
 FT_Done_Face
 FT_Done_FreeType
 FT_Done_MM_Var

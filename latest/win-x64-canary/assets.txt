@@ -1,5 +1,3 @@
-# Files in the client's embedded asset table (SVG icons, Lottie animations and the rest),
-# apart from the translation files.
 activities/activities_tile_refresh.svg
 auth/captcha-sunglasses.svg
 auth/claim-success.svg

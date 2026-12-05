@@ -1,5 +1,3 @@
-# ChannelDmFields: fields in declaration order, from the guest's Serialize impl.
-# Status: extracted.
 recipients
 recipient_ids
 blocked_user_warning_dismissed

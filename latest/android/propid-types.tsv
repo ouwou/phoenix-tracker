@@ -1,12 +1,3 @@
-# PropId, name, the type the Android platform reads, and the classes that read it (jadx names).
-# Bool, Number (I32/I64/F64), String, Map (tag 8 or 10), List (tag 7 or 9), Edges (Vec4F32 or a list),
-# Slot (the handler reads the stored slot itself) and Any are the platform's prop handlers, by the
-# wrapper class its dispatch loop picks an accessor for. key:<type> is a read of the name as a key of
-# a nested object (spans, forceValue, motion specs): tag 8 objects use PropIds as keys too. by-id is a
-# lookup through the name->id map with no typed accessor. unread: no handler, key read or lookup;
-# UI event names (press) are strings inside `on` and show as unread.
-# Source: jadx's Java output of classes*.dex. Status: extracted.
-# 449 of 942 read on Android.
 0	absolute	Bool	n0.i
 1	accessibilityActions	List	n0.i
 2	accessibilityBusy	Bool	n0.i

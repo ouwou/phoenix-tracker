@@ -1,5 +1,3 @@
-# PropId -> name. Source: the host's sorted name->id table, checked against its id->name array.
-# Status: extracted.
 0	absolute
 1	accessibilityActions
 2	accessibilityBusy

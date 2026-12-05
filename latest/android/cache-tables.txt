@@ -1,7 +1,3 @@
-# The host's cache store tables, in enum order (index, name).
-# Source: the store's table enum, read from its name table (i32 offsets and integer lengths in .rodata),
-# found from the variant guild_versions; not a string scan. The store's meta record keeps them under the keys cache_version and cache_tables.
-# Status: extracted.
 0	meta
 1	guilds
 2	guild_versions

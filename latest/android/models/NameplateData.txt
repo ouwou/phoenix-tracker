@@ -1,5 +1,3 @@
-# NameplateData: fields, sorted, from the smallest Deserialize visitor naming asset, palette, sku_id.
-# Status: extracted (anchored by those fields).
 asset
 expires_at
 label

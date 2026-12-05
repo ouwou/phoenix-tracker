@@ -1,4 +1,3 @@
-# Date-prefixed experiment names, from &str slices in DiscordDevelopment.exe.
 2025-04-desktop-refresh-fast-follows
 2025-04-native-markdown
 2025-08-voice-user-affinity

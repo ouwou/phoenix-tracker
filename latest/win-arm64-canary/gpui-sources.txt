@@ -1,4 +1,3 @@
-# Source files of the GPUI fork and the other crates in desktop/vendor/, from the same records in DiscordCanary.exe.
 accesskit_consumer/src/node.rs
 accesskit_consumer/src/text.rs
 accesskit_consumer/src/tree.rs

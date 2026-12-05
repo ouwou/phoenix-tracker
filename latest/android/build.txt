@@ -1,4 +1,3 @@
-# Build identity, APKs and ABIs. Status: extracted.
 package	com.discord
 version-name	357.6 - Alpha
 version-code	357206

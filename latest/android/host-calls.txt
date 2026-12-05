@@ -1,5 +1,3 @@
-# Host modules and methods (Module, Module.method) -> id, as a CALL frame names them.
-# Source: the host's id table, checked against the platform's method table. Status: extracted.
 1	Access
 2	AdvertisingId
 3	AgeSignals

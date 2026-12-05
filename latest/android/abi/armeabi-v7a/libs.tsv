@@ -1,4 +1,3 @@
-# Native libraries in the armeabi-v7a split: name, size, sha256.
 libNitroModules.so	477608	afb988784b379cbca44860b166446ce5d26790b8c01156241bbd8f8dad3c4594
 libandroidx.graphics.path.so	7252	41399eba6fc2a60f6f14642375c1824f3cf25eb8fec7397d753730a3ceda3e2b
 libapng-drawable.so	440552	47f3bb1e604e0038050253e1355cf2fc3f8c5bda8d5dc82d73f8342ee03ab07f

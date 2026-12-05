@@ -1,4 +1,3 @@
-# Native libraries in the x86 split: name, size, sha256.
 libNitroModules.so	684648	3f892b9242ae75c21e232206a097dffec87de14ffabd8bf98f480d5c4260bbdc
 libandroidx.graphics.path.so	9284	eb0570b41fd3bff25d8204a967c03bd7550719e768b791f680cc40cbe35f29af
 libapng-drawable.so	644572	56c02c9b83244817aad93b3a48f83d69f1361b6c349b16703f0da7f40e71292f

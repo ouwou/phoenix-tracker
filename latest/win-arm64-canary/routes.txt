@@ -1,4 +1,3 @@
-# Routes: the format strings and plain literals in DiscordCanary.exe that start with / and read as a path, each argument as {}.
 /activate
 /activities
 /activities/shelf
@@ -25,7 +24,6 @@
 /ai/translate
 /apex/experiments
 /apex/experiments/metadata
-/api
 /api/guilds/{}/widget.json
 /app/features
 /application-directory-static/applications/{}
@@ -106,9 +104,7 @@
 /billing/premium/switch-plan?plan_id={}&load_id={}
 /billing/promotions/{}
 /billing/verify-purchase-request
-/bin/sh
 /branches
-/calendar/action/compose
 /captcha/decider
 /captcha/{}
 /cdn-cgi/access/authorized
@@ -227,8 +223,6 @@
 /content-inventory/users/@me/similar-games/{}
 /content-inventory/users/@me/spotify
 /content-inventory/users/{}/outbox
-/d/streams
-/d/token
 /debug-logs/{}/{}
 /debug/applied-boosts/ends-at
 /debug/entitlements/fractional-premium
@@ -264,7 +258,6 @@
 /entitlements/gift-codes/{}
 /entitlements/gift-codes/{}/redeem
 /entitlements/partner-promotions/{}
-/error/message
 /events/{}/{}
 /events/{}/{}/{}
 /experiments
@@ -315,7 +308,6 @@
 /gravity-custom-channel-scores
 /gravity-recommended-guilds
 /guidelines
-/guild_monetization/game_server/game_application_id
 /guilds
 /guilds/automations/email-domain-lookup
 /guilds/automations/email-domain-lookup/verify
@@ -466,9 +458,7 @@
 /guilds/{}/webhooks
 /guilds/{}/welcome-screen
 /guilds/{}/widget
-/hqdefault_live.jpg
 /hub-waitlist/signup
-/index.html
 /index/servers/{}
 /integrations/{}/join
 /interactions
@@ -481,8 +471,6 @@
 /library/{}/{}
 /login
 /login?redirect_to={}
-/max_resolution/height
-/me
 /me/notifications/player?connection_id={}
 /me/player/devices
 /me/player/pause
@@ -492,14 +480,11 @@
 /member-verification-for-hub/{}
 /member-verification-for-hub/{}/{}
 /member-verification/{}
-/memory/process
 /message-requests
-/message_reference/type
 /messages-log/guild-channels/get
 /messages-log/private-channels/get
 /messages/explicit-media
 /mfa/finish
-/mo.
 /mod
 /mod-report/{}/close
 /mod-report/{}/reopen
@@ -523,7 +508,6 @@
 /orbs-arcade/games/@me
 /outbound-promotions/{}/claim
 /outbound/audio
-/overrides/performance_mode
 /partner-sdk/applications/{}/application-storefront
 /partner-sdk/applications/{}/storefront/skus/{}
 /partner-sdk/applications/{}/storefront/skus/{}/eligibility
@@ -569,7 +553,6 @@
 /quests/{}/{}
 /ra/{}
 /read-states/ack-bulk
-/reason/type
 /redeem?code={}
 /referrals/{}
 /releases
@@ -582,9 +565,6 @@
 /reporting/unauthenticated/{}/verify
 /reporting/{}
 /reset
-/result/value
-/results/0/value/events
-/rtp/outbound
 /safety-flows/task
 /safety-hub/@me
 /safety-hub/request-review/{}
@@ -595,10 +575,7 @@
 /safety-hub/suspended/request-verification
 /safety-hub/suspended/request-verification/v2
 /science
-/sentry/events
 /servers
-/session/previous_exit
-/session/previous_exit/host
 /settings/advanced/activate-application-test-mode
 /settings/changelogs/{}
 /settings/connections
@@ -617,8 +594,6 @@
 /soundboard-sounds/{}/guild/{}
 /stage-instances
 /stage-instances/{}
-/state/audible
-/steamapps/common/{}
 /sticker-packs
 /sticker-packs/{}
 /stickers/{}
@@ -653,16 +628,11 @@
 /surveys/{}/session/submit
 /teams?include_payout_account_status=true
 /template/{}
-/tenant_metadata/guild_monetization/game_server
-/tenant_metadata/guild_monetization/game_server/instructions/pc
 /terms
 /threads/bulk
 /thumbnails/high/url
 /tutorial/indicators/suppress
 /tutorial/indicators/{}
-/ui/chat_list/host
-/ui/game_overlay/game/name
-/ui/game_overlay/last_error/message
 /unfurler/embed-urls
 /unique-username/username-attempt-unauthed
 /unique-username/username-suggestions-unauthed
@@ -862,10 +832,6 @@
 /users/{}/relationships
 /users/{}/sessions/{}/activities/{}/metadata
 /users/{}/sessions/{}/activities/{}/{}
-/usr/bin/ditto
-/usr/bin/xattr
-/v
-/v9
 /voice/public-keys
 /voice/regions
 /voice/{}/match-public-key

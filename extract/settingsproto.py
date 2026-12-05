@@ -577,16 +577,7 @@ def _message(name, rows):
     return "\n".join(out)
 
 
-HEADER = """// Reconstructed from the prost code that decodes it in {exe}. The build has no
-// descriptor, so these are not Discord's files. Names, numbers and types are
-// read from the decoders. int32 and int64 stand for any varint type of that
-// width (int32, uint32 or an enum; int64 or uint64), and Int32Value and
-// Int64Value for the matching wrappers. A oneof's members are named
-// <oneof>_<number>, since the build doesn't name them. Field presence
-// (proto3 optional) isn't recovered."""
-
-
-def protos(rows, exe):
+def protos(rows):
     """{path: text} of the .proto files for rows from read(): one file per root
     message holding the messages only it reaches, and common.proto for the
     ones both reach, all in the package named by the build's generated file."""
@@ -608,7 +599,7 @@ def protos(rows, exe):
             imports.append("google/protobuf/wrappers.proto")
         if stem != "common" and any(re.search(rf"\b{m}\b", text) for m in shared):
             imports.append(f"{PROTO_DIR}/common.proto")
-        head = [HEADER.format(exe=exe), "", 'syntax = "proto3";', "", f"package {PACKAGE};", ""]
+        head = ['syntax = "proto3";', "", f"package {PACKAGE};", ""]
         if imports:
             head += [f'import "{i}";' for i in imports] + [""]
         out[f"proto/{PROTO_DIR}/{stem}.proto"] = "\n".join(head) + "\n" + text + "\n"

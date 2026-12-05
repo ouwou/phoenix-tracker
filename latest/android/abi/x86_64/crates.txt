@@ -1,4 +1,3 @@
-# Vendored crates (name@version) from the host's source paths. Status: extracted.
 aho-corasick@1.1.5
 allocator-api2@0.2.21
 android_system_properties@0.1.6

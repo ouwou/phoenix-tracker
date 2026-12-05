@@ -1,4 +1,3 @@
-# Discord's own source files, from the file &str of each panic location and tracing callsite in Discord Development.
 discord_client_release_health/errmon_redact/src/lib.rs
 discord_client_release_health/errmon_redact/src/matcher.rs
 discord_common/rust/delta_update/src/apply.rs

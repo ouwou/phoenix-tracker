@@ -1,6 +1,3 @@
-# Per-domain gateway reducers (domain, event), in table order.
-# Source: the exported LIBDISCORD_REDUCERS_TABLE, a slice of (&str domain, &[{name ptr, name len, handler}]).
-# Checked against the same entries walked from READY_SUPPLEMENTAL. Status: extracted.
 badges	USER_BADGE_STATE_UPDATE
 connections	USER_CONNECTIONS_LINK_CALLBACK
 connections	USER_CONNECTIONS_UPDATE

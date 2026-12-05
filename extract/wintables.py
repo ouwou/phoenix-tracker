@@ -48,11 +48,29 @@ class Reader:
         return self._slices
 
 
+# Path-shaped strings that aren't routes. File system paths (Linux, macOS,
+# Flatpak's /app/share), D-Bus object paths, JSON pointers (snake_case or
+# numeric segments, the gateway payload's /d/..., and the ones listed by
+# name), source paths, files, the bare /api/v9 prefix pieces, and fragments
+# of longer strings.
+NOT_ROUTE = re.compile(
+    r"/(?:bin|sbin|boot|dev|etc|home|lib|lib32|lib64|media|mnt|opt|proc|root|run|srv|sys|tmp|usr|var"
+    r"|nix|snap|Applications|Library|System|Users|Volumes|steamapps|app/share|aws-lc|org|com|d)(?:/.*)?"
+    r"|.*/[^/?]*_[^/?]*(?:[/?].*)?"
+    r"|.*/[0-9]+(?:/.*)?"
+    r"|.*\."
+    r"|.*\.(?!json$|png$)[a-z0-9]+"
+    r"|/(?:api|v[0-9]*|env|me|sfnts|dmabuf)"
+    r"|/(?:result/value|reason/type|error/message|state/audible|memory/process|sentry/events"
+    r"|rtp/outbound|calendar/action/compose)(?:/.*)?")
+
+
 def routes(r):
     """Route templates: format strings that start with / and read as a path,
-    and literals that do, whose uses all pass the same length."""
+    and literals that do, whose uses all pass the same length, without the
+    strings NOT_ROUTE matches."""
     found = {t for t in r.templates() if t.startswith("/") and ROUTE.fullmatch(t)}
-    return sorted(found | r.literals()[0])
+    return sorted(x for x in found | r.literals()[0] if not NOT_ROUTE.fullmatch(x))
 
 
 def hosts(r):

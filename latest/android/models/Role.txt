@@ -1,5 +1,3 @@
-# Role: fields in declaration order, from the guest's Serialize impl.
-# Status: extracted.
 id
 name
 color

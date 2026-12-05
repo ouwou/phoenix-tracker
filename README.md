@@ -71,9 +71,8 @@ because their readers miss or misread entries in that target's code:
 `assets.txt`, `experiments.txt`, `gateway-events.json`,
 `crash-reporter.json`, `locales.txt`, the rustc commit, `settings.json` and
 `tokens.json` match `win-x64` 2498 entry for entry where a target has them.
-`routes.txt`, `hosts.txt` and `i18n/en-GB.json` differ by up to 12 percent. Most of it is code only one OS has: `/proc/{}/maps`,
-`/etc/os-release` and D-Bus object paths in Linux's routes, and
-`dbus.freedesktop.org` in its hosts. The rest is code shapes, as between the
+`routes.txt`, `hosts.txt` and `i18n/en-GB.json` differ by up to 12 percent. Most of it is code only one OS has, such as
+`dbus.freedesktop.org` in Linux's hosts. The rest is code shapes, as between the
 two Windows targets. The crate and source lists differ by what each OS
 compiles in: `accesskit_atspi_common`, `gpui-pre-linux` and `cosmic-text` on
 Linux, `accesskit_macos` and `gpui-pre-macos` on macOS, and `crash-wer`,
@@ -196,7 +195,7 @@ written as `.proto` files in the package the build's generated code names
 Enums, flags and anything keyed are JSON objects in the build's order, the
 message keys are a JSON messages file like the client's own locale files,
 and `build.json` follows the update manifest. Lists of names, paths and
-routes stay text, one per line, with a `#` header. JSON is written with one
+routes stay text, one per line, with no header. JSON is written with one
 entry per line, and a short record of scalars on one line, so a diff shows
 each changed entry.
 
@@ -222,6 +221,10 @@ The other tables are read the same way, from what the code points at:
   is copied into. 2208 copies about 150 of them inline, where 2498 passes
   them to a call. A literal is listed only if every use gives the same length, and
   the extract prints the ones whose uses disagree (none in 2208 or 2498).
+  Path-shaped strings that aren't routes are left out (`NOT_ROUTE` in
+  `extract/wintables.py`): file system paths (`/proc/{}/maps`, `/bin/sh`),
+  D-Bus object paths, JSON pointers (`/d/token`, `/max_resolution/type`),
+  source paths, file names and fragments of longer strings.
   Literals that read as a path but aren't routes are listed too
   (`/bin/sh`, `/thumbnails/high/url`).
 - `hosts.txt` takes hosts from templates and stored slices, plus literals

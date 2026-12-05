@@ -1,5 +1,3 @@
-# Channel: fields in declaration order, from the guest's Serialize impl.
-# Status: extracted.
 id
 kind
 guild_id

@@ -1,4 +1,3 @@
-# Routes: the format strings and plain literals in Discord Development that start with / and read as a path, each argument as {}.
 /activate
 /activities
 /activities/shelf
@@ -25,7 +24,6 @@
 /ai/translate
 /apex/experiments
 /apex/experiments/metadata
-/api
 /api/guilds/{}/widget.json
 /app/features
 /application-directory-static/applications/{}
@@ -89,7 +87,6 @@
 /auth/verify
 /auth/verify/resend
 /auth/verify/view-backup-codes-challenge
-/aws-lc/crypto/fipsmo
 /beaker
 /billing/gift-card/create-on-demand-pin
 /billing/gift-card/redeem
@@ -110,10 +107,7 @@
 /billing/premium/switch-plan?plan_id={}&load_id={}
 /billing/promotions/{}
 /billing/verify-purchase-request
-/bin/bash
-/bin/sh
 /branches
-/calendar/action/compose
 /captcha/decider
 /captcha/{}
 /cdn-cgi/access/authorized
@@ -232,8 +226,6 @@
 /content-inventory/users/@me/similar-games/{}
 /content-inventory/users/@me/spotify
 /content-inventory/users/{}/outbox
-/d/streams
-/d/token
 /debug-logs/{}/{}
 /debug/applied-boosts/ends-at
 /debug/entitlements/fractional-premium
@@ -250,7 +242,6 @@
 /debug/subscriptions/{}/send-past-due-email
 /debug/subscriptions/{}/transition
 /debug/temporal/infra-proof-of-concept
-/dev/null
 /developers/applications/select/game-identity
 /developers/servers/{}
 /discoverable-guilds
@@ -269,7 +260,6 @@
 /entitlements/gift-codes/{}
 /entitlements/gift-codes/{}/redeem
 /entitlements/partner-promotions/{}
-/etc/localtime
 /events/{}/{}
 /events/{}/{}/{}
 /experiments
@@ -320,7 +310,6 @@
 /gravity-content
 /gravity-custom-channel-scores
 /gravity-recommended-guilds
-/guild_monetization/game_server/game_application_id
 /guilds
 /guilds/automations/email-domain-lookup
 /guilds/automations/email-domain-lookup/verify
@@ -471,9 +460,7 @@
 /guilds/{}/webhooks
 /guilds/{}/welcome-screen
 /guilds/{}/widget
-/hqdefault_live.jpg
 /hub-waitlist/signup
-/index.html
 /index/servers/{}
 /integrations/{}/join
 /interactions
@@ -487,9 +474,6 @@
 /library/{}/{}
 /login
 /login?redirect_to={}
-/max_resolution/height
-/max_resolution/type
-/me
 /me/notifications/player?connection_id={}
 /me/player/devices
 /me/player/pause
@@ -499,15 +483,12 @@
 /member-verification-for-hub/{}
 /member-verification-for-hub/{}/{}
 /member-verification/{}
-/memory/process
 /message-requests
-/message_reference/type
 /messages-log/guild-channels/get
 /messages-log/private-channels/get
 /messages/explicit-media
 /metrics/v2
 /mfa/finish
-/mo.
 /mod
 /mod-report/{}/close
 /mod-report/{}/reopen
@@ -531,7 +512,6 @@
 /orbs-arcade/games/@me
 /outbound-promotions/{}/claim
 /outbound/audio
-/overrides/performance_mode
 /partner-sdk/applications/{}/application-storefront
 /partner-sdk/applications/{}/storefront/skus/{}
 /partner-sdk/applications/{}/storefront/skus/{}/eligibility
@@ -577,7 +557,6 @@
 /quests/{}/{}
 /ra/{}
 /read-states/ack-bulk
-/reason/type
 /redeem?code={}
 /referrals/{}
 /releases
@@ -590,9 +569,6 @@
 /reporting/unauthenticated/{}/verify
 /reporting/{}
 /reset
-/result/value
-/results/0/value/events
-/rtp/outbound
 /safety-flows/task
 /safety-hub/@me
 /safety-hub/request-review/{}
@@ -603,10 +579,7 @@
 /safety-hub/suspended/request-verification
 /safety-hub/suspended/request-verification/v2
 /science
-/sentry/events
 /servers
-/session/previous_exit
-/session/previous_exit/host
 /settings/advanced/activate-application-test-mode
 /settings/changelogs/{}
 /settings/connections
@@ -625,8 +598,6 @@
 /soundboard-sounds/{}/guild/{}
 /stage-instances
 /stage-instances/{}
-/state/audible
-/steamapps/common/{}
 /sticker-packs
 /sticker-packs/{}
 /stickers/{}
@@ -661,17 +632,12 @@
 /surveys/{}/session/submit
 /teams?include_payout_account_status=true
 /template/{}
-/tenant_metadata/guild_monetization/game_server
-/tenant_metadata/guild_monetization/game_server/instructions/pc
 /tenor
 /terms
 /threads/bulk
 /thumbnails/high/url
 /tutorial/indicators/suppress
 /tutorial/indicators/{}
-/ui/chat_list/host
-/ui/game_overlay/game/name
-/ui/game_overlay/last_error/message
 /unfurler/embed-urls
 /unique-username/username-attempt-unauthed
 /unique-username/username-suggestions-unauthed
@@ -871,12 +837,6 @@
 /users/{}/relationships
 /users/{}/sessions/{}/activities/{}/metadata
 /users/{}/sessions/{}/activities/{}/{}
-/usr/bin/ditto
-/usr/bin/hdiutil
-/usr/bin/open
-/usr/bin/xattr
-/v
-/v9
 /voice/public-keys
 /voice/regions
 /voice/{}/match-public-key

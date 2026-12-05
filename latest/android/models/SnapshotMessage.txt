@@ -1,5 +1,3 @@
-# SnapshotMessage: fields in declaration order, from the guest's Serialize impl.
-# Status: extracted.
 kind
 content
 mentions
