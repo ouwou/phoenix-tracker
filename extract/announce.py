@@ -269,11 +269,15 @@ def describe(b):
     return lines
 
 
+# Categories shown in the synopsis image but left out of the embed's fields.
+IMAGE_ONLY = {"Analytics events", "Imports"}
+
+
 def embed(b, n, same_as=None, same=()):
     fields = []
     rest = []
     for label, added, removed, changed in b["changes"]:
-        if label in same:
+        if label in same or label in IMAGE_ONLY:
             continue
         if len(fields) < FIELDS - 1:
             fields.append({"name": f"{label}  {_counts(added, removed, changed)}",
@@ -313,7 +317,8 @@ def message(builds):
             same = ()
             if i:
                 mine = {c[0]: c[1:] for c in b["changes"]}
-                same = tuple(label for label, *rest in first["changes"] if mine.get(label) == tuple(rest))
+                same = tuple(label for label, *rest in first["changes"]
+                             if label not in IMAGE_ONLY and mine.get(label) == tuple(rest))
             embeds.append(embed(b, n, first["target"], same))
         if sum(map(_size, embeds)) <= TOTAL - 200:
             break
