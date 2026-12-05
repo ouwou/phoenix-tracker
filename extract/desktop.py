@@ -11,6 +11,7 @@ import hashlib
 import json
 import os
 import plistlib
+import posixpath
 import re
 import shutil
 import struct
@@ -109,9 +110,17 @@ def runtime_executable(files_dir):
             name = json.load(f).get("runtime_executable")
     except (OSError, ValueError):
         return None
-    if name and os.path.isfile(os.path.join(files_dir, *name.split("/"))):
-        return name
-    return None
+    if not name or not os.path.isfile(os.path.join(files_dir, *name.split("/"))):
+        return None
+    # From 2.0.100809 Linux names a launcher script that execs bin/discord-phoenix.
+    with open(os.path.join(files_dir, *name.split("/")), "rb") as f:
+        head = f.read(512)
+    m = re.search(rb'exec "\$\(dirname "\$0"\)/([^"]+)"', head) if head.startswith(b"#!") else None
+    if m:
+        target = posixpath.normpath(posixpath.join(posixpath.dirname(name), m.group(1).decode()))
+        if os.path.isfile(os.path.join(files_dir, *target.split("/"))):
+            return target
+    return name
 
 
 def mac_app(files_dir):
