@@ -1,0 +1,60 @@
+{
+  "injected": {
+    "bennu": {
+      "thread": ["bennu-"],
+      "module": ["bennu_core.dll"]
+    },
+    "betterdiscord": {
+      "module": ["libbetterdiscord.", "libbetterdiscord_", "libbetterdiscord-"],
+      "path": [
+        ["betterdiscord.app"]
+      ]
+    },
+    "chaincord": {
+      "module": ["chaincord_pages2.dll"]
+    },
+    "discribe": {
+      "thread": ["discribe-"],
+      "path": [
+        ["appdata", "roaming", "discribe"],
+        ["appdata", "local", "discribe"],
+        ["application support", "discribe"],
+        [".local", "share", "discribe"],
+        [".config", "discribe"]
+      ]
+    },
+    "frida": {
+      "thread": ["gum-js-loop"],
+      "module": ["frida-"]
+    },
+    "nyx": {
+      "module": ["libnyx_*.so"]
+    },
+    "phoenixmod": {
+      "module": ["phoenixmod.dll"]
+    },
+    "redink": {
+      "thread": ["redink-"],
+      "module": ["redink"]
+    },
+    "rekindle": {
+      "module": ["rekindle_phoenix_host-*.dll"]
+    },
+    "snowcord": {
+      "module": ["libsnowcord*.dll", "libsnowcord*.so", "libsnowcord*.dylib"]
+    },
+    "sunbird": {
+      "thread": ["sunbird-"],
+      "module": ["libphoenix.so", "libphoenix.dylib"],
+      "dir": ["sunbird", "gumicord"],
+      "path": [
+        ["sunbird.app"],
+        ["application support", "sunbird"]
+      ],
+      "glob": ["*phoenix*.dll"]
+    },
+    "windhawk": {
+      "module": ["windhawk"]
+    }
+  }
+}
