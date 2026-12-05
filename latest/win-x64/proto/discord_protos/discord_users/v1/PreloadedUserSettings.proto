@@ -11,7 +11,6 @@ syntax = "proto3";
 package discord_protos.discord_users.v1;
 
 import "google/protobuf/wrappers.proto";
-import "discord_protos/discord_users/v1/common.proto";
 
 message PreloadedUserSettings {
   Versions versions = 1;
@@ -457,6 +456,12 @@ message UserContentSettings {
   map<int32, RecurringDismissibleContentState> recurring_dismissible_content_states = 7;
   fixed64 last_gift_intent_dismissed_at_ms = 8;
   fixed64 contextual_referral_upsell_dismissals_version = 9;
+}
+
+message Versions {
+  int32 client_version = 1;
+  int32 server_version = 2;
+  int32 data_version = 3;
 }
 
 message VideoFilterAsset {

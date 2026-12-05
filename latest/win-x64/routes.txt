@@ -27,6 +27,7 @@
 /apex/experiments/metadata
 /api
 /api/guilds/{}/widget.json
+/app/features
 /application-directory-static/applications/{}
 /application-directory-static/applications/{}/similar
 /application-directory-static/categories
@@ -116,7 +117,9 @@
 /captcha/{}
 /cdn-cgi/access/authorized
 /cdn-cgi/access/login
+/channels/@favorites/{}
 /channels/@me
+/channels/@me/{}
 /channels/preload-messages
 /channels/recipients/@me/batch-reject
 /channels/{}
@@ -141,6 +144,7 @@
 /channels/{}/explicit-media
 /channels/{}/follower-stats
 /channels/{}/followers
+/channels/{}/game-shop/{}
 /channels/{}/greet
 /channels/{}/invites
 /channels/{}/linked-lobby
@@ -479,6 +483,7 @@
 /library/{}/test-mode
 /library/{}/{}
 /login
+/login?redirect_to={}
 /max_resolution/height
 /max_resolution/type
 /me
@@ -491,6 +496,7 @@
 /member-verification-for-hub/{}
 /member-verification-for-hub/{}/{}
 /member-verification/{}
+/memory/process
 /message-requests
 /message_reference/type
 /messages-log/guild-channels/get
@@ -504,6 +510,7 @@
 /mod-report/{}/reopen
 /networking/token
 /oauth2/@me
+/oauth2/account-linking-achievement
 /oauth2/account-linking-campaigns
 /oauth2/account-linking-campaigns/detectable-apps
 /oauth2/applications/{}/assets
@@ -521,6 +528,7 @@
 /orbs-arcade/games/@me
 /outbound-promotions/{}/claim
 /outbound/audio
+/overrides/performance_mode
 /partner-sdk/applications/{}/application-storefront
 /partner-sdk/applications/{}/storefront/skus/{}
 /partner-sdk/applications/{}/storefront/skus/{}/eligibility
@@ -592,8 +600,13 @@
 /safety-hub/suspended/request-verification
 /safety-hub/suspended/request-verification/v2
 /science
+/sentry/events
 /servers
+/session/previous_exit
+/session/previous_exit/host
 /settings/advanced/activate-application-test-mode
+/settings/changelogs/{}
+/settings/connections
 /settings/{}
 /settings/{}/{}
 /shop
@@ -625,6 +638,7 @@
 /store/skus/{}
 /store/skus/{}/public
 /store/skus/{}/purchase
+/store/skus/{}/{}
 /storefront/collections
 /storefront/collections/applications
 /storefront/collections/{}
@@ -651,6 +665,9 @@
 /thumbnails/high/url
 /tutorial/indicators/suppress
 /tutorial/indicators/{}
+/ui/chat_list/host
+/ui/game_overlay/game/name
+/ui/game_overlay/last_error/message
 /unfurler/embed-urls
 /unique-username/username-attempt-unauthed
 /unique-username/username-suggestions-unauthed
@@ -794,6 +811,7 @@
 /users/@me/notification-center/items/bulk-ack
 /users/@me/notification-center/items/{}/ack
 /users/@me/notification-settings
+/users/@me/notification-settings/declarative
 /users/@me/notification-settings/effective
 /users/@me/outbound-promotions/codes
 /users/@me/parental-consent/warning

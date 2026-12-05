@@ -40,6 +40,7 @@ concurrent-queue@2.5.0
 const-oid@0.9.6
 cpal@0.18.2
 crash-handler@0.7.0
+crc32c@0.6.9
 crossbeam-channel@0.5.17
 crossbeam-deque@0.8.8
 crossbeam-epoch@0.9.21
@@ -54,6 +55,7 @@ digest@0.10.7
 dpi@0.1.2
 ecdsa@0.16.9
 encoding_rs@0.8.44
+errno@0.2.8
 etagere@0.2.15
 event-listener-strategy@0.5.4
 event-listener@5.4.2
@@ -102,6 +104,7 @@ image@0.25.10
 imagesize@0.15.0
 indexmap@2.14.2
 integer-encoding@2.1.3
+integer-encoding@3.0.4
 ipnet@2.12.2
 itertools@0.14.0
 itoa@1.0.19
@@ -157,6 +160,7 @@ rand@0.9.5
 rand_chacha@0.3.1
 rand_chacha@0.9.0
 rand_core@0.10.1
+rand_core@0.6.4
 rand_core@0.9.5
 range-alloc@0.1.5
 rayon-core@1.13.0
@@ -184,6 +188,7 @@ rustls-pki-types@1.16.0
 rustls-platform-verifier@0.7.1
 rustls-webpki@0.103.16
 rustls@0.23.46
+rusty-leveldb@4.0.2
 salsa20@0.10.2
 schannel@0.1.30
 schemars@1.2.3
@@ -209,6 +214,7 @@ slab@0.4.12
 slotmap@1.1.1
 smallvec@1.16.5
 smol_str@0.3.7
+snap@1.1.2
 socket2@0.6.5
 strength_reduce@0.2.4
 subtle@2.6.1

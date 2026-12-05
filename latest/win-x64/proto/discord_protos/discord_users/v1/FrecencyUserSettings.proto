@@ -10,10 +10,8 @@ syntax = "proto3";
 
 package discord_protos.discord_users.v1;
 
-import "discord_protos/discord_users/v1/common.proto";
-
 message FrecencyUserSettings {
-  Versions versions = 1;
+  bytes versions = 1;
   FavoriteGiFs favorite_gifs = 2;
   FavoriteStickers favorite_stickers = 3;
   StickerFrecency sticker_frecency = 4;
