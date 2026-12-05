@@ -1,0 +1,6 @@
+{
+  "UNASSIGNED": 0,
+  "PUSH_TO_TALKPUS": 1,
+  "PUSH_TO_T": 2,
+  "PUSH_TO_MUTEVAD": 3
+}
