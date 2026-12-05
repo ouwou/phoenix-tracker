@@ -1,0 +1,101 @@
+// Reconstructed from the prost code that decodes it in DiscordCanary.exe. The build has no
+// descriptor, so these are not Discord's files. Names, numbers and types are
+// read from the decoders. int32 and int64 stand for any varint type of that
+// width (int32, uint32 or an enum; int64 or uint64), and Int32Value and
+// Int64Value for the matching wrappers. A oneof's members are named
+// <oneof>_<number>, since the build doesn't name them. Field presence
+// (proto3 optional) isn't recovered.
+
+syntax = "proto3";
+
+package discord_protos.discord_users.v1;
+
+message FrecencyUserSettings {
+  bytes versions = 1;
+  FavoriteGiFs favorite_gifs = 2;
+  FavoriteStickers favorite_stickers = 3;
+  StickerFrecency sticker_frecency = 4;
+  FavoriteEmojis favorite_emojis = 5;
+  EmojiFrecency emoji_frecency = 6;
+  ApplicationCommandFrecency application_command_frecency = 7;
+  FavoriteSoundboardSounds favorite_soundboard_sounds = 8;
+  ApplicationFrecency application_frecency = 9;
+  HeardSoundFrecency heard_sound_frecency = 10;
+  PlayedSoundFrecency played_sound_frecency = 11;
+  GuildAndChannelFrecency guild_and_channel_frecency = 12;
+  EmojiFrecency emoji_reaction_frecency = 13;
+  PinnedEmojiPacks pinned_emoji_packs = 14;
+}
+
+message ApplicationCommandFrecency {
+  map<string, FrecencyItem> application_commands = 1;
+}
+
+message ApplicationFrecency {
+  map<string, FrecencyItem> applications = 1;
+}
+
+message EmojiFrecency {
+  map<string, FrecencyItem> emojis = 1;
+}
+
+message FavoriteEmojis {
+  repeated string emojis = 1;
+}
+
+message FavoriteGiFs {
+  map<string, FavoriteGif> gifs = 1;
+  bool hide_tooltip = 2;
+  repeated GifCategory categories = 3;
+}
+
+message FavoriteGif {
+  int32 format = 1;
+  string src = 2;
+  int32 width = 3;
+  int32 height = 4;
+  int32 order = 5;
+  repeated string category_ids = 6;
+}
+
+message FavoriteSoundboardSounds {
+  repeated fixed64 sound_ids = 1;
+  repeated fixed64 ordered_sound_ids = 2;
+}
+
+message FavoriteStickers {
+  repeated fixed64 sticker_ids = 1;
+}
+
+message FrecencyItem {
+  int32 total_uses = 1;
+  repeated int64 recent_uses = 2;
+  int32 frecency = 3;
+  int32 score = 4;
+}
+
+message GifCategory {
+  string id = 1;
+  string name = 2;
+  int32 order = 3;
+}
+
+message GuildAndChannelFrecency {
+  map<fixed64, FrecencyItem> guild_and_channels = 1;
+}
+
+message HeardSoundFrecency {
+  map<string, FrecencyItem> heard_sounds = 1;
+}
+
+message PinnedEmojiPacks {
+  repeated fixed64 pack_ids = 1;
+}
+
+message PlayedSoundFrecency {
+  map<string, FrecencyItem> played_sounds = 1;
+}
+
+message StickerFrecency {
+  map<fixed64, FrecencyItem> stickers = 1;
+}
