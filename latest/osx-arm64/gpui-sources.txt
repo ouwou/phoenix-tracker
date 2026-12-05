@@ -11,7 +11,6 @@ accesskit_macos/src/subclass.rs
 accesskit_macos/src/util.rs
 gpui-base/src/auto_scroll.rs
 gpui-base/src/focus_trap.rs
-gpui-base/src/global_state.rs
 gpui-base/src/macos_accessibility.rs
 gpui-base/src/root.rs
 gpui-base/src/scrollbar.rs
@@ -66,12 +65,14 @@ gpui-pre/src/app/entity_map.rs
 gpui-pre/src/app/entity_map/discord_read_scopes.rs
 gpui-pre/src/arena.rs
 gpui-pre/src/asset_cache.rs
+gpui-pre/src/asset_cache/discord_lost_load.rs
 gpui-pre/src/damage.rs
 gpui-pre/src/damage/discord_render_effects.rs
 gpui-pre/src/debug_overlay.rs
 gpui-pre/src/discord_bounds_tree.rs
 gpui-pre/src/discord_scene_sort.rs
 gpui-pre/src/element.rs
+gpui-pre/src/element/discord_request_layout_diag.rs
 gpui-pre/src/elements/animation.rs
 gpui-pre/src/elements/canvas.rs
 gpui-pre/src/elements/deferred.rs
@@ -80,12 +81,15 @@ gpui-pre/src/elements/div/discord_cached_views.rs
 gpui-pre/src/elements/div/discord_hover_recheck.rs
 gpui-pre/src/elements/image_cache.rs
 gpui-pre/src/elements/img.rs
+gpui-pre/src/elements/nv12.rs
 gpui-pre/src/elements/svg.rs
 gpui-pre/src/elements/text.rs
+gpui-pre/src/elements/text/discord_natural_width.rs
 gpui-pre/src/elements/text/discord_text_model.rs
 gpui-pre/src/elements/video.rs
 gpui-pre/src/gestures.rs
 gpui-pre/src/gpu_texture.rs
+gpui-pre/src/hdr.rs
 gpui-pre/src/hdr/diagnostics.rs
 gpui-pre/src/hdr/media_layers.rs
 gpui-pre/src/hdr/trigger.rs
@@ -134,6 +138,7 @@ gpui-pre/src/window/a11y/discord_a11y_listener.rs
 gpui-pre/src/window/a11y/discord_a11y_listener/discord_a11y_segments.rs
 gpui-pre/src/window/a11y/discord_a11y_listener/discord_a11y_splice.rs
 gpui-pre/src/window/a11y/discord_a11y_repair.rs
+gpui-pre/src/window/a11y/discord_a11y_throttle.rs
 gpui-pre/src/window/discord_a11y_adapters.rs
 gpui-pre/src/window/discord_a11y_popup.rs
 gpui-pre/src/window/discord_cached_views.rs
@@ -146,3 +151,4 @@ gpui-pre/src/window/discord_invalidation.rs
 gpui-pre/src/window/discord_layer_transforms.rs
 gpui-pre/src/window/discord_surfaces.rs
 gpui-pre/src/window/discord_text_model.rs
+gpui-pre/src/window/discord_width_invariance.rs
