@@ -101,6 +101,7 @@ CATEGORIES = [
     ("i18n keys", {
         "i18n/en-GB.json": _kv(_first, _second),
         "i18n-keys.tsv": _kv(_first, _second)}),
+    ("English text", {"i18n/en-US.json": _kv(_first, _second)}),
     ("Crates", {"crates.txt": _kv(str)}),
     ("First-party crates", {"first-party-crates.txt": _kv(str)}),
     ("Vendored crates", {"vendored-crates.txt": _kv(str)}),

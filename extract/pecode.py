@@ -35,11 +35,12 @@ STR_LUT8 = re.compile(rb"(?s)\x48\x8d[\x05\x0d\x15\x1d\x35\x3d](.{4})[\x40-\x4f]
                       rb"[\x00-\x3f]\x48\x8d[\x05\x0d\x15\x1d\x35\x3d](.{4})[\x48\x49\x4c]\x63.[\x80-\xbf]")
 
 
-def _modrm_mem(d, o):
-    """(base, disp, end) of a [base+disp8/disp32] operand at o (the modrm byte), or None."""
+def _modrm_mem(d, o, bare=False):
+    """(base, disp, end) of a [base+disp8/disp32] operand at o (the modrm byte),
+    and of a [base] operand too if bare, or None."""
     modrm = d[o]
     mod, rm = modrm >> 6, modrm & 7
-    if mod not in (1, 2):
+    if mod not in ((0, 1, 2) if bare else (1, 2)) or (mod == 0 and rm == 5):  # [rip+disp32]
         return None
     p = o + 1
     base = rm
@@ -48,7 +49,11 @@ def _modrm_mem(d, o):
         if (sib >> 3) & 7 != 4:  # an index register: not a plain base+disp
             return None
         base = sib & 7
+        if mod == 0 and base == 5:  # [disp32], with no base
+            return None
         p += 1
+    if mod == 0:
+        return base, 0, p
     if mod == 1:
         return base, struct.unpack_from("<b", d, p)[0], p + 1
     return base, struct.unpack_from("<i", d, p)[0], p + 4

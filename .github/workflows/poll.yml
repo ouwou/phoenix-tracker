@@ -4,6 +4,11 @@ on:
   schedule:
     - cron: "*/15 * * * *"
   workflow_dispatch:
+    inputs:
+      refresh:
+        description: "Target ids whose recorded build to extract again, space-separated (poll.py --refresh)"
+        required: false
+        default: ""
 
 permissions:
   contents: write
@@ -25,11 +30,17 @@ jobs:
           python-version: "3.13"
       - run: pip install -r requirements.txt
       - name: Check for new builds
+        env:
+          REFRESH: ${{ inputs.refresh }}
         run: |
           echo "BEFORE=$(git rev-parse HEAD)" >> "$GITHUB_ENV"
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          python -I extract/poll.py --commit
+          if [ -n "$REFRESH" ]; then
+            set -- --refresh
+            for t in $REFRESH; do set -- "$@" --target "$t"; done
+          fi
+          python -I extract/poll.py --commit "$@"
       - name: Push
         id: push
         if: always()

@@ -1,6 +1,6 @@
 """Checks each enabled desktop target for a new build and records it.
 
-    python -I extract/poll.py [--target ID] [--package FILE] [--commit]
+    python -I extract/poll.py [--target ID] [--package FILE] [--commit] [--refresh]
 
 For each enabled target with source "updates", fetches the update manifest.
 If its package_sha256 differs from latest/<target>/build.json, downloads the
@@ -8,6 +8,11 @@ If its package_sha256 differs from latest/<target>/build.json, downloads the
 latest/<target>/ and, with --commit, commits "<target> <build>" and tags
 "<target>-<build>" (with the package's short sha256 appended if that tag
 exists). Prints one line per target. Never pushes.
+
+With --refresh, each target's recorded build is extracted again instead,
+after a change to the extractor, and committed as "Re-extract <target>
+<build>" without a tag. A target whose manifest names a newer build is
+left for the next poll.
 
 A table the previous build of a target has but this one's reader didn't
 find is kept as it was, and the run exits with an error after committing,
@@ -139,6 +144,7 @@ def main():
     ap.add_argument("--target", action="append", help="only these target ids (default: every enabled one)")
     ap.add_argument("--package", help="a local .distro to use instead of downloading (one target)")
     ap.add_argument("--commit", action="store_true", help="commit and tag each new build")
+    ap.add_argument("--refresh", action="store_true", help="extract each target's recorded build again")
     args = ap.parse_args()
 
     targets = [t for t in desktop.load_targets().values()
@@ -154,7 +160,10 @@ def main():
             print(f"{t['id']}: no manifest ({e})")
             continue
         full = update["full"]
-        if full["package_sha256"] == recorded_sha(t["id"]):
+        if args.refresh and full["package_sha256"] != recorded_sha(t["id"]):
+            print(f"{t['id']}: a new build, left for the next poll")
+            continue
+        if not args.refresh and full["package_sha256"] == recorded_sha(t["id"]):
             print(f"{t['id']}: unchanged")
             continue
         with tempfile.TemporaryDirectory(prefix="phoenix-tracker-") as tmp:
@@ -173,13 +182,24 @@ def main():
                 failed = True
                 continue
         out = os.path.join(ROOT, "latest", t["id"])
+        # A reader that finds nothing in a new build keeps the previous build's table, and fails the run.
+        kept = desktop.carry_over(out, tabs, t["id"])
         desktop.write(out, tabs)
         build = tabs["build.json"]["build"]
-        print(f"{t['id']}: new build {build}")
-        if args.commit:
-            name = f"{t['id']} {build}"
+        print(f"{t['id']}: {'re-extracted' if args.refresh else 'new build'} {build}")
+        if kept:
+            print(f"{t['id']}: no table found for {', '.join(kept)}; kept the previous build's")
+            failed = True
+        if args.commit and args.refresh:
             git("add", "-A", "--", out)
-            git("commit", "-q", "-m", name)
+            if git("status", "--porcelain", "--", out).strip():
+                git("commit", "-q", "-m", f"Re-extract {t['id']} {build}")
+        elif args.commit:
+            message = f"{t['id']} {build}"
+            if kept:
+                message += f"\n\nKept from the previous build: {', '.join(kept)}."
+            git("add", "-A", "--", out)
+            git("commit", "-q", "-m", message)
             tag = f"{t['id']}-{build}"
             if git("tag", "-l", tag).strip():
                 # The same build republished as a new package.

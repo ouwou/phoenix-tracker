@@ -38,8 +38,8 @@ table readers find a pointer's target the same way on every OS. On Linux
 the &str tables are in `.data.rel.ro` and the bytes they point at in
 `.rodata`. The readers treat the two as one `.rdata`.
 
-`win-arm64` has every `win-x64` table except `analytics.json` and the
-settings schema (`proto/`), whose readers only know the x64 code. Its code is read in `extract/pearm64.py`:
+`win-arm64` has every `win-x64` table except `analytics.json`, the
+settings schema (`proto/`) and `i18n/en-US.json`, whose readers only know the x64 code. Its code is read in `extract/pearm64.py`:
 an address is an adrp and an add, and a literal's length is the constant
 stored or passed beside it. The same build gives a few routes, hosts and
 message keys on one architecture that the other's code shapes hide, so
@@ -58,7 +58,8 @@ readers know its argument registers.
 None of the four has FileVersions in `build.json` or `dll_proxy` in
 `crash-reporter.json`, which are Windows things, or `analytics.json`,
 `flags.json`, `channel-types.json`, `gateway-opcodes.json` and `proto/`,
-whose readers only know the Windows code and table shapes. `tokens.json` is
+whose readers only know the Windows code and table shapes. The arm64 ones
+have no `i18n/en-US.json`, which is only read from x64 code. `tokens.json` is
 only on Linux, and `osx-arm64` has no `settings.json`, `keybinds.json` or
 `slash-commands.txt` either. Beyond those, these tables are left out
 because their readers miss or misread entries in that target's code:
@@ -109,9 +110,15 @@ overlap.
 
 If a reader finds nothing in a new build but the previous build has its
 table, the previous file is kept as it is and the run fails after
-committing, so a table never disappears because its reader broke. Fix the
-reader and rewrite that build's tables by hand. `desktop.py` does the same
-and exits with status 2.
+committing, so a table never disappears because its reader broke. The
+commit message names the kept tables. `desktop.py` does the same and exits
+with status 2.
+
+After a change to the extractor, run the workflow with `refresh` set to the
+target ids (space-separated). It runs `poll.py --refresh`, which extracts
+each target's recorded build again and commits the tables as
+`Re-extract <target> <build>`, without a tag. A target with a newer build
+is left for the next poll.
 
 To run it locally, install `requirements.txt` (brotli, capstone, Pillow) and leave out
 `--commit` to only rewrite the tables. `--package` reads a `.distro` that is
@@ -177,6 +184,7 @@ against `delta_manifest.json` before anything is written.
 | `settings.json` | setting keys in the client's order, with the id of each boolean setting |
 | `proto/discord_protos/discord_users/v1/*.proto` | the user-settings protobuf schema |
 | `i18n/en-GB.json` | message keys with their en-GB text |
+| `i18n/en-US.json` | message keys with the English text the code passes for each |
 | `locales.txt` | the locales with a translation file |
 | `crash-reporter.json` | the crash reporter's known injected mods with their patterns, and its dll-proxy list of DLL names |
 | `analytics.json` | analytics event names, and the ones let through while tracking is restricted |
@@ -272,8 +280,20 @@ The other tables are read the same way, from what the code points at:
   as they are. A table sorted by the xxh64 of each key maps it to a
   module and slot, and holds no names. A key is listed when a literal
   the code passes hashes to an entry, which names 18899 of 2498's 19895
-  messages. US English is passed at each call site and has no file, so
-  the text is en-GB's, empty where en-GB has no translation yet.
+  messages. The text is en-GB's, empty where en-GB has no translation yet.
+- `i18n/en-US.json` is the English text each call site passes with its
+  key, since US English has no `.slots` file. Before a call passes the
+  key and its hash, it stores a 32-byte record (the text's pointer and
+  length, a word, then a zeroed word) and passes the record's address
+  too. The reader takes the last record stored before each hash and
+  after the previous call's. Messages declared statically are
+  `{&str key, &str text, u64 hash}` in `.rdata`. A key whose call sites
+  pass different texts is left out, unless one text is more common than
+  the others. 2.0.3 gives the text of 18186 of its 18996 keys. The other
+  810 reach the client another way, such as a key name built at runtime.
+  If fewer than 90 percent of the keys get a text, the call sites have
+  changed shape and the reader returns nothing. On arm64 an outlined
+  helper builds the record, and only x64 code is read.
 - `crash-reporter.json` reads the crash reporter's table of known mods
   (`crash-reporter/src/injected.rs`), found as the run of records a
   function holding one of that file's panic locations loads. In 2498 a

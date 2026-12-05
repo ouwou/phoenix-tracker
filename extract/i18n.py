@@ -6,16 +6,18 @@ module's messages as NUL-terminated strings, in slot order. A table sorted
 by key hash maps each message to its module and slot: 16-byte records of
 xxh64(key), module (u16), slot (u16) and four bytes of padding. The table
 holds hashes only, so a key is named when a string the code passes as a
-(pointer, length) hashes to an entry. US English has no .slots file. Each
-call site passes its English text, and the text written out here is en-GB's.
+(pointer, length) hashes to an entry. US English has no .slots file: each
+call site passes its English text with the key (see english()).
 """
 
+import collections
 import re
 import struct
 
 import zstandard
 
 import pe
+import pecode
 
 ZSTD_DICT = b"\x37\xa4\x30\xec"
 M64 = (1 << 64) - 1
@@ -27,6 +29,13 @@ KEY = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.]*")
 HASH_ARG = re.compile(rb"(?s)\x49\xb9(.{8})")
 SYSV_HASH_ARG = re.compile(rb"(?s)\x48\xb9(.{8})")
 TEXT_LOCALE = "en-GB"
+# How far before a key's hash english() looks for the call's record, in bytes.
+RECORD_WINDOW = 768
+# and qword [m], 0 or mov qword [m], 0: the record's last word.
+ZERO = re.compile(rb"(?s)[\x48\x49](?:\x83(?=[\x20-\x27\x60-\x67\xa0-\xa7])|\xc7(?=[\x00-\x07\x40-\x47\x80-\x87]))")
+# english() reads nothing when it finds the text of fewer of the keys than this.
+# 2.0.3's code gives 96 percent, so less means the call sites changed shape.
+ENGLISH_MIN = 0.9
 
 
 def _rotl(x, r):
@@ -200,3 +209,88 @@ def read(reader):
         text.append([m.decode() for m in msgs[:-1]])
     keys = {names[h]: text[mod][slot] for h, (mod, slot) in table.items() if h in names}
     return dict(sorted(keys.items())), locales, len(table)
+
+
+def _record_len(d, lea, end):
+    """The length of the &str a lea loads, if the code stores it as a call's
+    record: the pointer to [b+x], an imm32 length to [b+x+8] and 0 to
+    [b+x+0x18], each within a few instructions."""
+    reg = ((d[lea + 2] >> 3) & 7) | (8 if d[lea] & 4 else 0)
+    mem = None
+    for s in pecode.STORE.finditer(d, end, end + 16):
+        rex = d[s.start()]
+        if (((d[s.end()] >> 3) & 7) | (8 if rex & 4 else 0)) == reg:
+            mem = pecode._modrm_mem(d, s.end(), bare=True)
+            if mem is not None:
+                break
+    if mem is None:
+        return None
+    base = mem[0] | (8 if rex & 1 else 0)
+
+    def at(w, disp):
+        m = pecode._modrm_mem(d, w.end(), bare=True)
+        return m if m and (m[0] | (8 if d[w.start()] & 1 else 0)) == base and m[1] == disp else None
+
+    n = next(((struct.unpack_from("<i", d, m[2])[0], m[2] + 4) for w in pecode.STORE_IMM.finditer(d, lea - 24, mem[2] + 24)
+              if not (d[w.end()] >> 3) & 7 and (m := at(w, mem[1] + 8))), None)
+    if n is None:
+        return None
+    for w in ZERO.finditer(d, lea - 24, n[1] + 40):
+        if m := at(w, mem[1] + 0x18):
+            if (d[m[2]] if d[w.start() + 1] == 0x83 else struct.unpack_from("<i", d, m[2])[0]) == 0:
+                return n[0]
+    return None
+
+
+def english(reader, keys):
+    """{key: English text} for the keys in `keys` whose text the build holds,
+    or None if the build doesn't have this shape.
+
+    A call site stores its English text in a 32-byte record (the text's
+    pointer and length, a word, then a zeroed word), and passes the record's
+    address with the key and the key's hash. A call's record is the last one
+    stored before the hash and after the previous call's. Messages declared
+    statically are {&str key, &str English text, u64 hash} in .rdata. A key
+    whose sites disagree on the text is left out; the most common text wins
+    if one is more common than the rest. x64 code only."""
+    code = reader.code
+    if code.arch != "x64":
+        return None
+    d = code.d
+    names = {xxh64(k.encode()): k for k in keys}
+    texts = collections.defaultdict(list)
+    lo, hi = code._text_span()
+    prev = lo
+    for m in (SYSV_HASH_ARG if code.sysv else HASH_ARG).finditer(d, lo, hi):
+        key = names.get(struct.unpack("<Q", m.group(1))[0])
+        start, prev = max(prev, m.start() - RECORD_WINDOW), m.end()
+        if key is None:
+            continue
+        text = None
+        for lea in pecode.LEA.finditer(d, start, m.start()):
+            rva = code._text_rva(lea.end()) + struct.unpack("<i", lea.group(1))[0]
+            if rva not in code.rdata:
+                continue
+            n = _record_len(d, lea.start(), lea.end())
+            if n is not None and 0 < n < 8192:
+                o = code.roff(rva)
+                try:
+                    t = d[o:o + n].decode()
+                except UnicodeDecodeError:
+                    continue
+                if "\0" not in t:
+                    text = t
+        if text is not None:
+            texts[key].append(text)
+    slices = reader.slices()
+    for o, k in slices.items():
+        if k in keys and (t := slices.get(o + 16)) is not None and code.qword(o + 32) == xxh64(k.encode()):
+            texts[k].append(t)
+    out = {}
+    for k, ts in texts.items():
+        top = collections.Counter(ts).most_common(2)
+        if len(top) == 1 or top[0][1] > top[1][1]:
+            out[k] = top[0][0]
+    if len(out) < ENGLISH_MIN * len(keys):
+        return None
+    return dict(sorted(out.items()))

@@ -55,7 +55,7 @@ TABLES = (
     "gpui-sources.txt", "experiments.txt", "imports.json", "exports.txt", "routes.txt", "hosts.txt",
     "gateway-opcodes.json", "gateway-events.json", "settings.json", "crash-reporter.json",
     "analytics.json", "flags.json", "channel-types.json", "keybinds.json", "slash-commands.txt",
-    "assets.txt", "components.txt", "tokens.json", "i18n/en-GB.json", "locales.txt",
+    "assets.txt", "components.txt", "tokens.json", "i18n/en-GB.json", "i18n/en-US.json", "locales.txt",
 )
 # JSON files whose entries hold containers that are themselves tables, written one entry per line.
 INLINE = {"imports.json": 2, "analytics.json": 2, "flags.json": 2}
@@ -66,6 +66,11 @@ LEFT_OUT = {
     "linux-arm64": {"routes.txt", "i18n/en-GB.json", "components.txt"},
     "osx-arm64": {"routes.txt", "i18n/en-GB.json", "components.txt"},
 }
+
+
+def left_out(target_id):
+    """LEFT_OUT for a target, on any channel (<os>-<arch>-<channel>)."""
+    return LEFT_OUT.get("-".join(target_id.split("-")[:2]), ())
 
 
 def load_targets():
@@ -246,7 +251,7 @@ def tables(unpacked, target, update=None, hashes=None):
     out["imports.json"] = {dll: sorted(fns) for dll, fns in sorted(imports.items())}
     out["exports.txt"] = sorted(set(img.exports()))
 
-    if "routes.txt" not in LEFT_OUT.get(target["id"], ()):
+    if "routes.txt" not in left_out(target["id"]):
         out["routes.txt"] = wintables.routes(code)
         for rva, lens in sorted(code.literals()[1].items()):
             print(f"routes.txt: left out the literal at {rva:#x}, its uses pass lengths {lens}", file=sys.stderr)
@@ -319,7 +324,11 @@ def tables(unpacked, target, update=None, hashes=None):
         # client's table that a key the code passes names.
         out["i18n/en-GB.json"] = keys
         out["locales.txt"] = locales
-    for name in LEFT_OUT.get(target["id"], ()):
+        english = i18n.english(code, keys)
+        if english is not None:
+            # The English text each call site passes with its key, for the keys whose text the code holds.
+            out["i18n/en-US.json"] = english
+    for name in left_out(target["id"]):
         out.pop(name, None)
     return out
 
@@ -356,7 +365,7 @@ def carry_over(out_dir, tabs, target_id):
     on a new build doesn't delete its table, and the names are returned for
     the caller to report. A table is only carried over under a name this
     extractor writes."""
-    names = set(TABLES) - set(LEFT_OUT.get(target_id, ()))
+    names = set(TABLES) - set(left_out(target_id))
     # The .proto files come and go together.
     if not any(n.startswith("proto/") for n in tabs):
         for dirpath, _, files in os.walk(os.path.join(out_dir, "proto")):
