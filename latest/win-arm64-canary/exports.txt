@@ -1,0 +1,1 @@
+# DiscordCanary.exe's exports, names only.
