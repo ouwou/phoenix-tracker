@@ -273,19 +273,29 @@ def describe(b):
 IMAGE_ONLY = {"Analytics events", "Imports"}
 
 
+def links(b):
+    """The build's commit, its compare with the previous tag and its tables, as one line."""
+    parts = [f"[Commit](https://github.com/{REPO}/commit/{b['sha']})"]
+    if b["prev"]:
+        parts.append(f"[Compare with {b['prev']}](https://github.com/{REPO}/compare/{b['prev']}...{b['tag']})")
+    parts.append(f"[Tables](https://github.com/{REPO}/tree/{b['tag']}/latest/{b['target']})")
+    return " · ".join(parts)
+
+
 def embed(b, n, same_as=None, same=()):
     fields = []
     rest = []
     for label, added, removed, changed in b["changes"]:
         if label in same or label in IMAGE_ONLY:
             continue
-        if len(fields) < FIELDS - 1:
+        if len(fields) < FIELDS - 2:
             fields.append({"name": f"{label}  {_counts(added, removed, changed)}",
                            "value": _value(_lines(label, added, removed, changed, n))})
         else:
             rest.append(f"{label} {_counts(added, removed, changed)}")
     if rest:
         fields.append({"name": "Also changed", "value": ", ".join(rest)[:FIELD_VALUE]})
+    fields.append({"name": "Links", "value": links(b)})
     desc = describe(b)
     if same:
         desc.append(f"Same changes as {same_as} in: {', '.join(same)}")
@@ -324,9 +334,9 @@ def message(builds):
             break
     while sum(map(_size, embeds)) > TOTAL - 200:
         e = max(embeds, key=_size)
-        if not e["fields"]:
+        if len(e["fields"]) < 2:
             break
-        e["fields"].pop()
+        e["fields"].pop(-2)
     embeds[0]["image"] = {"url": "attachment://synopsis.png"}
     names = ", ".join(f"{b['target']} {b['new'].get('build', '?')}" for b in builds)
     return {"content": f"New Phoenix build: {names}"[:2000], "embeds": embeds,
