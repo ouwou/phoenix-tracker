@@ -57,7 +57,7 @@ TABLES = (
     "assets.txt", "components.txt", "tokens.json", "i18n/en-GB.json", "locales.txt",
 )
 # JSON files whose entries hold containers that are themselves tables, written one entry per line.
-INLINE = {"imports.json": 2, "analytics.json": 2, "flags.json": 2, "gateway-events.json": 3}
+INLINE = {"imports.json": 2, "analytics.json": 2, "flags.json": 2}
 
 # Tables whose reader misses or misreads entries in a target's code shapes. README.md, "Targets".
 LEFT_OUT = {
@@ -262,12 +262,8 @@ def tables(unpacked, target, update=None, hashes=None):
     if ops is not None:
         # Gateway opcodes, name to number, from the client's opcode-indexed name table.
         out["gateway-opcodes.json"] = {name: int(op) for _, op, name in (x.split("\t") for x in ops)}
-    # Dispatch events by the table that registers them, then domain. reducer: the 32-byte domain
-    # records; handler: the 40-byte ones. An event can be in both.
-    events = {"reducer": {}, "handler": {}}
-    for ev, kind, dom in (x.split("\t") for x in wintables.gateway_events(code)):
-        events[kind].setdefault(dom, []).append(ev)
-    out["gateway-events.json"] = {k: dict(sorted(v.items())) for k, v in events.items()}
+    # Gateway dispatch event names, from both of the client's tables that register them.
+    out["gateway-events.json"] = sorted({x.split("\t")[0] for x in wintables.gateway_events(code)})
     keys = wintables.settings(code)
     if keys is not None:
         # Setting keys in the order of the client's list of them. A bool setting has its id in the

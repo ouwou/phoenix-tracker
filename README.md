@@ -168,7 +168,7 @@ against `delta_manifest.json` before anything is written.
 | `routes.txt` | route templates with their arguments as `{}` (`/channels/{}/messages`), and routes without arguments (`/users/@me`) |
 | `hosts.txt` | host names in URLs, and bare host names under the same domains |
 | `gateway-opcodes.json` | gateway opcodes, name to number |
-| `gateway-events.json` | dispatch events the client registers a handler for, by table and domain |
+| `gateway-events.json` | dispatch events the client registers a handler for, sorted by name |
 | `settings.json` | setting keys in the client's order, with the id of each boolean setting |
 | `proto/discord_protos/discord_users/v1/*.proto` | the user-settings protobuf schema |
 | `i18n/en-GB.json` | message keys with their en-GB text |
@@ -228,8 +228,8 @@ The other tables are read the same way, from what the code points at:
   `UNKNOWN` for opcode -1, which isn't listed.
 - `gateway-events.json` comes from two tables of domain records. Each
   record holds a domain name and a slice of `{name, handler}` entries. The
-  records are 32 bytes (`reducer`) or 40 bytes (`handler`). Build 2208
-  carries the 40-byte table twice, and it's listed once.
+  records are 32 or 40 bytes. The file lists each event name once, from
+  both tables.
 - `settings.json` lists the static `&[&str]` of setting keys. The ids of the
   boolean settings come from the function that maps that enum to its key,
   compiled to a table of lengths (u64 up to 2.0.2, bytes from 2.0.3) and a

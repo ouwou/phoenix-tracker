@@ -70,7 +70,7 @@ CATEGORIES = [
         "gateway-opcodes.json": _kv(_first, _second),
         "gateway.txt": _kv(lambda x: x.split("\t")[2], lambda x: x.split("\t")[1])}),
     ("Gateway events", {
-        "gateway-events.json": _kv(_second),
+        "gateway-events.json": _kv(lambda x: _second(x) or x),
         "gateway-events.txt": _kv(_first)}),
     ("Routes", {"routes.txt": _kv(str)}),
     ("Hosts", {"hosts.txt": _kv(str)}),
