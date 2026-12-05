@@ -174,7 +174,7 @@ def main():
                 continue
         out = os.path.join(ROOT, "latest", t["id"])
         desktop.write(out, tabs)
-        build = next(x.split("\t")[1] for x in tabs["build.txt"][1] if x.startswith("build\t"))
+        build = tabs["build.json"]["build"]
         print(f"{t['id']}: new build {build}")
         if args.commit:
             name = f"{t['id']} {build}"
