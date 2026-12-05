@@ -43,3 +43,9 @@ jobs:
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: python -I extract/announce.py --since "$BEFORE"
+      # Any failed step above: post the run's link so it gets looked at.
+      - name: Announce the failure
+        if: failure()
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python -I extract/announce.py --failure

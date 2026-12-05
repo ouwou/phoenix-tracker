@@ -8,8 +8,9 @@
 poll.yml runs it after the push, with the HEAD the run started from. --tag
 announces the builds of the given tags again, and --dirs compares two
 table directories. Each build is compared with the target's previous tag.
-The builds of one run go in one message: an embed per build and a PNG
-synopsis of the changes.
+The builds of one run go in one message: one embed, a line per build
+(builds with the same changes share one), and a PNG grid of the changes.
+--failure announces that the workflow run failed.
 
 The webhook URL is read from DISCORD_WEBHOOK_URL. Without it nothing is
 posted, and --out writes the message and the image to a directory instead.
@@ -19,7 +20,6 @@ A failed post is reported and never fails the run.
 import argparse
 import io
 import json
-import math
 import os
 import re
 import subprocess
@@ -38,7 +38,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 REPO = os.environ.get("GITHUB_REPOSITORY", "superempyrean/phoenix-tracker")
 UA = f"phoenix-tracker (https://github.com/{REPO}, 1)"
 # Discord's embed limits.
-TOTAL, DESCRIPTION, FIELDS, FIELD_VALUE, EMBEDS = 6000, 4096, 25, 1024, 10
+DESCRIPTION = 4096
 
 
 def _first(x):
@@ -204,9 +204,13 @@ def tags_since(rev):
 
 def build_from_tag(tag):
     target = target_of(tag)
-    prev = previous_tag(tag, target)
+    prev, prev_target = previous_tag(tag, target), target
+    if not prev and "-" in target.split("-", 1)[1]:
+        # A channel's first build is compared with the platform's development build.
+        prev_target = target.rsplit("-", 1)[0]
+        prev = previous_tag(tag, prev_target)
     new = diff.read_rev(ROOT, tag, f"latest/{target}")
-    old = diff.read_rev(ROOT, prev, f"latest/{target}") if prev else {}
+    old = diff.read_rev(ROOT, prev, f"latest/{prev_target}") if prev else {}
     return {"target": target, "tag": tag, "prev": prev, "sha": git("rev-list", "-n1", tag).strip(),
             "old": build_info(old), "new": build_info(new), "changes": changes(old, new) if prev else []}
 
@@ -218,135 +222,81 @@ def _short(sha):
     return sha[:7] if sha else "?"
 
 
-def _lines(label, added, removed, changed, n):
-    na = min(len(added), n - min(len(removed), n // 2))
-    out = [f"+ {x}" for x in added[:na]] + [f"- {x}" for x in removed[:n - na]]
-    rest = len(added) + len(removed) - len(out)
-    if rest > 0:
-        out.append(f"…and {rest} more")
-    if changed:
-        out.append(f"~ {len(changed)} changed" + (f": {', '.join(changed[:3])}" if n else ""))
-    return out
-
-
-def _value(lines):
-    body = "\n".join(x if len(x) <= 90 else x[:89] + "…" for x in lines)
-    v = f"```diff\n{body}\n```"
-    while len(v) > FIELD_VALUE:
-        lines = lines[:-2] + ["…"]
-        body = "\n".join(x[:90] for x in lines)
-        v = f"```diff\n{body}\n```"
-    return v
-
-
 def _counts(added, removed, changed):
     parts = [f"+{len(added)}" if added else "", f"−{len(removed)}" if removed else "",
              f"~{len(changed)}" if changed else ""]
     return " ".join(p for p in parts if p)
 
 
-def describe(b):
-    old, new = b["old"], b["new"]
-    lines = []
-    if b["prev"]:
-        compare = f"https://github.com/{REPO}/compare/{b['prev']}...{b['tag']}"
-        lines.append(f"Build **{new.get('build', '?')}**, previous **{old.get('build', '?')}** · [compare]({compare})")
-    else:
-        lines.append(f"Build **{new.get('build', '?')}**, the first recorded for {b['target']}")
-    if new.get("build_timestamp"):
-        lines.append(f"Built {new['build_timestamp'].replace('T', ' ').rstrip('Z')} UTC · git `{_short(new.get('git_sha'))}`")
-    if old.get("rustc") != new.get("rustc") and b["prev"]:
-        lines.append(f"rustc `{', '.join(map(_short, old.get('rustc', [])))}` → `{', '.join(map(_short, new['rustc']))}`")
-    elif new.get("rustc"):
-        lines.append(f"rustc `{', '.join(map(_short, new['rustc']))}`")
-    if b["prev"]:
-        files_added = sorted(new["files"] - old["files"])
-        files_removed = sorted(old["files"] - new["files"])
-        if files_added:
-            lines.append("Files added: " + ", ".join(f"`{x}`" for x in files_added[:5]))
-        if files_removed:
-            lines.append("Files removed: " + ", ".join(f"`{x}`" for x in files_removed[:5]))
-    return lines
+def groups(builds):
+    """Builds with the same versions and the same changes, as lists, in order."""
+    out = {}
+    for b in builds:
+        key = (b["old"].get("build"), b["new"].get("build"), bool(b["prev"]),
+               tuple((c[0], tuple(c[1]), tuple(c[2]), tuple(c[3])) for c in b["changes"]))
+        out.setdefault(key, []).append(b)
+    return list(out.values())
 
 
-# Categories shown in the synopsis image but left out of the embed's fields.
-IMAGE_ONLY = {"Analytics events", "Imports"}
-
-
-def links(b):
-    """The build's commit, its compare with the previous tag and its tables, as one line."""
-    parts = [f"[Commit](https://github.com/{REPO}/commit/{b['sha']})"]
-    if b["prev"]:
-        parts.append(f"[Compare with {b['prev']}](https://github.com/{REPO}/compare/{b['prev']}...{b['tag']})")
-    parts.append(f"[Tables](https://github.com/{REPO}/tree/{b['tag']}/latest/{b['target']})")
-    return " · ".join(parts)
-
-
-def embed(b, n, same_as=None, same=()):
-    fields = []
-    rest = []
-    for label, added, removed, changed in b["changes"]:
-        if label in same or label in IMAGE_ONLY:
-            continue
-        if len(fields) < FIELDS - 2:
-            fields.append({"name": f"{label}  {_counts(added, removed, changed)}",
-                           "value": _value(_lines(label, added, removed, changed, n))})
-        else:
-            rest.append(f"{label} {_counts(added, removed, changed)}")
-    if rest:
-        fields.append({"name": "Also changed", "value": ", ".join(rest)[:FIELD_VALUE]})
-    fields.append({"name": "Links", "value": links(b)})
-    desc = describe(b)
-    if same:
-        desc.append(f"Same changes as {same_as} in: {', '.join(same)}")
-    if not b["changes"] and b["prev"]:
-        desc.append("No table changed.")
-    e = {"title": f"{b['target']} {b['new'].get('build', b['tag'])}"[:256],
-         "url": f"https://github.com/{REPO}/commit/{b['sha']}",
-         "description": "\n".join(desc)[:DESCRIPTION],
-         "color": 0x5865F2, "fields": fields, "footer": {"text": "phoenix-tracker"}}
-    if b["new"].get("build_timestamp"):
-        e["timestamp"] = b["new"]["build_timestamp"]
-    return e
-
-
-def _size(e):
-    return (len(e["title"]) + len(e["description"]) + len(e["footer"]["text"])
-            + sum(len(f["name"]) + len(f["value"]) for f in e["fields"]))
+def _versions(b):
+    new = b["new"].get("build", "?")
+    if not b["prev"]:
+        return f"{new}, first recorded"
+    old = b["old"].get("build", "?")
+    if b["old"].get("channel") not in (None, b["new"].get("channel")):
+        old = f"{b['old']['channel']} {old}"
+    return f"{old} → {new}"
 
 
 def message(builds):
-    """The webhook payload for builds: an embed each, within Discord's limits.
-    A build whose category changed exactly as the first build's names it
-    instead of repeating it."""
-    builds = builds[:EMBEDS]
-    first = builds[0]
-    for n in (8, 5, 3, 1, 0):
-        embeds = []
-        for i, b in enumerate(builds):
-            same = ()
-            if i:
-                mine = {c[0]: c[1:] for c in b["changes"]}
-                same = tuple(label for label, *rest in first["changes"]
-                             if label not in IMAGE_ONLY and mine.get(label) == tuple(rest))
-            embeds.append(embed(b, n, first["target"], same))
-        if sum(map(_size, embeds)) <= TOTAL - 200:
-            break
-    while sum(map(_size, embeds)) > TOTAL - 200:
-        e = max(embeds, key=_size)
-        if len(e["fields"]) < 2:
-            break
-        e["fields"].pop(-2)
-    embeds[0]["image"] = {"url": "attachment://synopsis.png"}
-    names = ", ".join(f"{b['target']} {b['new'].get('build', '?')}" for b in builds)
-    return {"content": f"New Phoenix build: {names}"[:2000], "embeds": embeds,
-            "attachments": [{"id": 0, "filename": "synopsis.png"}], "allowed_mentions": {"parse": []}}
+    """One embed for every build of the run: a line per group of builds, the
+    rustc and file changes, the links, and the synopsis image."""
+    lines = []
+    for g in groups(builds):
+        b = g[0]
+        link = (f" · [compare](https://github.com/{REPO}/compare/{b['prev']}...{b['tag']})" if b["prev"] else "")
+        lines.append(f"**{', '.join(x['target'] for x in g)}** · {_versions(b)}{link}")
+    rustc = {(tuple(b["old"].get("rustc", [])), tuple(b["new"].get("rustc", []))) for b in builds if b["prev"]}
+    for old, new in sorted(rustc):
+        if old != new:
+            lines.append(f"rustc `{', '.join(map(_short, old))}` → `{', '.join(map(_short, new))}`")
+    added = sorted(set().union(*(b["new"]["files"] - b["old"]["files"] for b in builds if b["prev"])))
+    removed = sorted(set().union(*(b["old"]["files"] - b["new"]["files"] for b in builds if b["prev"])))
+    if len(added) + len(removed) > 3:
+        lines.append(f"Files +{len(added)} −{len(removed)}")
+    elif added or removed:
+        lines.append("Files " + " ".join([f"+`{os.path.basename(x)}`" for x in added] +
+                                         [f"−`{os.path.basename(x)}`" for x in removed]))
+    last = builds[-1]
+    lines.append(f"[Commit](https://github.com/{REPO}/commit/{last['sha']}) · "
+                 f"[Tables](https://github.com/{REPO}/tree/{last['tag']}/latest/{last['target']})")
+    channels = {b["new"].get("channel", "?") for b in builds}
+    versions = {b["new"].get("build", "?") for b in builds}
+    title = ("Phoenix " + "/".join(sorted(channels)) + " " +
+             (versions.pop() if len(versions) == 1 else f"· {len(builds)} builds"))
+    e = {"title": title[:256], "url": f"https://github.com/{REPO}/commit/{last['sha']}",
+         "description": "\n".join(lines)[:DESCRIPTION], "color": 0x5865F2,
+         "image": {"url": "attachment://synopsis.png"}, "footer": {"text": "phoenix-tracker"}}
+    stamps = [b["new"]["build_timestamp"] for b in builds if b["new"].get("build_timestamp")]
+    if stamps:
+        e["timestamp"] = max(stamps)
+    return {"embeds": [e], "attachments": [{"id": 0, "filename": "synopsis.png"}],
+            "allowed_mentions": {"parse": []}}
+
+
+def failure_message():
+    """A red embed linking the failed run of this workflow."""
+    run = (f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/{REPO}"
+           f"/actions/runs/{os.environ.get('GITHUB_RUN_ID', '')}")
+    e = {"title": "phoenix-tracker: a poll run failed", "url": run, "color": 0xF23F43,
+         "description": f"[Open the run's log]({run})", "footer": {"text": "phoenix-tracker"}}
+    return {"embeds": [e], "allowed_mentions": {"parse": []}}
 
 
 # The synopsis image
 
-BG, CARD, TEXT, MUTED, GREEN, RED, AMBER, ACCENT = (
-    "#1e1f22", "#2b2d31", "#f2f3f5", "#b5bac1", "#23a55a", "#f23f43", "#f0b232", "#5865f2")
+BG, CARD, TEXT, MUTED, GREEN, RED, AMBER, ACCENT, LINE = (
+    "#1e1f22", "#2b2d31", "#f2f3f5", "#b5bac1", "#23a55a", "#f23f43", "#f0b232", "#5865f2", "#3f4147")
 FONT_DIRS = ["/usr/share/fonts/truetype/dejavu", "/usr/share/fonts/dejavu", "/usr/share/fonts/TTF"]
 
 
@@ -380,66 +330,66 @@ def _fit(draw, text, font, width):
     return text + "…"
 
 
+ROWS = 13
+
+
 def synopsis(builds):
-    """A PNG of each build's changes: per category, bars for what was added
-    and removed, and the first additions."""
+    """A PNG grid of the run's changes: a row per table, a column per group of
+    builds, and in each cell what was added, removed and changed. Wide, with
+    large type, so it reads at the size Discord shows an embed's image."""
     from PIL import Image, ImageDraw
-    W, PAD, ROW = 1200, 40, 46
-    f_title, f_sub, f_label, f_num, f_ex = _font(40, True), _font(21), _font(22), _font(20, True), _font(18, mono=True)
-    panels = []
-    for b in builds[:3]:
-        rows = b["changes"][:14]
-        h = PAD + 52 + 34 * 2 + 20 + max(1, len(rows)) * ROW + PAD
-        panels.append((b, rows, h))
-    img = Image.new("RGB", (W, sum(h for *_, h in panels) + PAD * (len(panels) + 1)), BG)
+    cols = groups(builds)[:6]
+    totals = {}
+    for g in cols:
+        for label, a, r, c in g[0]["changes"]:
+            totals[label] = totals.get(label, 0) + len(a) + len(r) + len(c)
+    labels = sorted(totals, key=lambda k: -totals[k])
+    more = len(labels) - ROWS
+    labels = labels[:ROWS - 1] if more > 0 else labels
+    W, PAD, ROW, LABEL = 1600, 48, 58, 430
+    big = len(cols) <= 3
+    f_title, f_head, f_ver = _font(54, True), _font(30 if big else 25, True), _font(25 if big else 21)
+    f_label, f_cell, f_note = _font(31), _font(31 if big else 26, True), _font(27)
+    head_h = 96 if any(len(g) > 1 for g in cols) else 80
+    H = PAD + 76 + 24 + head_h + max(1, len(labels) + (more > 0)) * ROW + PAD
+    H = max(H, W * 9 // 16 - 200)
+    img = Image.new("RGB", (W, H), BG)
     d = ImageDraw.Draw(img)
-    y0 = PAD
-    for b, rows, h in panels:
-        d.rounded_rectangle((PAD, y0, W - PAD, y0 + h), 18, fill=CARD)
-        d.rounded_rectangle((PAD, y0, PAD + 8, y0 + h), 4, fill=ACCENT)
-        x, y = PAD + 36, y0 + 30
-        d.text((x, y), f"{b['target']} {b['new'].get('build', '?')}", font=f_title, fill=TEXT)
-        y += 58
-        old, new = b["old"], b["new"]
-        sub = [f"from {old.get('build', '?')}" if b["prev"] else "first recorded build"]
-        if new.get("build_timestamp"):
-            sub.append("built " + new["build_timestamp"].replace("T", " ").rstrip("Z") + " UTC")
-        d.text((x, y), _fit(d, " · ".join(sub), f_sub, W - 2 * x), font=f_sub, fill=MUTED)
-        y += 32
-        if b["prev"] and old.get("rustc") != new.get("rustc"):
-            line = f"rustc {', '.join(map(_short, old.get('rustc', [])))} → {', '.join(map(_short, new['rustc']))}"
-        else:
-            line = f"rustc {', '.join(map(_short, new.get('rustc', [])))} · git {_short(new.get('git_sha'))}"
-        d.text((x, y), line, font=f_sub, fill=AMBER if "→" in line else MUTED)
-        y += 52
-        if not rows:
-            d.text((x, y), "No table changed." if b["prev"] else "Nothing to compare with yet.", font=f_label, fill=MUTED)
-        top = max([len(a) + len(r) + len(c) for _, a, r, c in rows] + [1])
-        bar_x, full = x + 250, 260
-        num_x = bar_x + full + 24
-        ex_x = num_x + 200
-        for label, added, removed, changed in rows:
-            d.text((x, y + 8), _fit(d, label, f_label, bar_x - x - 16), font=f_label, fill=TEXT)
-            # The bar's length grows with the log of the total; the colours split it by count.
-            parts = [(len(added), GREEN), (len(removed), RED), (len(changed), AMBER)]
-            total = sum(c for c, _ in parts)
-            length = max(12, int(full * math.log1p(total) / math.log1p(top)))
-            bx = bar_x
-            for count, colour in parts:
-                if count:
-                    w = max(6, round(length * count / total))
-                    d.rounded_rectangle((bx, y + 10, bx + w - 2, y + 34), 5, fill=colour)
-                    bx += w
-            nx = num_x
-            for sign, items, colour in (("+", added, GREEN), ("−", removed, RED), ("~", changed, AMBER)):
+    d.rounded_rectangle((PAD // 2, PAD // 2, W - PAD // 2, H - PAD // 2), 22, fill=CARD)
+    x0, y = PAD + 12, PAD
+    channels = "/".join(sorted({b["new"].get("channel", "?") for b in builds}))
+    d.text((x0, y), f"Phoenix {channels}", font=f_title, fill=TEXT)
+    stamp = max((b["new"].get("build_timestamp", "") for b in builds), default="")
+    if stamp:
+        t = "built " + stamp.replace("T", " ").rstrip("Z")[:16] + " UTC"
+        d.text((W - PAD - 12 - d.textlength(t, font=f_note), y + 22), t, font=f_note, fill=MUTED)
+    y += 76 + 24
+    cw = (W - 2 * PAD - 24 - LABEL) // max(1, len(cols))
+    for i, g in enumerate(cols):
+        cx = x0 + LABEL + i * cw
+        names = ", ".join(b["target"] for b in g)
+        d.text((cx, y), _fit(d, names, f_head, cw - 16), font=f_head, fill=TEXT)
+        d.text((cx, y + (42 if big else 36)), _fit(d, _versions(g[0]), f_ver, cw - 16), font=f_ver, fill=MUTED)
+    y += head_h
+    d.line((x0, y - 12, W - PAD - 12, y - 12), fill=LINE, width=2)
+    if not labels:
+        d.text((x0, y + 10), "No table changed.", font=f_label, fill=MUTED)
+    for label in labels:
+        d.text((x0, y + 10), _fit(d, label, f_label, LABEL - 24), font=f_label, fill=TEXT)
+        for i, g in enumerate(cols):
+            cx = x0 + LABEL + i * cw
+            row = next((c for c in g[0]["changes"] if c[0] == label), None)
+            if not row:
+                d.text((cx, y + 10), "·", font=f_cell, fill=LINE)
+                continue
+            for sign, items, colour in (("+", row[1], GREEN), ("−", row[2], RED), ("~", row[3], AMBER)):
                 if items:
                     t = f"{sign}{len(items)}"
-                    d.text((nx, y + 9), t, font=f_num, fill=colour)
-                    nx += d.textlength(t, font=f_num) + 12
-            ex = added[0] if added else (f"− {removed[0]}" if removed else f"~ {changed[0]}")
-            d.text((ex_x, y + 11), _fit(d, ex, f_ex, W - PAD - 30 - ex_x), font=f_ex, fill=MUTED)
-            y += ROW
-        y0 += h + PAD
+                    d.text((cx, y + 10), t, font=f_cell, fill=colour)
+                    cx += d.textlength(t, font=f_cell) + 16
+        y += ROW
+    if more > 0:
+        d.text((x0, y + 10), f"…and {more + 1} more tables", font=f_label, fill=MUTED)
     buf = io.BytesIO()
     img.save(buf, "PNG", optimize=True)
     return buf.getvalue()
@@ -448,16 +398,15 @@ def synopsis(builds):
 # Posting
 
 
-def post(url, payload, png, tries=5):
-    """Posts the message with the image. Returns True on success. Never raises."""
+def post(url, payload, png=None, tries=5):
+    """Posts the message, with the image if there is one. Returns True on success. Never raises."""
     boundary = uuid.uuid4().hex
-    body = b"".join([
-        f"--{boundary}\r\nContent-Disposition: form-data; name=\"payload_json\"\r\n"
-        f"Content-Type: application/json\r\n\r\n".encode(),
-        json.dumps(payload).encode(), b"\r\n",
-        f"--{boundary}\r\nContent-Disposition: form-data; name=\"files[0]\"; filename=\"synopsis.png\"\r\n"
-        f"Content-Type: image/png\r\n\r\n".encode(),
-        png, f"\r\n--{boundary}--\r\n".encode()])
+    parts = [f"--{boundary}\r\nContent-Disposition: form-data; name=\"payload_json\"\r\n"
+             f"Content-Type: application/json\r\n\r\n".encode(), json.dumps(payload).encode(), b"\r\n"]
+    if png:
+        parts += [f"--{boundary}\r\nContent-Disposition: form-data; name=\"files[0]\"; filename=\"synopsis.png\"\r\n"
+                  f"Content-Type: image/png\r\n\r\n".encode(), png, b"\r\n"]
+    body = b"".join(parts + [f"--{boundary}--\r\n".encode()])
     sep = "&" if "?" in url else "?"
     for _ in range(tries):
         req = urllib.request.Request(url + sep + "wait=true", data=body, method="POST", headers={
@@ -498,7 +447,7 @@ def announce(builds, out=None):
         print(f"announce: wrote {out}")
     url = os.environ.get("DISCORD_WEBHOOK_URL")
     if url and post(url, payload, png):
-        print(f"announce: posted {payload['content']}")
+        print(f"announce: posted {payload['embeds'][0]['title']}")
 
 
 def main():
@@ -508,8 +457,14 @@ def main():
     ap.add_argument("--dirs", nargs=2, metavar=("OLD", "NEW"), help="compare two table directories")
     ap.add_argument("--target", help="the target of --dirs")
     ap.add_argument("--out", help="also write message.json and synopsis.png here")
+    ap.add_argument("--failure", action="store_true", help="announce that this workflow run failed")
     args = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
+    if args.failure:
+        url = os.environ.get("DISCORD_WEBHOOK_URL")
+        if url and post(url, failure_message()):
+            print("announce: posted the failure")
+        return
     try:
         if args.dirs:
             old, new = (diff.read_dir(d) for d in args.dirs)

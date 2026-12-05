@@ -21,11 +21,13 @@ A target is an OS, an architecture and a release channel, listed in
 | `win-arm64` | development | update manifest | yes |
 | `linux-x64`, `linux-arm64` | development | update manifest | yes |
 | `osx-arm64`, `osx-x64` | development | update manifest | yes |
-| `win-x64-canary`, `-ptb`, `-stable` | canary, ptb, stable | update manifest | no |
+| `<os>-<arch>-canary`, all six | canary | update manifest | yes |
+| `win-x64-ptb`, `win-x64-stable` | ptb, stable | update manifest | no |
 | `android` | alpha | APKs, by hand | no, paused |
 
-The manifests for canary, ptb and stable answer 500 ("could not build
-manifest") for now. To track another target, set `enabled` to `true` in
+Canary has builds from 2.0.100809 (2026-12-05), except on linux-arm64,
+whose manifest still answers 500 ("could not build manifest"). A target
+without a build is skipped. The manifests for ptb and stable answer 500. To track another target, set `enabled` to `true` in
 `targets.json`.
 
 `extract/desktop.py` reads the client's executable as a PE (`extract/pe.py`),
@@ -125,13 +127,17 @@ python -I extract/poll.py --package full.distro
 
 After the push, `extract/announce.py --since <the run's starting commit>`
 posts the builds the run tagged to the Discord webhook in the
-`DISCORD_WEBHOOK_URL` secret, all in one message. Each build gets an
-embed linking its commit and a compare with the target's previous tag,
-with the build's version, git sha and rustc commit and, per table, what
-was added, removed or changed. A target whose changes match the first
-target's says so instead of repeating them. The message carries a PNG
-synopsis with a bar per table. A failed post is printed and never fails
-the run, and without the variable nothing is posted.
+`DISCORD_WEBHOOK_URL` secret, as one embed that fits on a screen. It has
+a line per build with its versions and a compare with the target's
+previous tag, the rustc and file changes, and links to the commit and
+the tables. Builds with the same versions and changes share a line. The
+embed's image is a grid with a row per table and a column per build,
+giving the counts of what was added, removed and changed. A failed post is
+printed and never fails the run, and without the variable nothing is
+posted.
+
+If any step of the run fails, `announce.py --failure` posts a red embed
+linking the run's log.
 
 To announce a recorded build again, or to look at a message without
 posting it:
