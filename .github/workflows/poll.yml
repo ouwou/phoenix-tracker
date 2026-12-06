@@ -1,26 +1,44 @@
 name: poll
+# A run started by the run before it is titled "tick". The next job looks for one.
+run-name: ${{ inputs.tick && 'tick' || 'poll' }}
 
 on:
+  # GitHub starts scheduled runs hours late (every 5 to 8 hours in December
+  # 2026), so the schedule only restarts the chain of ticks if it stops.
   schedule:
-    - cron: "*/15 * * * *"
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
     inputs:
       refresh:
         description: "Target ids whose recorded build to extract again, space-separated (poll.py --refresh)"
         required: false
         default: ""
+      tick:
+        description: "Wait out the poll interval first (set by the run before)"
+        type: boolean
+        default: false
 
 permissions:
   contents: write
 
-concurrency:
-  group: poll
-  cancel-in-progress: false
-
 jobs:
+  # The poll-interval environment's wait timer holds this job for 14 minutes
+  # without a runner.
+  wait:
+    if: ${{ inputs.tick }}
+    runs-on: ubuntu-latest
+    environment: poll-interval
+    steps:
+      - run: "true"
+
   poll:
+    needs: wait
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    concurrency:
+      group: poll
+      cancel-in-progress: false
     steps:
       - uses: actions/checkout@v4
         with:
@@ -60,3 +78,24 @@ jobs:
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: python -I extract/announce.py --failure
+
+  # Dispatches the next tick, unless another tick is already queued, waiting
+  # or running. A manual run doesn't start one.
+  next:
+    needs: poll
+    if: ${{ always() && (inputs.tick || github.event_name == 'schedule') }}
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: |
+          others=$(gh run list -R "$GITHUB_REPOSITORY" -w poll.yml -L 50 \
+            --json databaseId,displayTitle,status \
+            --jq "[.[] | select(.displayTitle == \"tick\" and .status != \"completed\" and .databaseId != $GITHUB_RUN_ID)] | length")
+          if [ "$others" = 0 ]; then
+            gh workflow run poll.yml -R "$GITHUB_REPOSITORY" -f tick=true
+          else
+            echo "another tick is pending; not starting one"
+          fi

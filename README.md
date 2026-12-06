@@ -110,6 +110,13 @@ If the manifest's `package_sha256` equals the one in
 writes the tables, then commits and tags the build and pushes. Runs never
 overlap.
 
+GitHub starts scheduled runs hours late, so a chain of runs keeps the 15
+minutes. The last job of each run in the chain dispatches the next with
+`tick` set. Its first job waits 14 minutes on the wait timer of the
+`poll-interval` environment, which holds no runner. A scheduled run
+restarts the chain if it has stopped, and a run dispatched by hand polls
+once. To stop the chain, disable the workflow.
+
 If a reader finds nothing in a new build but the previous build has its
 table, the previous file is kept as it is and the run fails after
 committing, so a table never disappears because its reader broke. The
