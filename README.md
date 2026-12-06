@@ -123,6 +123,22 @@ committing, so a table never disappears because its reader broke. The
 commit message names the kept tables. `desktop.py` does the same and exits
 with status 2.
 
+A full poll also runs `extract/installers.py`, which records in
+`latest/installers.json` what the installer download route gives for each
+channel and installer:
+
+```
+https://discord.com/api/downloads/distributions/phoenix/installers/latest?channel=development&platform=win&arch=x64
+```
+
+Linux takes `&format=` with `deb`, `rpm`, `tar.gz` or `pkg.tar.zst`. An
+entry is `none` when the route answers 500, `missing` when it redirects to
+an installer that answers 403, and `available` when the installer
+downloads. In December 2026 development and canary redirect, but none of
+their installers has been uploaded, and stable and ptb answer 500. Any
+other answer keeps the entry as it was. A changed file is committed as
+`Installer route`.
+
 After a change to the extractor, run the workflow with `refresh` set to the
 target ids (space-separated). It runs `poll.py --refresh`, which extracts
 each target's recorded build again and commits the tables as
@@ -153,6 +169,12 @@ posted.
 
 If any step of the run fails, `announce.py --failure` posts a red embed
 linking the run's log.
+
+When an entry of `latest/installers.json` changes state, the same run
+posts a second embed, with a line per channel and change ("not uploaded
+→ available") and the installers it applies to, linked once they
+download. The `demo` workflow posts a test message of this kind, marked
+as one, to check the webhook.
 
 To announce a recorded build again, or to look at a message without
 posting it:

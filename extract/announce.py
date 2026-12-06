@@ -12,7 +12,9 @@ commit before its tag: the previous build, re-extracted if a refresh has
 run since, so a reader fix doesn't read as a change in the client.
 The builds of one run go in one message: one embed, a line per build
 (builds with the same changes share one), and a PNG grid of the changes.
---failure announces that the workflow run failed.
+--failure announces that the workflow run failed. --since also posts the
+installer entries (latest/installers.json) whose state changed, and --demo
+posts a test message of that kind.
 
 The webhook URL is read from DISCORD_WEBHOOK_URL. Without it nothing is
 posted, and --out writes the message and the image to a directory instead.
@@ -35,6 +37,7 @@ sys.dont_write_bytecode = True
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import diff  # noqa: E402
+import installers  # noqa: E402
 import wintables  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -293,6 +296,59 @@ def message(builds):
             "allowed_mentions": {"parse": []}}
 
 
+def installer_flips(rev):
+    """[(key, old entry, new entry)] for the installer entries whose state
+    changed between rev and HEAD. Nothing when either has no installers.json."""
+    def at(r):
+        try:
+            return installers.load(git("show", f"{r}:latest/installers.json"))
+        except subprocess.CalledProcessError:
+            return None
+    old, new = at(rev), at("HEAD")
+    return installers.flips(old, new) if new is not None else []
+
+
+def installer_message(changed, sha=None, test=False):
+    """One embed with a line per channel and change of state, naming the installers."""
+    out = {}
+    for k, a, b in changed:
+        g = (k.split("/")[0], (a or {}).get("state"), b["state"], b.get("version"))
+        out.setdefault(g, []).append((k, b))
+    lines = []
+    for (channel, old, new, version), entries in out.items():
+        names = []
+        for k, b in entries:
+            name = installers.label(k)
+            if new == "available":
+                size = f" {b['size'] / 1e6:.0f} MB" if b.get("size") else ""
+                name = f"[{name}]({b['url']}){size}"
+            names.append(name)
+        was = installers.LABELS.get(old, "not recorded")
+        lines.append(f"**{channel}**{' ' + version if version else ''} · {was} → **{installers.LABELS[new]}**"
+                     f"\n{', '.join(names)}")
+    forward = any(installers.ORDER.index(b["state"]) > installers.ORDER.index((a or {"state": "none"})["state"])
+                  for _, a, b in changed)
+    e = {"title": ("Test: " if test else "") + "Phoenix installers",
+         "description": "\n".join(lines)[:DESCRIPTION], "color": 0x23A55A if forward else 0xF0B232,
+         "footer": {"text": "phoenix-tracker" + (" · test message, nothing changed" if test else "")}}
+    e["url"] = (f"https://github.com/{REPO}/commit/{sha}" if sha else
+                f"https://github.com/{REPO}/blob/main/latest/installers.json")
+    return {"embeds": [e], "allowed_mentions": {"parse": []}}
+
+
+def demo_flips(state):
+    """Changes that show both kinds of line, made from the recorded state:
+    stable's route starting to answer, and development's installers uploaded."""
+    out = []
+    for k, e in sorted(state.items()):
+        channel = k.split("/")[0]
+        if channel == "stable" and e["state"] == "none":
+            out.append((k, e, {"state": "missing"}))
+        elif channel == "development" and e["state"] == "missing":
+            out.append((k, e, {**e, "state": "available", "size": None}))
+    return out
+
+
 def failure_message():
     """A red embed linking the failed run of this workflow."""
     run = (f"{os.environ.get('GITHUB_SERVER_URL', 'https://github.com')}/{REPO}"
@@ -472,12 +528,23 @@ def main():
     ap.add_argument("--target", help="the target of --dirs")
     ap.add_argument("--out", help="also write message.json and synopsis.png here")
     ap.add_argument("--failure", action="store_true", help="announce that this workflow run failed")
+    ap.add_argument("--demo", action="store_true",
+                    help="post a test installer message made from latest/installers.json")
     args = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
+    url = os.environ.get("DISCORD_WEBHOOK_URL")
     if args.failure:
-        url = os.environ.get("DISCORD_WEBHOOK_URL")
         if url and post(url, failure_message()):
             print("announce: posted the failure")
+        return
+    if args.demo:
+        payload = installer_message(demo_flips(installers.load() or {}), test=True)
+        if args.out:
+            os.makedirs(args.out, exist_ok=True)
+            with open(os.path.join(args.out, "installers.json"), "w", encoding="utf-8") as f:
+                json.dump(payload, f, ensure_ascii=False, indent=2)
+        if url and post(url, payload):
+            print("announce: posted the test message")
         return
     try:
         if args.dirs:
@@ -492,6 +559,15 @@ def main():
         announce(builds, args.out)
     except Exception as e:  # noqa: BLE001 - an announcement never fails the poll
         print(f"announce: failed ({type(e).__name__}: {e})")
+    if args.since:
+        try:
+            changed = installer_flips(args.since)
+            if changed:
+                payload = installer_message(changed, git("rev-parse", "HEAD").strip())
+                if url and post(url, payload):
+                    print("announce: posted the installer changes")
+        except Exception as e:  # noqa: BLE001
+            print(f"announce: installers failed ({type(e).__name__}: {e})")
 
 
 if __name__ == "__main__":

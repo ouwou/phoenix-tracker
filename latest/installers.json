@@ -1,0 +1,142 @@
+{
+ "canary/linux/x64/deb": {
+  "state": "missing",
+  "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.100809/DiscordCanary.deb",
+  "version": "2.0.100809"
+ },
+ "canary/linux/x64/pkg.tar.zst": {
+  "state": "missing",
+  "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.100809/DiscordCanary.pkg.tar.zst",
+  "version": "2.0.100809"
+ },
+ "canary/linux/x64/rpm": {
+  "state": "missing",
+  "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.100809/DiscordCanary.rpm",
+  "version": "2.0.100809"
+ },
+ "canary/linux/x64/tar.gz": {
+  "state": "missing",
+  "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.100809/DiscordCanary.tar.gz",
+  "version": "2.0.100809"
+ },
+ "canary/osx/arm64": {
+  "state": "missing",
+  "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.100809/DiscordCanary.dmg",
+  "version": "2.0.100809"
+ },
+ "canary/osx/x64": {
+  "state": "missing",
+  "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.100809/DiscordCanary.dmg",
+  "version": "2.0.100809"
+ },
+ "canary/win/arm64": {
+  "state": "missing",
+  "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.100809/DiscordCanarySetup.exe",
+  "version": "2.0.100809"
+ },
+ "canary/win/x64": {
+  "state": "missing",
+  "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.100809/DiscordCanarySetup.exe",
+  "version": "2.0.100809"
+ },
+ "canary/win/x86": {
+  "state": "none"
+ },
+ "development/linux/x64/deb": {
+  "state": "missing",
+  "url": "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.100825/DiscordDevelopment.deb",
+  "version": "2.0.100825"
+ },
+ "development/linux/x64/pkg.tar.zst": {
+  "state": "missing",
+  "url": "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.100825/DiscordDevelopment.pkg.tar.zst",
+  "version": "2.0.100825"
+ },
+ "development/linux/x64/rpm": {
+  "state": "missing",
+  "url": "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.100825/DiscordDevelopment.rpm",
+  "version": "2.0.100825"
+ },
+ "development/linux/x64/tar.gz": {
+  "state": "missing",
+  "url": "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.100825/DiscordDevelopment.tar.gz",
+  "version": "2.0.100825"
+ },
+ "development/osx/arm64": {
+  "state": "missing",
+  "url": "https://development.dl2.discordapp.net/distro/phoenix/development/osx/arm64/2.0.100825/DiscordDevelopment.dmg",
+  "version": "2.0.100825"
+ },
+ "development/osx/x64": {
+  "state": "missing",
+  "url": "https://development.dl2.discordapp.net/distro/phoenix/development/osx/x64/2.0.100825/DiscordDevelopment.dmg",
+  "version": "2.0.100825"
+ },
+ "development/win/arm64": {
+  "state": "missing",
+  "url": "https://development.dl2.discordapp.net/distro/phoenix/development/win/arm64/2.0.100825/DiscordDevelopmentSetup.exe",
+  "version": "2.0.100825"
+ },
+ "development/win/x64": {
+  "state": "missing",
+  "url": "https://development.dl2.discordapp.net/distro/phoenix/development/win/x64/2.0.100825/DiscordDevelopmentSetup.exe",
+  "version": "2.0.100825"
+ },
+ "development/win/x86": {
+  "state": "none"
+ },
+ "ptb/linux/x64/deb": {
+  "state": "none"
+ },
+ "ptb/linux/x64/pkg.tar.zst": {
+  "state": "none"
+ },
+ "ptb/linux/x64/rpm": {
+  "state": "none"
+ },
+ "ptb/linux/x64/tar.gz": {
+  "state": "none"
+ },
+ "ptb/osx/arm64": {
+  "state": "none"
+ },
+ "ptb/osx/x64": {
+  "state": "none"
+ },
+ "ptb/win/arm64": {
+  "state": "none"
+ },
+ "ptb/win/x64": {
+  "state": "none"
+ },
+ "ptb/win/x86": {
+  "state": "none"
+ },
+ "stable/linux/x64/deb": {
+  "state": "none"
+ },
+ "stable/linux/x64/pkg.tar.zst": {
+  "state": "none"
+ },
+ "stable/linux/x64/rpm": {
+  "state": "none"
+ },
+ "stable/linux/x64/tar.gz": {
+  "state": "none"
+ },
+ "stable/osx/arm64": {
+  "state": "none"
+ },
+ "stable/osx/x64": {
+  "state": "none"
+ },
+ "stable/win/arm64": {
+  "state": "none"
+ },
+ "stable/win/x64": {
+  "state": "none"
+ },
+ "stable/win/x86": {
+  "state": "none"
+ }
+}

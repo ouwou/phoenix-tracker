@@ -9,6 +9,9 @@ latest/<target>/ and, with --commit, commits "<target> <build>" and tags
 "<target>-<build>" (with the package's short sha256 appended if that tag
 exists). Prints one line per target. Never pushes.
 
+A poll of every enabled target then records the installer download route
+(installers.py).
+
 With --refresh, each target's recorded build is extracted again instead,
 after a change to the extractor, and committed as "Re-extract <target>
 <build>" without a tag. A target whose manifest names a newer build is
@@ -36,6 +39,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import brotli  # noqa: E402
 
 import desktop  # noqa: E402
+import installers  # noqa: E402
 
 ROOT = desktop.ROOT
 MANIFEST = "https://updates.discord.com/distributions/phoenix/manifests/latest?channel={channel}&platform={os}&arch={arch}"
@@ -205,6 +209,11 @@ def main():
                 # The same build republished as a new package.
                 tag += "-" + full["package_sha256"][:8]
             git("tag", tag)
+    if not (args.target or args.refresh or args.package):
+        try:
+            installers.update(args.commit)
+        except Exception as e:  # noqa: BLE001 - the installer route never fails the poll
+            print(f"installers: failed ({type(e).__name__}: {e})")
     sys.exit(1 if failed else 0)
 
 
