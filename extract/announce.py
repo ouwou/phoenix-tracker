@@ -14,7 +14,8 @@ The builds of one run go in one message: one embed, a line per build
 (builds with the same changes share one), and a PNG grid of the changes.
 --failure announces that the workflow run failed. --since also posts the
 installer entries (latest/installers.json) whose state changed, and --demo
-posts a test message of that kind.
+posts a test message of that kind. With --strings, --demo marks the
+strings message as a test.
 
 --since also posts one message for the strings, when the merged catalog
 (latest/i18n-merged.json, strings.py) changed between REV and HEAD: the
@@ -410,7 +411,7 @@ def _fit_sections(sections, budget):
     return n
 
 
-def strings_message(d, old_sha, new_sha):
+def strings_message(d, old_sha, new_sha, test=False):
     """One embed for the strings a run changed, a line per key, and the full
     diff as strings-diff.txt when the lines don't all fit."""
     builds = [f"{strings.SHORT.get(c, c)} {v} ({', '.join(ts)})" for c, v, ts in d["builds"]]
@@ -433,8 +434,10 @@ def strings_message(d, old_sha, new_sha):
     counts = " ".join(p for p in (f"+{len(d['added'])}" if d["added"] else "",
                                   f"−{len(d['removed'])}" if d["removed"] else "",
                                   f"~{len(d['changed'])}" if d["changed"] else "") if p)
-    e = {"title": f"Phoenix strings {counts}", "url": f"https://github.com/{REPO}/compare/{old_sha}...{new_sha}",
-         "description": "\n".join(lines)[:DESCRIPTION], "color": 0xF0B232, "footer": {"text": "phoenix-tracker"}}
+    e = {"title": ("Test: " if test else "") + f"Phoenix strings {counts}",
+         "url": f"https://github.com/{REPO}/compare/{old_sha}...{new_sha}",
+         "description": "\n".join(lines)[:DESCRIPTION], "color": 0xF0B232,
+         "footer": {"text": "phoenix-tracker" + (" · test message, nothing changed" if test else "")}}
     payload = {"embeds": [e], "allowed_mentions": {"parse": []}}
     files = []
     if full:
@@ -443,7 +446,7 @@ def strings_message(d, old_sha, new_sha):
     return payload, files
 
 
-def announce_strings(old_rev, new_rev, fallback, out=None):
+def announce_strings(old_rev, new_rev, fallback, out=None, test=False):
     """Posts the strings message for two revisions, if their merged catalogs differ.
     Without fallback, nothing is posted when old_rev has no merged catalog."""
     old = strings.load(old_rev, fallback)
@@ -455,7 +458,7 @@ def announce_strings(old_rev, new_rev, fallback, out=None):
         print("announce: no string changed")
         return
     old_sha, new_sha = (git("rev-parse", r).strip() for r in (old_rev, new_rev))
-    payload, files = strings_message(d, old_sha, new_sha)
+    payload, files = strings_message(d, old_sha, new_sha, test)
     if out:
         os.makedirs(out, exist_ok=True)
         with open(os.path.join(out, "strings.json"), "w", encoding="utf-8") as f:
@@ -649,7 +652,8 @@ def main():
     ap.add_argument("--out", help="also write message.json and synopsis.png here")
     ap.add_argument("--failure", action="store_true", help="announce that this workflow run failed")
     ap.add_argument("--demo", action="store_true",
-                    help="post a test installer message made from latest/installers.json")
+                    help="post a test installer message made from latest/installers.json, "
+                         "or with --strings, mark the strings message as a test")
     ap.add_argument("--strings", nargs=2, metavar=("OLD", "NEW"),
                     help="announce the strings that changed between two revisions")
     ap.add_argument("--no-strings", action="store_true", help="with --since, don't announce the strings")
@@ -663,7 +667,7 @@ def main():
             print("announce: posted the failure")
         return
     if args.strings:
-        announce_strings(*args.strings, fallback=True, out=args.out)
+        announce_strings(*args.strings, fallback=True, out=args.out, test=args.demo)
         return
     if args.demo:
         payload = installer_message(demo_flips(installers.load() or {}), test=True)

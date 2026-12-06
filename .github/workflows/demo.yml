@@ -1,8 +1,17 @@
 name: demo
-# Posts a test installer message, marked as one, to check the webhook.
+# Posts a test message, marked as one, to check the webhook: the installer
+# message, or the strings message for two fixed revisions.
 
 on:
   workflow_dispatch:
+    inputs:
+      kind:
+        description: Which message to post
+        type: choice
+        options:
+          - installers
+          - strings
+        default: installers
 
 permissions:
   contents: read
@@ -12,11 +21,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+        with:
+          # The strings message reads two older revisions.
+          fetch-depth: ${{ inputs.kind == 'strings' && 20 || 1 }}
       - uses: actions/setup-python@v5
         with:
           python-version: "3.13"
       - run: pip install -r requirements.txt
-      - name: Post the test message
+      - name: Post the test installer message
+        if: inputs.kind != 'strings'
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
         run: python -I extract/announce.py --demo
+      - name: Post the test strings message
+        if: inputs.kind == 'strings'
+        env:
+          DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
+        run: python -I extract/announce.py --demo --strings a91a86e 93673ce
