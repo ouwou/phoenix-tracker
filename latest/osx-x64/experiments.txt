@@ -295,6 +295,7 @@
 2026-10-media-viewer-entrance-jank
 2026-10-media-viewer-improvements
 2026-10-media-viewer-video-perf-android
+2026-10-mobile-image-load-metrics
 2026-10-mobile-markdown-format-menu
 2026-10-mobile-media-playback
 2026-10-mobile-rtc-v2
@@ -360,6 +361,7 @@
 2026-11-gifting-post-purchase-modal
 2026-11-holiday-ringtone
 2026-11-iar-guild-reporting-desktop
+2026-11-mana-global-banner
 2026-11-mobile-did-background-app-native
 2026-11-mobile-orb-redemption-thru-orders
 2026-11-mobile-quest-bar-closed-state
@@ -419,6 +421,8 @@
 2026-12-desktop-channel-tabs
 2026-12-gift-nitro-expiration-winback
 2026-12-krisp-bf16-sgemv
+2026-12-linux-vulkan-video-encode
+2026-12-mega-lettuce
 2026-12-mobile-markdown-preview
 2026-12-soundboard-mobile-nux
 2026-12-super-lettuce
