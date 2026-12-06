@@ -1,6 +1,7 @@
 activities/activities_tile_refresh.svg
 auth/captcha-sunglasses.svg
 auth/claim-success.svg
+auth/disable-email-notifications-fail.svg
 auth/finish-signing-up.svg
 auth/ip-address-fail.svg
 auth/menu-logo.svg
@@ -509,7 +510,5 @@ web/stickers/img_stickers_settings_placeholder.svg
 web/system_dm/system-dm-illustration.svg
 web/tiny_bronco/age-notice-spot.svg
 web/user_profile/badges/badge-boost6.svg
-web/user_profile/no_mutual_servers_dark.svg
-web/user_profile/no_mutual_servers_light.svg
 web/user_settings_account/email_verification_confirmation.svg
 web/windows.svg

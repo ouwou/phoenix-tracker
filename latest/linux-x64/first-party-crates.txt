@@ -4,10 +4,12 @@ api
 app-chrome
 app-state
 apps-model
+asset-pack
 auth
 boosting-model
 channels
 chat-model
+chrono-node
 client
 commands
 conjure
@@ -17,9 +19,11 @@ crash-outbox
 crash-reporter
 dev
 devtools-model
+disk
 emoji-data
 errmon
 exediff
+experiments
 expressions
 games
 games-scan
@@ -29,6 +33,7 @@ guild-discovery-model
 guild-settings-model
 hdr
 heartbeat-session
+html-text
 http
 identity
 inbox
@@ -37,6 +42,7 @@ intl
 log
 lottie
 markup
+matching
 media
 members
 messaging
@@ -102,6 +108,7 @@ qr
 quests-model
 reducers
 reporting
+rive-files
 rn-strings
 runtime-modules
 safety-model
@@ -109,9 +116,10 @@ search
 search-query
 shop-asset-preview
 shop-model
+spellcheck
 state
 state-core
-store
+state-model
 task
 timeline
 tls
@@ -123,3 +131,5 @@ view-rules
 views
 voice
 voice-device
+ws
+xxh64

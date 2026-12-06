@@ -9,9 +9,14 @@ api.spotify.com
 api.stripe.com
 api.twitch.tv
 apps.apple.com
+b.stats.paypal.com
 bandcamp.com
 braintreegateway.com
 bsky.app
+c.paypal.com
+c.sandbox.paypal.com
+c6.paypal.com
+c61286f0e8f34f8abfd58b0f2d440f99.k2.cloudflarestorage.com
 calendar.google.com
 calendar.yahoo.com
 canary.discord.com
@@ -20,6 +25,7 @@ cash.app
 cdn.discord.com
 cdn.discordapp.com
 challenges.cloudflare.com
+checkout.discord.com
 ciscobinary.openh264.org
 client.vibeyard.tools
 creator-support.discord.com
@@ -30,6 +36,7 @@ dads.discord.tools
 datadog.discord.tools
 dbus.freedesktop.org
 dealer.spotify.com
+design.discord.tools
 dis.gd
 discord.co
 discord.com
@@ -40,6 +47,7 @@ discordapp.com
 discordapp.net
 discordstatus.com
 docs.discord.com
+docs.stripe.com
 embed.music.apple.com
 etsy.com
 example.com
@@ -86,10 +94,13 @@ provisional-avatar.libdiscord.invalid
 ptb.discord.com
 pub-3d1a098fcb8443d186ffd2d8a48a32bf.r2.dev
 raw.githubusercontent.com
+recaptcha.net
 reddit.com
 remote-auth-gateway.discord.co
 remote-auth-gateway.discord.gg
 roblox.com
+router-stg.discordapp.net
+router.discordapp.net
 sandbox.kit.cash.app
 shockbyte.com
 shop-asset-preview.libdiscord.invalid
@@ -114,6 +125,7 @@ support.google.com
 tiktok.com
 twitch.tv
 twitter.com
+updates.discord.com
 upload.libdiscord.invalid
 vrchat.com
 wutheringwaves-dc.kurogames-global.com

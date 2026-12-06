@@ -1,0 +1,21 @@
+{
+  "GuildText": 0,
+  "Dm": 1,
+  "GuildVoice": 2,
+  "GroupDm": 3,
+  "GuildCategory": 4,
+  "GuildAnnouncement": 5,
+  "GuildStore": 6,
+  "AnnouncementThread": 10,
+  "PublicThread": 11,
+  "PrivateThread": 12,
+  "GuildStageVoice": 13,
+  "GuildDirectory": 14,
+  "GuildForum": 15,
+  "GuildMedia": 16,
+  "Lobby": 17,
+  "DmSdk": 18,
+  "MediaThread": 19,
+  "GuildSpace": 20,
+  "GuildApp": 21
+}
