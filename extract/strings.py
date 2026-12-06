@@ -163,35 +163,27 @@ def empty(d):
 SHORT = {"development": "dev"}
 
 
-def tags(e):
-    return f"{' '.join(e['os'])} · {' '.join(SHORT.get(c, c) for c in e['channels'])}"
-
-
 def one_line(text):
     return " ".join((text or "").split())
 
 
-def diff_lines(d, text=one_line, tagged=False):
+def diff_lines(d, text=one_line):
     """The diff as diff-format lines: a changed key as a "-" line with its old text and a
     "+" line with the new one, then "+" for each added key and "-" for each removed one.
-    text formats a catalog text, and an empty one shows as "". With tagged, added and removed
-    keys carry their OSes and channels."""
-    def key(k, e):
-        return f"{k} [{tags(e)}]" if tagged else k
-
+    text formats a catalog text, and an empty one shows as "" on its line."""
     def show(t):
         return text(t) if t else '""'
     out = []
     for k, f, o, n in d["changed"]:
         out.append([f"- {k}: {show(o)}", f"+ {k}{' (en-GB)' if f == 'en-GB' else ''}: {show(n)}"])
-    out += [[f"+ {key(k, e)}: {show(display(e))}"] for k, e in d["added"]]
-    out += [[f"- {key(k, e)}: {show(display(e))}"] for k, e in d["removed"]]
+    out += [[f"+ {k}: {show(display(e))}"] for k, e in d["added"]]
+    out += [[f"- {k}: {show(display(e))}"] for k, e in d["removed"]]
     return out
 
 
 def text_report(d):
     """The full diff in diff format, one line per key (two for a changed key)."""
-    return "".join(line + "\n" for group in diff_lines(d, tagged=True) for line in group)
+    return "".join(line + "\n" for group in diff_lines(d) for line in group)
 
 
 def main():

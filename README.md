@@ -181,7 +181,7 @@ for each key added, a `-` line for each key gone from every target, and a
 en-US text the reader found on one side only, since it misses about 85
 keys per build. Long texts are cut short. If the lines don't fit in the
 embed, the block ends with `... N more` and the whole diff is attached as
-`strings.diff`, with each added and removed key's OSes and channels. The first
+`strings.diff`. The first
 run, with no merged catalog to compare with, writes it and posts nothing,
 and a `--refresh` run posts nothing either.
 
