@@ -42,6 +42,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # main as it is now, not the commit the run was dispatched on 14
+          # minutes ago, so a push in between doesn't leave HEAD behind
+          # origin/main and the push trying to rewind it.
+          ref: main
           fetch-depth: 0 # tags too: poll.py checks whether a build's tag exists
       - uses: actions/setup-python@v5
         with:
