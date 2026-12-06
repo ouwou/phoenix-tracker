@@ -297,24 +297,30 @@ The other tables are read the same way, from what the code points at:
 - `i18n/en-US.json` is the English text the code holds for each key,
   since neither catalog has a US English file. Before a call passes a
   key and its hash, it stores a 32-byte record (the text's pointer and
-  length, a word, then a zeroed word) and passes the record's address
-  too. The reader takes the last record stored before each hash and
-  after the previous call's. Messages declared statically are
-  `{&str key, &str text, u64 hash}` in `.rdata`. For a key neither of
-  these gives a text, the reader also takes a static
+  length, 1, then 0) and passes the record's address too. The reader
+  takes the last record stored before each hash and after the previous
+  call's. Where the record is stored through another register, or in a
+  `match` arm that jumps to a shared call, it follows the record's
+  address through the function instead. Messages declared statically
+  are `{&str key, &str text, u64 hash}` in `.rdata`. For a key neither
+  of these gives a text, the reader also takes a static
   `{&str key, &str text}` whose text follows the key's bytes or that
   sits in an array of such pairs, a call that passes the key and the
-  text with their lengths as consecutive arguments, and code that stores
-  the two `&str` 16 to 32 bytes apart. Without a hash, a text only counts
-  for a key in capitals, if it isn't an identifier, a path or another
-  key, and a one-word key's text has to spell the key. Where a key also
-  has a hashed text, the two agree on all 1135 such keys in 2.0.1. A key
-  whose texts disagree is left out, unless one text is more common than
-  the others. 2.0.3 gives the text of 21308 of its 22173 keys. 648 of the
-  other 865 have no en-GB text either, and the remaining 217 are held in
-  shapes the reader doesn't follow, such as the per-field tables the
-  compiler builds for a `match`. If fewer than 90 percent of the keys get
-  a text, the code has changed shape and the reader returns nothing. On
+  text with their lengths as consecutive arguments, code that stores
+  the two `&str` 16 to 32 bytes apart, and the lookup tables the
+  compiler builds for a `match` that returns a key and a text. The code
+  is followed along each jump, so an arm that loads the arguments and
+  jumps to a call it shares with other arms counts. Without a hash, a
+  text only counts for a key in capitals, if it isn't an identifier, a
+  path or another key, and a one-word key's text has to spell the key.
+  Where a key also has a hashed text, the two agree on every such key
+  in 2.0.1's Windows, Linux and macOS builds, and the three agree on the
+  text of every key they share. A key whose texts disagree is left out,
+  unless one text is more common than the others. 2.0.3 gives the text
+  of 21427 of its 22173 keys. 618 of the other 746 have no en-GB text
+  either, and 128 are held in shapes the reader doesn't follow yet. If
+  fewer than 90 percent of the keys get a text, the code has changed
+  shape and the reader returns nothing. On
   arm64 an outlined helper builds the record, and only x64 code is read.
 - `crash-reporter.json` reads the crash reporter's table of known mods
   (`crash-reporter/src/injected.rs`), found as the run of records a

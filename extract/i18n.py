@@ -55,7 +55,11 @@ WORDS = re.compile(r"(?s)(?=.*[^\W\d_])(?![A-Z0-9_]+$)(?![a-z0-9]+(?:[-_.][a-z0-
 LOCALE = re.compile(r"[a-z]{2,3}(?:-[A-Za-z0-9]{2,4})?")
 # How far before and after a lea of a key _call_texts() reads the code, in bytes.
 ARGS_WINDOW = (0x60, 0x80)
-TAIL = 16
+TAIL = 32
+# How far from a lea of a key table _table_texts() looks for the leas of its other tables, in
+# bytes, and how many entries of a table it reads.
+TABLE_NEAR = 0x180
+TABLE_ENTRIES = 64
 
 
 def xxh64(b):
@@ -302,11 +306,12 @@ def english(reader, keys):
 
     Two places hold a text with the key's hash beside it:
     - a call site stores the text in a 32-byte record (the text's pointer
-      and length, a word, then a zeroed word) and passes the record's address
-      with the key and its hash. A call's record is the last one stored
-      before the hash and after the previous call's.
+      and length, 1, then 0) and passes the record's address with the key
+      and its hash. A call's record is the last one stored before the hash
+      and after the previous call's. Where that finds none for a key, the
+      record's address is followed through the code (_record_texts()).
     - a static {&str key, &str text, u64 hash}.
-    For a key neither gives a text, two more are read:
+    For a key neither gives a text, three more are read:
     - a static {&str key, &str text} whose text follows the key's bytes, or
       that is next to another such pair 32 bytes away, in an array. The field
       before the key isn't a key: a struct of several keys and an icon name
@@ -314,6 +319,8 @@ def english(reader, keys):
     - a call that passes the key and its length, then the text and its
       length, or code that stores both &str 0x10 to 0x20 bytes apart
       (_call_texts()).
+    - the lookup tables the compiler builds for a match that returns a key
+      and a text (_table_texts()).
     Without a hash, a text counts only for a key in capitals, and only if it
     has a letter and isn't an identifier, a slug, a MIME type, a path or a
     key (with or without its namespace). A one-word key such as FORUM is
@@ -328,11 +335,13 @@ def english(reader, keys):
     hashed, unhashed = collections.defaultdict(list), collections.defaultdict(list)
     lo, hi = code._text_span()
     prev = lo
+    sites = collections.defaultdict(list)
     for m in (SYSV_HASH_ARG if code.sysv else HASH_ARG).finditer(d, lo, hi):
         key = names.get(struct.unpack("<Q", m.group(1))[0])
         start, prev = max(prev, m.start() - RECORD_WINDOW), m.end()
         if key is None:
             continue
+        sites[key].append(code._text_rva(m.start()))
         text = None
         for lea in pecode.LEA.finditer(d, start, m.start()):
             rva = code._text_rva(lea.end()) + struct.unpack("<i", lea.group(1))[0]
@@ -349,11 +358,11 @@ def english(reader, keys):
                     text = t
         if text is not None:
             hashed[key].append(text)
+    for k, t in _record_texts(code, {a: k for k, at in sites.items() if k not in hashed for a in at}):
+        hashed[k].append(t)
 
     def plausible(k, t):
-        if not (CAPS_KEY.fullmatch(k) and WORDS.fullmatch(t)) or t.rsplit(".", 1)[-1] in keys:
-            return False
-        return "_" in k or re.sub(r"[^a-z0-9]", "", t.lower()) == k.lower()
+        return _plausible(k, t, keys)
 
     slices = reader.slices()
 
@@ -374,9 +383,12 @@ def english(reader, keys):
         elif (pair(o) and key_at(o - 16) is None
               and (code.qword(o) + code.qword(o + 8) == code.qword(o + 16) or pair(o - 32) or pair(o + 32))):
             unhashed[k].append(t)
-    for k, t in _call_texts(code, {k for k in keys if k not in hashed}):
+    wanted = {k for k in keys if k not in hashed}
+    for k, t in _call_texts(code, wanted):
         if plausible(k, t):
             unhashed[k].append(t)
+    for k, t in _table_texts(code, keys, wanted):
+        unhashed[k].append(t)
     out = {}
     for k in keys:
         ts = hashed.get(k) or unhashed.get(k)
@@ -389,6 +401,274 @@ def english(reader, keys):
     return dict(sorted(out.items()))
 
 
+def _record_texts(code, sites):
+    """(key, text) for the hashed call sites in `sites` ({rva of the hash's
+    movabs: key}): the call's fifth argument is the record's address, and the
+    record is the text's &str, 1 and 0 stored there. Each function is read
+    from its start in address order (see _Frame). Everything is forgotten
+    at a jump target, and each jump within the function is followed along
+    the path it takes (_path()), for an arm that stores the record and
+    jumps to the call. A call that two paths reach with the same record
+    counts once."""
+    if not sites:
+        return []
+    d, text = code.d, code.text
+    args, stack, volatile = peflow.SYSV if code.sysv else peflow.WIN
+    funcs = code.functions()
+    starts = [f[0] for f in funcs]
+    by_func = collections.defaultdict(dict)
+    for at, k in sites.items():
+        i = bisect.bisect_right(starts, at) - 1
+        if i >= 0 and funcs[i][0] <= at < funcs[i][1]:
+            by_func[funcs[i]][at] = k
+        elif 0 <= i < len(funcs) - 1:
+            by_func[(funcs[i][1], funcs[i + 1][0])][at] = k
+    lite = Cs(CS_ARCH_X86, CS_MODE_64)
+    full = Cs(CS_ARCH_X86, CS_MODE_64)
+    full.detail = True
+    out = set()
+
+    def record(flow):
+        rec = flow.regs.get(args[4]) if len(args) > 4 else flow.mem.get(("rsp", stack))
+        if rec and rec[0] == "addr":
+            base, o = rec[1]
+            p, n, one, zero = (flow.mem.get((base, o + i)) for i in (0, 8, 16, 24))
+            if p and p[0] == "ptr" and n and n[0] == "imm" and one == ("imm", 1) and zero == ("imm", 0):
+                return _str(code, p[1], n[1])
+        return None
+
+    for (a, b), ss in by_func.items():
+        off = a - text.va + text.raw
+        end = min(max(ss) + 0x40, b)
+        targets = {int(o, 16) for _, _, mn, o in lite.disasm_lite(d[off:off + end - a], a)
+                   if mn[0] == "j" and o.startswith("0x")}
+        flow, pending = _Frame(), None
+        for ins in full.disasm(d[off:off + end - a], a):
+            if ins.address in targets:
+                flow, pending = _Frame(), None
+            if ins.address in ss:
+                pending = ss[ins.address]
+            if (to := _jump(ins, a, b)) is not None:
+                tail, key = flow.copy(), pending
+                for ins2 in _path(full, d, off, a, b, to):
+                    if ins2.address in ss:
+                        key = ss[ins2.address]
+                    if ins2.mnemonic == "call" and key is not None:
+                        if (t := record(tail)) is not None:
+                            out.add((ins2.address, key, t))
+                        key = None
+                    tail.step(ins2, code, volatile)
+            if ins.mnemonic == "call" and pending is not None:
+                if (t := record(flow)) is not None:
+                    out.add((ins.address, pending, t))
+                pending = None
+            if ins.mnemonic in ("jmp", "ret"):
+                flow, pending = _Frame(), None
+            else:
+                flow.step(ins, code, volatile)
+    return [(k, t) for _, k, t in out]
+
+
+class _Frame:
+    """Known values in a function read in address order: registers and
+    memory slots ((register, offset), for the register's value when it was
+    stored through) holding an .rdata address ("ptr", rva), a constant
+    ("imm", n) or a slot's address ("addr", slot). A register that holds a
+    slot's address stands for that slot. rsp keeps its slots throughout."""
+
+    def __init__(self):
+        self.regs, self.mem, self.push = {}, {}, None
+
+    def copy(self):
+        c = _Frame()
+        c.regs, c.mem, c.push = dict(self.regs), dict(self.mem), self.push
+        return c
+
+    def set(self, reg, v):
+        if reg != "rsp":
+            for k in [k for k in self.mem if k[0] == reg]:
+                del self.mem[k]
+            for r in [r for r, x in self.regs.items() if x and x[0] == "addr" and x[1][0] == reg]:
+                del self.regs[r]
+            if v and v[0] == "addr" and v[1][0] == reg:
+                v = None
+        if v is None:
+            self.regs.pop(reg, None)
+        else:
+            self.regs[reg] = v
+
+    def slot(self, ins, m):
+        if m.index or not m.base or m.base == x86.X86_REG_RIP:
+            return None
+        base = peflow.R64.get(ins.reg_name(m.base), ins.reg_name(m.base))
+        v = self.regs.get(base)
+        return (v[1][0], v[1][1] + m.disp) if v and v[0] == "addr" else (base, m.disp)
+
+    def _clobber(self, sl, size):
+        for k in [k for k in self.mem if k[0] == sl[0] and sl[1] - 8 < k[1] < sl[1] + size]:
+            del self.mem[k]
+
+    def step(self, ins, code, volatile):
+        regs, mem, mn, ops = self.regs, self.mem, ins.mnemonic, ins.operands
+
+        def rn(r):
+            n = ins.reg_name(r)
+            return peflow.R64.get(n, n)
+
+        o0 = ops[0] if ops else None
+        o1 = ops[1] if len(ops) > 1 else None
+        if mn == "lea" and o1.mem.base == x86.X86_REG_RIP:
+            t = ins.address + ins.size + o1.mem.disp
+            self.set(rn(o0.reg), ("ptr", t) if t in code.rdata else None)
+        elif mn == "lea":
+            sl = self.slot(ins, o1.mem)
+            self.set(rn(o0.reg), ("addr", sl) if sl else None)
+        elif mn == "mov" and o0.type == x86.X86_OP_REG and o0.size in (4, 8):
+            if o1.type == x86.X86_OP_IMM:
+                v = ("imm", o1.imm & 0xFFFFFFFFFFFFFFFF)
+            elif o1.type == x86.X86_OP_REG and o0.size == 8:
+                v = regs.get(rn(o1.reg))
+            elif o1.type == x86.X86_OP_MEM and o0.size == 8 and (sl := self.slot(ins, o1.mem)):
+                v = mem.get(sl)
+            else:
+                v = None
+            self.set(rn(o0.reg), v)
+        elif mn in ("mov", "and", "or") and o0.type == x86.X86_OP_MEM and (sl := self.slot(ins, o0.mem)):
+            self._clobber(sl, o0.size)
+            if o0.size == 8:
+                if mn == "mov":
+                    mem[sl] = ("imm", o1.imm & 0xFFFFFFFFFFFFFFFF) if o1.type == x86.X86_OP_IMM else regs.get(rn(o1.reg))
+                elif o1.type == x86.X86_OP_IMM and (mn, o1.imm) in (("and", 0), ("or", -1)):
+                    mem[sl] = ("imm", 0 if mn == "and" else 0xFFFFFFFFFFFFFFFF)
+        elif mn in ("add", "sub") and o0.type == x86.X86_OP_REG and o1.type == x86.X86_OP_IMM                 and (v := regs.get(rn(o0.reg))) and v[0] == "addr":
+            regs[rn(o0.reg)] = ("addr", (v[1][0], v[1][1] + (o1.imm if mn == "add" else -o1.imm)))
+        elif mn == "push" and o0.type == x86.X86_OP_IMM:
+            self.push = ("imm", o0.imm & 0xFFFFFFFFFFFFFFFF)
+        elif mn == "pop" and self.push is not None:
+            self.set(rn(o0.reg), self.push)
+            self.push = None
+        elif mn == "call":
+            for r in volatile:
+                self.set(r, None)
+        else:
+            for w in ins.regs_access()[1]:
+                self.set(rn(w), None)
+            for o in ops:
+                if o.type == x86.X86_OP_MEM and o.access & CS_AC_WRITE and (sl := self.slot(ins, o.mem)):
+                    self._clobber(sl, o.size)
+
+
+def _plausible(k, t, keys):
+    if not (CAPS_KEY.fullmatch(k) and WORDS.fullmatch(t)) or t.rsplit(".", 1)[-1] in keys:
+        return False
+    return "_" in k or re.sub(r"[^a-z0-9]", "", t.lower()) == k.lower()
+
+
+def _key_starts(code, keys):
+    """{rva: key} for every place in .rdata where one of `keys` begins. Keys
+    under 8 bytes are left out."""
+    d = code.d
+    by_head = collections.defaultdict(list)
+    for k in keys:
+        b = k.encode()
+        if len(b) >= 8:
+            by_head[struct.unpack("<Q", b[:8])[0]].append((b, k))
+    heads = np.array(sorted(by_head), dtype=np.uint64)
+    out = {}
+    for lo, hi in pe.spans(code.rdata):
+        for c0 in range(lo, hi - 8, 1 << 24):
+            n = min(c0 + (1 << 24), hi - 8) - c0
+            b = np.frombuffer(d, dtype=np.uint8, count=n + 7, offset=c0).astype(np.uint64)
+            v = np.zeros(n, dtype=np.uint64)
+            for i in range(8):
+                v |= b[i:i + n] << np.uint64(8 * i)
+            for h in np.flatnonzero(np.isin(v, heads)):
+                for b, k in by_head[int(v[h])]:
+                    if d.startswith(b, c0 + int(h)):
+                        out[code.rva_of(c0 + int(h))] = k
+    return out
+
+
+def _entries(code, tables, j, kind):
+    """The rva entry j of each table points at: a 32-bit offset from the
+    table's start ("rel") or a 64-bit address ("abs")."""
+    d = np.frombuffer(code.d, dtype=np.uint8)
+    o = np.array([code.roff(int(t)) for t in tables], dtype=np.int64) + (4 if kind == "rel" else 8) * j
+    if kind == "rel":
+        v = sum(d[o + i].astype(np.int64) << (8 * i) for i in range(4))
+        return tables + np.where(v >= 1 << 31, v - (1 << 32), v)
+    v = sum(d[o + i].astype(np.uint64) << np.uint64(8 * i) for i in range(8))
+    return v.astype(np.int64) - code.img.base
+
+
+def _table_texts(code, keys, wanted):
+    """(key, text) from the lookup tables the compiler builds for a match
+    that returns a key and a text. Each field gets a table: the keys'
+    addresses (64-bit, or 32-bit offsets from the table's start), their
+    lengths, the texts' addresses and their lengths, indexed alike. A key
+    table is one whose entries point where keys begin. The code loads a
+    match's tables close together, so the others are among the leas within
+    TABLE_NEAR bytes of one of the key table: the one that holds the length
+    of each key, and exactly one pair whose texts are plausible for every
+    key. A text table can't point at keys."""
+    d = code.d
+    starts = _key_starts(code, keys)
+    if not starts:
+        return []
+    known = np.array(sorted(starts), dtype=np.int64)
+    lo, hi = code._text_span()
+    leas = []
+    for m in pecode.LEA.finditer(d, lo, hi):
+        t = code._text_rva(m.end()) + struct.unpack("<i", m.group(1))[0]
+        if t in code.rdata and t + 8 * TABLE_ENTRIES in code.rdata:
+            leas.append((code._text_rva(m.start()), t))
+    if not leas:
+        return []
+    leas.sort()
+    by_table = collections.defaultdict(list)
+    for s, t in leas:
+        by_table[t].append(s)
+    sites = np.array([s for s, _ in leas], dtype=np.int64)
+    targets = np.array([t for _, t in leas], dtype=np.int64)
+    tables = np.unique(targets)
+    found = collections.defaultdict(dict)
+    for kind in ("rel", "abs"):
+        for j in range(TABLE_ENTRIES):
+            at = _entries(code, tables, j, kind)
+            for h in np.flatnonzero(np.isin(at, known)):
+                found[(kind, int(tables[h]))][j] = starts[int(at[h])]
+
+    def entry(t, j, kind):
+        o = code.roff(t)
+        return t + struct.unpack_from("<i", d, o + 4 * j)[0] if kind == "rel" else code.qword(o + 8 * j) - code.img.base
+
+    def text(rva, n):
+        return _str(code, rva, n) if rva in code.rdata else None
+
+    out = []
+    for (kind, t), ents in found.items():
+        if len(ents) < 2 or not wanted.intersection(ents.values()):
+            continue
+        for s in by_table[t]:
+            near = set(targets[np.searchsorted(sites, s - TABLE_NEAR):np.searchsorted(sites, s + TABLE_NEAR)].tolist()) - {t}
+            lens = {n for n in near if all(code.qword(code.roff(n) + 8 * j) == len(k.encode()) for j, k in ents.items())}
+            if not lens:
+                continue
+            pairs = []
+            for t2 in near - lens:
+                for kind2 in ("rel", "abs"):
+                    ptrs = {j: entry(t2, j, kind2) for j in ents}
+                    if any(p in starts for p in ptrs.values()):
+                        continue
+                    for n2 in near - lens - {t2}:
+                        texts = {j: text(ptrs[j], code.qword(code.roff(n2) + 8 * j)) for j in ents}
+                        if all(x is not None and _plausible(ents[j], x, keys) for j, x in texts.items()):
+                            pairs.append(texts)
+            if len(pairs) == 1:
+                out += [(ents[j], x) for j, x in pairs[0].items() if ents[j] in wanted]
+    return out
+
+
 def _call_texts(code, wanted):
     """(key, text) for each call that passes a key in `wanted` and its length,
     then a text and its length, in consecutive arguments, and for each block
@@ -398,13 +678,14 @@ def _call_texts(code, wanted):
     decoding starts on an instruction boundary.
 
     Known values hold along the path the code is read in: through a jump
-    target the code falls into, and into the block a jump within the
-    function goes to, up to that block's next jump or return (TAIL
-    instructions at most). A switch's arms load the arguments and share the
-    call, or the stores after it. A jump to another function counts as a
-    call. Stores pair up at the end of a block, and only the ones made in
-    it, so a slot a later call reuses isn't paired with what an earlier
-    call left there."""
+    target the code falls into, and from each jump within the function
+    along the path it takes (_follow()). A switch's arms load the arguments
+    and share the call, or the stores after it, and an arm the code reaches
+    only by a conditional jump keeps what was loaded before the jump. A
+    jump to another function counts as a call. Stores pair up at the end of
+    a block, and only the ones made in it, so a slot a later call reuses
+    isn't paired with what an earlier call left there. A call, or a store,
+    that two paths reach with the same values counts once."""
     d, text = code.d, code.text
     lo, hi = code._text_span()
     want = {k.encode() for k in wanted}
@@ -452,26 +733,50 @@ def _call_texts(code, wanted):
             for ins in full.disasm(d[off + w0 - a:off + w1 - a], w0):
                 if ins.address in targets:
                     found += flow.flush()
-                jump = ins.mnemonic == "jmp" and ins.operands[0].type == x86.X86_OP_IMM
-                if jump and a <= ins.operands[0].imm < b:
-                    tail = flow.copy()
-                    for i, ins2 in enumerate(full.disasm(d[off + ins.operands[0].imm - a:off + b - a],
-                                                         ins.operands[0].imm)):
-                        found += tail.step(ins2)
-                        if i == TAIL or ins2.mnemonic == "ret" or ins2.mnemonic[0] == "j":
-                            break
-                    found += tail.flush()
-                    # The tail has this block's stores.
-                    flow.fresh.clear()
+                if (at := _jump(ins, a, b)) is not None:
+                    found += _follow(flow.copy(), full, d, off, a, b, at)
                 found += flow.step(ins)
             found += flow.flush()
-        for kp, kn, tp, tn in found:
+        for _, kp, kn, tp, tn in set(found):
             k, t = _str(code, kp, kn), _str(code, tp, tn)
             if k is not None and KEY.fullmatch(k):
                 k = k.rsplit(".", 1)[-1]
             if k in wanted and t is not None:
                 out.append((k, t))
     return out
+
+
+def _jump(ins, a, b):
+    """Where ins jumps to, if it is a jump to an address in [a, b)."""
+    if ins.mnemonic[0] == "j" and ins.operands[0].type == x86.X86_OP_IMM and a <= ins.operands[0].imm < b:
+        return ins.operands[0].imm
+    return None
+
+
+def _path(full, d, off, a, b, at):
+    """The instructions on a path through the code from `at`: through the
+    jmps within [a, b) and past the conditional jumps, up to a return or
+    another jmp, TAIL instructions at most."""
+    n = 0
+    while True:
+        for ins in full.disasm(d[off + at - a:off + b - a], at):
+            n += 1
+            if ins.mnemonic == "jmp" and (to := _jump(ins, a, b)) is not None and n <= TAIL:
+                at = to
+                break
+            yield ins
+            if n > TAIL or ins.mnemonic in ("ret", "jmp"):
+                return
+        else:
+            return
+
+
+def _follow(flow, full, d, off, a, b, at):
+    """Step flow along _path() from `at`."""
+    found = []
+    for ins in _path(full, d, off, a, b, at):
+        found += flow.step(ins)
+    return found + flow.flush()
 
 
 def _str(code, rva, n):
@@ -493,7 +798,10 @@ class _Args:
     def __init__(self, code):
         self.code = code
         self.args, self.stack, self.volatile = peflow.SYSV if code.sysv else peflow.WIN
-        self.regs, self.mem, self.fresh, self.push = {}, {}, set(), None
+        # fresh: {slot: address of the store} for the slots stored since the block began.
+        self.regs, self.mem, self.fresh, self.push = {}, {}, {}, None
+        # Pairs a register write ended, for step() to return.
+        self.pending = []
 
     def forget(self):
         self.regs.clear()
@@ -503,16 +811,19 @@ class _Args:
 
     def copy(self):
         c = _Args(self.code)
-        c.regs, c.mem, c.fresh, c.push = dict(self.regs), dict(self.mem), set(self.fresh), self.push
+        c.regs, c.mem, c.fresh, c.push = dict(self.regs), dict(self.mem), dict(self.fresh), self.push
         return c
 
     def _drop_mem(self, keep):
         for k in [k for k in self.mem if not keep(k)]:
             del self.mem[k]
-            self.fresh.discard(k)
+            self.fresh.pop(k, None)
 
     def _drop(self, reg):
         self.regs.pop(reg, None)
+        if any(k[0] == reg for k in self.fresh):
+            # The stores through reg are done: it now points somewhere else.
+            self.pending += self._pairs(reg)
         self._drop_mem(lambda k: k[0] != reg)
 
     def _str(self, base, disp):
@@ -521,24 +832,35 @@ class _Args:
         p, n = self.mem[(base, disp)], self.mem[(base, disp + 8)]
         return (p[1], n[1]) if p and p[0] == "ptr" and n and n[0] == "imm" else None
 
-    def flush(self):
-        """[(key rva, key length, text rva, text length)] for each &str stored
-        in this block and the nearest &str stored 0x10 to 0x20 bytes after it
-        on the same base; then the block ends."""
+    def _pairs(self, only=None):
+        """[(site, key rva, key length, text rva, text length)] for each &str
+        stored in this block (through register `only`, if given) and the
+        nearest &str stored 0x10 to 0x20 bytes after it on the same base. The
+        site is the address of the store of the key's pointer."""
         found = []
-        for base, x in self.fresh:
-            if k := self._str(base, x):
+        for (base, x), at in self.fresh.items():
+            if (only is None or base == only) and (k := self._str(base, x)):
                 t = next((t for gap in (0x10, 0x18, 0x20) if (t := self._str(base, x + gap))), None)
                 if t:
-                    found.append(k + t)
+                    found.append((at,) + k + t)
+        return found
+
+    def flush(self):
+        """The pairs of the block's stores; then the block ends."""
+        found, self.pending = self.pending + self._pairs(), []
         self.fresh.clear()
         return found
 
     def step(self, ins):
-        """[(key rva, key length, text rva, text length)] for what ins
+        found = list(self._step(ins))
+        found, self.pending = self.pending + found, []
+        return found
+
+    def _step(self, ins):
+        """[(site, key rva, key length, text rva, text length)] for what ins
         completes: a call that passes a pointer, a constant, a pointer and a
-        constant as consecutive arguments, and the block's stores if ins ends
-        it."""
+        constant as consecutive arguments (its site is the call), and the
+        block's stores if ins ends it."""
         regs, mem, mn, ops = self.regs, self.mem, ins.mnemonic, ins.operands
 
         def rn(r):
@@ -570,7 +892,7 @@ class _Args:
             base, disp = rn(o0.mem.base), o0.mem.disp
             self._drop_mem(lambda k: k[0] != base or not disp - 8 < k[1] < disp + 8)
             mem[(base, disp)] = ("imm", o1.imm & 0xFFFFFFFFFFFFFFFF) if o1.type == x86.X86_OP_IMM else regs.get(rn(o1.reg))
-            self.fresh.add((base, disp))
+            self.fresh[(base, disp)] = ins.address
             return ()
         if mn == "push" and o0.type == x86.X86_OP_IMM:
             self.push = ("imm", o0.imm)
@@ -581,7 +903,7 @@ class _Args:
             return ()
         if mn == "call" or (mn == "jmp" and o0.type == x86.X86_OP_IMM):
             vals = [regs.get(r) for r in self.args] + [mem.get(("rsp", self.stack))]
-            found = [tuple(v[1] for v in vals[i:i + 4]) for i in range(1, len(self.args) - 2)
+            found = [(ins.address,) + tuple(v[1] for v in vals[i:i + 4]) for i in range(1, len(self.args) - 2)
                      if [v and v[0] for v in vals[i:i + 4]] == ["ptr", "imm", "ptr", "imm"]]
             found += self.flush()
             if mn == "jmp":
