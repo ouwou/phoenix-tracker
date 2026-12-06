@@ -17,6 +17,10 @@ after a change to the extractor, and committed as "Re-extract <target>
 <build>" without a tag. A target whose manifest names a newer build is
 left for the next poll.
 
+Every run then merges the targets' message catalogs into
+latest/i18n-merged.json (strings.py) and, with --commit, commits it if it
+changed.
+
 A table the previous build of a target has but this one's reader didn't
 find is kept as it was, and the run exits with an error after committing,
 so a reader that broke on a new build fails the run instead of deleting
@@ -40,6 +44,7 @@ import brotli  # noqa: E402
 
 import desktop  # noqa: E402
 import installers  # noqa: E402
+import strings  # noqa: E402
 
 ROOT = desktop.ROOT
 MANIFEST = "https://updates.discord.com/distributions/phoenix/manifests/latest?channel={channel}&platform={os}&arch={arch}"
@@ -209,6 +214,16 @@ def main():
                 # The same build republished as a new package.
                 tag += "-" + full["package_sha256"][:8]
             git("tag", tag)
+    # The targets' message catalogs merged, committed when they changed.
+    try:
+        if strings.write(strings.merge()):
+            print(f"strings: {strings.PATH} changed")
+            if args.commit:
+                git("add", "--", strings.PATH)
+                git("commit", "-q", "-m", "Merge the i18n catalogs")
+    except Exception as e:  # noqa: BLE001 - the builds stay committed; the next run merges again
+        print(f"strings: failed ({type(e).__name__}: {e})")
+        failed = True
     if not (args.target or args.refresh or args.package):
         try:
             installers.update(args.commit)
