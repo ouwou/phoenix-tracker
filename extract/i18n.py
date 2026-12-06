@@ -56,10 +56,26 @@ LOCALE = re.compile(r"[a-z]{2,3}(?:-[A-Za-z0-9]{2,4})?")
 # How far before and after a lea of a key _call_texts() reads the code, in bytes.
 ARGS_WINDOW = (0x60, 0x80)
 TAIL = 32
+# How many of a call's stack arguments _call_texts() reads. Under the Windows ABI a call whose key
+# is its third argument passes the text as the fifth and sixth, on the stack.
+STACK_ARGS = 4
 # How far from a lea of a key table _table_texts() looks for the leas of its other tables, in
 # bytes, and how many entries of a table it reads.
 TABLE_NEAR = 0x180
 TABLE_ENTRIES = 64
+# The largest struct english() reads a static {&str key, &str text} out of an array of, in bytes.
+PAIR_STRIDE = 256
+# A switch's jump: the table's address, an entry (a 32-bit offset from the table's start), their
+# sum, then jmp to it. LLVM emits this on every x64 target. _switch() reads up to SWITCH_MAX entries.
+SWITCH_TABLE = re.compile(r"(\w+), \[rip ([+-]) (\w+)\]")
+SWITCH_ENTRY = re.compile(r"(\w+), dword ptr \[(\w+) \+ \w+\*4\]")
+SWITCH_MAX = 1024
+# Instructions that read their first operand without writing it.
+READS_FIRST = ("cmp", "test", "push", "bt", "ucomis", "comis", "vucomis", "vcomis", "ptest", "vptest", "prefetch",
+               "nop")
+# Instructions that write a register they don't name first.
+HIDDEN_WRITES = ("call", "mul", "div", "idiv", "cqo", "cdq", "cwd", "xchg", "xadd", "cmpxchg", "rep", "movsb",
+                 "movsw", "movsd", "movsq", "stos", "lods", "cpuid", "rdtsc", "syscall")
 
 
 def xxh64(b):
@@ -309,13 +325,19 @@ def english(reader, keys):
       and length, 1, then 0) and passes the record's address with the key
       and its hash. A call's record is the last one stored before the hash
       and after the previous call's. Where that finds none for a key, the
-      record's address is followed through the code (_record_texts()).
+      record's address is followed through the code (_record_texts()). It
+      is also followed where another call comes between the record and the
+      hash (_passed()), if the hashed call is passed another record, or the
+      code doesn't show which record it is passed and the window finds none
+      for another call with the key. The first record's text then counts
+      only if following finds none.
     - a static {&str key, &str text, u64 hash}.
     For a key neither gives a text, three more are read:
     - a static {&str key, &str text} whose text follows the key's bytes, or
-      that is next to another such pair 32 bytes away, in an array. The field
-      before the key isn't a key: a struct of several keys and an icon name
-      isn't a message.
+      that has another such pair up to PAIR_STRIDE bytes before or after it,
+      as an array of structs that hold one does. The field before the key
+      isn't a key: a struct of several keys and an icon name isn't a
+      message.
     - a call that passes the key and its length, then the text and its
       length, or code that stores both &str 0x10 to 0x20 bytes apart
       (_call_texts()).
@@ -335,7 +357,9 @@ def english(reader, keys):
     hashed, unhashed = collections.defaultdict(list), collections.defaultdict(list)
     lo, hi = code._text_span()
     prev = lo
-    sites = collections.defaultdict(list)
+    sites, doubt, bare = collections.defaultdict(list), [], set()
+    lite, full = Cs(CS_ARCH_X86, CS_MODE_64), Cs(CS_ARCH_X86, CS_MODE_64)
+    full.detail = True
     for m in (SYSV_HASH_ARG if code.sysv else HASH_ARG).finditer(d, lo, hi):
         key = names.get(struct.unpack("<Q", m.group(1))[0])
         start, prev = max(prev, m.start() - RECORD_WINDOW), m.end()
@@ -355,11 +379,21 @@ def english(reader, keys):
                 except UnicodeDecodeError:
                     continue
                 if "\0" not in t:
-                    text = t
-        if text is not None:
+                    text, src = t, (lea.start(), rva)
+        if text is None:
+            bare.add(key)
+        elif ok := _passed(code, lite, full, *src, m.start()):
             hashed[key].append(text)
+        else:
+            doubt.append((key, text, ok is None))
+    for k, t, unseen in doubt:
+        if unseen and k not in bare:
+            hashed[k].append(t)
     for k, t in _record_texts(code, {a: k for k, at in sites.items() if k not in hashed for a in at}):
         hashed[k].append(t)
+    for k, t, _ in set(doubt):
+        if k not in hashed:
+            hashed[k].append(t)
 
     def plausible(k, t):
         return _plausible(k, t, keys)
@@ -381,7 +415,8 @@ def english(reader, keys):
         if code.qword(o + 32) == xxh64(k.encode()):
             hashed[k].append(t)
         elif (pair(o) and key_at(o - 16) is None
-              and (code.qword(o) + code.qword(o + 8) == code.qword(o + 16) or pair(o - 32) or pair(o + 32))):
+              and (code.qword(o) + code.qword(o + 8) == code.qword(o + 16)
+                   or any(pair(o - s) or pair(o + s) for s in range(32, PAIR_STRIDE + 1, 8)))):
             unhashed[k].append(t)
     wanted = {k for k in keys if k not in hashed}
     for k, t in _call_texts(code, wanted):
@@ -401,15 +436,39 @@ def english(reader, keys):
     return dict(sorted(out.items()))
 
 
+def _passed(code, lite, full, lea, rva, at):
+    """Whether the call after the hash at file offset `at` can be passed the
+    record of the text at `rva`, which the lea at file offset `lea` loads:
+    True if no call comes between them or the code from the lea on (see
+    _Frame) shows the record the hashed call is passed holding the text,
+    False if it shows another record, None if it doesn't show which."""
+    if not any(mn == "call" for _, _, mn, _ in lite.disasm_lite(code.d[lea:at], 0)):
+        return True
+    args, stack, volatile = peflow.SYSV if code.sysv else peflow.WIN
+    flow, hashed = _Frame(), code._text_rva(at)
+    for ins in full.disasm(code.d[lea:at + 32], code._text_rva(lea)):
+        if ins.mnemonic == "call" and ins.address > hashed:
+            rec = flow.regs.get(args[4]) if len(args) > 4 else flow.mem.get(("rsp", stack))
+            return flow.mem.get(rec[1]) == ("ptr", rva) if rec and rec[0] == "addr" else None
+        flow.step(ins, code, volatile)
+    return None
+
+
 def _record_texts(code, sites):
     """(key, text) for the hashed call sites in `sites` ({rva of the hash's
     movabs: key}): the call's fifth argument is the record's address, and the
-    record is the text's &str, 1 and 0 stored there. Each function is read
-    from its start in address order (see _Frame). Everything is forgotten
-    at a jump target, and each jump within the function is followed along
-    the path it takes (_path()), for an arm that stores the record and
-    jumps to the call. A call that two paths reach with the same record
-    counts once."""
+    record is the text's &str, 1 and 0 stored there. If the fifth argument
+    isn't known, the record is the last one stored since the previous call,
+    with a length the code may have loaded into a register first. Each
+    function is read from its start in address order (see _Frame). At a
+    jump target the code can't fall into, the values known are the ones
+    every jump to it agrees on, if all of them are forward jumps and every
+    jump in the function is known (_jumps()). This is how a switch's arm
+    keeps a text loaded before the switch's jump. Otherwise everything is
+    forgotten at the target of a jump read before the call. Each jump within
+    the function is also followed along the path it takes (_path()), for an
+    arm that stores the record and jumps to the call. A call that two paths
+    reach with the same record counts once."""
     if not sites:
         return []
     d, text = code.d, code.text
@@ -430,6 +489,8 @@ def _record_texts(code, sites):
 
     def record(flow):
         rec = flow.regs.get(args[4]) if len(args) > 4 else flow.mem.get(("rsp", stack))
+        if rec is None and flow.last is not None:
+            rec = ("addr", flow.last)
         if rec and rec[0] == "addr":
             base, o = rec[1]
             p, n, one, zero = (flow.mem.get((base, o + i)) for i in (0, 8, 16, 24))
@@ -440,15 +501,25 @@ def _record_texts(code, sites):
     for (a, b), ss in by_func.items():
         off = a - text.va + text.raw
         end = min(max(ss) + 0x40, b)
-        targets = {int(o, 16) for _, _, mn, o in lite.disasm_lite(d[off:off + end - a], a)
-                   if mn[0] == "j" and o.startswith("0x")}
-        flow, pending = _Frame(), None
+        early = {int(o, 16) for _, _, mn, o in lite.disasm_lite(d[off:off + end - a], a)
+                 if mn[0] == "j" and o.startswith("0x")}
+        targets, back, switches, known, _ = _jumps(code, lite, off, a, b)
+        flow, pending, falls, jumps = _Frame(), None, False, collections.defaultdict(list)
         for ins in full.disasm(d[off:off + end - a], a):
             if ins.address in targets:
-                flow, pending = _Frame(), None
+                came = jumps.pop(ins.address, [])
+                if known and not falls and ins.address not in back and len(came) == targets[ins.address]:
+                    flow, pending = _Frame.agreed(came), None
+                elif ins.address in early:
+                    flow, pending = _Frame(), None
             if ins.address in ss:
                 pending = ss[ins.address]
+            for to in switches.get(ins.address) or ():
+                if to > ins.address:
+                    jumps[to].append(flow.copy())
             if (to := _jump(ins, a, b)) is not None:
+                if to > ins.address:
+                    jumps[to].append(flow.copy())
                 tail, key = flow.copy(), pending
                 for ins2 in _path(full, d, off, a, b, to):
                     if ins2.address in ss:
@@ -466,6 +537,7 @@ def _record_texts(code, sites):
                 flow, pending = _Frame(), None
             else:
                 flow.step(ins, code, volatile)
+            falls = ins.mnemonic not in ("jmp", "ret", "ud2", "int3")
     return [(k, t) for _, k, t in out]
 
 
@@ -478,11 +550,30 @@ class _Frame:
 
     def __init__(self):
         self.regs, self.mem, self.push = {}, {}, None
+        # The slot of the last record (a pointer, a constant, 1 and 0) stored since the last call.
+        self.last = None
 
     def copy(self):
         c = _Frame()
-        c.regs, c.mem, c.push = dict(self.regs), dict(self.mem), self.push
+        c.regs, c.mem, c.push, c.last = dict(self.regs), dict(self.mem), self.push, self.last
         return c
+
+    @staticmethod
+    def agreed(flows):
+        """What every one of flows knows alike."""
+        c = flows[0].copy()
+        for f in flows[1:]:
+            c.regs = {r: v for r, v in c.regs.items() if f.regs.get(r) == v}
+            c.mem = {k: v for k, v in c.mem.items() if f.mem.get(k) == v}
+            c.push = c.push if f.push == c.push else None
+            c.last = c.last if f.last == c.last else None
+        return c
+
+    def _record_at(self, sl):
+        for x in range(sl[1] - 24, sl[1] + 1, 8):
+            p, n, one, zero = (self.mem.get((sl[0], x + i)) for i in (0, 8, 16, 24))
+            if p and p[0] == "ptr" and n and n[0] == "imm" and one == ("imm", 1) and zero == ("imm", 0):
+                self.last = (sl[0], x)
 
     def set(self, reg, v):
         if reg != "rsp":
@@ -523,7 +614,7 @@ class _Frame:
         elif mn == "lea":
             sl = self.slot(ins, o1.mem)
             self.set(rn(o0.reg), ("addr", sl) if sl else None)
-        elif mn == "mov" and o0.type == x86.X86_OP_REG and o0.size in (4, 8):
+        elif mn in ("mov", "movabs") and o0.type == x86.X86_OP_REG and o0.size in (4, 8):
             if o1.type == x86.X86_OP_IMM:
                 v = ("imm", o1.imm & 0xFFFFFFFFFFFFFFFF)
             elif o1.type == x86.X86_OP_REG and o0.size == 8:
@@ -540,6 +631,7 @@ class _Frame:
                     mem[sl] = ("imm", o1.imm & 0xFFFFFFFFFFFFFFFF) if o1.type == x86.X86_OP_IMM else regs.get(rn(o1.reg))
                 elif o1.type == x86.X86_OP_IMM and (mn, o1.imm) in (("and", 0), ("or", -1)):
                     mem[sl] = ("imm", 0 if mn == "and" else 0xFFFFFFFFFFFFFFFF)
+                self._record_at(sl)
         elif mn in ("add", "sub") and o0.type == x86.X86_OP_REG and o1.type == x86.X86_OP_IMM                 and (v := regs.get(rn(o0.reg))) and v[0] == "addr":
             regs[rn(o0.reg)] = ("addr", (v[1][0], v[1][1] + (o1.imm if mn == "add" else -o1.imm)))
         elif mn == "push" and o0.type == x86.X86_OP_IMM:
@@ -548,18 +640,27 @@ class _Frame:
             self.set(rn(o0.reg), self.push)
             self.push = None
         elif mn == "call":
+            self.last = None
             for r in volatile:
                 self.set(r, None)
         else:
             for w in ins.regs_access()[1]:
                 self.set(rn(w), None)
-            for o in ops:
-                if o.type == x86.X86_OP_MEM and o.access & CS_AC_WRITE and (sl := self.slot(ins, o.mem)):
+            for o in _stores(ins):
+                if sl := self.slot(ins, o.mem):
                     self._clobber(sl, o.size)
 
 
+def _stores(ins):
+    """The memory operands ins writes. Capstone marks the destination of
+    movups as read, so a first operand counts as written unless ins only
+    compares it."""
+    return [o for i, o in enumerate(ins.operands) if o.type == x86.X86_OP_MEM
+            and (o.access & CS_AC_WRITE or i == 0 and not ins.mnemonic.startswith(READS_FIRST))]
+
+
 def _plausible(k, t, keys):
-    if not (CAPS_KEY.fullmatch(k) and WORDS.fullmatch(t)) or t.rsplit(".", 1)[-1] in keys:
+    if not (CAPS_KEY.fullmatch(k) and WORDS.fullmatch(t)) or "\0" in t or t.rsplit(".", 1)[-1] in keys:
         return False
     return "_" in k or re.sub(r"[^a-z0-9]", "", t.lower()) == k.lower()
 
@@ -610,7 +711,10 @@ def _table_texts(code, keys, wanted):
     match's tables close together, so the others are among the leas within
     TABLE_NEAR bytes of one of the key table: the one that holds the length
     of each key, and exactly one pair whose texts are plausible for every
-    key. A text table can't point at keys."""
+    key. A text table can't point at keys. TABLE_ENTRIES entries are read,
+    so the last ones can belong to the next table, and one of them can point
+    at a key by chance. If that leaves no single pair, the table is read
+    again up to the next table the code loads."""
     d = code.d
     starts = _key_starts(code, keys)
     if not starts:
@@ -631,6 +735,8 @@ def _table_texts(code, keys, wanted):
     sites = np.array([s for s, _ in leas], dtype=np.int64)
     targets = np.array([t for _, t in leas], dtype=np.int64)
     tables = np.unique(targets)
+    # Where the next table the code loads begins.
+    room = dict(zip(tables.tolist(), np.append(np.diff(tables), np.iinfo(np.int64).max).tolist()))
     found = collections.defaultdict(dict)
     for kind in ("rel", "abs"):
         for j in range(TABLE_ENTRIES):
@@ -645,47 +751,59 @@ def _table_texts(code, keys, wanted):
     def text(rva, n):
         return _str(code, rva, n) if rva in code.rdata else None
 
+    def pairs(ents, near):
+        lens = {n for n in near if all(code.qword(code.roff(n) + 8 * j) == len(k.encode()) for j, k in ents.items())}
+        both = []
+        for t2 in near - lens if lens else ():
+            for kind2 in ("rel", "abs"):
+                ptrs = {j: entry(t2, j, kind2) for j in ents}
+                if any(p in starts for p in ptrs.values()):
+                    continue
+                for n2 in near - lens - {t2}:
+                    texts = {j: text(ptrs[j], code.qword(code.roff(n2) + 8 * j)) for j in ents}
+                    if all(x is not None and _plausible(ents[j], x, keys) for j, x in texts.items()):
+                        both.append(texts)
+        return both
+
     out = []
     for (kind, t), ents in found.items():
         if len(ents) < 2 or not wanted.intersection(ents.values()):
             continue
+        size = 4 if kind == "rel" else 8
+        inside = {j: k for j, k in ents.items() if size * (j + 1) <= room[t]}
         for s in by_table[t]:
             near = set(targets[np.searchsorted(sites, s - TABLE_NEAR):np.searchsorted(sites, s + TABLE_NEAR)].tolist()) - {t}
-            lens = {n for n in near if all(code.qword(code.roff(n) + 8 * j) == len(k.encode()) for j, k in ents.items())}
-            if not lens:
-                continue
-            pairs = []
-            for t2 in near - lens:
-                for kind2 in ("rel", "abs"):
-                    ptrs = {j: entry(t2, j, kind2) for j in ents}
-                    if any(p in starts for p in ptrs.values()):
-                        continue
-                    for n2 in near - lens - {t2}:
-                        texts = {j: text(ptrs[j], code.qword(code.roff(n2) + 8 * j)) for j in ents}
-                        if all(x is not None and _plausible(ents[j], x, keys) for j, x in texts.items()):
-                            pairs.append(texts)
-            if len(pairs) == 1:
-                out += [(ents[j], x) for j, x in pairs[0].items() if ents[j] in wanted]
+            for e in (ents, inside) if len(inside) < len(ents) else (ents,):
+                if len(e) >= 2 and len(got := pairs(e, near)) == 1:
+                    out += [(e[j], x) for j, x in got[0].items() if e[j] in wanted]
+                    break
     return out
 
 
 def _call_texts(code, wanted):
     """(key, text) for each call that passes a key in `wanted` and its length,
     then a text and its length, in consecutive arguments, and for each block
-    that stores the key's &str and the text's 0x10 to 0x20 bytes apart. The
-    code is read ARGS_WINDOW around each lea of a wanted key, from the start
-    of its function (or of the gap between two, for a leaf function) so
-    decoding starts on an instruction boundary.
+    that stores the key's &str and the text's 0x10 to 0x20 bytes apart.
+    Arguments past the registers are read from the stack, STACK_ARGS of
+    them, whether they were stored there or pushed. The code is read
+    ARGS_WINDOW around each lea of a wanted key, from the start of its
+    function (or of the gap between two, for a leaf function) so decoding
+    starts on an instruction boundary.
 
     Known values hold along the path the code is read in: through a jump
     target the code falls into, and from each jump within the function
-    along the path it takes (_follow()). A switch's arms load the arguments
-    and share the call, or the stores after it, and an arm the code reaches
-    only by a conditional jump keeps what was loaded before the jump. A
-    jump to another function counts as a call. Stores pair up at the end of
-    a block, and only the ones made in it, so a slot a later call reuses
-    isn't paired with what an earlier call left there. A call, or a store,
-    that two paths reach with the same values counts once."""
+    along the path it takes (_follow()). At a target the code can't fall
+    into, the values known are the ones every jump to it agrees on, if all
+    of them are forward jumps read in the window and every jump in the
+    function is known (_jumps()). This is how a constant loaded once before
+    a chain of string comparisons, or before a switch's jump, reaches each
+    arm. A switch's arms load the arguments and share the call, or the
+    stores after it, and an arm the code reaches only by a conditional jump
+    keeps what was loaded before the jump. A jump to another function counts
+    as a call. Stores pair up at the end of a block, and only the ones made
+    in it, so a slot a later call reuses isn't paired with what an earlier
+    call left there. A call, or a store, that two paths reach with the same
+    values counts once."""
     d, text = code.d, code.text
     lo, hi = code._text_span()
     want = {k.encode() for k in wanted}
@@ -714,11 +832,7 @@ def _call_texts(code, wanted):
     out = []
     for (a, b), ss in by_func.items():
         off = a - text.va + text.raw
-        bounds, targets = [], set()
-        for addr, _, mn, ops in lite.disasm_lite(d[off:off + (b - a)], a):
-            bounds.append(addr)
-            if mn[0] == "j" and ops.startswith("0x"):
-                targets.add(int(ops, 16))
+        targets, back, switches, known, bounds = _jumps(code, lite, off, a, b)
         windows = []
         for s in sorted(ss):
             w0 = bounds[max(bisect.bisect_left(bounds, s - before), 0)] if bounds else s
@@ -729,13 +843,22 @@ def _call_texts(code, wanted):
                 windows.append([w0, w1])
         found = []
         for w0, w1 in windows:
-            flow = _Args(code)
+            flow, falls, jumps = _Args(code, a, b), False, collections.defaultdict(list)
             for ins in full.disasm(d[off + w0 - a:off + w1 - a], w0):
                 if ins.address in targets:
                     found += flow.flush()
+                    came = jumps.pop(ins.address, [])
+                    if not falls and known and ins.address not in back and len(came) == targets[ins.address]:
+                        flow = _Args.agreed(came)
+                for to in switches.get(ins.address) or ():
+                    if to > ins.address:
+                        jumps[to].append(flow.copy())
                 if (at := _jump(ins, a, b)) is not None:
                     found += _follow(flow.copy(), full, d, off, a, b, at)
+                    if at > ins.address:
+                        jumps[at].append(flow.copy())
                 found += flow.step(ins)
+                falls = ins.mnemonic not in ("jmp", "ret", "ud2", "int3")
             found += flow.flush()
         for _, kp, kn, tp, tn in set(found):
             k, t = _str(code, kp, kn), _str(code, tp, tn)
@@ -750,6 +873,77 @@ def _jump(ins, a, b):
     """Where ins jumps to, if it is a jump to an address in [a, b)."""
     if ins.mnemonic[0] == "j" and ins.operands[0].type == x86.X86_OP_IMM and a <= ins.operands[0].imm < b:
         return ins.operands[0].imm
+    return None
+
+
+def _jumps(code, lite, off, a, b):
+    """The jumps within the function [a, b): {target: how many jumps reach
+    it}, the targets of backward jumps, {address of a switch's jmp: its
+    targets}, whether every jump that stays in the function is known, and
+    the address of each instruction. Not every jump is known if an indirect
+    jmp isn't a switch's, or the code stops decoding before b. A switch's
+    table is read while its entries land in [a, b)."""
+    targets, back, switches = collections.Counter(), set(), {}
+    seen, known, end = [], True, a
+    for ins in lite.disasm_lite(code.d[off:off + (b - a)], a):
+        addr, size, mn, ops = ins
+        end = addr + size
+        to = []
+        if mn[0] == "j" and ops.startswith("0x"):
+            to = [int(ops, 16)]
+        elif mn == "jmp" and "rip" not in ops:
+            to = switches[addr] = _switch(code, seen[-8:], ops, a, b)
+            if to is None:
+                known, to = False, []
+        for t in to:
+            targets[t] += 1
+            if t <= addr:
+                back.add(t)
+        seen.append(ins)
+    return targets, back, switches, known and end >= b - 16, [ins[0] for ins in seen]
+
+
+def _switch(code, seen, reg, a, b):
+    """The targets of `jmp reg` if the instructions before it (`seen`, from
+    disasm_lite) load a switch's table and entry into the registers it adds
+    up, with nothing else writing them in between; None if they don't."""
+
+    def dst(i):
+        return peflow.R64.get(n := seen[i][3].split(",")[0], n)
+
+    def writer(i, r):
+        for j in range(i - 1, -1, -1):
+            mn = seen[j][2]
+            if mn.startswith(HIDDEN_WRITES):
+                return None
+            if mn not in ("cmp", "test", "push") and mn[0] != "j" and dst(j) == r:
+                return j
+        return None
+
+    if (j := writer(len(seen), reg)) is None or seen[j][2] != "add":
+        return None
+    other = seen[j][3].split(", ")[-1]
+    for e, t in ((reg, other), (other, reg)):
+        k, l = writer(j, e), writer(j, t)
+        if k is None or l is None or l > k:
+            continue
+        m = SWITCH_ENTRY.fullmatch(seen[k][3]) if seen[k][2] == "movsxd" else None
+        n = SWITCH_TABLE.fullmatch(seen[l][3]) if seen[l][2] == "lea" else None
+        if not (m and n and m[2] == t):
+            continue
+        at = seen[l][0] + seen[l][1] + int(n[3], 0) * (1 if n[2] == "+" else -1)
+        if at in code.rdata:
+            o = code.roff(at)
+        elif at in code.text:
+            o = at - code.text.va + code.text.raw
+        else:
+            return None
+        to = []
+        for i in range(min(SWITCH_MAX, (len(code.d) - o) // 4)):
+            if not a <= (x := at + struct.unpack_from("<i", code.d, o + 4 * i)[0]) < b:
+                break
+            to.append(x)
+        return to or None
     return None
 
 
@@ -795,11 +989,12 @@ class _Args:
     holding an .rdata address ("ptr", rva) or a constant ("imm", n), and the
     slots stored since the block began."""
 
-    def __init__(self, code):
-        self.code = code
+    def __init__(self, code, a, b):
+        # [a, b) is the function: a jmp out of it is a tail call.
+        self.code, self.a, self.b = code, a, b
         self.args, self.stack, self.volatile = peflow.SYSV if code.sysv else peflow.WIN
         # fresh: {slot: address of the store} for the slots stored since the block began.
-        self.regs, self.mem, self.fresh, self.push = {}, {}, {}, None
+        self.regs, self.mem, self.fresh = {}, {}, {}
         # Pairs a register write ended, for step() to return.
         self.pending = []
 
@@ -807,12 +1002,27 @@ class _Args:
         self.regs.clear()
         self.mem.clear()
         self.fresh.clear()
-        self.push = None
 
     def copy(self):
-        c = _Args(self.code)
-        c.regs, c.mem, c.fresh, c.push = dict(self.regs), dict(self.mem), dict(self.fresh), self.push
+        c = _Args(self.code, self.a, self.b)
+        c.regs, c.mem, c.fresh = dict(self.regs), dict(self.mem), dict(self.fresh)
         return c
+
+    @staticmethod
+    def agreed(flows):
+        """What every one of flows knows alike, with no stores made yet."""
+        c = flows[0].copy()
+        c.fresh.clear()
+        for f in flows[1:]:
+            c.regs = {r: v for r, v in c.regs.items() if v is not None and f.regs.get(r) == v}
+            c.mem = {k: v for k, v in c.mem.items() if v is not None and f.mem.get(k) == v}
+        return c
+
+    def _shift(self, n):
+        """rsp went down by n bytes: the slot at [rsp+x] is now [rsp+x+n]."""
+        for d in (self.mem, self.fresh):
+            moved = {(b, x + n): d.pop((b, x)) for b, x in [k for k in d if k[0] == "rsp"]}
+            d.update((k, v) for k, v in moved.items() if k[1] >= 0)
 
     def _drop_mem(self, keep):
         for k in [k for k in self.mem if not keep(k)]:
@@ -874,7 +1084,7 @@ class _Args:
             t = ins.address + ins.size + o1.mem.disp
             regs[rn(o0.reg)] = ("ptr", t) if t in self.code.rdata else None
             return ()
-        if mn == "mov" and o0.type == x86.X86_OP_REG and o0.size in (4, 8):
+        if mn in ("mov", "movabs") and o0.type == x86.X86_OP_REG and o0.size in (4, 8):
             r = rn(o0.reg)
             if o1.type == x86.X86_OP_IMM:
                 v = ("imm", o1.imm & 0xFFFFFFFFFFFFFFFF)
@@ -894,16 +1104,26 @@ class _Args:
             mem[(base, disp)] = ("imm", o1.imm & 0xFFFFFFFFFFFFFFFF) if o1.type == x86.X86_OP_IMM else regs.get(rn(o1.reg))
             self.fresh[(base, disp)] = ins.address
             return ()
-        if mn == "push" and o0.type == x86.X86_OP_IMM:
-            self.push = ("imm", o0.imm)
+        # A System V call's stack arguments are pushed, and a constant is loaded with push and pop.
+        if mn == "push":
+            v = (("imm", o0.imm & 0xFFFFFFFFFFFFFFFF) if o0.type == x86.X86_OP_IMM
+                 else regs.get(rn(o0.reg)) if o0.type == x86.X86_OP_REG else None)
+            self._shift(8)
+            if v is not None:
+                mem[("rsp", 0)] = v
             return ()
-        if mn == "pop" and self.push is not None:
+        if mn == "pop" and o0.type == x86.X86_OP_REG:
+            v = mem.get(("rsp", 0))
+            self._shift(-8)
             self._drop(rn(o0.reg))
-            regs[rn(o0.reg)], self.push = self.push, None
+            regs[rn(o0.reg)] = v
             return ()
-        if mn == "call" or (mn == "jmp" and o0.type == x86.X86_OP_IMM):
-            vals = [regs.get(r) for r in self.args] + [mem.get(("rsp", self.stack))]
-            found = [(ins.address,) + tuple(v[1] for v in vals[i:i + 4]) for i in range(1, len(self.args) - 2)
+        if mn in ("add", "sub") and o0.type == x86.X86_OP_REG and rn(o0.reg) == "rsp" and o1.type == x86.X86_OP_IMM:
+            self._shift(o1.imm if mn == "sub" else -o1.imm)
+            return ()
+        if mn == "call" or (mn == "jmp" and o0.type == x86.X86_OP_IMM and not self.a <= o0.imm < self.b):
+            vals = [regs.get(r) for r in self.args] + [mem.get(("rsp", self.stack + 8 * j)) for j in range(STACK_ARGS)]
+            found = [(ins.address,) + tuple(v[1] for v in vals[i:i + 4]) for i in range(1, len(vals) - 3)
                      if [v and v[0] for v in vals[i:i + 4]] == ["ptr", "imm", "ptr", "imm"]]
             found += self.flush()
             if mn == "jmp":
@@ -920,8 +1140,8 @@ class _Args:
             return found
         for w in ins.regs_access()[1]:
             self._drop(rn(w))
-        for o in ops:
-            if o.type == x86.X86_OP_MEM and o.access & CS_AC_WRITE and o.mem.base not in (0, x86.X86_REG_RIP):
+        for o in _stores(ins):
+            if o.mem.base not in (0, x86.X86_REG_RIP):
                 base, lo, hi = rn(o.mem.base), o.mem.disp - 8, o.mem.disp + o.size
                 self._drop_mem(lambda k: k[0] != base or not (o.mem.index or lo < k[1] < hi))
         return ()

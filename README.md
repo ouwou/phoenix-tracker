@@ -317,8 +317,9 @@ The other tables are read the same way, from what the code points at:
   in 2.0.1's Windows, Linux and macOS builds, and the three agree on the
   text of every key they share. A key whose texts disagree is left out,
   unless one text is more common than the others. 2.0.3 gives the text
-  of 21427 of its 22173 keys. 618 of the other 746 have no en-GB text
-  either, and 128 are held in shapes the reader doesn't follow yet. If
+  of 21748 of its 22173 keys. 334 of the other 425 have no en-GB text
+  either. On 2.0.1's Windows build, 44 keys have an en-GB text but no
+  English, and 25 of them appear nowhere in the code. If
   fewer than 90 percent of the keys get a text, the code has changed
   shape and the reader returns nothing. On
   arm64 an outlined helper builds the record, and only x64 code is read.
