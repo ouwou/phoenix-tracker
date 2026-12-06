@@ -3,17 +3,17 @@
     python -I extract/strings.py [--rev REV] [--out FILE]
     python -I extract/strings.py --diff OLD NEW
 
-The first form merges the i18n/en-GB.json and i18n/en-US.json of each
-target in latest/ (at REV with --rev) and writes the result, by default to
-latest/i18n-merged.json. --diff prints the changes between the merged
-catalogs of two revisions, merging a revision's targets where it has no
-merged catalog.
+The first form merges the targets in latest/ (at REV with --rev) and
+writes the result, by default to latest/i18n-merged.json. --diff prints the
+keys added and removed between the merged catalogs of two revisions,
+merging a revision's targets where it has no merged catalog.
 
-A key's entry holds its en-GB text, its en-US text if an x64 target's code
-has one, and the OSes and channels it ships in. An OS counts if any of its
-targets has the key. Targets with a newer build (by build_timestamp) win
-when their texts disagree, so a target that lags on an older build doesn't
-bring back an older text.
+A target's keys are those of its i18n/en-GB.json; its en-GB text isn't
+kept. A key's entry holds the OSes and channels it ships in, and its en-US
+text where an x64 target's code has one (i18n/en-US.json). An OS counts if
+any of its targets has the key. Where targets disagree on the en-US text,
+the newest build (by build_timestamp) wins, so a target that lags on an
+older build doesn't bring back an older text.
 """
 
 import argparse
@@ -73,9 +73,8 @@ def merge(rev=None):
     for tid, info, gb, us in found:
         targets[tid] = {"build": info.get("build"), "channel": info.get("channel"),
                         "build_timestamp": info.get("build_timestamp")}
-        for k, text in gb.items():
-            e = keys.setdefault(k, {"en-GB": text, "os": set(), "channels": set()})
-            e["en-GB"] = text
+        for k in gb:
+            e = keys.setdefault(k, {"os": set(), "channels": set()})
             e["os"].add(info.get("os"))
             e["channels"].add(info.get("channel"))
         for k, text in us.items():
@@ -130,34 +129,22 @@ def load(rev=None, fallback=True):
 # The diff
 
 
-def display(e):
-    return e.get("en-US") or e.get("en-GB") or ""
-
-
 def diff(old, new):
-    """{"added": [(key, entry)], "removed": [(key, entry)], "changed": [(key, field, old text, new text)],
-    "builds": [(channel, build, [target ids])]}. A change of OS or channel alone isn't a change.
-    An en-US text counts only where both sides have one, since the reader misses some keys on some builds."""
+    """{"added": [(key, entry)], "removed": [(key, entry)], "builds": [(channel, build, [target ids])]}.
+    Only keys count: a change of text, OS or channel alone isn't a change."""
     a, b = old["keys"], new["keys"]
     added = [(k, b[k]) for k in sorted(b) if k not in a]
     removed = [(k, a[k]) for k in sorted(a) if k not in b]
-    changed = []
-    for k in sorted(set(a) & set(b)):
-        x, y = a[k], b[k]
-        if x.get("en-US") and y.get("en-US") and x["en-US"] != y["en-US"]:
-            changed.append((k, "en-US", x["en-US"], y["en-US"]))
-        elif x.get("en-GB", "") != y.get("en-GB", ""):
-            changed.append((k, "en-GB", x.get("en-GB", ""), y.get("en-GB", "")))
     builds = {}
     for tid, t in new["targets"].items():
         if old["targets"].get(tid, {}).get("build") != t.get("build"):
             builds.setdefault((t.get("channel"), t.get("build")), []).append(tid)
-    return {"added": added, "removed": removed, "changed": changed,
+    return {"added": added, "removed": removed,
             "builds": [(c, v, ts) for (c, v), ts in builds.items()]}
 
 
 def empty(d):
-    return not (d["added"] or d["removed"] or d["changed"])
+    return not (d["added"] or d["removed"])
 
 
 SHORT = {"development": "dev"}
@@ -168,22 +155,17 @@ def one_line(text):
 
 
 def diff_lines(d, text=one_line):
-    """The diff as diff-format lines: a changed key as a "-" line with its old text and a
-    "+" line with the new one, then "+" for each added key and "-" for each removed one.
-    text formats a catalog text, and an empty one shows as "" on its line."""
-    def show(t):
-        return text(t) if t else '""'
-    out = []
-    for k, f, o, n in d["changed"]:
-        out.append([f"- {k}: {show(o)}", f"+ {k}{' (en-GB)' if f == 'en-GB' else ''}: {show(n)}"])
-    out += [[f"+ {k}: {show(display(e))}"] for k, e in d["added"]]
-    out += [[f"- {k}: {show(display(e))}"] for k, e in d["removed"]]
-    return out
+    """The diff as diff-format lines: "+" for each added key and "-" for each removed one,
+    with its en-US text formatted by text, or the key alone where it has none."""
+    def line(sign, k, e):
+        t = e.get("en-US")
+        return f"{sign} {k}: {text(t)}" if t else f"{sign} {k}"
+    return [line("+", k, e) for k, e in d["added"]] + [line("-", k, e) for k, e in d["removed"]]
 
 
 def text_report(d):
-    """The full diff in diff format, one line per key (two for a changed key)."""
-    return "".join(line + "\n" for group in diff_lines(d) for line in group)
+    """The full diff in diff format, one line per key."""
+    return "".join(line + "\n" for line in diff_lines(d))
 
 
 def main():
@@ -194,7 +176,7 @@ def main():
     args = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
     if args.diff:
-        print(text_report(diff(load(args.diff[0]), load(args.diff[1]))) or "No string changed.")
+        print(text_report(diff(load(args.diff[0]), load(args.diff[1]))) or "No key added or removed.")
         return
     cat = merge(args.rev)
     changed = write(cat, args.out)

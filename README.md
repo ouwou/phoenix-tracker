@@ -168,20 +168,20 @@ printed and never fails the run, and without the variable nothing is
 posted.
 
 Strings aren't in the per-build embed. After the run's builds are
-committed, `poll.py` merges the message catalogs of every target and
-channel into `latest/i18n-merged.json`: for each key its en-GB text, its
-en-US text where an x64 target's code has one, and the OSes and channels
-it ships in. An OS counts if any of its targets has the key. Where
-targets disagree on a text, the one with the newest `build_timestamp`
-wins, so `linux-arm64` lagging on an older build doesn't bring back old
-text. When the merged catalog changed during the run, the same announce
-step posts one more embed for it, a `diff` code block with a `+` line
-for each key added, a `-` line for each key gone from every target, and a
-`-` and a `+` line for each key whose text changed. A change of OS or channel alone isn't posted, and neither is an
-en-US text the reader found on one side only, since it misses about 85
-keys per build. Long texts are cut short. If the lines don't fit in the
-embed, the block ends with `... N more` and the whole diff is attached as
-`strings.diff`. The first
+committed, `poll.py` merges the message keys of every target and channel
+into `latest/i18n-merged.json`: for each key the OSes and channels it ships
+in, and its en-US text where an x64 target's code has one. The keys come
+from each target's `i18n/en-GB.json`, but its en-GB text isn't kept. An OS
+counts if any of its targets has the key. Where targets disagree on the
+en-US text, the one with the newest `build_timestamp` wins, so
+a target lagging on an older build doesn't bring back old text. When
+the run added or removed keys, the same announce step posts one more
+embed for them, a `diff` code block with a `+` line for each key no
+target had before and a `-` line for each key gone from every target.
+Each line gives the key's en-US text, or the key alone if no target has
+one. A changed text, OS or channel isn't posted. Long texts are cut
+short. If the lines don't fit in the embed, the block ends with
+`... N more` and the whole diff is attached as `strings.diff`. The first
 run, with no merged catalog to compare with, writes it and posts nothing,
 and a `--refresh` run posts nothing either.
 

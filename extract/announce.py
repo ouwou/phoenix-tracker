@@ -18,8 +18,9 @@ posts a test message of that kind. With --strings, --demo marks the
 strings message as a test.
 
 --since also posts one message for the strings, when the merged catalog
-(latest/i18n-merged.json, strings.py) changed between REV and HEAD: the
-keys added, removed and whose text changed, across every target. Nothing
+(latest/i18n-merged.json, strings.py) gained or lost keys between REV
+and HEAD: the keys added and removed across every target, with their
+en-US text. Nothing
 is posted when REV has no merged catalog yet, or with --no-strings (a
 re-extraction). --strings OLD NEW makes that message for two revisions,
 merging the targets' tables where a revision has no merged catalog.
@@ -384,21 +385,19 @@ def strings_message(d, old_sha, new_sha, test=False):
                                         for c, v, ts in d["builds"]))
     head.append(f"[Compare](https://github.com/{REPO}/compare/{old_sha}...{new_sha}) · "
                 f"[Catalog](https://github.com/{REPO}/blob/{new_sha}/{strings.PATH})")
-    groups = strings.diff_lines(d, _short_text)
+    lines = strings.diff_lines(d, _short_text)
     # Room for the fences and a "... N more" line.
     budget = DESCRIPTION - len("\n".join(head)) - 40
     body, full = [], False
-    for i, g in enumerate(groups):
-        cost = sum(len(line) + 1 for line in g)
-        if cost > budget:
-            body.append(f"... {len(groups) - i} more, in strings.diff")
+    for i, line in enumerate(lines):
+        if len(line) + 1 > budget:
+            body.append(f"... {len(lines) - i} more, in strings.diff")
             full = True
             break
-        body += g
-        budget -= cost
+        body.append(line)
+        budget -= len(line) + 1
     counts = " ".join(p for p in (f"+{len(d['added'])}" if d["added"] else "",
-                                  f"−{len(d['removed'])}" if d["removed"] else "",
-                                  f"~{len(d['changed'])}" if d["changed"] else "") if p)
+                                  f"−{len(d['removed'])}" if d["removed"] else "") if p)
     e = {"title": ("Test: " if test else "") + f"Phoenix strings {counts}",
          "url": f"https://github.com/{REPO}/compare/{old_sha}...{new_sha}",
          "description": "\n".join(head + ["```diff", *body, "```"]), "color": 0xF0B232,
@@ -420,7 +419,7 @@ def announce_strings(old_rev, new_rev, fallback, out=None, test=False):
         return
     d = strings.diff(old, strings.load(new_rev))
     if strings.empty(d):
-        print("announce: no string changed")
+        print("announce: no key added or removed")
         return
     old_sha, new_sha = (git("rev-parse", r).strip() for r in (old_rev, new_rev))
     payload, files = strings_message(d, old_sha, new_sha, test)
