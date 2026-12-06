@@ -59,6 +59,7 @@ gpui-pre-windows/src/discord_vsync_park.rs
 gpui-pre-windows/src/dispatcher.rs
 gpui-pre-windows/src/display.rs
 gpui-pre-windows/src/events.rs
+gpui-pre-windows/src/events/discord_caption_press.rs
 gpui-pre-windows/src/events/discord_hover_recheck.rs
 gpui-pre-windows/src/events/discord_idle_frames.rs
 gpui-pre-windows/src/keyboard.rs

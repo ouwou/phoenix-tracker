@@ -25,6 +25,9 @@
 /apex/experiments
 /apex/experiments/metadata
 /api/guilds/{}/widget.json
+/app/features
+/app/invite-with-guild-onboarding/{}
+/app/{}/{}
 /application-directory-static/applications/{}
 /application-directory-static/applications/{}/similar
 /application-directory-static/categories
@@ -88,6 +91,7 @@
 /billing/gift-card/redeem
 /billing/gift-card/view
 /billing/guild-subscriptions/purchase?guild_id={}&load_id={}
+/billing/guild-subscriptions/purchase?guild_id={}&load_id={}&flow_type={}
 /billing/login/handoff?handoff_key={}&redirect_to={}&handoff_token={}
 /billing/orders
 /billing/orders/{}
@@ -99,6 +103,7 @@
 /billing/premium/manage?deep_link_type=mobile-web-redirect-checkout&load_id={}
 /billing/premium/past-due?load_id={}
 /billing/premium/subscribe?plan_id={}&gift=false&load_id={}&deep_link_type=mobile-web-redirect-checkout
+/billing/premium/subscribe?plan_id={}&gift=false&load_id={}&flow_type=meta_quest_web_redirect_checkout
 /billing/premium/subscribe?plan_id={}&gift={}
 /billing/premium/switch-plan?plan_id={}&load_id={}
 /billing/promotions/{}
@@ -108,7 +113,10 @@
 /captcha/{}
 /cdn-cgi/access/authorized
 /cdn-cgi/access/login
+/channels
+/channels/@favorites/{}
 /channels/@me
+/channels/@me/{}
 /channels/preload-messages
 /channels/recipients/@me/batch-reject
 /channels/{}
@@ -133,6 +141,7 @@
 /channels/{}/explicit-media
 /channels/{}/follower-stats
 /channels/{}/followers
+/channels/{}/game-shop/{}
 /channels/{}/greet
 /channels/{}/invites
 /channels/{}/linked-lobby
@@ -237,6 +246,7 @@
 /debug/temporal/infra-proof-of-concept
 /developers/docs/resources/webhook
 /developers/servers/{}
+/developers/teams
 /discoverable-guilds
 /discoverable-guilds/mobile-game-communities
 /discoverable-guilds/search
@@ -245,6 +255,7 @@
 /discovery/applications/{}/store
 /discovery/applications/{}/store/{}
 /discovery/categories
+/discovery/servers
 /dismissible-content/arbitrate
 /download
 /downloads
@@ -254,6 +265,7 @@
 /entitlements/gift-codes/{}
 /entitlements/gift-codes/{}/redeem
 /entitlements/partner-promotions/{}
+/events/{}
 /events/{}/{}
 /events/{}/{}/{}
 /experiments
@@ -381,6 +393,7 @@
 /guilds/{}/new-member-actions
 /guilds/{}/new-member-actions/{}
 /guilds/{}/new-member-welcome
+/guilds/{}/notification-settings
 /guilds/{}/onboarding
 /guilds/{}/onboarding-responses
 /guilds/{}/onboarding/allowed-applications
@@ -458,6 +471,7 @@
 /index/servers/{}
 /integrations/{}/join
 /interactions
+/invite-proxy/{}
 /invite/{}
 /invites/{}
 /join-requests/{}
@@ -466,6 +480,7 @@
 /library/{}/test-mode
 /library/{}/{}
 /login
+/login?redirect_to={}
 /me/notifications/player?connection_id={}
 /me/player/devices
 /me/player/pause
@@ -479,13 +494,13 @@
 /messages-log/guild-channels/get
 /messages-log/private-channels/get
 /messages/explicit-media
-/metrics/v2
 /mfa/finish
 /mod
 /mod-report/{}/close
 /mod-report/{}/reopen
 /networking/token
 /oauth2/@me
+/oauth2/account-linking-achievement
 /oauth2/account-linking-campaigns
 /oauth2/account-linking-campaigns/detectable-apps
 /oauth2/applications/{}/assets
@@ -572,6 +587,8 @@
 /science
 /servers
 /settings/advanced/activate-application-test-mode
+/settings/changelogs/{}
+/settings/connections
 /settings/{}
 /settings/{}/{}
 /shop
@@ -601,6 +618,7 @@
 /store/skus/{}
 /store/skus/{}/public
 /store/skus/{}/purchase
+/store/skus/{}/{}
 /storefront/collections
 /storefront/collections/applications
 /storefront/collections/{}
@@ -734,6 +752,7 @@
 /users/@me/gift-intents/dismissals/{}
 /users/@me/gift-intents/dismissals/{}/{}
 /users/@me/gravity-icymi
+/users/@me/guilds/@me/settings
 /users/@me/guilds/integration-application-ids
 /users/@me/guilds/premium/subscription-slots
 /users/@me/guilds/premium/subscription-slots/{}/cancel
@@ -767,6 +786,7 @@
 /users/@me/notification-center/items/bulk-ack
 /users/@me/notification-center/items/{}/ack
 /users/@me/notification-settings
+/users/@me/notification-settings/declarative
 /users/@me/notification-settings/effective
 /users/@me/outbound-promotions/codes
 /users/@me/parental-consent/warning

@@ -2,7 +2,6 @@
   "advapi32.dll": [
     "AdjustTokenPrivileges",
     "CloseServiceHandle",
-    "ConvertSecurityDescriptorToStringSecurityDescriptorW",
     "ConvertSidToStringSidW",
     "ConvertStringSecurityDescriptorToSecurityDescriptorW",
     "CopySid",
@@ -11,9 +10,6 @@
     "CredFree",
     "CredReadW",
     "CredWriteW",
-    "CryptAcquireContextW",
-    "CryptGenRandom",
-    "CryptReleaseContext",
     "DuplicateTokenEx",
     "EqualSid",
     "EventRegister",
@@ -38,7 +34,6 @@
     "RegDeleteValueW",
     "RegEnumKeyExW",
     "RegEnumValueW",
-    "RegGetValueA",
     "RegGetValueW",
     "RegNotifyChangeKeyValue",
     "RegOpenKeyExW",
@@ -50,10 +45,6 @@
     "SetNamedSecurityInfoW",
     "SetSecurityInfo",
     "SystemFunction036"
-  ],
-  "api-ms-win-core-path-l1-1-0.dll": [
-    "PathCchRemoveBackslash",
-    "PathCchRemoveFileSpec"
   ],
   "api-ms-win-core-realtime-l1-1-1.dll": [
     "QueryInterruptTime"
@@ -77,7 +68,6 @@
   ],
   "avrt.dll": [
     "AvRevertMmThreadCharacteristics",
-    "AvSetMmThreadCharacteristicsA",
     "AvSetMmThreadCharacteristicsW",
     "AvSetMmThreadPriority"
   ],
@@ -91,12 +81,6 @@
   ],
   "bcryptprimitives.dll": [
     "ProcessPrng"
-  ],
-  "cfgmgr32.dll": [
-    "CM_Get_DevNode_PropertyW",
-    "CM_Locate_DevNodeW",
-    "CM_Register_Notification",
-    "CM_Unregister_Notification"
   ],
   "comctl32.dll": [
     "DefSubclassProc",
@@ -121,7 +105,6 @@
     "CertGetCertificateChain",
     "CertGetNameStringW",
     "CertOpenStore",
-    "CertOpenSystemStoreW",
     "CertSetCertificateContextProperty",
     "CertVerifyCertificateChainPolicy",
     "CryptHashPublicKeyInfo",
@@ -132,14 +115,11 @@
     "CryptUnprotectData"
   ],
   "d3d11.dll": [
-    "CreateDirect3D11DeviceFromDXGIDevice",
     "CreateDirect3D11SurfaceFromDXGISurface",
-    "D3D11CreateDevice",
-    "D3D11On12CreateDevice"
+    "D3D11CreateDevice"
   ],
   "d3d12.dll": [
-    "D3D12CreateDevice",
-    "D3D12SerializeRootSignature"
+    "D3D12CreateDevice"
   ],
   "d3dcompiler_47.dll": [
     "D3DCompile",
@@ -176,32 +156,22 @@
     "CreateBitmap",
     "CreateCompatibleBitmap",
     "CreateCompatibleDC",
-    "CreateDCA",
     "CreateDCW",
     "CreateDIBSection",
     "CreateSolidBrush",
     "D3DKMTCloseAdapter",
-    "D3DKMTEnumAdapters",
     "D3DKMTGetMultiPlaneOverlayCaps",
     "D3DKMTOpenAdapterFromGdiDisplayName",
     "D3DKMTOpenAdapterFromLuid",
     "D3DKMTQueryAdapterInfo",
-    "D3DKMTQueryStatistics",
     "DeleteDC",
     "DeleteObject",
-    "GdiFlush",
-    "GetBitmapBits",
-    "GetClipBox",
-    "GetCurrentObject",
     "GetDIBits",
     "GetDeviceCaps",
     "GetICMProfileW",
     "GetObjectW",
-    "GetPixel",
     "SelectObject",
     "SetBkMode",
-    "SetBrushOrgEx",
-    "SetPixel",
     "SetStretchBltMode",
     "SetTextColor",
     "StretchBlt"
@@ -219,7 +189,6 @@
   "iphlpapi.dll": [
     "CancelMibChangeNotify2",
     "GetAdaptersAddresses",
-    "GetBestInterfaceEx",
     "GetExtendedTcpTable",
     "Icmp6CreateFile",
     "Icmp6ParseReplies",
@@ -229,7 +198,6 @@
     "IcmpParseReplies",
     "IcmpSendEcho2",
     "NotifyIpInterfaceChange",
-    "NotifyRouteChange2",
     "NotifyUnicastIpAddressChange"
   ],
   "kernel32.dll": [
@@ -243,17 +211,13 @@
     "CancelIoEx",
     "CloseHandle",
     "CloseThreadpoolTimer",
-    "CompareStringEx",
     "CompareStringOrdinal",
     "CompareStringW",
     "ConnectNamedPipe",
     "CopyFileExW",
-    "CreateDirectoryA",
     "CreateDirectoryW",
     "CreateEventA",
-    "CreateEventExW",
     "CreateEventW",
-    "CreateFile2",
     "CreateFileA",
     "CreateFileMappingW",
     "CreateFileW",
@@ -271,7 +235,6 @@
     "CreateThreadpoolTimer",
     "CreateToolhelp32Snapshot",
     "CreateWaitableTimerExW",
-    "DebugBreak",
     "DecodePointer",
     "DeleteCriticalSection",
     "DeleteFileA",
@@ -287,10 +250,8 @@
     "EnumTimeFormatsEx",
     "ExitProcess",
     "ExitThread",
-    "FileTimeToSystemTime",
     "FindClose",
     "FindFirstFileExW",
-    "FindFirstFileW",
     "FindNextFileW",
     "FindResourceW",
     "FlsAlloc",
@@ -323,11 +284,9 @@
     "GetDiskFreeSpaceA",
     "GetDiskFreeSpaceExW",
     "GetDiskFreeSpaceW",
-    "GetDriveTypeW",
+    "GetDynamicTimeZoneInformation",
     "GetEnvironmentStringsW",
-    "GetEnvironmentVariableA",
     "GetEnvironmentVariableW",
-    "GetErrorMode",
     "GetExitCodeProcess",
     "GetExitCodeThread",
     "GetFileAttributesA",
@@ -341,13 +300,10 @@
     "GetFinalPathNameByHandleW",
     "GetFullPathNameA",
     "GetFullPathNameW",
-    "GetHandleInformation",
     "GetLastError",
     "GetLocaleInfoEx",
     "GetLocaleInfoW",
     "GetLogicalDrives",
-    "GetLogicalProcessorInformationEx",
-    "GetModuleFileNameA",
     "GetModuleFileNameW",
     "GetModuleHandleA",
     "GetModuleHandleExW",
@@ -358,7 +314,6 @@
     "GetOEMCP",
     "GetOverlappedResult",
     "GetPackageFullName",
-    "GetPhysicallyInstalledSystemMemory",
     "GetPriorityClass",
     "GetProcAddress",
     "GetProcessHandleCount",
@@ -382,8 +337,6 @@
     "GetSystemTimes",
     "GetTempPathA",
     "GetTempPathW",
-    "GetThreadGroupAffinity",
-    "GetThreadInformation",
     "GetThreadPriority",
     "GetThreadTimes",
     "GetTickCount",
@@ -409,13 +362,10 @@
     "HeapCreate",
     "HeapDestroy",
     "HeapFree",
-    "HeapQueryInformation",
     "HeapReAlloc",
     "HeapSetInformation",
     "HeapSize",
     "HeapValidate",
-    "InitOnceBeginInitialize",
-    "InitOnceComplete",
     "InitOnceExecuteOnce",
     "InitializeConditionVariable",
     "InitializeCriticalSection",
@@ -441,7 +391,6 @@
     "LoadLibraryExW",
     "LoadLibraryW",
     "LoadResource",
-    "LocalAlloc",
     "LocalFree",
     "LocaleNameToLCID",
     "LockFile",
@@ -471,7 +420,6 @@
     "QueryPerformanceFrequency",
     "QueryUnbiasedInterruptTime",
     "RaiseException",
-    "ReadConsoleA",
     "ReadConsoleW",
     "ReadFile",
     "ReadFileEx",
@@ -493,11 +441,9 @@
     "RtlUnwindEx",
     "RtlVirtualUnwind",
     "SetConsoleCtrlHandler",
-    "SetConsoleMode",
     "SetDefaultDllDirectories",
     "SetEndOfFile",
     "SetEnvironmentVariableW",
-    "SetErrorMode",
     "SetEvent",
     "SetFileAttributesW",
     "SetFileCompletionNotificationModes",
@@ -514,7 +460,6 @@
     "SetProcessWorkingSetSize",
     "SetStdHandle",
     "SetThreadErrorMode",
-    "SetThreadGroupAffinity",
     "SetThreadInformation",
     "SetThreadPriority",
     "SetThreadStackGuarantee",
@@ -529,9 +474,7 @@
     "SuspendThread",
     "SwitchToThread",
     "SystemTimeToFileTime",
-    "SystemTimeToTzSpecificLocalTime",
     "TerminateProcess",
-    "TerminateThread",
     "Thread32First",
     "Thread32Next",
     "TlsAlloc",
@@ -549,8 +492,6 @@
     "UpdateProcThreadAttribute",
     "VerSetConditionMask",
     "VerifyVersionInfoW",
-    "VirtualAlloc",
-    "VirtualFree",
     "VirtualProtect",
     "VirtualQuery",
     "VirtualQueryEx",
@@ -571,15 +512,6 @@
   "mmdevapi.dll": [
     "ActivateAudioInterfaceAsync"
   ],
-  "ncrypt.dll": [
-    "NCryptCreatePersistedKey",
-    "NCryptExportKey",
-    "NCryptFinalizeKey",
-    "NCryptFreeObject",
-    "NCryptOpenKey",
-    "NCryptOpenStorageProvider",
-    "NCryptSetProperty"
-  ],
   "ntdll.dll": [
     "NtCancelIoFileEx",
     "NtCreateFile",
@@ -596,7 +528,6 @@
   "ole32.dll": [
     "CoCreateFreeThreadedMarshaler",
     "CoCreateInstance",
-    "CoDecrementMTAUsage",
     "CoIncrementMTAUsage",
     "CoInitializeEx",
     "CoRegisterClassObject",
@@ -634,14 +565,7 @@
     "PdhRemoveCounter"
   ],
   "powrprof.dll": [
-    "CallNtPowerInformation",
-    "PowerSettingRegisterNotification"
-  ],
-  "propsys.dll": [
-    "PropVariantToBSTR",
-    "PropVariantToBoolean",
-    "PropVariantToUInt32",
-    "VariantToUInt32"
+    "CallNtPowerInformation"
   ],
   "psapi.dll": [
     "EnumProcessModules",
@@ -649,12 +573,6 @@
     "GetModuleFileNameExW",
     "GetModuleInformation",
     "GetProcessMemoryInfo"
-  ],
-  "qwave.dll": [
-    "QOSAddSocketToFlow",
-    "QOSCloseHandle",
-    "QOSCreateHandle",
-    "QOSRemoveSocketFromFlow"
   ],
   "secur32.dll": [
     "AcceptSecurityContext",
@@ -667,15 +585,6 @@
     "FreeCredentialsHandle",
     "InitializeSecurityContextW",
     "QueryContextAttributesW"
-  ],
-  "setupapi.dll": [
-    "SetupDiDestroyDeviceInfoList",
-    "SetupDiEnumDeviceInfo",
-    "SetupDiEnumDeviceInterfaces",
-    "SetupDiGetClassDevsW",
-    "SetupDiGetDeviceInterfaceDetailW",
-    "SetupDiGetDevicePropertyW",
-    "SetupDiGetDeviceRegistryPropertyW"
   ],
   "shell32.dll": [
     "CommandLineToArgvW",
@@ -717,7 +626,6 @@
     "ClipCursor",
     "CloseClipboard",
     "CloseDesktop",
-    "CopyIcon",
     "CountClipboardFormats",
     "CreateAcceleratorTableW",
     "CreateIcon",
@@ -734,7 +642,6 @@
     "DestroyWindow",
     "DispatchMessageW",
     "DisplayConfigGetDeviceInfo",
-    "DrawIcon",
     "DrawIconEx",
     "DrawMenuBar",
     "DrawTextW",
@@ -754,14 +661,12 @@
     "GetAncestor",
     "GetAsyncKeyState",
     "GetCapture",
-    "GetClassLongPtrW",
     "GetClassNameW",
     "GetClientRect",
     "GetClipCursor",
     "GetClipboardData",
     "GetClipboardFormatNameW",
     "GetCursor",
-    "GetCursorInfo",
     "GetCursorPos",
     "GetDC",
     "GetDesktopWindow",
@@ -781,7 +686,6 @@
     "GetMenuItemInfoW",
     "GetMessageExtraInfo",
     "GetMessageW",
-    "GetMonitorInfoA",
     "GetMonitorInfoW",
     "GetPointerInfo",
     "GetPointerType",
@@ -807,7 +711,6 @@
     "InternalGetWindowText",
     "InvalidateRect",
     "IsClipboardFormatAvailable",
-    "IsHungAppWindow",
     "IsIconic",
     "IsProcessDPIAware",
     "IsWindow",
@@ -825,7 +728,6 @@
     "MessageBoxW",
     "MonitorFromPoint",
     "MonitorFromWindow",
-    "MsgWaitForMultipleObjects",
     "MsgWaitForMultipleObjectsEx",
     "OffsetRect",
     "OpenClipboard",
@@ -851,7 +753,6 @@
     "RemovePropW",
     "ScreenToClient",
     "SendInput",
-    "SendMessageTimeoutW",
     "SendMessageW",
     "SetActiveWindow",
     "SetCapture",
@@ -937,10 +838,8 @@
     "ioctlsocket",
     "listen",
     "recv",
-    "recvfrom",
     "select",
     "send",
-    "sendto",
     "setsockopt",
     "shutdown",
     "socket"
