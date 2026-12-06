@@ -54,6 +54,7 @@ family.k-id.com
 gateway.discord.gg
 github.com
 hcaptcha.com
+i.dis.gd
 i.imgur.com
 i.scdn.co
 i.ytimg.com

@@ -531,6 +531,7 @@
   ],
   "ole32.dll": [
     "CoCreateFreeThreadedMarshaler",
+    "CoCreateGuid",
     "CoCreateInstance",
     "CoIncrementMTAUsage",
     "CoInitializeEx",
@@ -570,6 +571,11 @@
   ],
   "powrprof.dll": [
     "CallNtPowerInformation"
+  ],
+  "propsys.dll": [
+    "InitPropVariantFromCLSID",
+    "PropVariantToBSTR",
+    "PropVariantToGUID"
   ],
   "psapi.dll": [
     "EnumProcessModules",
