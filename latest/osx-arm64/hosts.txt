@@ -82,7 +82,6 @@ phoenix-external-reports.vibeyard.tools
 places.googleapis.com
 play.google.com
 playbpsr.com
-project-phoenix.vibeyard.tools
 promos.discord.gg
 provisional-avatar.libdiscord.invalid
 ptb.discord.com
