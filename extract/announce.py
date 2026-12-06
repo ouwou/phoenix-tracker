@@ -7,7 +7,9 @@
 --since announces every build tagged on a commit after REV, up to HEAD:
 poll.yml runs it after the push, with the HEAD the run started from. --tag
 announces the builds of the given tags again, and --dirs compares two
-table directories. Each build is compared with the target's previous tag.
+table directories. Each build is compared with the target's tables on the
+commit before its tag: the previous build, re-extracted if a refresh has
+run since, so a reader fix doesn't read as a change in the client.
 The builds of one run go in one message: one embed, a line per build
 (builds with the same changes share one), and a PNG grid of the changes.
 --failure announces that the workflow run failed.
@@ -213,7 +215,7 @@ def build_from_tag(tag):
         prev_target = target.rsplit("-", 1)[0]
         prev = previous_tag(tag, prev_target)
     new = diff.read_rev(ROOT, tag, f"latest/{target}")
-    old = diff.read_rev(ROOT, prev, f"latest/{prev_target}") if prev else {}
+    old = diff.read_rev(ROOT, f"{tag}^", f"latest/{prev_target}") if prev else {}
     return {"target": target, "tag": tag, "prev": prev, "sha": git("rev-list", "-n1", tag).strip(),
             "old": build_info(old), "new": build_info(new), "changes": changes(old, new) if prev else []}
 

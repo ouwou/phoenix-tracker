@@ -320,13 +320,13 @@ def tables(unpacked, target, update=None, hashes=None):
     msgs = i18n.read(code)
     if msgs is not None:
         keys, locales, _ = msgs
-        # Message keys with their en-GB text ("" where en-GB has none yet): the messages of the
-        # client's table that a key the code passes names.
+        # Message keys of both catalogs with their en-GB text: "" where en-GB has no translation
+        # yet, and for a key only the second catalog has, since it has no en-GB file.
         out["i18n/en-GB.json"] = keys
         out["locales.txt"] = locales
         english = i18n.english(code, keys)
         if english is not None:
-            # The English text each call site passes with its key, for the keys whose text the code holds.
+            # The English text the code holds for each key, where the reader finds it.
             out["i18n/en-US.json"] = english
     for name in left_out(target["id"]):
         out.pop(name, None)
