@@ -59,6 +59,7 @@ mana_gpui::components::button::TextButton
 mana_gpui::components::button_base::ButtonBase
 mana_gpui::components::button_spec::announce_loading::SeenState
 mana_gpui::components::centred::CentredX
+mana_gpui::components::centred::CentredY
 mana_gpui::components::centred::ExactLine
 mana_gpui::components::centred_text::CentredText
 mana_gpui::components::centred_text::TextRows
