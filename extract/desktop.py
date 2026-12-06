@@ -63,8 +63,8 @@ INLINE = {"imports.json": 2, "analytics.json": 2, "flags.json": 2}
 # Tables whose reader misses or misreads entries in a target's code shapes. README.md, "Targets".
 LEFT_OUT = {
     "linux-x64": {"keybinds.json", "slash-commands.txt"},
-    "linux-arm64": {"routes.txt", "i18n/en-GB.json", "components.txt"},
-    "osx-arm64": {"routes.txt", "i18n/en-GB.json", "components.txt"},
+    "linux-arm64": {"routes.txt", "components.txt"},
+    "osx-arm64": {"routes.txt", "components.txt"},
 }
 
 

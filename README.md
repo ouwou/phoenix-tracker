@@ -41,10 +41,9 @@ the &str tables are in `.data.rel.ro` and the bytes they point at in
 `win-arm64` has every `win-x64` table except `analytics.json`, the
 settings schema (`proto/`) and `i18n/en-US.json`, whose readers only know the x64 code. Its code is read in `extract/pearm64.py`:
 an address is an adrp and an add, and a literal's length is the constant
-stored or passed beside it. The same build gives a few routes, hosts and
-message keys on one architecture that the other's code shapes hide, so
-`routes.txt`, `hosts.txt` and `i18n/en-GB.json` differ between the two
-targets by about 1 to 5 percent. The other tables match, apart from what
+stored or passed beside it. The same build gives a few routes and hosts
+on one architecture that the other's code shapes hide, so `routes.txt` and
+`hosts.txt` differ between the two targets by about 1 to 5 percent. The other tables match, apart from what
 each architecture compiles in (`fearless_neon.rs`, a few crates).
 
 The Linux and macOS targets read `bin/discord-phoenix` and
@@ -67,12 +66,15 @@ because their readers miss or misread entries in that target's code:
 | Target | Left out |
 |--------|----------|
 | `linux-x64` | `keybinds.json` and `slash-commands.txt` (12 of the 30 entries, 3 of them wrong) |
-| `linux-arm64`, `osx-arm64` | `routes.txt` (a fifth of the routes), `i18n/en-GB.json` (a third or more of the keys), `components.txt` (type names cut short) |
+| `linux-arm64`, `osx-arm64` | `routes.txt` (a fifth of the routes), `components.txt` (type names cut short) |
 
 `assets.txt`, `experiments.txt`, `gateway-events.json`,
 `crash-reporter.json`, `locales.txt`, the rustc commit, `settings.json` and
 `tokens.json` match `win-x64` 2498 entry for entry where a target has them.
-`routes.txt`, `hosts.txt` and `i18n/en-GB.json` differ by up to 12 percent. Most of it is code only one OS has, such as
+`i18n/en-GB.json` differs by the 30 to 40 keys whose name is only in one
+OS's code, such as `AUDIO_MACOS_DEFAULT`, and `i18n/en-US.json` by the
+texts of those keys. `routes.txt` and `hosts.txt` differ by up to 12
+percent. Most of it is code only one OS has, such as
 `dbus.freedesktop.org` in Linux's hosts. The rest is code shapes, as between the
 two Windows targets. The crate and source lists differ by what each OS
 compiles in: `accesskit_atspi_common`, `gpui-pre-linux` and `cosmic-text` on
@@ -183,8 +185,8 @@ against `delta_manifest.json` before anything is written.
 | `gateway-events.json` | dispatch events the client registers a handler for, sorted by name |
 | `settings.json` | setting keys in the client's order, with the id of each boolean setting |
 | `proto/discord_protos/discord_users/v1/*.proto` | the user-settings protobuf schema |
-| `i18n/en-GB.json` | message keys with their en-GB text |
-| `i18n/en-US.json` | message keys with the English text the code passes for each |
+| `i18n/en-GB.json` | message keys of both message catalogs, with their en-GB text |
+| `i18n/en-US.json` | message keys with the English text the code holds for each |
 | `locales.txt` | the locales with a translation file |
 | `crash-reporter.json` | the crash reporter's known injected mods with their patterns, and its dll-proxy list of DLL names |
 | `analytics.json` | analytics event names, and the ones let through while tracking is restricted |
@@ -273,27 +275,47 @@ The other tables are read the same way, from what the code points at:
   the ids in `settings.json`:
   `status.show_current_game` is field 3 of `StatusSettings`, which is
   field 11 of `PreloadedUserSettings`.
-- `i18n/en-GB.json` and `locales.txt` come from the translation files
-  embedded in the asset table, `locales/<module>/<locale>.slots`: each
-  module's messages as NUL-terminated strings in slot order. 2208
-  compresses them with zstd and a shared dictionary, 2498 stores them
-  as they are. A table sorted by the xxh64 of each key maps it to a
-  module and slot, and holds no names. A key is listed when a literal
-  the code passes hashes to an entry, which names 18899 of 2498's 19895
-  messages. The text is en-GB's, empty where en-GB has no translation yet.
-- `i18n/en-US.json` is the English text each call site passes with its
-  key, since US English has no `.slots` file. Before a call passes the
+- `i18n/en-GB.json` and `locales.txt` come from the client's two
+  message catalogs. A catalog is a list of module names, the number of
+  messages in each module, and a table of records sorted by the xxh64 of
+  each key, which maps the key to a module and slot. The tables hold no
+  names. The reader hashes every substring of every run of key
+  characters in `.rdata`, so a key is named however the code refers to
+  it. In 2498 this names the same keys as hashing every substring of the
+  whole file: 19737 of the main catalog's 19895 on Windows. About 115
+  have no name in any build.
+  The main catalog's translations are embedded files,
+  `locales/<module>/<locale>.slots`: each module's messages as
+  NUL-terminated strings in slot order. 2208 compresses them with zstd
+  and a shared dictionary, 2498 stores them as they are. The text is
+  en-GB's, empty where en-GB has no translation yet. The second catalog
+  has 6871 messages in 111 modules in 2498 (`a11y`, `settings_search`,
+  `tui` and others), 4094 of them under keys the main one also has. Its
+  translations are `<module>/<locale>` files and it has no en-GB file,
+  so its other keys are listed with an empty text. `locales.txt` lists
+  the locales of both, which adds `id`.
+- `i18n/en-US.json` is the English text the code holds for each key,
+  since neither catalog has a US English file. Before a call passes a
   key and its hash, it stores a 32-byte record (the text's pointer and
   length, a word, then a zeroed word) and passes the record's address
   too. The reader takes the last record stored before each hash and
   after the previous call's. Messages declared statically are
-  `{&str key, &str text, u64 hash}` in `.rdata`. A key whose call sites
-  pass different texts is left out, unless one text is more common than
-  the others. 2.0.3 gives the text of 18186 of its 18996 keys. The other
-  810 reach the client another way, such as a key name built at runtime.
-  If fewer than 90 percent of the keys get a text, the call sites have
-  changed shape and the reader returns nothing. On arm64 an outlined
-  helper builds the record, and only x64 code is read.
+  `{&str key, &str text, u64 hash}` in `.rdata`. For a key neither of
+  these gives a text, the reader also takes a static
+  `{&str key, &str text}` whose text follows the key's bytes or that
+  sits in an array of such pairs, a call that passes the key and the
+  text with their lengths as consecutive arguments, and code that stores
+  the two `&str` 16 to 32 bytes apart. Without a hash, a text only counts
+  for a key in capitals, if it isn't an identifier, a path or another
+  key, and a one-word key's text has to spell the key. Where a key also
+  has a hashed text, the two agree on all 1135 such keys in 2.0.1. A key
+  whose texts disagree is left out, unless one text is more common than
+  the others. 2.0.3 gives the text of 21308 of its 22173 keys. 648 of the
+  other 865 have no en-GB text either, and the remaining 217 are held in
+  shapes the reader doesn't follow, such as the per-field tables the
+  compiler builds for a `match`. If fewer than 90 percent of the keys get
+  a text, the code has changed shape and the reader returns nothing. On
+  arm64 an outlined helper builds the record, and only x64 code is read.
 - `crash-reporter.json` reads the crash reporter's table of known mods
   (`crash-reporter/src/injected.rs`), found as the run of records a
   function holding one of that file's panic locations loads. In 2498 a

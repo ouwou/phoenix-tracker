@@ -44,16 +44,18 @@ RECORD_WINDOW = 768
 # and qword [m], 0 or mov qword [m], 0: the record's last word.
 ZERO = re.compile(rb"(?s)[\x48\x49](?:\x83(?=[\x20-\x27\x60-\x67\xa0-\xa7])|\xc7(?=[\x00-\x07\x40-\x47\x80-\x87]))")
 # english() reads nothing when it finds the text of fewer of the keys than this.
-# 2.0.1's code gives 94 percent, so less means the code changed shape.
+# 2.0.1's code gives 96 percent, so less means the code changed shape.
 ENGLISH_MIN = 0.9
-# A key in capitals, and a text with a letter in it that isn't an identifier or a slug.
+# A key in capitals, and a text with a letter in it that isn't an identifier, a slug, a MIME
+# type or a path.
 CAPS_KEY = re.compile(r"[A-Z0-9_]{3,}")
-WORDS = re.compile(r"(?s)(?=.*[^\W\d_])(?![A-Z0-9_]+$)(?![a-z0-9]+(?:[-_.][a-z0-9]+)*$).+")
+WORDS = re.compile(r"(?s)(?=.*[^\W\d_])(?![A-Z0-9_]+$)(?![a-z0-9]+(?:[-_.][a-z0-9]+)*$)"
+                   r"(?![a-z]+(?:[A-Z][a-z0-9]*)+$)(?![a-z0-9.+-]+/\S*$).+")
 # A locale in a translation file's name, such as "de" or "pt-BR".
 LOCALE = re.compile(r"[a-z]{2,3}(?:-[A-Za-z0-9]{2,4})?")
 # How far before and after a lea of a key _call_texts() reads the code, in bytes.
 ARGS_WINDOW = (0x60, 0x80)
-TAIL = 8
+TAIL = 16
 
 
 def xxh64(b):
@@ -305,14 +307,19 @@ def english(reader, keys):
       before the hash and after the previous call's.
     - a static {&str key, &str text, u64 hash}.
     For a key neither gives a text, two more are read:
-    - a static {&str key, &str text} whose text follows the key's bytes;
+    - a static {&str key, &str text} whose text follows the key's bytes, or
+      that is next to another such pair 32 bytes away, in an array. The field
+      before the key isn't a key: a struct of several keys and an icon name
+      isn't a message.
     - a call that passes the key and its length, then the text and its
-      length (_call_texts()).
+      length, or code that stores both &str 0x10 to 0x20 bytes apart
+      (_call_texts()).
     Without a hash, a text counts only for a key in capitals, and only if it
-    has a letter and isn't an identifier, a slug or a key (with or without
-    its namespace). A key whose texts
-    disagree is left out, unless one is more common than the rest. x64 code
-    only."""
+    has a letter and isn't an identifier, a slug, a MIME type, a path or a
+    key (with or without its namespace). A one-word key such as FORUM is
+    also an ordinary word in other tables, so its text has to spell the
+    key. A key whose texts disagree is left out, unless one is more common
+    than the rest. x64 code only."""
     code = reader.code
     if code.arch != "x64":
         return None
@@ -344,17 +351,28 @@ def english(reader, keys):
             hashed[key].append(text)
 
     def plausible(k, t):
-        return CAPS_KEY.fullmatch(k) and WORDS.fullmatch(t) and t.rsplit(".", 1)[-1] not in keys
+        if not (CAPS_KEY.fullmatch(k) and WORDS.fullmatch(t)) or t.rsplit(".", 1)[-1] in keys:
+            return False
+        return "_" in k or re.sub(r"[^a-z0-9]", "", t.lower()) == k.lower()
 
     slices = reader.slices()
-    for o, s in slices.items():
+
+    def key_at(o):
         # A static key can be qualified by its namespace: "AgeAssurance.AGE_ASSURANCE_...".
-        k = s.rsplit(".", 1)[-1] if KEY.fullmatch(s) else s
-        if k not in keys or (t := slices.get(o + 16)) is None:
+        s = slices.get(o)
+        k = s.rsplit(".", 1)[-1] if s is not None and KEY.fullmatch(s) else s
+        return k if k in keys else None
+
+    def pair(o):
+        return (k := key_at(o)) is not None and (t := slices.get(o + 16)) is not None and plausible(k, t)
+
+    for o in slices:
+        if (k := key_at(o)) is None or (t := slices.get(o + 16)) is None:
             continue
         if code.qword(o + 32) == xxh64(k.encode()):
             hashed[k].append(t)
-        elif code.qword(o) + code.qword(o + 8) == code.qword(o + 16) and plausible(k, t):
+        elif (pair(o) and key_at(o - 16) is None
+              and (code.qword(o) + code.qword(o + 8) == code.qword(o + 16) or pair(o - 32) or pair(o + 32))):
             unhashed[k].append(t)
     for k, t in _call_texts(code, {k for k in keys if k not in hashed}):
         if plausible(k, t):
@@ -373,14 +391,20 @@ def english(reader, keys):
 
 def _call_texts(code, wanted):
     """(key, text) for each call that passes a key in `wanted` and its length,
-    then a text and its length, in consecutive arguments. The code is read
-    ARGS_WINDOW around each lea of a wanted key, from its function's start so
-    decoding starts on an instruction boundary. Known values hold along the
-    path the code is read in: through a jump target the code falls into, and
-    into the block a jump within the function goes to, up to that block's
-    call (TAIL instructions at most), since a switch's arms load the
-    arguments and share the call. A jump to another function counts as a
-    call."""
+    then a text and its length, in consecutive arguments, and for each block
+    that stores the key's &str and the text's 0x10 to 0x20 bytes apart. The
+    code is read ARGS_WINDOW around each lea of a wanted key, from the start
+    of its function (or of the gap between two, for a leaf function) so
+    decoding starts on an instruction boundary.
+
+    Known values hold along the path the code is read in: through a jump
+    target the code falls into, and into the block a jump within the
+    function goes to, up to that block's next jump or return (TAIL
+    instructions at most). A switch's arms load the arguments and share the
+    call, or the stores after it. A jump to another function counts as a
+    call. Stores pair up at the end of a block, and only the ones made in
+    it, so a slot a later call reuses isn't paired with what an earlier
+    call left there."""
     d, text = code.d, code.text
     lo, hi = code._text_span()
     want = {k.encode() for k in wanted}
@@ -399,6 +423,9 @@ def _call_texts(code, wanted):
         i = bisect.bisect_right(starts, s) - 1
         if i >= 0 and funcs[i][0] <= s < funcs[i][1]:
             by_func[funcs[i]].append(s)
+        elif 0 <= i < len(funcs) - 1:
+            # A leaf function has no unwind entry. It lies between two that have one.
+            by_func[(funcs[i][1], funcs[i + 1][0])].append(s)
     lite = Cs(CS_ARCH_X86, CS_MODE_64)
     full = Cs(CS_ARCH_X86, CS_MODE_64)
     full.detail = True
@@ -406,7 +433,11 @@ def _call_texts(code, wanted):
     out = []
     for (a, b), ss in by_func.items():
         off = a - text.va + text.raw
-        bounds = [addr for addr, *_ in lite.disasm_lite(d[off:off + (b - a)], a)]
+        bounds, targets = [], set()
+        for addr, _, mn, ops in lite.disasm_lite(d[off:off + (b - a)], a):
+            bounds.append(addr)
+            if mn[0] == "j" and ops.startswith("0x"):
+                targets.add(int(ops, 16))
         windows = []
         for s in sorted(ss):
             w0 = bounds[max(bisect.bisect_left(bounds, s - before), 0)] if bounds else s
@@ -419,15 +450,21 @@ def _call_texts(code, wanted):
         for w0, w1 in windows:
             flow = _Args(code)
             for ins in full.disasm(d[off + w0 - a:off + w1 - a], w0):
+                if ins.address in targets:
+                    found += flow.flush()
                 jump = ins.mnemonic == "jmp" and ins.operands[0].type == x86.X86_OP_IMM
                 if jump and a <= ins.operands[0].imm < b:
                     tail = flow.copy()
                     for i, ins2 in enumerate(full.disasm(d[off + ins.operands[0].imm - a:off + b - a],
                                                          ins.operands[0].imm)):
                         found += tail.step(ins2)
-                        if i == TAIL or ins2.mnemonic in ("call", "ret") or ins2.mnemonic[0] == "j":
+                        if i == TAIL or ins2.mnemonic == "ret" or ins2.mnemonic[0] == "j":
                             break
+                    found += tail.flush()
+                    # The tail has this block's stores.
+                    flow.fresh.clear()
                 found += flow.step(ins)
+            found += flow.flush()
         for kp, kn, tp, tn in found:
             k, t = _str(code, kp, kn), _str(code, tp, tn)
             if k is not None and KEY.fullmatch(k):
@@ -450,37 +487,58 @@ def _str(code, rva, n):
 
 class _Args:
     """Known values in one window: registers and memory slots ([base+disp])
-    holding an .rdata address ("ptr", rva) or a constant ("imm", n)."""
+    holding an .rdata address ("ptr", rva) or a constant ("imm", n), and the
+    slots stored since the block began."""
 
     def __init__(self, code):
         self.code = code
         self.args, self.stack, self.volatile = peflow.SYSV if code.sysv else peflow.WIN
-        self.regs, self.mem, self.push = {}, {}, None
+        self.regs, self.mem, self.fresh, self.push = {}, {}, set(), None
 
     def forget(self):
         self.regs.clear()
         self.mem.clear()
+        self.fresh.clear()
         self.push = None
 
     def copy(self):
         c = _Args(self.code)
-        c.regs, c.mem, c.push = dict(self.regs), dict(self.mem), self.push
+        c.regs, c.mem, c.fresh, c.push = dict(self.regs), dict(self.mem), set(self.fresh), self.push
         return c
+
+    def _drop_mem(self, keep):
+        for k in [k for k in self.mem if not keep(k)]:
+            del self.mem[k]
+            self.fresh.discard(k)
 
     def _drop(self, reg):
         self.regs.pop(reg, None)
-        for k in [k for k in self.mem if k[0] == reg]:
-            del self.mem[k]
+        self._drop_mem(lambda k: k[0] != reg)
 
     def _str(self, base, disp):
-        p, n = self.mem.get((base, disp)), self.mem.get((base, disp + 8))
+        if (base, disp) not in self.fresh or (base, disp + 8) not in self.fresh:
+            return None
+        p, n = self.mem[(base, disp)], self.mem[(base, disp + 8)]
         return (p[1], n[1]) if p and p[0] == "ptr" and n and n[0] == "imm" else None
+
+    def flush(self):
+        """[(key rva, key length, text rva, text length)] for each &str stored
+        in this block and the nearest &str stored 0x10 to 0x20 bytes after it
+        on the same base; then the block ends."""
+        found = []
+        for base, x in self.fresh:
+            if k := self._str(base, x):
+                t = next((t for gap in (0x10, 0x18, 0x20) if (t := self._str(base, x + gap))), None)
+                if t:
+                    found.append(k + t)
+        self.fresh.clear()
+        return found
 
     def step(self, ins):
         """[(key rva, key length, text rva, text length)] for what ins
         completes: a call that passes a pointer, a constant, a pointer and a
-        constant as consecutive arguments, or a store that leaves two &str
-        0x10 to 0x20 bytes apart in memory."""
+        constant as consecutive arguments, and the block's stores if ins ends
+        it."""
         regs, mem, mn, ops = self.regs, self.mem, ins.mnemonic, ins.operands
 
         def rn(r):
@@ -510,17 +568,10 @@ class _Args:
         if (mn == "mov" and o0.type == x86.X86_OP_MEM and o0.size == 8 and o0.mem.index == 0
                 and o0.mem.base not in (0, x86.X86_REG_RIP)):
             base, disp = rn(o0.mem.base), o0.mem.disp
-            for k in [k for k in mem if k[0] == base and disp - 8 < k[1] < disp + 8]:
-                del mem[k]
+            self._drop_mem(lambda k: k[0] != base or not disp - 8 < k[1] < disp + 8)
             mem[(base, disp)] = ("imm", o1.imm & 0xFFFFFFFFFFFFFFFF) if o1.type == x86.X86_OP_IMM else regs.get(rn(o1.reg))
-            found = []
-            for x in (disp, disp - 8):
-                for gap in (0x10, 0x18, 0x20):
-                    if (k := self._str(base, x)) and (t := self._str(base, x + gap)):
-                        found.append(k + t)
-                    if (k := self._str(base, x - gap)) and (t := self._str(base, x)):
-                        found.append(k + t)
-            return found
+            self.fresh.add((base, disp))
+            return ()
         if mn == "push" and o0.type == x86.X86_OP_IMM:
             self.push = ("imm", o0.imm)
             return ()
@@ -532,24 +583,23 @@ class _Args:
             vals = [regs.get(r) for r in self.args] + [mem.get(("rsp", self.stack))]
             found = [tuple(v[1] for v in vals[i:i + 4]) for i in range(1, len(self.args) - 2)
                      if [v and v[0] for v in vals[i:i + 4]] == ["ptr", "imm", "ptr", "imm"]]
+            found += self.flush()
             if mn == "jmp":
                 self.forget()
             else:
+                # The callee may write any memory whose address it can reach.
+                mem.clear()
                 for r in self.volatile:
-                    self._drop(r)
+                    regs.pop(r, None)
             return found
         if mn in ("ret", "jmp", "ud2", "int3"):
+            found = self.flush()
             self.forget()
-            return ()
+            return found
         for w in ins.regs_access()[1]:
             self._drop(rn(w))
         for o in ops:
             if o.type == x86.X86_OP_MEM and o.access & CS_AC_WRITE and o.mem.base not in (0, x86.X86_REG_RIP):
-                base = rn(o.mem.base)
-                if o.mem.index:
-                    for k in [k for k in mem if k[0] == base]:
-                        del mem[k]
-                else:
-                    for k in [k for k in mem if k[0] == base and o.mem.disp - 8 < k[1] < o.mem.disp + o.size]:
-                        del mem[k]
+                base, lo, hi = rn(o.mem.base), o.mem.disp - 8, o.mem.disp + o.size
+                self._drop_mem(lambda k: k[0] != base or not (o.mem.index or lo < k[1] < hi))
         return ()
