@@ -75,7 +75,9 @@ jobs:
         if: ${{ !cancelled() && steps.push.outcome == 'success' && env.BEFORE != '' }}
         env:
           DISCORD_WEBHOOK_URL: ${{ secrets.DISCORD_WEBHOOK_URL }}
-        run: python -I extract/announce.py --since "$BEFORE"
+          REFRESH: ${{ inputs.refresh }}
+        # A re-extraction changes strings only where a reader changed, so it posts none.
+        run: python -I extract/announce.py --since "$BEFORE" ${REFRESH:+--no-strings}
       # Any failed step above: post the run's link so it gets looked at.
       - name: Announce the failure
         if: failure()

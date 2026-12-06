@@ -167,6 +167,23 @@ giving the counts of what was added, removed and changed. A failed post is
 printed and never fails the run, and without the variable nothing is
 posted.
 
+Strings aren't in the per-build embed. After the run's builds are
+committed, `poll.py` merges the message catalogs of every target and
+channel into `latest/i18n-merged.json`: for each key its en-GB text, its
+en-US text where an x64 target's code has one, and the OSes and channels
+it ships in. An OS counts if any of its targets has the key. Where
+targets disagree on a text, the one with the newest `build_timestamp`
+wins, so `linux-arm64` lagging on an older build doesn't bring back old
+text. When the merged catalog changed during the run, the same announce
+step posts one more embed for it: the keys added (with their OSes and
+channels), the keys gone from every target, and the keys whose text
+changed. A change of OS or channel alone isn't posted, and neither is an
+en-US text the reader found on one side only, since it misses about 85
+keys per build. If the lines don't fit in the embed, it lists the first
+of each kind and attaches the whole diff as `strings-diff.txt`. The first
+run, with no merged catalog to compare with, writes it and posts nothing,
+and a `--refresh` run posts nothing either.
+
 If any step of the run fails, `announce.py --failure` posts a red embed
 linking the run's log.
 
@@ -184,7 +201,17 @@ python -I extract/announce.py --tag win-x64-2.0.3 --tag win-arm64-2.0.3
 python -I extract/announce.py --tag win-x64-2.0.3 --out preview
 ```
 
-`--out` writes `message.json` and `synopsis.png`. The image uses DejaVu,
+To look at the strings message for two revisions, which merges the
+targets' tables where a revision has no merged catalog, and to print
+messages instead of posting them:
+
+```sh
+python -I extract/announce.py --strings win-x64-2.0.100825^ win-x64-2.0.100825 --dry-run
+python -I extract/strings.py --diff win-x64-2.0.100825^ win-x64-2.0.100825
+```
+
+`--out` writes `message.json` and `synopsis.png`, and `strings.json` with
+`strings-diff.txt` for the strings message. The image uses DejaVu,
 which the Ubuntu runner has, and Pillow's own font where it doesn't.
 
 rekindle's check-build isn't run here. Its resolvers are in a private repository, so it runs on a local machine when a new build is tagged.

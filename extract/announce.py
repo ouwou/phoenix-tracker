@@ -16,6 +16,14 @@ The builds of one run go in one message: one embed, a line per build
 installer entries (latest/installers.json) whose state changed, and --demo
 posts a test message of that kind.
 
+--since also posts one message for the strings, when the merged catalog
+(latest/i18n-merged.json, strings.py) changed between REV and HEAD: the
+keys added, removed and whose text changed, across every target. Nothing
+is posted when REV has no merged catalog yet, or with --no-strings (a
+re-extraction). --strings OLD NEW makes that message for two revisions,
+merging the targets' tables where a revision has no merged catalog.
+--dry-run prints every message instead of posting it.
+
 The webhook URL is read from DISCORD_WEBHOOK_URL. Without it nothing is
 posted, and --out writes the message and the image to a directory instead.
 A failed post is reported and never fails the run.
@@ -38,6 +46,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 import diff  # noqa: E402
 import installers  # noqa: E402
+import strings  # noqa: E402
 import wintables  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -45,6 +54,8 @@ REPO = os.environ.get("GITHUB_REPOSITORY", "superempyrean/phoenix-tracker")
 UA = f"phoenix-tracker (https://github.com/{REPO}, 1)"
 # Discord's embed limits.
 DESCRIPTION = 4096
+# Set by --dry-run: print messages instead of posting them.
+DRY_RUN = False
 
 
 def _first(x):
@@ -103,10 +114,7 @@ CATEGORIES = [
     ("Analytics events", {
         "analytics.json": lambda x: (_second(x), None) if x.startswith("events\t") else None,
         "analytics.txt": _kv(str)}),
-    ("i18n keys", {
-        "i18n/en-GB.json": _kv(_first, _second),
-        "i18n-keys.tsv": _kv(_first, _second)}),
-    ("English text", {"i18n/en-US.json": _kv(_first, _second)}),
+    # Strings are announced once per run, merged across targets (strings.py), not per build.
     ("Crates", {"crates.txt": _kv(str)}),
     ("First-party crates", {"first-party-crates.txt": _kv(str)}),
     ("Vendored crates", {"vendored-crates.txt": _kv(str)}),
@@ -358,6 +366,107 @@ def failure_message():
     return {"embeds": [e], "allowed_mentions": {"parse": []}}
 
 
+def _md(text, limit=90):
+    """A catalog text for an embed: one line, cut to limit, with Discord's markdown escaped."""
+    if not text:
+        return "*(empty)*"
+    text = " ".join(text.split())
+    if len(text) > limit:
+        text = text[:limit - 1].rstrip() + "…"
+    return re.sub(r"([\\*_~`|\[\]<>])", r"\\\1", text)
+
+
+def _string_lines(d):
+    """[(header, [line])] of the diff's sections, a line per key."""
+    out = []
+    if d["changed"]:
+        out.append((f"**Changed** ({len(d['changed'])})", [
+            f"`{k}`{' (en-GB)' if f == 'en-GB' else ''} ~~{_md(o, 60)}~~ → {_md(n)}" for k, f, o, n in d["changed"]]))
+    if d["added"]:
+        out.append((f"**Added** ({len(d['added'])})", [
+            f"`{k}` · {strings.tags(e)} · {_md(strings.display(e))}" for k, e in d["added"]]))
+    if d["removed"]:
+        out.append((f"**Removed** ({len(d['removed'])})", [
+            f"`{k}` · {_md(strings.display(e))}" for k, e in d["removed"]]))
+    return out
+
+
+def _fit_sections(sections, budget):
+    """How many lines of each section fit in budget characters, shared out a line at a time
+    so a long section doesn't crowd out the others."""
+    n = [0] * len(sections)
+    used = sum(len(h) + 2 for h, _ in sections)
+    grew = True
+    while grew:
+        grew = False
+        for i, (_, ls) in enumerate(sections):
+            if n[i] < len(ls):
+                # Room for this line and a "…and N more" line.
+                cost = len(ls[n[i]]) + 1 + (0 if n[i] + 1 == len(ls) else 40)
+                if used + cost <= budget:
+                    used += len(ls[n[i]]) + 1
+                    n[i] += 1
+                    grew = True
+    return n
+
+
+def strings_message(d, old_sha, new_sha):
+    """One embed for the strings a run changed, a line per key, and the full
+    diff as strings-diff.txt when the lines don't all fit."""
+    builds = [f"{strings.SHORT.get(c, c)} {v} ({', '.join(ts)})" for c, v, ts in d["builds"]]
+    head = []
+    if builds:
+        head.append("Builds: " + "; ".join(builds))
+    head.append(f"[Compare](https://github.com/{REPO}/compare/{old_sha}...{new_sha}) · "
+                f"[Catalog](https://github.com/{REPO}/blob/{new_sha}/{strings.PATH})")
+    sections = _string_lines(d)
+    top = "\n".join(head)
+    n = _fit_sections(sections, DESCRIPTION - 200 - len(top))
+    lines = [top]
+    for (h, ls), k in zip(sections, n):
+        lines += ["", h] + ls[:k]
+        if k < len(ls):
+            lines.append(f"…and {len(ls) - k} more")
+    full = any(k < len(ls) for (_, ls), k in zip(sections, n))
+    if full:
+        lines += ["", "The full list is in strings-diff.txt."]
+    counts = " ".join(p for p in (f"+{len(d['added'])}" if d["added"] else "",
+                                  f"−{len(d['removed'])}" if d["removed"] else "",
+                                  f"~{len(d['changed'])}" if d["changed"] else "") if p)
+    e = {"title": f"Phoenix strings {counts}", "url": f"https://github.com/{REPO}/compare/{old_sha}...{new_sha}",
+         "description": "\n".join(lines)[:DESCRIPTION], "color": 0xF0B232, "footer": {"text": "phoenix-tracker"}}
+    payload = {"embeds": [e], "allowed_mentions": {"parse": []}}
+    files = []
+    if full:
+        payload["attachments"] = [{"id": 0, "filename": "strings-diff.txt"}]
+        files.append(("strings-diff.txt", strings.text_report(d).encode("utf-8"), "text/plain; charset=utf-8"))
+    return payload, files
+
+
+def announce_strings(old_rev, new_rev, fallback, out=None):
+    """Posts the strings message for two revisions, if their merged catalogs differ.
+    Without fallback, nothing is posted when old_rev has no merged catalog."""
+    old = strings.load(old_rev, fallback)
+    if old is None:
+        print(f"announce: no merged catalog at {old_rev[:7]}, so no strings message")
+        return
+    d = strings.diff(old, strings.load(new_rev))
+    if strings.empty(d):
+        print("announce: no string changed")
+        return
+    old_sha, new_sha = (git("rev-parse", r).strip() for r in (old_rev, new_rev))
+    payload, files = strings_message(d, old_sha, new_sha)
+    if out:
+        os.makedirs(out, exist_ok=True)
+        with open(os.path.join(out, "strings.json"), "w", encoding="utf-8") as f:
+            json.dump(payload, f, ensure_ascii=False, indent=2)
+        for name, data, _ in files:
+            with open(os.path.join(out, name), "wb") as f:
+                f.write(data)
+    if send(payload, files):
+        print(f"announce: posted {payload['embeds'][0]['title']}")
+
+
 # The synopsis image
 
 BG, CARD, TEXT, MUTED, GREEN, RED, AMBER, ACCENT, LINE = (
@@ -468,14 +577,26 @@ def synopsis(builds):
 # Posting
 
 
-def post(url, payload, png=None, tries=5):
-    """Posts the message, with the image if there is one. Returns True on success. Never raises."""
+def send(payload, files=()):
+    """Posts the message to DISCORD_WEBHOOK_URL, or prints it with --dry-run.
+    Returns True if it was posted."""
+    if DRY_RUN:
+        print(json.dumps(payload, ensure_ascii=False, indent=2))
+        for name, data, _ in files:
+            print(f"[attachment {name}, {len(data)} bytes]")
+        return False
+    url = os.environ.get("DISCORD_WEBHOOK_URL")
+    return bool(url) and post(url, payload, files)
+
+
+def post(url, payload, files=(), tries=5):
+    """Posts the message with its files, each (name, bytes, content type). Returns True on success. Never raises."""
     boundary = uuid.uuid4().hex
     parts = [f"--{boundary}\r\nContent-Disposition: form-data; name=\"payload_json\"\r\n"
              f"Content-Type: application/json\r\n\r\n".encode(), json.dumps(payload).encode(), b"\r\n"]
-    if png:
-        parts += [f"--{boundary}\r\nContent-Disposition: form-data; name=\"files[0]\"; filename=\"synopsis.png\"\r\n"
-                  f"Content-Type: image/png\r\n\r\n".encode(), png, b"\r\n"]
+    for i, (name, data, ctype) in enumerate(files):
+        parts += [f"--{boundary}\r\nContent-Disposition: form-data; name=\"files[{i}]\"; filename=\"{name}\"\r\n"
+                  f"Content-Type: {ctype}\r\n\r\n".encode(), data, b"\r\n"]
     body = b"".join(parts + [f"--{boundary}--\r\n".encode()])
     sep = "&" if "?" in url else "?"
     for _ in range(tries):
@@ -515,8 +636,7 @@ def announce(builds, out=None):
         with open(os.path.join(out, "synopsis.png"), "wb") as f:
             f.write(png)
         print(f"announce: wrote {out}")
-    url = os.environ.get("DISCORD_WEBHOOK_URL")
-    if url and post(url, payload, png):
+    if send(payload, [("synopsis.png", png, "image/png")]):
         print(f"announce: posted {payload['embeds'][0]['title']}")
 
 
@@ -530,12 +650,20 @@ def main():
     ap.add_argument("--failure", action="store_true", help="announce that this workflow run failed")
     ap.add_argument("--demo", action="store_true",
                     help="post a test installer message made from latest/installers.json")
+    ap.add_argument("--strings", nargs=2, metavar=("OLD", "NEW"),
+                    help="announce the strings that changed between two revisions")
+    ap.add_argument("--no-strings", action="store_true", help="with --since, don't announce the strings")
+    ap.add_argument("--dry-run", action="store_true", help="print the messages instead of posting them")
     args = ap.parse_args()
     sys.stdout.reconfigure(encoding="utf-8")
-    url = os.environ.get("DISCORD_WEBHOOK_URL")
+    global DRY_RUN
+    DRY_RUN = args.dry_run
     if args.failure:
-        if url and post(url, failure_message()):
+        if send(failure_message()):
             print("announce: posted the failure")
+        return
+    if args.strings:
+        announce_strings(*args.strings, fallback=True, out=args.out)
         return
     if args.demo:
         payload = installer_message(demo_flips(installers.load() or {}), test=True)
@@ -543,7 +671,7 @@ def main():
             os.makedirs(args.out, exist_ok=True)
             with open(os.path.join(args.out, "installers.json"), "w", encoding="utf-8") as f:
                 json.dump(payload, f, ensure_ascii=False, indent=2)
-        if url and post(url, payload):
+        if send(payload):
             print("announce: posted the test message")
         return
     try:
@@ -559,12 +687,17 @@ def main():
         announce(builds, args.out)
     except Exception as e:  # noqa: BLE001 - an announcement never fails the poll
         print(f"announce: failed ({type(e).__name__}: {e})")
+    if args.since and not args.no_strings:
+        try:
+            announce_strings(args.since, "HEAD", fallback=False, out=args.out)
+        except Exception as e:  # noqa: BLE001
+            print(f"announce: strings failed ({type(e).__name__}: {e})")
     if args.since:
         try:
             changed = installer_flips(args.since)
             if changed:
                 payload = installer_message(changed, git("rev-parse", "HEAD").strip())
-                if url and post(url, payload):
+                if send(payload):
                     print("announce: posted the installer changes")
         except Exception as e:  # noqa: BLE001
             print(f"announce: installers failed ({type(e).__name__}: {e})")
