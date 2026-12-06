@@ -175,12 +175,13 @@ it ships in. An OS counts if any of its targets has the key. Where
 targets disagree on a text, the one with the newest `build_timestamp`
 wins, so `linux-arm64` lagging on an older build doesn't bring back old
 text. When the merged catalog changed during the run, the same announce
-step posts one more embed for it: the keys added (with their OSes and
-channels), the keys gone from every target, and the keys whose text
-changed. A change of OS or channel alone isn't posted, and neither is an
+step posts one more embed for it, a `diff` code block with a `+` line
+for each key added, a `-` line for each key gone from every target, and a
+`-` and a `+` line for each key whose text changed. A change of OS or channel alone isn't posted, and neither is an
 en-US text the reader found on one side only, since it misses about 85
-keys per build. If the lines don't fit in the embed, it lists the first
-of each kind and attaches the whole diff as `strings-diff.txt`. The first
+keys per build. Long texts are cut short. If the lines don't fit in the
+embed, the block ends with `... N more` and the whole diff is attached as
+`strings.diff`, with each added and removed key's OSes and channels. The first
 run, with no merged catalog to compare with, writes it and posts nothing,
 and a `--refresh` run posts nothing either.
 
@@ -211,7 +212,7 @@ python -I extract/strings.py --diff win-x64-2.0.100825^ win-x64-2.0.100825
 ```
 
 `--out` writes `message.json` and `synopsis.png`, and `strings.json` with
-`strings-diff.txt` for the strings message. The image uses DejaVu,
+`strings.diff` for the strings message. The image uses DejaVu,
 which the Ubuntu runner has, and Pillow's own font where it doesn't.
 
 rekindle's check-build isn't run here. Its resolvers are in a private repository, so it runs on a local machine when a new build is tagged.

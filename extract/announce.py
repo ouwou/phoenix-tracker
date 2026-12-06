@@ -367,82 +367,47 @@ def failure_message():
     return {"embeds": [e], "allowed_mentions": {"parse": []}}
 
 
-def _md(text, limit=90):
-    """A catalog text for an embed: one line, cut to limit, with Discord's markdown escaped."""
-    if not text:
-        return "*(empty)*"
-    text = " ".join(text.split())
+def _short_text(text, limit=60):
+    """A catalog text for the diff block: one line, cut to limit, never closing the block."""
+    text = strings.one_line(text).replace("```", "``\u200b`")
     if len(text) > limit:
         text = text[:limit - 1].rstrip() + "…"
-    return re.sub(r"([\\*_~`|\[\]<>])", r"\\\1", text)
-
-
-def _string_lines(d):
-    """[(header, [line])] of the diff's sections, a line per key."""
-    out = []
-    if d["changed"]:
-        out.append((f"**Changed** ({len(d['changed'])})", [
-            f"`{k}`{' (en-GB)' if f == 'en-GB' else ''} ~~{_md(o, 60)}~~ → {_md(n)}" for k, f, o, n in d["changed"]]))
-    if d["added"]:
-        out.append((f"**Added** ({len(d['added'])})", [
-            f"`{k}` · {strings.tags(e)} · {_md(strings.display(e))}" for k, e in d["added"]]))
-    if d["removed"]:
-        out.append((f"**Removed** ({len(d['removed'])})", [
-            f"`{k}` · {_md(strings.display(e))}" for k, e in d["removed"]]))
-    return out
-
-
-def _fit_sections(sections, budget):
-    """How many lines of each section fit in budget characters, shared out a line at a time
-    so a long section doesn't crowd out the others."""
-    n = [0] * len(sections)
-    used = sum(len(h) + 2 for h, _ in sections)
-    grew = True
-    while grew:
-        grew = False
-        for i, (_, ls) in enumerate(sections):
-            if n[i] < len(ls):
-                # Room for this line and a "…and N more" line.
-                cost = len(ls[n[i]]) + 1 + (0 if n[i] + 1 == len(ls) else 40)
-                if used + cost <= budget:
-                    used += len(ls[n[i]]) + 1
-                    n[i] += 1
-                    grew = True
-    return n
+    return text
 
 
 def strings_message(d, old_sha, new_sha, test=False):
-    """One embed for the strings a run changed, a line per key, and the full
-    diff as strings-diff.txt when the lines don't all fit."""
-    builds = [f"{strings.SHORT.get(c, c)} {v} ({', '.join(ts)})" for c, v, ts in d["builds"]]
+    """One embed for the strings a run changed, as a diff block, and the full
+    diff as strings.diff when the block can't hold every key."""
     head = []
-    if builds:
-        head.append("Builds: " + "; ".join(builds))
+    if d["builds"]:
+        head.append("From " + "; ".join(f"{strings.SHORT.get(c, c)} {v} ({', '.join(ts)})"
+                                        for c, v, ts in d["builds"]))
     head.append(f"[Compare](https://github.com/{REPO}/compare/{old_sha}...{new_sha}) · "
                 f"[Catalog](https://github.com/{REPO}/blob/{new_sha}/{strings.PATH})")
-    sections = _string_lines(d)
-    top = "\n".join(head)
-    n = _fit_sections(sections, DESCRIPTION - 200 - len(top))
-    lines = [top]
-    for (h, ls), k in zip(sections, n):
-        lines += ["", h] + ls[:k]
-        if k < len(ls):
-            lines.append(f"…and {len(ls) - k} more")
-    full = any(k < len(ls) for (_, ls), k in zip(sections, n))
-    if full:
-        lines += ["", "The full list is in strings-diff.txt."]
+    groups = strings.diff_lines(d, _short_text)
+    # Room for the fences and a "... N more" line.
+    budget = DESCRIPTION - len("\n".join(head)) - 40
+    body, full = [], False
+    for i, g in enumerate(groups):
+        cost = sum(len(line) + 1 for line in g)
+        if cost > budget:
+            body.append(f"... {len(groups) - i} more, in strings.diff")
+            full = True
+            break
+        body += g
+        budget -= cost
     counts = " ".join(p for p in (f"+{len(d['added'])}" if d["added"] else "",
                                   f"−{len(d['removed'])}" if d["removed"] else "",
                                   f"~{len(d['changed'])}" if d["changed"] else "") if p)
     e = {"title": ("Test: " if test else "") + f"Phoenix strings {counts}",
          "url": f"https://github.com/{REPO}/compare/{old_sha}...{new_sha}",
-         "description": "\n".join(lines)[:DESCRIPTION], "color": 0xF0B232,
-         "footer": {"text": "phoenix-tracker" + (" · test message, nothing changed" if test else "")}}
+         "description": "\n".join(head + ["```diff", *body, "```"]), "color": 0xF0B232,
+         "footer": {"text": "phoenix-tracker" + (" · test" if test else "")}}
     payload = {"embeds": [e], "allowed_mentions": {"parse": []}}
     files = []
     if full:
-        payload["attachments"] = [{"id": 0, "filename": "strings-diff.txt"}]
-        files.append(("strings-diff.txt", strings.text_report(d).encode("utf-8"), "text/plain; charset=utf-8"))
+        payload["attachments"] = [{"id": 0, "filename": "strings.diff"}]
+        files.append(("strings.diff", strings.text_report(d).encode("utf-8"), "text/plain; charset=utf-8"))
     return payload, files
 
 
