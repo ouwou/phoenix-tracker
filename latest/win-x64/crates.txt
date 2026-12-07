@@ -134,7 +134,6 @@ png@0.18.1
 polling@3.11.0
 pollster@0.4.0
 poly1305@0.8.0
-prost@0.14.5
 pulldown-cmark@0.13.6
 qoi@0.4.1
 qrcode@0.14.1
