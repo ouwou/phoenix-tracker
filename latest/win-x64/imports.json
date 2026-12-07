@@ -547,6 +547,7 @@
     "RegisterDragDrop",
     "ReleaseStgMedium",
     "RevokeDragDrop",
+    "RoGetAgileReference",
     "StringFromIID"
   ],
   "oleaut32.dll": [

@@ -102,7 +102,6 @@ itoa@1.0.19
 jiff-core@0.1.5
 jiff-tzdb@0.1.9
 jiff@0.2.43
-jpeg-decoder@0.3.2
 kurbo@0.13.1
 lazy_static@1.5.1
 libsqlite3-sys@0.38.2
