@@ -1,6 +1,6 @@
 {
   "targets": {
-    "win-x64": {"build": "2.0.100840", "channel": "development", "build_timestamp": "2026-12-06T08:00:51Z"},
+    "win-x64": {"build": "2.0.100844", "channel": "development", "build_timestamp": "2026-12-06T17:59:31Z"},
     "win-arm64": {"build": "2.0.100825", "channel": "development", "build_timestamp": "2026-12-06T02:28:11Z"},
     "linux-x64": {"build": "20261206022811", "channel": "development", "build_timestamp": "2026-12-06T02:28:11Z"},
     "osx-arm64": {"build": "2.0.100840", "channel": "development", "build_timestamp": "2026-12-06T08:00:51Z"},
@@ -8642,7 +8642,7 @@
     "DESKTOP_PLAYGROUND_THEME_ONYX": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Onyx"},
     "DESKTOP_PREFERENCES": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Preferences"},
     "DESKTOP_PREMIUM_APPS_PURCHASE_SUCCESS": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Success!"},
-    "DESKTOP_PROFILE_BANNER_UPDATED": {"os": ["win", "osx"], "channels": ["canary"], "en-US": "Profile banner updated"},
+    "DESKTOP_PROFILE_BANNER_UPDATED": {"os": ["win", "osx"], "channels": ["development", "canary"], "en-US": "Profile banner updated"},
     "DESKTOP_QR_CODE_LINK": {"os": ["linux"], "channels": ["development"]},
     "DESKTOP_QR_LOGIN_FAILED_E": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "QR login failed: {e}"},
     "DESKTOP_QR_LOGIN_TASK_STOPPED": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "QR login task stopped"},
