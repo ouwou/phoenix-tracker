@@ -70,6 +70,7 @@ gpui-pre-wgpu/src/cosmic_text_system/discord_font_fallback.rs
 gpui-pre-wgpu/src/cosmic_text_system/discord_system_fonts.rs
 gpui-pre-wgpu/src/cosmic_text_system/discord_system_fonts/fontconfig.rs
 gpui-pre-wgpu/src/discord_colr.rs
+gpui-pre-wgpu/src/discord_locked_queue.rs
 gpui-pre-wgpu/src/discord_uploads.rs
 gpui-pre-wgpu/src/wgpu_atlas.rs
 gpui-pre-wgpu/src/wgpu_context.rs

@@ -11,7 +11,6 @@ channels
 chat-model
 chrono-node
 client
-commands
 conjure
 conjure-model
 crash
@@ -25,18 +24,19 @@ errmon
 exediff
 experiments
 expressions
+feature-registry
 games
 games-scan
 gateway
 guild-admin
 guild-discovery-model
 guild-settings-model
+hash
 hdr
 heartbeat-session
 html-text
 http
 identity
-inbox
 inbox-model
 intl
 log
@@ -96,7 +96,6 @@ ops-uploads
 ops-user-settings
 ops-voice
 overlay-model
-people
 perf
 phoenix-access
 premium-model

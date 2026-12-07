@@ -10,7 +10,6 @@
 2025-10-desktop-communication-notifications-emoji
 2025-10-force-sdr-emojis-stickers
 2025-10-go-live-auto-quality
-2025-10-low-latency-rate-control
 2025-10-mobile-home-drawer
 2025-10-video-frame-rate-validation
 2025-11-age-verification-expressive-everywhere
@@ -242,7 +241,6 @@
 2026-09-voice-connect-feedback
 2026-09-youtube-3p
 2026-10-add-server-join-first
-2026-10-android-call-wifi-lock
 2026-10-android-messages-list-impl
 2026-10-android-stop-and-pause-video
 2026-10-animated-shop-bundle-previews
@@ -417,6 +415,7 @@
 2026-11-wishlist-countdown
 2026-12-account-popout-cleanup
 2026-12-amp-up-your-profile-negative-test
+2026-12-bear-claw
 2026-12-community-account-link-onboarding
 2026-12-desktop-channel-tabs
 2026-12-gift-nitro-expiration-winback
@@ -425,6 +424,7 @@
 2026-12-mega-lettuce
 2026-12-mobile-markdown-preview
 2026-12-soundboard-mobile-nux
+2026-12-soundboard-new-sounds-badge-mobile
 2026-12-super-lettuce
 2026-12-syntax-highlighting-2
 2026-12-virtual-backgrounds-android
