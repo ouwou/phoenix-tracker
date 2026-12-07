@@ -33,6 +33,7 @@ gateway
 guild-admin
 guild-discovery-model
 guild-settings-model
+hash
 hdr
 heartbeat-session
 html-text
