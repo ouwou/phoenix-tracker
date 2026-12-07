@@ -5,7 +5,7 @@ package discord_protos.discord_users.v1;
 import "google/protobuf/wrappers.proto";
 
 message PreloadedUserSettings {
-  Versions versions = 1;
+  bytes versions = 1;
   InboxSettings inbox = 2;
   AllGuildSettings guilds = 3;
   UserContentSettings user_content = 4;
@@ -39,11 +39,11 @@ message AdsSettings {
 }
 
 message AllApplicationSettings {
-  map<fixed64, ApplicationSettings> app_settings = 1;
+  // app_settings = 1; type not recovered
 }
 
 message AllGuildSettings {
-  map<fixed64, GuildSettings> guilds = 1;
+  // guilds = 1; type not recovered
 }
 
 message AppVersionSettings {
@@ -67,29 +67,9 @@ message AppearanceSettings {
   bool dark_sidebar = 15;
 }
 
-message ApplicationDmSettings {
-  bool allow_mobile_push = 2;
-}
-
-message ApplicationSettings {
-  ApplicationDmSettings app_dm_settings = 1;
-  ApplicationSharingSettings app_sharing_settings = 2;
-}
-
-message ApplicationSharingSettings {
-  bool disable_application_activity_sharing = 1;
-}
-
-message AudioContextSetting {
-  bool muted = 1;
-  float volume = 2;
-  fixed64 modified_at = 3;
-  bool soundboard_muted = 4;
-}
-
 message AudioSettings {
-  map<fixed64, AudioContextSetting> user = 1;
-  map<fixed64, AudioContextSetting> stream = 2;
+  // user = 1; type not recovered
+  // stream = 2; type not recovered
 }
 
 message BroadcastSettings {
@@ -99,25 +79,8 @@ message BroadcastSettings {
   google.protobuf.BoolValue auto_broadcast = 4;
 }
 
-message ChannelIconEmoji {
-  google.protobuf.Int64Value id = 1;
-  google.protobuf.StringValue name = 2;
-  google.protobuf.Int64Value color = 3;
-}
-
-message ChannelListSettings {
-  google.protobuf.StringValue layout = 1;
-  google.protobuf.StringValue message_previews = 2;
-}
-
-message ChannelSettings {
-  bool collapsed_in_inbox = 1;
-  ChannelIconEmoji icon_emoji = 2;
-  CustomNotificationSoundConfig custom_notification_sound_config = 3;
-}
-
 message ClientThemeSettings {
-  google.protobuf.Int32Value background_gradient_preset_id = 2;
+  google.protobuf.BytesValue background_gradient_preset_id = 2;
   CustomUserThemeSettings custom_user_theme_settings = 4;
 }
 
@@ -129,22 +92,8 @@ message CommunitiesSettings {
   google.protobuf.BoolValue disable_home_auto_nav = 1;
 }
 
-message ConjureProjectSettings {
-  bool muted = 1;
-  int64 sidebar_dismissed_at = 2;
-}
-
 message ConjureSettings {
-  map<fixed64, ConjureProjectSettings> projects = 1;
-}
-
-message CustomCallSound {
-  fixed64 sound_id = 1;
-  fixed64 guild_id = 2;
-}
-
-message CustomNotificationSoundConfig {
-  google.protobuf.StringValue notification_sound_pack_id = 1;
+  // projects = 1; type not recovered
 }
 
 message CustomStatus {
@@ -168,7 +117,7 @@ message DebugSettings {
 }
 
 message DefaultReactionEmoji {
-  google.protobuf.Int64Value emoji_id = 1;
+  bytes emoji_id = 1;
   google.protobuf.StringValue emoji_name = 2;
   google.protobuf.BoolValue animated = 3;
   google.protobuf.BoolValue disable_double_tap = 4;
@@ -180,17 +129,8 @@ message ExplicitContentSettings {
   int32 explicit_content_non_friend_dm = 3;
 }
 
-message FavoriteChannel {
-  string nickname = 1;
-  int32 type = 2;
-  int32 position = 3;
-  fixed64 parent_id = 4;
-  google.protobuf.Int32Value channel_type = 5;
-  bool collapsed = 6;
-}
-
 message Favorites {
-  map<fixed64, FavoriteChannel> favorite_channels = 1;
+  // favorite_channels = 1; type not recovered
   bool muted = 2;
   google.protobuf.BoolValue guild_visible = 3;
   bool auto_add_joined_threads = 4;
@@ -201,7 +141,7 @@ message Favorites {
 }
 
 message ForLaterSettings {
-  int32 current_tab = 1;
+  bytes current_tab = 1;
 }
 
 message GameLibrarySettings {
@@ -216,19 +156,11 @@ message GoreContentSettings {
   int32 gore_content_non_friend_dm = 3;
 }
 
-message GuildDismissibleContentState {
-  bool dismissed = 1;
-  int32 last_dismissed_version = 2;
-  int64 last_dismissed_at_ms = 3;
-  int64 last_dismissed_object_id = 4;
-  int32 num_times_dismissed = 5;
-}
-
 message GuildFolder {
   repeated fixed64 guild_ids = 1;
-  google.protobuf.Int64Value id = 2;
+  google.protobuf.BytesValue id = 2;
   google.protobuf.StringValue name = 3;
-  google.protobuf.Int64Value color = 4;
+  bytes color = 4;
 }
 
 message GuildFolders {
@@ -236,33 +168,12 @@ message GuildFolders {
   repeated fixed64 guild_positions = 2;
 }
 
-message GuildSettings {
-  map<fixed64, ChannelSettings> channels = 1;
-  int32 hub_progress = 2;
-  int32 guild_onboarding_progress = 3;
-  Timestamp guild_recents_dismissed_at = 4;
-  bytes dismissed_guild_content = 5;
-  CustomCallSound join_sound = 6;
-  ChannelListSettings mobile_redesign_channel_list_settings = 7;
-  bool disable_raid_alert_push = 8;
-  bool disable_raid_alert_nag = 9;
-  CustomNotificationSoundConfig custom_notification_sound_config = 10;
-  bool leaderboards_disabled = 11;
-  map<int32, GuildDismissibleContentState> guild_dismissible_content_states = 12;
-  int32 guild_theme_source_preference = 13;
-}
-
 message IcymiSettings {
   fixed64 feed_generated_at = 1;
 }
 
 message InAppFeedbackSettings {
-  map<int32, InAppFeedbackState> in_app_feedback_states = 1;
-}
-
-message InAppFeedbackState {
-  google.protobuf.Int64Value last_impression_time = 1;
-  google.protobuf.Int64Value opt_out_expiry_time = 2;
+  // in_app_feedback_states = 1; type not recovered
 }
 
 message InboxSettings {
@@ -278,7 +189,7 @@ message KeywordFilterSettings {
 
 message LocalizationSettings {
   google.protobuf.StringValue locale = 1;
-  google.protobuf.Int32Value timezone_offset = 2;
+  google.protobuf.BytesValue timezone_offset = 2;
   google.protobuf.StringValue timezone_name = 3;
 }
 
@@ -321,8 +232,8 @@ message PrivacySettings {
   google.protobuf.BoolValue detect_platform_accounts = 8;
   google.protobuf.BoolValue passwordless = 9;
   google.protobuf.BoolValue contact_sync_enabled = 10;
-  google.protobuf.Int32Value friend_source_flags = 11;
-  google.protobuf.Int32Value friend_discovery_flags = 12;
+  google.protobuf.BytesValue friend_source_flags = 11;
+  google.protobuf.BytesValue friend_discovery_flags = 12;
   repeated fixed64 activity_restricted_guild_ids = 13;
   int32 default_guilds_activity_restricted = 14;
   repeated fixed64 activity_joining_restricted_guild_ids = 15;
@@ -344,16 +255,9 @@ message PrivacySettings {
   google.protobuf.BoolValue show_local_time = 31;
   int32 profile_visibility = 32;
   google.protobuf.BoolValue hide_friend_request_notes = 33;
-  repeated int32 ad_topic_opt_outs = 34;
+  repeated bytes ad_topic_opt_outs = 34;
   google.protobuf.BoolValue swp_message_promotion_opted_out = 35;
   google.protobuf.BoolValue personal_access_opted_out = 36;
-}
-
-message RecurringDismissibleContentState {
-  int32 last_dismissed_version = 1;
-  int64 last_dismissed_at_ms = 2;
-  int64 last_dismissed_object_id = 3;
-  int32 num_times_dismissed = 4;
 }
 
 message SafetySettings {
@@ -370,7 +274,7 @@ message SelfHarmContentSettings {
 }
 
 message SoundboardSettings {
-  float volume = 1;
+  bytes volume = 1;
 }
 
 message SpendingLimit {
@@ -387,7 +291,7 @@ message StatusSettings {
   CustomStatus custom_status = 2;
   google.protobuf.BoolValue show_current_game = 3;
   fixed64 status_expires_at_ms = 4;
-  google.protobuf.Int64Value status_created_at_ms = 5;
+  bytes status_created_at_ms = 5;
 }
 
 message TextAndImagesSettings {
@@ -405,17 +309,17 @@ message TextAndImagesSettings {
   google.protobuf.BoolValue render_embeds = 12;
   google.protobuf.BoolValue render_reactions = 13;
   google.protobuf.BoolValue animate_emoji = 14;
-  google.protobuf.Int32Value animate_stickers = 15;
+  google.protobuf.BytesValue animate_stickers = 15;
   google.protobuf.BoolValue enable_tts_command = 16;
   google.protobuf.BoolValue message_display_compact = 17;
-  google.protobuf.Int32Value explicit_content_filter = 19;
+  google.protobuf.BytesValue explicit_content_filter = 19;
   google.protobuf.BoolValue view_nsfw_guilds = 20;
   google.protobuf.BoolValue convert_emoticons = 21;
   google.protobuf.BoolValue expression_suggestions_enabled = 22;
   google.protobuf.BoolValue view_nsfw_commands = 23;
   google.protobuf.BoolValue use_legacy_chat_input = 24;
   repeated string soundboard_picker_collapsed_sections = 25;
-  google.protobuf.Int32Value dm_spam_filter = 26;
+  google.protobuf.BytesValue dm_spam_filter = 26;
   int32 dm_spam_filter_v2 = 27;
   google.protobuf.BoolValue include_stickers_in_autocomplete = 28;
   ExplicitContentSettings explicit_content_settings = 29;
@@ -445,15 +349,9 @@ message UserContentSettings {
   Timestamp guild_onboarding_upsell_dismissed_at = 4;
   Timestamp safety_user_sentiment_notice_dismissed_at = 5;
   fixed64 last_received_changelog_id = 6;
-  map<int32, RecurringDismissibleContentState> recurring_dismissible_content_states = 7;
+  // recurring_dismissible_content_states = 7; type not recovered
   fixed64 last_gift_intent_dismissed_at_ms = 8;
   fixed64 contextual_referral_upsell_dismissals_version = 9;
-}
-
-message Versions {
-  int32 client_version = 1;
-  int32 server_version = 2;
-  int32 data_version = 3;
 }
 
 message VideoFilterAsset {
@@ -472,10 +370,10 @@ message VoiceAndVideoSettings {
     VideoFilterAsset video_background_filter_desktop_3 = 3;
   }
   google.protobuf.BoolValue always_preview_video = 5;
-  google.protobuf.Int32Value afk_timeout = 6;
+  google.protobuf.BytesValue afk_timeout = 6;
   google.protobuf.BoolValue stream_notifications_enabled = 7;
   google.protobuf.BoolValue native_phone_integration_enabled = 8;
   SoundboardSettings soundboard_settings = 9;
   google.protobuf.BoolValue disable_stream_previews = 10;
-  google.protobuf.FloatValue soundmoji_volume = 11;
+  google.protobuf.BytesValue soundmoji_volume = 11;
 }
