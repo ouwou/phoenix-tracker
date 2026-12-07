@@ -33,6 +33,9 @@ RIP = re.compile(r"\[rip ([+-]) 0x([0-9a-f]+)\]")
 VOLATILE = ("rax", "rcx", "rdx", "r8", "r9", "r10", "r11")
 ORDER = ("string", "bool", "float", "double", "fixed64", "fixed32", "varint32", "varint64", "bytes")
 STEPS = 20000
+LEAF = 0x400
+# prost's DecodeError kind for "recursion limit reached"
+RECURSION = "0x8000000000000002"
 
 
 class _Reader:
@@ -46,12 +49,18 @@ class _Reader:
     def toff(self, rva):
         return rva - self.text.va + self.text.raw
 
-    def func(self, rva):
-        """(start, instructions, {address: index}) of the function holding rva."""
+    def func(self, rva, leaf=False):
+        """(start, instructions, {address: index}) of the function holding rva.
+        With leaf, an rva outside every listed function starts one that runs
+        to the next listed function: a leaf function has no unwind entry, and
+        from 2.0.100844 some field decoders are leaves."""
         i = bisect.bisect_right(self.starts, rva) - 1
         if i < 0 or not self.funcs[i][0] <= rva < self.funcs[i][1]:
-            return None
-        a, b = self.funcs[i]
+            if not leaf or i + 1 >= len(self.starts) or not self.text.va <= rva < self.starts[i + 1]:
+                return None
+            a, b = rva, min(self.starts[i + 1], rva + LEAF)
+        else:
+            a, b = self.funcs[i]
         if a not in self._dis:
             ins = list(self.cs.disasm_lite(self.d[self.toff(a):self.toff(b)], a))
             self._dis[a] = (a, ins, {x[0]: k for k, x in enumerate(ins)})
@@ -82,11 +91,16 @@ def _rip(a, sz, op):
 def _push_args(ins, k):
     """(message, field) pointers and lengths set up before the push at index k."""
     got = {}
-    for a, sz, mn, op in reversed(ins[max(0, k - 14):k]):
+    run = ins[max(0, k - 14):k]
+    for i in range(len(run) - 1, -1, -1):
+        a, sz, mn, op = run[i]
         if mn == "lea" and op.startswith(("rdx,", "r9,")) and "rip" in op:
             got.setdefault(op[:op.index(",")], _rip(a, sz, op))
         elif mn == "mov" and re.fullmatch(r"r8d, " + IMM, op):
             got.setdefault("r8", int(op.split(", ")[1], 0))
+        elif mn == "pop" and op == "r8" and i and run[i - 1][2] == "push" and re.fullmatch(IMM, run[i - 1][3]):
+            # From 2.0.100844 a short length can be set with push imm; pop r8.
+            got.setdefault("r8", int(run[i - 1][3], 0))
         elif mn == "mov" and re.fullmatch(r"qword ptr \[rsp \+ 0x20\], " + IMM, op):
             got.setdefault("s20", int(op.split(", ")[1], 0))
     return got if len(got) == 4 else None
@@ -97,7 +111,7 @@ def _walk(r, start, push, pushes, tag_regs, wt_regs):
     type through the dispatch. Returns {(message, field): {(number, wire
     type, arm entry)}} for the pushes reached, {number: {arm entries}}, and
     {arm entry: {wire types it checks for}}."""
-    _, ins, ix = r.func(start)
+    _, ins, ix = r.func(start, True)
     found = collections.defaultdict(set)
     arms = collections.defaultdict(set)
     wts = collections.defaultdict(set)
@@ -161,6 +175,10 @@ def _walk(r, start, push, pushes, tag_regs, wt_regs):
                     continue
                 if target is not None:
                     fork(target, tval, wt)
+                # From 2.0.100844 a wire type's range check (cmp, ja) can precede the je on the
+                # field number. A field number's range check stays for its jump table.
+                if cmpi and cmpi[0] == "w":
+                    cmpi = None
                 pc = nxt
                 continue
             if mn == "cmp" and len(ops) == 2 and re.fullmatch(IMM, ops[1]):
@@ -224,13 +242,22 @@ def _features(r, xs, skip):
     """Counted features of a run of instructions, and the functions it calls."""
     f = collections.Counter()
     calls = []
-    for _, _, mn, op in xs:
+    wreg = None
+    for k, (_, _, mn, op) in enumerate(xs):
+        if mn == "and" and op.endswith(", 7"):
+            wreg = R64.get(op.split(",")[0])
+        elif mn == "test" and wreg and [R64.get(x.strip()) for x in op.split(",")] == [wreg, wreg]:
+            # From 2.0.100844 an inlined read can check the wire type it split from the key.
+            f["wt0"] += 1
         if mn in ("call", "jmp") and op.startswith("0x"):
             c = int(op, 16)
             if c not in skip and (mn == "call" or r.func(c) is None or r.func(c)[0] == c):
                 calls.append(c)
         m = re.fullmatch(r"(cl|r8b), ([0-5])", op)
         if mn == "cmp" and m:
+            f["wt" + m.group(2)] += 1
+        # From 2.0.100844 the expected wire type is passed to a shared check.
+        if mn == "mov" and m and any(y[2] == "call" for y in xs[k + 1:k + 3]):
             f["wt" + m.group(2)] += 1
         if mn == "test" and op in ("cl, cl", "r8b, r8b"):
             f["wt0"] += 1
@@ -254,7 +281,7 @@ def _features(r, xs, skip):
 def _region(r, start, push, stop=()):
     """The instructions reachable from start without leaving its function,
     stopping at a return, a push, or another arm's entry."""
-    _, ins, ix = r.func(start)
+    _, ins, ix = r.func(start, True)
     seen, todo, out = set(), [start], []
     while todo:
         pc = todo.pop()
@@ -288,7 +315,9 @@ def _scalar(f):
     if f["wt1"]:
         return "fixed64"
     if f["wt5"]:
-        return "fixed32"
+        # From 2.0.100844 a float is read as its bits, with fixed32's code. Up to then,
+        # when the two could be told apart, every 32-bit fixed field was a float.
+        return "float"
     if f["wt0"]:
         return "varint32" if f["st32"] else "varint64"
     if f["wt2"]:
@@ -325,7 +354,7 @@ class _Schema:
                 except UnicodeDecodeError:
                     pass
         self.msgof = {a: {m for m, _ in p.values()} for a, p in self.pushes.items()}
-        self.skip = {self.push} | self._error_fns()
+        self.skip = {self.push} | self._error_fns() | self._key_fns()
         self._deep = {}
 
     def _error_fns(self):
@@ -340,6 +369,20 @@ class _Schema:
                     out[int(x[3], 16)] += 1
         return {c for c, n in out.items() if n >= 10}
 
+    def _key_fns(self):
+        """The decoders of a field's key: the functions a merge loop calls
+        before splitting the key into its number (shr 3) and wire type (and 7).
+        A field's arm can jump back into the loop, and from 2.0.100844 the key
+        decoder reads as a length-delimited type."""
+        out = collections.Counter()
+        for a in self.pushes:
+            _, ins, _ = self.r.func(a)
+            for k, x in enumerate(ins):
+                if x[2] == "call" and x[3].startswith("0x") and any(
+                        y[2] == "and" and y[3].endswith(", 7") for y in ins[k + 1:k + 10]):
+                    out[int(x[3], 16)] += 1
+        return {c for c, n in out.items() if n >= 10}
+
     def deep(self, c, depth=0):
         """(features, messages reached, grows a Vec, callee features) of the function c."""
         if c in self.msgof:
@@ -348,7 +391,7 @@ class _Schema:
             return collections.Counter(), set(), True, []
         key = (c, depth)
         if key not in self._deep:
-            g = self.r.func(c)
+            g = self.r.func(c, True)
             if not g or g[0] != c:
                 self._deep[key] = (collections.Counter(), set(), False, [])
             else:
@@ -365,7 +408,12 @@ class _Schema:
 
     def kind(self, owner, entry, wts, stop=()):
         """The type of the arm starting at entry."""
-        f, calls = _features(self.r, _region(self.r, entry, self.push, stop), self.skip)
+        region = _region(self.r, entry, self.push, stop)
+        f, calls = _features(self.r, region, self.skip)
+        if not calls and any(RECURSION in op for _, _, _, op in region):
+            # From 2.0.100844 a decoder has a copy of its loop for when the recursion limit is
+            # reached, whose arm for a message field only returns that error.
+            return None
         for w in wts:
             f["wt%d" % w] += 1
         msgs, grow, leaves = set(), False, []
@@ -391,9 +439,24 @@ class _Schema:
             return ("repeated " if grow else "") + msgs.pop()
         for c, sf, subs in leaves:
             if sf["shr3"] and sf["c1"] and not sf["c2"]:
-                # From 2.0.3 the wrapper's store and its varint read can sit in different callees.
-                inner = _scalar(sum(subs, collections.Counter(sf)))
+                # From 2.0.3 the wrapper's store and its varint read can sit in different callees,
+                # and from 2.0.100844 the wire type check of the read one call further down.
+                inner = _scalar(sum(subs, collections.Counter(sf))) or _scalar(self._tree(c, 3))
                 return "wrapper<%s>" % inner if inner else None
+        for c, sf, subs in leaves:
+            t = self._tree(c, 3)
+            if t["shr3"] and t["c1"] and not t["c2"] and not self.deep(c)[2]:
+                # From 2.0.100844 a wrapper's loop and its merge_field can be separate functions.
+                inner = _scalar(t)
+                return "wrapper<%s>" % inner if inner else None
+        if grow:
+            # A repeated scalar's length-delimited arm is its packed form. From 2.0.100844 the
+            # element's read can sit three calls down.
+            t = sum((self._tree(c, 3) for c, _, _ in leaves), collections.Counter(f))
+            t.pop("wt2", None)
+            s = _scalar(t)
+            if s:
+                return "repeated " + s
         total = collections.Counter(f)
         for _, sf, _ in leaves:
             total += sf
@@ -409,8 +472,23 @@ class _Schema:
             s = _scalar(total)
         return s and ("repeated " if grow else "") + s
 
+    def _tree(self, c, depth):
+        """The features of c and of the functions it reaches within depth calls."""
+        total, seen, todo = collections.Counter(), set(), [(c, 0)]
+        while todo:
+            fn, d = todo.pop()
+            g = self.r.func(fn, True)
+            if fn in seen or fn in self.msgof or not g or g[0] != fn:
+                continue
+            seen.add(fn)
+            f, calls = _features(self.r, _region(self.r, fn, self.push), self.skip)
+            total += f
+            if d < depth:
+                todo += [(x, d + 1) for x in calls]
+        return total
+
     def _callees(self, c):
-        g = self.r.func(c)
+        g = self.r.func(c, True)
         if not g or g[0] != c:
             return []
         return set(_features(self.r, _region(self.r, c, self.push), self.skip)[1])
@@ -423,8 +501,8 @@ class _Schema:
         entries = set().union(*arms.values())
         kv = []
         for n in (1, 2):
-            ks = {self.kind(None, e, wts[e], entries) for e in arms[n]}
-            if len(ks) != 1 or None in ks:
+            ks = {self.kind(None, e, wts[e], entries) for e in arms[n]} - {None}
+            if len(ks) != 1:
                 return None
             kv.append(ks.pop())
         return "map<%s, %s>" % tuple(kv)
