@@ -18,6 +18,8 @@ discord_desktop_kit::settings::kit::SettingPanel
 discord_desktop_kit::settings::kit::SlideSlot
 discord_desktop_kit::settings::sticky::StickyHeader
 discord_desktop_kit::settings::sticky::StickySide
+discord_desktop_kit::sidebar_holds::ActionRowsReads
+discord_desktop_kit::sticker_previews::CaretScroll
 discord_desktop_kit::sticker_previews::ContainerScroll
 discord_desktop_kit::text_layout::inline_flow::InlineFlow
 discord_desktop_kit::ui::copy_tooltip::CopyState
