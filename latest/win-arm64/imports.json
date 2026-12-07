@@ -527,6 +527,7 @@
   ],
   "ole32.dll": [
     "CoCreateFreeThreadedMarshaler",
+    "CoCreateGuid",
     "CoCreateInstance",
     "CoIncrementMTAUsage",
     "CoInitializeEx",
@@ -542,6 +543,7 @@
     "RegisterDragDrop",
     "ReleaseStgMedium",
     "RevokeDragDrop",
+    "RoGetAgileReference",
     "StringFromIID"
   ],
   "oleaut32.dll": [
@@ -566,6 +568,11 @@
   ],
   "powrprof.dll": [
     "CallNtPowerInformation"
+  ],
+  "propsys.dll": [
+    "InitPropVariantFromCLSID",
+    "PropVariantToBSTR",
+    "PropVariantToGUID"
   ],
   "psapi.dll": [
     "EnumProcessModules",

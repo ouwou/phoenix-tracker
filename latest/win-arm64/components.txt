@@ -10,7 +10,6 @@ discord_desktop_kit::fn_view::FnView
 discord_desktop_kit::settings::boost::BannerUploader
 discord_desktop_kit::settings::key_recorder::ActiveRecording
 discord_desktop_kit::settings::key_recorder::KeyRecorder
-discord_desktop_kit::settings::kit::CollapsibleGroup
 discord_desktop_kit::settings::kit::CopyField
 discord_desktop_kit::settings::kit::CopyFieldState
 discord_desktop_kit::settings::kit::NoticeBar
@@ -19,6 +18,8 @@ discord_desktop_kit::settings::kit::SettingPanel
 discord_desktop_kit::settings::kit::SlideSlot
 discord_desktop_kit::settings::sticky::StickyHeader
 discord_desktop_kit::settings::sticky::StickySide
+discord_desktop_kit::sidebar_holds::ActionRowsReads
+discord_desktop_kit::sticker_previews::CaretScroll
 discord_desktop_kit::sticker_previews::ContainerScroll
 discord_desktop_kit::text_layout::inline_flow::InlineFlow
 discord_desktop_kit::ui::copy_tooltip::CopyState
@@ -32,6 +33,7 @@ mana_foundation::components::page_cover::Tracked
 mana_foundation::components::stacking::InSurface
 mana_foundation::components::stacking::VerificationBand
 mana_foundation::components::tab_group::TabGroupAt
+mana_foundation::components::wheel_latch::WheelLatched
 mana_gpui::components::anchor::Anchor
 mana_gpui::components::anchor::AnchorText
 mana_gpui::components::anchor::PlacedTargets
@@ -146,6 +148,7 @@ mana_gpui::components::motion::transform::DrawnThrough
 mana_gpui::components::motion::transform::Transformed
 mana_gpui::components::primary_baseline::PrimaryBaseline
 mana_gpui::components::pseudo_state::PseudoState
+mana_gpui::components::radio_indicator::Circles
 mana_gpui::components::radio_indicator::RadioIndicator
 mana_gpui::components::render_effects::BackdropBlurred
 mana_gpui::components::render_effects::Effected
@@ -180,6 +183,7 @@ mana_gpui::components::tab_slot::TabSlotAnchors
 mana_gpui::components::target_ref::Frames
 mana_gpui::components::target_ref::PopupRoot
 mana_gpui::components::target_ref::PrepaintPlaced
+mana_gpui::components::target_ref::ProbeHold
 mana_gpui::components::target_ref::TargetRecorder
 mana_gpui::components::target_ref::TargetRef
 mana_gpui::components::target_ref::TargetState
