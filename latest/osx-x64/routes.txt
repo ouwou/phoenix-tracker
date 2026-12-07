@@ -193,6 +193,7 @@
 /channels/{}/{}/mod-report
 /channels/{}/{}/{}
 /channels/{}/{}/{}/{}
+/chat/no-app-icon.png
 /checkpoint
 /checkpoint/complete
 /checkpoint/reset

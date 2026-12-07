@@ -9,7 +9,6 @@ discord_desktop_kit::emoji_button::Sprite
 discord_desktop_kit::fn_view::FnView
 discord_desktop_kit::settings::boost::BannerUploader
 discord_desktop_kit::settings::key_recorder::KeyRecorder
-discord_desktop_kit::settings::kit::CollapsibleGroup
 discord_desktop_kit::settings::kit::CopyField
 discord_desktop_kit::settings::kit::CopyFieldState
 discord_desktop_kit::settings::kit::NoticeBar
@@ -143,6 +142,7 @@ mana_gpui::components::motion::transform::DrawnThrough
 mana_gpui::components::motion::transform::Transformed
 mana_gpui::components::primary_baseline::PrimaryBaseline
 mana_gpui::components::pseudo_state::PseudoState
+mana_gpui::components::radio_indicator::Circles
 mana_gpui::components::radio_indicator::RadioIndicator
 mana_gpui::components::render_effects::BackdropBlurred
 mana_gpui::components::render_effects::Effected
