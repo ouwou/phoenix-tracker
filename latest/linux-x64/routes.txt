@@ -284,6 +284,7 @@
 /feedback-reports
 /friend-suggestions
 /friend-suggestions/{}
+/g
 /game-organization-invites/{}
 /game-organization-invites/{}/characters
 /game-organization-invites/{}/join
