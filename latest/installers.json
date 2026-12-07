@@ -79,8 +79,8 @@
  },
  "development/win/x64": {
   "state": "missing",
-  "url": "https://development.dl2.discordapp.net/distro/phoenix/development/win/x64/2.0.100840/DiscordDevelopmentSetup.exe",
-  "version": "2.0.100840"
+  "url": "https://development.dl2.discordapp.net/distro/phoenix/development/win/x64/2.0.100844/DiscordDevelopmentSetup.exe",
+  "version": "2.0.100844"
  },
  "development/win/x86": {
   "state": "none"
