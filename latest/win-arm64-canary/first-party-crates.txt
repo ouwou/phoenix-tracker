@@ -20,9 +20,11 @@ crash-reporter
 crash-wer
 dev
 devtools-model
+disk
 emoji-data
 errmon
 exediff
+experiments
 expressions
 games
 games-scan
@@ -30,6 +32,7 @@ gateway
 guild-admin
 guild-discovery-model
 guild-settings-model
+hash
 hdr
 heartbeat-session
 hook-inject
@@ -122,7 +125,6 @@ spellcheck
 state
 state-core
 state-model
-store
 task
 timeline
 tls
@@ -135,4 +137,4 @@ views
 voice
 voice-device
 ws
-wumpus-hook
+xxh64

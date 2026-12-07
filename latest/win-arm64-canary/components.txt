@@ -10,7 +10,6 @@ discord_desktop_kit::fn_view::FnView
 discord_desktop_kit::settings::boost::BannerUploader
 discord_desktop_kit::settings::key_recorder::ActiveRecording
 discord_desktop_kit::settings::key_recorder::KeyRecorder
-discord_desktop_kit::settings::kit::CollapsibleGroup
 discord_desktop_kit::settings::kit::CopyField
 discord_desktop_kit::settings::kit::CopyFieldState
 discord_desktop_kit::settings::kit::NoticeBar
@@ -19,6 +18,8 @@ discord_desktop_kit::settings::kit::SettingPanel
 discord_desktop_kit::settings::kit::SlideSlot
 discord_desktop_kit::settings::sticky::StickyHeader
 discord_desktop_kit::settings::sticky::StickySide
+discord_desktop_kit::sidebar_holds::ActionRowsReads
+discord_desktop_kit::sticker_previews::CaretScroll
 discord_desktop_kit::sticker_previews::ContainerScroll
 discord_desktop_kit::text_layout::inline_flow::InlineFlow
 discord_desktop_kit::ui::copy_tooltip::CopyState
@@ -60,6 +61,7 @@ mana_gpui::components::button::TextButton
 mana_gpui::components::button_base::ButtonBase
 mana_gpui::components::button_spec::announce_loading::SeenState
 mana_gpui::components::centred::CentredX
+mana_gpui::components::centred::CentredY
 mana_gpui::components::centred::ExactLine
 mana_gpui::components::centred_text::CentredText
 mana_gpui::components::centred_text::TextRows
@@ -145,6 +147,7 @@ mana_gpui::components::motion::transform::DrawnThrough
 mana_gpui::components::motion::transform::Transformed
 mana_gpui::components::primary_baseline::PrimaryBaseline
 mana_gpui::components::pseudo_state::PseudoState
+mana_gpui::components::radio_indicator::Circles
 mana_gpui::components::radio_indicator::RadioIndicator
 mana_gpui::components::render_effects::BackdropBlurred
 mana_gpui::components::render_effects::Effected
@@ -175,7 +178,6 @@ mana_gpui::components::spellcheck::Spellcheck
 mana_gpui::components::stacked_avatars::StackedAvatars
 mana_gpui::components::stacked_guild_icons::StackedGuildIcons
 mana_gpui::components::switch::SwitchIndicator
-mana_gpui::components::switch::SwitchIndicatorexternal
 mana_gpui::components::tab_slot::TabSlotAnchors
 mana_gpui::components::target_ref::Frames
 mana_gpui::components::target_ref::PopupRoot
