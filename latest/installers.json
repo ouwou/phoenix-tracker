@@ -64,13 +64,13 @@
  },
  "development/osx/arm64": {
   "state": "missing",
-  "url": "https://development.dl2.discordapp.net/distro/phoenix/development/osx/arm64/2.0.100844/DiscordDevelopment.dmg",
-  "version": "2.0.100844"
+  "url": "https://development.dl2.discordapp.net/distro/phoenix/development/osx/arm64/2.0.100861/DiscordDevelopment.dmg",
+  "version": "2.0.100861"
  },
  "development/osx/x64": {
   "state": "missing",
-  "url": "https://development.dl2.discordapp.net/distro/phoenix/development/osx/x64/2.0.100844/DiscordDevelopment.dmg",
-  "version": "2.0.100844"
+  "url": "https://development.dl2.discordapp.net/distro/phoenix/development/osx/x64/2.0.100861/DiscordDevelopment.dmg",
+  "version": "2.0.100861"
  },
  "development/win/arm64": {
   "state": "missing",
