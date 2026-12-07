@@ -1,43 +1,43 @@
 {
  "canary/linux/x64/deb": {
   "state": "missing",
-  "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.100809/DiscordCanary.deb",
-  "version": "2.0.100809"
+  "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.100866/DiscordCanary.deb",
+  "version": "2.0.100866"
  },
  "canary/linux/x64/pkg.tar.zst": {
   "state": "missing",
-  "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.100809/DiscordCanary.pkg.tar.zst",
-  "version": "2.0.100809"
+  "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.100866/DiscordCanary.pkg.tar.zst",
+  "version": "2.0.100866"
  },
  "canary/linux/x64/rpm": {
   "state": "missing",
-  "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.100809/DiscordCanary.rpm",
-  "version": "2.0.100809"
+  "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.100866/DiscordCanary.rpm",
+  "version": "2.0.100866"
  },
  "canary/linux/x64/tar.gz": {
   "state": "missing",
-  "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.100809/DiscordCanary.tar.gz",
-  "version": "2.0.100809"
+  "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/linux/x64/2.0.100866/DiscordCanary.tar.gz",
+  "version": "2.0.100866"
  },
  "canary/osx/arm64": {
   "state": "missing",
-  "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.100809/DiscordCanary.dmg",
-  "version": "2.0.100809"
+  "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/arm64/2.0.100866/DiscordCanary.dmg",
+  "version": "2.0.100866"
  },
  "canary/osx/x64": {
   "state": "missing",
-  "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.100809/DiscordCanary.dmg",
-  "version": "2.0.100809"
+  "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/osx/x64/2.0.100866/DiscordCanary.dmg",
+  "version": "2.0.100866"
  },
  "canary/win/arm64": {
   "state": "missing",
-  "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.100809/DiscordCanarySetup.exe",
-  "version": "2.0.100809"
+  "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/arm64/2.0.100866/DiscordCanarySetup.exe",
+  "version": "2.0.100866"
  },
  "canary/win/x64": {
   "state": "missing",
-  "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.100809/DiscordCanarySetup.exe",
-  "version": "2.0.100809"
+  "url": "https://canary.dl2.discordapp.net/distro/phoenix/canary/win/x64/2.0.100866/DiscordCanarySetup.exe",
+  "version": "2.0.100866"
  },
  "canary/win/x86": {
   "state": "none"
