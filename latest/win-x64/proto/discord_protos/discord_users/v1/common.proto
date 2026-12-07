@@ -1,0 +1,9 @@
+syntax = "proto3";
+
+package discord_protos.discord_users.v1;
+
+message Versions {
+  int32 client_version = 1;
+  int32 server_version = 2;
+  int32 data_version = 3;
+}
