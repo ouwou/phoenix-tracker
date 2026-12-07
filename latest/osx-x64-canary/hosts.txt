@@ -44,7 +44,6 @@ discord.sjc1.qualtrics.com
 discordapp.com
 discordapp.net
 discordstatus.com
-dl.discordapp.net
 docs.discord.com
 docs.stripe.com
 embed.music.apple.com
@@ -52,6 +51,7 @@ etsy.com
 example.com
 facebook.com
 family.k-id.com
+gateway.discord.gg
 github.com
 hcaptcha.com
 i.imgur.com
@@ -93,14 +93,21 @@ pub-3d1a098fcb8443d186ffd2d8a48a32bf.r2.dev
 public.rive.app
 recaptcha.net
 reddit.com
+remote-auth-gateway.discord.co
+remote-auth-gateway.discord.gg
 roblox.com
+router-stg.discordapp.net
+router.discordapp.net
 sandbox.kit.cash.app
 shockbyte.com
 shop-asset-preview.libdiscord.invalid
 sketchfab.com
 soundcloud.com
+staging-cdn.discord.co
+staging-gateway.discord.co
 staging-gift.discord.co
 staging-invite.discord.co
+staging-media.discord.co
 staging-template.discord.co
 staging.discord.co
 static-cdn.jtvnw.net
