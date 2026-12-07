@@ -154,7 +154,6 @@
 /channels/{}/messages/pins
 /channels/{}/messages/pins/{}
 /channels/{}/messages/search
-/channels/{}/messages/search/tabs
 /channels/{}/messages/{}
 /channels/{}/messages/{}/ack
 /channels/{}/messages/{}/crosspost
@@ -185,7 +184,6 @@
 /channels/{}/threads
 /channels/{}/threads/search
 /channels/{}/typing
-/channels/{}/voice-channel-effects
 /channels/{}/voice-hangout
 /channels/{}/voice-status
 /channels/{}/webhooks
@@ -203,7 +201,6 @@
 /collectibles-collection-sequenced-offers
 /collectibles-products/{}
 /collectibles-shop
-/collectibles-shop-tab-layouts/{}
 /conjure/applications/{}/channels
 /conjure/project-limit
 /conjure/projects
@@ -252,8 +249,8 @@
 /developers/servers/{}
 /developers/teams
 /discoverable-guilds
-/discoverable-guilds/mobile-game-communities
 /discoverable-guilds/search
+/discovery/applications
 /discovery/applications/categories/{}
 /discovery/applications/{}
 /discovery/applications/{}/store
@@ -312,7 +309,6 @@
 /gifs/suggest
 /gifs/trending
 /gifs/trending-gifs
-/gifs/trending-search
 /gifts
 /gifts/{}/login
 /giphy
@@ -321,7 +317,6 @@
 /gravity-recommended-guilds
 /guilds
 /guilds/automations/email-domain-lookup
-/guilds/automations/email-domain-lookup/verify
 /guilds/automations/email-domain-lookup/verify-code
 /guilds/templates/{}
 /guilds/{}
@@ -544,7 +539,6 @@
 /quest-preview
 /quests/@me
 /quests/@me/claimed
-/quests/appstore-metadata
 /quests/creatives/{}/claim-reward
 /quests/creatives/{}/dismiss
 /quests/decision
@@ -669,7 +663,6 @@
 /users/@me/affinities/guilds
 /users/@me/affinities/v2/channels
 /users/@me/affinities/v2/users
-/users/@me/age-verification/check
 /users/@me/age-verification/reset
 /users/@me/agreements
 /users/@me/application-command-index
@@ -764,7 +757,6 @@
 /users/@me/guilds/premium/subscription-slots/{}/cancel
 /users/@me/guilds/premium/subscription-slots/{}/uncancel
 /users/@me/guilds/premium/subscriptions
-/users/@me/guilds/premium/subscriptions/cooldown
 /users/@me/guilds/settings
 /users/@me/guilds/{}
 /users/@me/guilds/{}/member/ack-dm-upsell-settings
@@ -788,9 +780,6 @@
 /users/@me/mfa/webauthn/credentials
 /users/@me/mfa/webauthn/credentials/{}
 /users/@me/notes/{}
-/users/@me/notification-center/items
-/users/@me/notification-center/items/bulk-ack
-/users/@me/notification-center/items/{}/ack
 /users/@me/notification-settings
 /users/@me/notification-settings/declarative
 /users/@me/notification-settings/effective
@@ -810,9 +799,6 @@
 /users/@me/referrals/{}
 /users/@me/relationships
 /users/@me/relationships/{}
-/users/@me/remote-auth
-/users/@me/remote-auth/cancel
-/users/@me/remote-auth/finish
 /users/@me/remote-auth/login
 /users/@me/saved-messages
 /users/@me/saved-messages/bookmarks
@@ -829,7 +815,6 @@
 /users/@me/video-filters/assets
 /users/@me/video-filters/assets/{}
 /users/@me/video-filters/assets/{}/last-used
-/users/@me/virtual-currency/balance
 /users/@me/virtual-currency/orb-void
 /users/@me/virtual-currency/total-redeemed
 /users/@me/widgets
