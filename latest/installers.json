@@ -44,43 +44,43 @@
  },
  "development/linux/x64/deb": {
   "state": "missing",
-  "url": "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.100878/DiscordDevelopment.deb",
-  "version": "2.0.100878"
+  "url": "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.100901/DiscordDevelopment.deb",
+  "version": "2.0.100901"
  },
  "development/linux/x64/pkg.tar.zst": {
   "state": "missing",
-  "url": "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.100878/DiscordDevelopment.pkg.tar.zst",
-  "version": "2.0.100878"
+  "url": "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.100901/DiscordDevelopment.pkg.tar.zst",
+  "version": "2.0.100901"
  },
  "development/linux/x64/rpm": {
   "state": "missing",
-  "url": "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.100878/DiscordDevelopment.rpm",
-  "version": "2.0.100878"
+  "url": "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.100901/DiscordDevelopment.rpm",
+  "version": "2.0.100901"
  },
  "development/linux/x64/tar.gz": {
   "state": "missing",
-  "url": "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.100878/DiscordDevelopment.tar.gz",
-  "version": "2.0.100878"
+  "url": "https://development.dl2.discordapp.net/distro/phoenix/development/linux/x64/2.0.100901/DiscordDevelopment.tar.gz",
+  "version": "2.0.100901"
  },
  "development/osx/arm64": {
   "state": "missing",
-  "url": "https://development.dl2.discordapp.net/distro/phoenix/development/osx/arm64/2.0.100878/DiscordDevelopment.dmg",
-  "version": "2.0.100878"
+  "url": "https://development.dl2.discordapp.net/distro/phoenix/development/osx/arm64/2.0.100901/DiscordDevelopment.dmg",
+  "version": "2.0.100901"
  },
  "development/osx/x64": {
   "state": "missing",
-  "url": "https://development.dl2.discordapp.net/distro/phoenix/development/osx/x64/2.0.100878/DiscordDevelopment.dmg",
-  "version": "2.0.100878"
+  "url": "https://development.dl2.discordapp.net/distro/phoenix/development/osx/x64/2.0.100901/DiscordDevelopment.dmg",
+  "version": "2.0.100901"
  },
  "development/win/arm64": {
   "state": "missing",
-  "url": "https://development.dl2.discordapp.net/distro/phoenix/development/win/arm64/2.0.100878/DiscordDevelopmentSetup.exe",
-  "version": "2.0.100878"
+  "url": "https://development.dl2.discordapp.net/distro/phoenix/development/win/arm64/2.0.100901/DiscordDevelopmentSetup.exe",
+  "version": "2.0.100901"
  },
  "development/win/x64": {
   "state": "missing",
-  "url": "https://development.dl2.discordapp.net/distro/phoenix/development/win/x64/2.0.100878/DiscordDevelopmentSetup.exe",
-  "version": "2.0.100878"
+  "url": "https://development.dl2.discordapp.net/distro/phoenix/development/win/x64/2.0.100901/DiscordDevelopmentSetup.exe",
+  "version": "2.0.100901"
  },
  "development/win/x86": {
   "state": "none"
