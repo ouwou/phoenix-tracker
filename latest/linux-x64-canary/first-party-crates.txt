@@ -19,9 +19,11 @@ crash-outbox
 crash-reporter
 dev
 devtools-model
+disk
 emoji-data
 errmon
 exediff
+experiments
 expressions
 games
 games-scan
@@ -29,6 +31,7 @@ gateway
 guild-admin
 guild-discovery-model
 guild-settings-model
+hash
 hdr
 heartbeat-session
 html-text
@@ -118,7 +121,6 @@ spellcheck
 state
 state-core
 state-model
-store
 task
 timeline
 tls
@@ -131,3 +133,4 @@ views
 voice
 voice-device
 ws
+xxh64

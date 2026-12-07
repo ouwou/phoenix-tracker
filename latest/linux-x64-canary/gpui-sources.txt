@@ -22,9 +22,11 @@ gpui-pre-linux/src/linux/discord_touch_routing.rs
 gpui-pre-linux/src/linux/dispatcher.rs
 gpui-pre-linux/src/linux/headless/window.rs
 gpui-pre-linux/src/linux/platform.rs
+gpui-pre-linux/src/linux/platform/discord_open.rs
 gpui-pre-linux/src/linux/power.rs
 gpui-pre-linux/src/linux/system_notifications.rs
 gpui-pre-linux/src/linux/wayland/client.rs
+gpui-pre-linux/src/linux/wayland/client/discord_activation_token.rs
 gpui-pre-linux/src/linux/wayland/client/discord_connect_errors.rs
 gpui-pre-linux/src/linux/wayland/client/discord_file_transfer.rs
 gpui-pre-linux/src/linux/wayland/client/discord_linux_windows.rs
@@ -68,6 +70,7 @@ gpui-pre-wgpu/src/cosmic_text_system/discord_font_fallback.rs
 gpui-pre-wgpu/src/cosmic_text_system/discord_system_fonts.rs
 gpui-pre-wgpu/src/cosmic_text_system/discord_system_fonts/fontconfig.rs
 gpui-pre-wgpu/src/discord_colr.rs
+gpui-pre-wgpu/src/discord_locked_queue.rs
 gpui-pre-wgpu/src/discord_uploads.rs
 gpui-pre-wgpu/src/wgpu_atlas.rs
 gpui-pre-wgpu/src/wgpu_context.rs
@@ -85,6 +88,7 @@ gpui-pre-wgpu/src/wgpu_renderer/discord_surface_config.rs
 gpui-pre-wgpu/src/wgpu_renderer/discord_surfaces.rs
 gpui-pre-wgpu/src/wgpu_renderer/discord_surfaces/dmabuf.rs
 gpui-pre-wgpu/src/wgpu_renderer/discord_wayland_layers.rs
+gpui-pre-wgpu/src/wgpu_vulkan_decode.rs
 gpui-pre-wgpu/src/wgpu_vulkan_opaque_timeline.rs
 gpui-pre/src/action.rs
 gpui-pre/src/app.rs
