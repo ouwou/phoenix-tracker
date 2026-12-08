@@ -1,5 +1,6 @@
 {
   "events": [
+    "account_link_failed",
     "account_link_step",
     "ack_community_messages",
     "ack_messages",
