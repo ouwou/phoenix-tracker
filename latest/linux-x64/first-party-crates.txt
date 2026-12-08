@@ -16,6 +16,7 @@ conjure-model
 crash
 crash-outbox
 crash-reporter
+dcf
 dev
 devtools-model
 disk
@@ -126,6 +127,7 @@ types
 types-foundation
 types-models
 ui-state-contract
+user-settings
 view-rules
 views
 voice
