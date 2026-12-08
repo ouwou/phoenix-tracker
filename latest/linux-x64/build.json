@@ -7,7 +7,7 @@
   "git_sha": "f132411ba6bbf6f430bd364ee8b715fbacf90c27",
   "build_timestamp": "2026-12-08T16:45:19Z",
   "rustc_commits": ["739adecd444342128b4ef32cbbd8352856cb1651"],
-  "host_version": "2.0.101056",
+  "host_version": "2.0.101081",
   "package": {"sha256": "2be3fbdba3d3b467ded806071306d561c8cf4fe18463ac056d255991deb04cb6", "size": 347678311},
   "files": {
     "DiscordDevelopment": {"sha256": "ff85c5511f05b6444ea7119ed9ff1ffc950e49c43d1e48eb61d742fe03334441"},
