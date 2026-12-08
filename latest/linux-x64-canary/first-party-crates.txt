@@ -5,12 +5,14 @@ app-chrome
 app-state
 apps-model
 asset-pack
+async-state
 auth
 boosting-model
 channels
 chat-model
 chrono-node
 client
+clips
 conjure
 conjure-model
 crash

@@ -8,6 +8,7 @@ discord_desktop_kit::discovery_header::MoreTab
 discord_desktop_kit::discovery_header::Trigger
 discord_desktop_kit::emoji_button::Sprite
 discord_desktop_kit::fn_view::FnView
+discord_desktop_kit::member_activity_badge::HostedStat
 discord_desktop_kit::settings::boost::BannerUploader
 discord_desktop_kit::settings::key_recorder::KeyRecorder
 discord_desktop_kit::settings::kit::CopyField
@@ -127,7 +128,6 @@ mana_gpui::components::motion::animate::ColorSlot
 mana_gpui::components::motion::animate::CssRun
 mana_gpui::components::motion::animate::Slot
 mana_gpui::components::motion::effects::ColorLayer
-mana_gpui::components::motion::effects::FlashOverlay
 mana_gpui::components::motion::effects::HoverScale
 mana_gpui::components::motion::effects::ScaleFade
 mana_gpui::components::motion::interaction::InteractionFlags

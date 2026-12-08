@@ -22,6 +22,7 @@ gpui-pre-linux/src/linux/discord_touch_routing.rs
 gpui-pre-linux/src/linux/dispatcher.rs
 gpui-pre-linux/src/linux/headless/window.rs
 gpui-pre-linux/src/linux/platform.rs
+gpui-pre-linux/src/linux/platform/discord_layer_shell_connection.rs
 gpui-pre-linux/src/linux/platform/discord_open.rs
 gpui-pre-linux/src/linux/power.rs
 gpui-pre-linux/src/linux/system_notifications.rs
