@@ -17152,6 +17152,7 @@
   "PREMIUM_MARKETING_WHATS_NEW_SERVER_PROFILES_TITLE": "Elevate your per-server profile",
   "PREMIUM_MARKETING_WHATS_NEW_SERVER_PRORFILES_SUBTITLE": "Personalise your presence in different servers with unique avatar decorations and profile effects.",
   "PREMIUM_MARKETING_WHATS_NEW_TITLE_SUB": "Explore What’s New",
+  "PREMIUM_MESSAGE_LENGTH_BRAND_REFRESH_BANNER": "",
   "PREMIUM_MESSAGE_LENGTH_CHATBOX_FLAIR": "Nitro is powering you with {maxLength} characters per message!",
   "PREMIUM_MESSAGE_LENGTH_ROADBLOCK_MODAL_BODY": "You've hit the {maxLength} character count limit.\n\nSpeak your mind with 2x longer messages, send larger file uploads [and more with Discord Nitro!](onLearnMore)",
   "PREMIUM_MESSAGE_LENGTH_ROADBLOCK_MODAL_HEADER": "Your message is too long...",
