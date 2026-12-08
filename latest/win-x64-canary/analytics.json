@@ -93,6 +93,7 @@
     "app_launcher_section_view_more",
     "app_lifecycle",
     "app_manage_cta_clicked",
+    "app_modules_updated",
     "app_native_crash",
     "app_notice_anchor_clicked",
     "app_notice_closed",

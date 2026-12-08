@@ -18,6 +18,7 @@ crash
 crash-outbox
 crash-reporter
 crash-wer
+dcf
 dev
 devtools-model
 disk
@@ -132,6 +133,7 @@ types
 types-foundation
 types-models
 ui-state-contract
+user-settings
 view-rules
 views
 voice

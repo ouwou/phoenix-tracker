@@ -48,6 +48,7 @@ gpui-pre-windows/src/directx_renderer/discord_surfaces.rs
 gpui-pre-windows/src/directx_renderer/discord_surfaces/compose_hold.rs
 gpui-pre-windows/src/directx_renderer/discord_surfaces/hdr_tiles.rs
 gpui-pre-windows/src/directx_renderer/discord_surfaces/read_fence.rs
+gpui-pre-windows/src/directx_renderer/discord_surfaces/upscale_timer.rs
 gpui-pre-windows/src/directx_renderer/discord_surfaces/video_color.rs
 gpui-pre-windows/src/directx_renderer/discord_swap_chain_lifecycle.rs
 gpui-pre-windows/src/directx_renderer/discord_video_layers.rs
