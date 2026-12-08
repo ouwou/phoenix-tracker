@@ -9,6 +9,7 @@
 /ads/ios-attributions/sign-payload
 /age-verification/incode/interview
 /age-verification/incode/session
+/age-verification/manual-review
 /age-verification/methods
 /age-verification/methods/v2
 /age-verification/suspended/manual-review
@@ -744,7 +745,6 @@
 /users/@me/gift-intents/dismissals/{}
 /users/@me/gift-intents/dismissals/{}/{}
 /users/@me/gravity-icymi
-/users/@me/guilds/@me/settings
 /users/@me/guilds/integration-application-ids
 /users/@me/guilds/premium/subscription-slots
 /users/@me/guilds/premium/subscription-slots/{}/cancel
