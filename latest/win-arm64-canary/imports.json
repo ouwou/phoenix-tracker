@@ -8,6 +8,7 @@
     "CreateProcessWithTokenW",
     "CredDeleteW",
     "CredFree",
+    "CredGetSessionTypes",
     "CredReadW",
     "CredWriteW",
     "DuplicateTokenEx",

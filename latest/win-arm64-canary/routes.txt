@@ -277,7 +277,6 @@
 /family-center/{}/restricted-schedule/rules/{}
 /family-center/{}/settings-and-consents
 /family-center/{}/settings-proto
-/feature
 /feature/boost
 /feature/family-center/my-family/{}/{}
 /feature/share
@@ -580,6 +579,7 @@
 /safety-hub/suspended/request-verification/v2
 /science
 /servers
+/settings-proto
 /settings/advanced/activate-application-test-mode
 /settings/changelogs/{}
 /settings/connections
@@ -745,7 +745,6 @@
 /users/@me/gift-intents/dismissals/{}
 /users/@me/gift-intents/dismissals/{}/{}
 /users/@me/gravity-icymi
-/users/@me/guilds/@me/settings
 /users/@me/guilds/integration-application-ids
 /users/@me/guilds/premium/subscription-slots
 /users/@me/guilds/premium/subscription-slots/{}/cancel
