@@ -129,7 +129,6 @@ mana_gpui::components::motion::animate::ColorSlot
 mana_gpui::components::motion::animate::CssRun
 mana_gpui::components::motion::animate::Slot
 mana_gpui::components::motion::effects::ColorLayer
-mana_gpui::components::motion::effects::FlashOverlay
 mana_gpui::components::motion::effects::HoverScale
 mana_gpui::components::motion::effects::ScaleFade
 mana_gpui::components::motion::interaction::InteractionFlags
