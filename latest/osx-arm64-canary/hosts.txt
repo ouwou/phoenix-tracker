@@ -9,6 +9,8 @@ api.spotify.com
 api.stripe.com
 api.twitch.tv
 apps.apple.com
+assets.braintreegateway.com
+audius.co
 b.stats.paypal.com
 bandcamp.com
 braintreegateway.com
@@ -26,6 +28,7 @@ cdn.discord.com
 cdn.discordapp.com
 challenges.cloudflare.com
 checkout.discord.com
+clips.twitch.tv
 creator-support.discord.com
 crunchyroll.com
 d3ogqhtsivkon3.cloudfront.net
@@ -42,6 +45,7 @@ discord.gg
 discord.sjc1.qualtrics.com
 discordapp.com
 discordapp.net
+discordappcom.cloudflareaccess.com
 discordstatus.com
 docs.stripe.com
 embed.music.apple.com
@@ -51,6 +55,7 @@ facebook.com
 family.k-id.com
 github.com
 hcaptcha.com
+hooks.stripe.com
 i.imgur.com
 i.scdn.co
 i.ytimg.com
@@ -62,12 +67,16 @@ instagram.com
 itunes.apple.com
 js.braintreegateway.com
 js.hcaptcha.com
+js.stripe.com
 kit.cash.app
 letterboxd.com
 login.cloudflareaccess.org
 maps.googleapis.com
 marvelrivals.com
 media.discordapp.net
+music.amazon.com
+music.amazon.fr
+music.amazon.it
 music.apple.com
 myaccount.ea.com
 ns.adobe.com
@@ -82,11 +91,14 @@ phoenix-external-reports.vibeyard.tools
 places.googleapis.com
 play.google.com
 playbpsr.com
+player.twitch.tv
+player.vimeo.com
 promos.discord.gg
 provisional-avatar.libdiscord.invalid
 ptb.discord.com
 pub-3d1a098fcb8443d186ffd2d8a48a32bf.r2.dev
 public.rive.app
+recaptcha.google.com
 recaptcha.net
 reddit.com
 remote-auth-gateway.discord.co
@@ -94,6 +106,8 @@ remote-auth-gateway.discord.gg
 roblox.com
 router.discordapp.net
 sandbox.kit.cash.app
+session-share.playstation.com
+sessionshare.sp-int.playstation.com
 shockbyte.com
 shop-asset-preview.libdiscord.invalid
 sketchfab.com
@@ -121,6 +135,7 @@ twitter.com
 updates.discord.com
 upload.libdiscord.invalid
 vrchat.com
+w.soundcloud.com
 wutheringwaves-dc.kurogames-global.com
 www.authy.com
 www.bestbuy.com
@@ -129,6 +144,7 @@ www.discord.com
 www.discordapp.com
 www.ebay.com
 www.facebook.com
+www.funimation.com
 www.gamelife.it
 www.gamestop.com
 www.google.com
@@ -138,6 +154,7 @@ www.meta.com
 www.micromania.fr
 www.paypal.com
 www.reddit.com
+www.redditmedia.com
 www.riotgames.com
 www.sandbox.paypal.com
 www.spotify.com

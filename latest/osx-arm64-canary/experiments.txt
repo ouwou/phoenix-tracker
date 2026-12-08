@@ -38,6 +38,7 @@
 2026-01-yytext-replacement-ios
 2026-02-announcement-composer
 2026-02-callkit-metric-collection
+2026-02-capture-target-window
 2026-02-desktop-new-user-onboarding
 2026-02-expiring-powerup-coachmark
 2026-02-friends-list
@@ -241,6 +242,7 @@
 2026-09-youtube-3p
 2026-10-add-server-join-first
 2026-10-android-messages-list-impl
+2026-10-android-seamless-pip
 2026-10-android-stop-and-pause-video
 2026-10-animated-shop-bundle-previews
 2026-10-app-store-consent-reinstate-endpoint
@@ -273,7 +275,9 @@
 2026-10-e2e-latency-measurement
 2026-10-embedded-app-frame-policy
 2026-10-embedded-app-shim-v2
+2026-10-embedded-app-storage-access
 2026-10-express-checkout
+2026-10-favorite-gif-categories
 2026-10-game-discovery
 2026-10-game-exit-promo-rust
 2026-10-game-profiles-server-preview
@@ -416,6 +420,7 @@
 2026-12-amp-up-your-profile-negative-test
 2026-12-bear-claw
 2026-12-community-account-link-onboarding
+2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal
 2026-12-desktop-channel-tabs
 2026-12-gift-nitro-expiration-winback
 2026-12-krisp-bf16-sgemv
@@ -430,3 +435,4 @@
 2026-12-syntax-highlighting-2
 2026-12-virtual-backgrounds-android
 2026-12-vmaf-on-the-gpu
+2026-12-word-count-upsell-brand-refresh
