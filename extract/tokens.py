@@ -20,15 +20,17 @@ def _documents(d):
         start = m.start()
         while start > m.start() - 0x10000 and TEXT.match(d, start - 1):
             start -= 1
-        if d[start:start + 1] != b"{":
-            continue
-        try:
-            doc, _ = json.JSONDecoder().raw_decode(d[start:start + 0x1000000].decode("latin-1"))
-        except ValueError:
-            continue
-        themes = doc.get("themes") if isinstance(doc, dict) else None
-        if isinstance(themes, list) and themes and all(isinstance(t.get("colors"), dict) for t in themes):
-            yield themes
+        # The document can follow other text with no byte between them (a
+        # Linux build has "no `themes` array{"), so try each brace before it.
+        for brace in (i for i in range(start, m.start()) if d[i] == 0x7b):
+            try:
+                doc, _ = json.JSONDecoder().raw_decode(d[brace:brace + 0x1000000].decode("latin-1"))
+            except ValueError:
+                continue
+            themes = doc.get("themes") if isinstance(doc, dict) else None
+            if isinstance(themes, list) and themes and all(isinstance(t.get("colors"), dict) for t in themes):
+                yield themes
+                break
 
 
 def read(reader):
