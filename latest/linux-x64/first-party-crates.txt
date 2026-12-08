@@ -11,6 +11,7 @@ channels
 chat-model
 chrono-node
 client
+clips
 conjure
 conjure-model
 crash

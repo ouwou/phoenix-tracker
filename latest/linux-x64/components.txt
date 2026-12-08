@@ -8,6 +8,7 @@ discord_desktop_kit::discovery_header::MoreTab
 discord_desktop_kit::discovery_header::Trigger
 discord_desktop_kit::emoji_button::Sprite
 discord_desktop_kit::fn_view::FnView
+discord_desktop_kit::member_activity_badge::HostedStat
 discord_desktop_kit::settings::boost::BannerUploader
 discord_desktop_kit::settings::key_recorder::KeyRecorder
 discord_desktop_kit::settings::kit::CopyField
