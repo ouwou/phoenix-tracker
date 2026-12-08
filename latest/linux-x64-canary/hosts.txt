@@ -114,6 +114,7 @@ staging-media.discord.co
 staging-template.discord.co
 staging.discord.co
 static-cdn.jtvnw.net
+status.discord.com
 steamcommunity.com
 steelseries.com
 store.steampowered.com
