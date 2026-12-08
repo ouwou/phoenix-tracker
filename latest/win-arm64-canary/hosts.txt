@@ -103,7 +103,6 @@ router.discordapp.net
 sandbox.kit.cash.app
 shockbyte.com
 shop-asset-preview.libdiscord.invalid
-sketchfab.com
 soundcloud.com
 staging-cdn.discord.co
 staging-gateway.discord.co

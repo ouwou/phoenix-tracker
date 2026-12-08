@@ -33,6 +33,7 @@ mana_foundation::components::page_cover::Tracked
 mana_foundation::components::stacking::InSurface
 mana_foundation::components::stacking::VerificationBand
 mana_foundation::components::tab_group::TabGroupAt
+mana_foundation::components::wheel_latch::WheelLatched
 mana_gpui::components::anchor::Anchor
 mana_gpui::components::anchor::AnchorText
 mana_gpui::components::anchor::PlacedTargets
@@ -182,6 +183,7 @@ mana_gpui::components::tab_slot::TabSlotAnchors
 mana_gpui::components::target_ref::Frames
 mana_gpui::components::target_ref::PopupRoot
 mana_gpui::components::target_ref::PrepaintPlaced
+mana_gpui::components::target_ref::ProbeHold
 mana_gpui::components::target_ref::TargetRecorder
 mana_gpui::components::target_ref::TargetRef
 mana_gpui::components::target_ref::TargetState
