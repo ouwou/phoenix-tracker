@@ -29,6 +29,7 @@ gpui-pre-apple/src/metal_renderer/discord_media_layers.rs
 gpui-pre-apple/src/metal_renderer/discord_render_effects.rs
 gpui-pre-apple/src/process_info.rs
 gpui-pre-apple/src/text_system.rs
+gpui-pre-apple/src/text_system/discord_font_fallback.rs
 gpui-pre-apple/src/text_system/discord_text_model.rs
 gpui-pre-http-client/src/http_client.rs
 gpui-pre-macos/src/display.rs
