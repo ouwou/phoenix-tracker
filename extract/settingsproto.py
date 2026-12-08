@@ -24,8 +24,10 @@ from capstone import CS_ARCH_X86, CS_MODE_64, Cs
 from peflow import R64
 
 ROOTS = ("PreloadedUserSettings", "FrecencyUserSettings")
-# lea rdx, [rip+name]; lea r9, [rip+field]; lea rcx, [rbp-x]; mov r8d, len; call push
-PUSH_SHAPE = re.compile(rb"(?s)\x48\x8d\x15.{4}\x4c\x8d\x0d.{4}\x48\x8d\x4d.\x41\xb8.{4}\xe8(.{4})")
+# lea rdx, [rip+name]; lea r9, [rip+field]; lea rcx, [rbp-x]; mov r8d, len; call push.
+# From 2.0.101012 lea rcx comes before the names and the length is push len; pop r8.
+PUSH_SHAPE = re.compile(rb"(?s)\x48\x8d\x15.{4}\x4c\x8d\x0d.{4}(?:\x48\x8d\x4d.|\x41\xb8.{4}|\x6a.\x41\x58){1,2}"
+                        rb"\xe8(.{4})")
 # A Vec's grow_one: mov rdx, [rcx]; mov qword [rsp+0x20], size; mov r8d, 1; mov r9d, align; call
 GROW_SHAPE = re.compile(rb"(?s)\x48\x8b\x11\x48\xc7\x44\x24\x20.{4}\x41\xb8\x01\x00\x00\x00\x41\xb9.{4}\xe8")
 IMM = r"(-?0x[0-9a-f]+|-?\d+)"
@@ -34,6 +36,9 @@ VOLATILE = ("rax", "rcx", "rdx", "r8", "r9", "r10", "r11")
 ORDER = ("string", "bool", "float", "double", "fixed64", "fixed32", "varint32", "varint64", "bytes")
 STEPS = 20000
 LEAF = 0x400
+# How many calls down from a field's arm its message decoder is looked for. From 2.0.101012
+# a repeated message's merge_field is three calls down.
+DEEP = 3
 # prost's DecodeError kind for "recursion limit reached"
 RECURSION = "0x8000000000000002"
 
@@ -397,7 +402,7 @@ class _Schema:
             else:
                 f, calls = _features(self.r, _region(self.r, c, self.push), self.skip)
                 msgs, grow, subs = set(), False, []
-                if depth < 2:
+                if depth < DEEP:
                     for cc in set(calls):
                         sf, sm, sg, _ = self.deep(cc, depth + 1)
                         msgs |= sm
@@ -429,7 +434,9 @@ class _Schema:
                 leaves.append((c, sf, subs))
         msgs.discard(owner)
         for c, sf, subs in leaves:
-            for fn in [c] + [cc for cc in self._callees(c)]:
+            # From 2.0.101012 the map entry's decoder can sit two calls down.
+            near = [cc for cc in self._callees(c) if cc not in self.msgof]
+            for fn in [c] + near + [x for cc in near for x in self._callees(cc) if x not in self.msgof]:
                 mf = self.deep(fn)[0]
                 if mf["shr3"] and mf["c1"] and mf["c2"]:
                     return self._map(fn)
