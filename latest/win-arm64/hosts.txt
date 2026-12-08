@@ -9,6 +9,7 @@ api.spotify.com
 api.stripe.com
 api.twitch.tv
 apps.apple.com
+audius.co
 b.stats.paypal.com
 bandcamp.com
 braintreegateway.com
@@ -27,6 +28,7 @@ cdn.discordapp.com
 challenges.cloudflare.com
 checkout.discord.com
 client.vibeyard.tools
+clips.twitch.tv
 creator-support.discord.com
 crunchyroll.com
 d3ogqhtsivkon3.cloudfront.net
@@ -43,6 +45,7 @@ discord.gg
 discord.sjc1.qualtrics.com
 discordapp.com
 discordapp.net
+discordappcom.cloudflareaccess.com
 discordstatus.com
 docs.discord.com
 docs.stripe.com
@@ -54,6 +57,7 @@ family.k-id.com
 gateway.discord.gg
 github.com
 hcaptcha.com
+hooks.stripe.com
 i.dis.gd
 i.imgur.com
 i.scdn.co
@@ -66,6 +70,7 @@ instagram.com
 itunes.apple.com
 js.braintreegateway.com
 js.hcaptcha.com
+js.stripe.com
 kit.cash.app
 letterboxd.com
 login.cloudflareaccess.org
@@ -73,6 +78,9 @@ maps.googleapis.com
 marvelrivals.com
 media.discordapp.net
 merchant-ui-api.stripe.com
+music.amazon.com
+music.amazon.fr
+music.amazon.it
 music.apple.com
 myaccount.ea.com
 ns.adobe.com
@@ -87,11 +95,14 @@ phoenix-external-reports.vibeyard.tools
 places.googleapis.com
 play.google.com
 playbpsr.com
+player.twitch.tv
+player.vimeo.com
 project-phoenix.vibeyard.tools
 promos.discord.gg
 provisional-avatar.libdiscord.invalid
 ptb.discord.com
 pub-3d1a098fcb8443d186ffd2d8a48a32bf.r2.dev
+recaptcha.google.com
 recaptcha.net
 reddit.com
 remote-auth-gateway.discord.co
@@ -100,6 +111,8 @@ roblox.com
 router-stg.discordapp.net
 router.discordapp.net
 sandbox.kit.cash.app
+session-share.playstation.com
+sessionshare.sp-int.playstation.com
 shockbyte.com
 shop-asset-preview.libdiscord.invalid
 sketchfab.com
@@ -136,6 +149,7 @@ www.discord.com
 www.discordapp.com
 www.ebay.com
 www.facebook.com
+www.funimation.com
 www.gamelife.it
 www.gamestop.com
 www.google.com
@@ -146,6 +160,7 @@ www.meta.com
 www.micromania.fr
 www.paypal.com
 www.reddit.com
+www.redditmedia.com
 www.riotgames.com
 www.sandbox.paypal.com
 www.spotify.com

@@ -9,7 +9,6 @@
 /ads/ios-attributions/sign-payload
 /age-verification/incode/interview
 /age-verification/incode/session
-/age-verification/manual-review
 /age-verification/methods
 /age-verification/methods/v2
 /age-verification/suspended/manual-review
@@ -277,7 +276,6 @@
 /family-center/{}/restricted-schedule/rules/{}
 /family-center/{}/settings-and-consents
 /family-center/{}/settings-proto
-/feature
 /feature/boost
 /feature/family-center/my-family/{}/{}
 /feature/share
@@ -580,6 +578,7 @@
 /safety-hub/suspended/request-verification/v2
 /science
 /servers
+/settings-proto
 /settings/advanced/activate-application-test-mode
 /settings/changelogs/{}
 /settings/connections
