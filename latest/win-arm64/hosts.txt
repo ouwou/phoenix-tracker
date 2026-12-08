@@ -67,7 +67,6 @@ itunes.apple.com
 js.braintreegateway.com
 js.hcaptcha.com
 kit.cash.app
-learn.microsoft.com
 letterboxd.com
 login.cloudflareaccess.org
 maps.googleapis.com
@@ -103,6 +102,7 @@ router.discordapp.net
 sandbox.kit.cash.app
 shockbyte.com
 shop-asset-preview.libdiscord.invalid
+sketchfab.com
 soundcloud.com
 staging-cdn.discord.co
 staging-gateway.discord.co
