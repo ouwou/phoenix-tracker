@@ -415,6 +415,7 @@
 2026-11-wishlist-countdown
 2026-12-account-popout-cleanup
 2026-12-amp-up-your-profile-negative-test
+2026-12-bear-claw
 2026-12-community-account-link-onboarding
 2026-12-desktop-channel-tabs
 2026-12-gift-nitro-expiration-winback
@@ -423,6 +424,7 @@
 2026-12-mega-lettuce
 2026-12-mobile-markdown-preview
 2026-12-soundboard-mobile-nux
+2026-12-soundboard-new-sounds-badge-mobile
 2026-12-super-lettuce
 2026-12-syntax-highlighting-2
 2026-12-virtual-backgrounds-android

@@ -96,7 +96,6 @@ router.discordapp.net
 sandbox.kit.cash.app
 shockbyte.com
 shop-asset-preview.libdiscord.invalid
-sketchfab.com
 soundcloud.com
 staging-cdn.discord.co
 staging-gateway.discord.co
@@ -106,6 +105,7 @@ staging-media.discord.co
 staging-template.discord.co
 staging.discord.co
 static-cdn.jtvnw.net
+status.discord.com
 steamcommunity.com
 store.steampowered.com
 stripe.com
