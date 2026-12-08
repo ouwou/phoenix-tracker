@@ -12,7 +12,6 @@ chat-model
 chrono-node
 client
 cloudsync
-commands
 conjure
 conjure-model
 crash
@@ -28,6 +27,7 @@ errmon
 exediff
 experiments
 expressions
+feature-registry
 games
 games-scan
 gateway
@@ -42,7 +42,6 @@ hook-ipc
 html-text
 http
 identity
-inbox
 inbox-model
 intl
 log
@@ -103,7 +102,6 @@ ops-user-settings
 ops-voice
 overlay-model
 overlay-proto
-people
 perf
 phoenix-access
 premium-model
