@@ -192,7 +192,6 @@
 /channels/{}/{}/mod-report
 /channels/{}/{}/{}
 /channels/{}/{}/{}/{}
-/chat/no-app-icon.png
 /checkpoint
 /checkpoint/complete
 /checkpoint/reset
@@ -282,7 +281,6 @@
 /family-center/{}/restricted-schedule/rules/{}
 /family-center/{}/settings-and-consents
 /family-center/{}/settings-proto
-/feature
 /feature/boost
 /feature/family-center/my-family/{}/{}
 /feature/share
@@ -537,7 +535,6 @@
 /private/clip-feedback
 /promotions
 /quest-home
-/quest-home?open_hexagon_perks_modal=true
 /quest-preview
 /quests/@me
 /quests/@me/claimed
@@ -576,6 +573,7 @@
 /reporting/unauthenticated/{}/verify
 /reporting/{}
 /reset
+/s
 /safety-flows/task
 /safety-hub/@me
 /safety-hub/request-review/{}
@@ -587,6 +585,7 @@
 /safety-hub/suspended/request-verification/v2
 /science
 /servers
+/settings-proto
 /settings/advanced/activate-application-test-mode
 /settings/changelogs/{}
 /settings/connections
