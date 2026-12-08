@@ -183,7 +183,6 @@
 2026-08-virtual-backgrounds-ios
 2026-08-vq-remaining-time-truncation
 2026-08-web-filter-tag-group-migration
-2026-09-a11y-chassis-target-size
 2026-09-agc2-mobile
 2026-09-autoclips
 2026-09-automod-application-rules
@@ -423,6 +422,8 @@
 2026-12-linux-vulkan-video-encode
 2026-12-mega-lettuce
 2026-12-mobile-markdown-preview
+2026-12-phoenix-app-access-desktop
+2026-12-phoenix-rollout-desktop
 2026-12-soundboard-mobile-nux
 2026-12-soundboard-new-sounds-badge-mobile
 2026-12-super-lettuce
