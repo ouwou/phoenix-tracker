@@ -96,7 +96,6 @@ play.google.com
 playbpsr.com
 player.twitch.tv
 player.vimeo.com
-project-phoenix.vibeyard.tools
 promos.discord.gg
 provisional-avatar.libdiscord.invalid
 ptb.discord.com
