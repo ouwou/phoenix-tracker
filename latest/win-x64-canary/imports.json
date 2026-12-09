@@ -217,7 +217,6 @@
     "ConnectNamedPipe",
     "CopyFileExW",
     "CreateDirectoryW",
-    "CreateEventA",
     "CreateEventW",
     "CreateFileA",
     "CreateFileMappingW",
@@ -501,7 +500,6 @@
     "VirtualQuery",
     "VirtualQueryEx",
     "WaitForMultipleObjects",
-    "WaitForMultipleObjectsEx",
     "WaitForSingleObject",
     "WaitForSingleObjectEx",
     "WakeAllConditionVariable",
@@ -513,9 +511,6 @@
     "WriteFile",
     "WriteFileEx",
     "lstrlenW"
-  ],
-  "mmdevapi.dll": [
-    "ActivateAudioInterfaceAsync"
   ],
   "ntdll.dll": [
     "NtCancelIoFileEx",
@@ -548,8 +543,7 @@
     "RegisterDragDrop",
     "ReleaseStgMedium",
     "RevokeDragDrop",
-    "RoGetAgileReference",
-    "StringFromIID"
+    "RoGetAgileReference"
   ],
   "oleaut32.dll": [
     "GetErrorInfo",
@@ -686,6 +680,7 @@
     "GetMenuBarInfo",
     "GetMenuItemInfoW",
     "GetMessageExtraInfo",
+    "GetMessageTime",
     "GetMessageW",
     "GetMonitorInfoW",
     "GetPointerInfo",

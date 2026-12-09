@@ -34,6 +34,7 @@ gpui-pre-windows/src/directx_atlas/discord_adreno_staging.rs
 gpui-pre-windows/src/directx_devices.rs
 gpui-pre-windows/src/directx_devices/discord_windows_adapters_warp.rs
 gpui-pre-windows/src/directx_renderer.rs
+gpui-pre-windows/src/directx_renderer/discord_damage.rs
 gpui-pre-windows/src/directx_renderer/discord_display_color.rs
 gpui-pre-windows/src/directx_renderer/discord_frame_host.rs
 gpui-pre-windows/src/directx_renderer/discord_frame_host/hdr_window.rs
@@ -64,6 +65,7 @@ gpui-pre-windows/src/events.rs
 gpui-pre-windows/src/events/discord_caption_press.rs
 gpui-pre-windows/src/events/discord_hover_recheck.rs
 gpui-pre-windows/src/events/discord_idle_frames.rs
+gpui-pre-windows/src/events/discord_vsync_frames.rs
 gpui-pre-windows/src/keyboard.rs
 gpui-pre-windows/src/platform.rs
 gpui-pre-windows/src/platform/discord_connect_errors.rs
@@ -175,6 +177,7 @@ gpui-pre/src/window/discord_idle_frames.rs
 gpui-pre/src/window/discord_ime_handoff.rs
 gpui-pre/src/window/discord_invalidation.rs
 gpui-pre/src/window/discord_layer_transforms.rs
+gpui-pre/src/window/discord_pointer_lock.rs
 gpui-pre/src/window/discord_surfaces.rs
 gpui-pre/src/window/discord_text_model.rs
 gpui-pre/src/window/discord_width_invariance.rs

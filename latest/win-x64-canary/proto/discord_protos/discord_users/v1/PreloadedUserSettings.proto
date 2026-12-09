@@ -364,6 +364,8 @@ message SafetySettings {
   bool ignore_profile_speedbump_disabled = 2;
   SpendingLimitSettings spending_limit_settings = 3;
   google.protobuf.BoolValue subscription_purchases_allowed = 4;
+  google.protobuf.BoolValue dm_friends_only_override = 5;
+  int32 profile_visibility_override = 6;
 }
 
 message SelfHarmContentSettings {
