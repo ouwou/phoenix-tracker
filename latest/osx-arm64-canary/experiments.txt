@@ -172,7 +172,6 @@
 2026-08-gsh-subs-activity-bar
 2026-08-mark-channel-unread
 2026-08-mute-aware-noise-cancellation
-2026-08-profile-embed-rendering
 2026-08-rive-web-perf
 2026-08-shop-standalone-pdp-mobile
 2026-08-show-expressive-modal-subtitle-alt
@@ -195,7 +194,6 @@
 2026-09-desktop-voice-message-recording
 2026-09-friends-sidebar
 2026-09-game-profiles-v3-communities-tab
-2026-09-game-search-row
 2026-09-guild-members-in-mobile-vc-invites
 2026-09-guild-spaces
 2026-09-halloween-wishlisting-animation
