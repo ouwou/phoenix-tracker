@@ -10,6 +10,7 @@ accesskit_macos/src/subclass.rs
 accesskit_macos/src/util.rs
 gpui-base/src/auto_scroll.rs
 gpui-base/src/focus_trap.rs
+gpui-base/src/history.rs
 gpui-base/src/macos_accessibility.rs
 gpui-base/src/root.rs
 gpui-base/src/scrollbar.rs
@@ -66,6 +67,7 @@ gpui-pre/src/app/entity_map/discord_read_scopes.rs
 gpui-pre/src/arena.rs
 gpui-pre/src/asset_cache.rs
 gpui-pre/src/asset_cache/discord_lost_load.rs
+gpui-pre/src/color.rs
 gpui-pre/src/damage.rs
 gpui-pre/src/damage/discord_render_effects.rs
 gpui-pre/src/debug_overlay.rs
@@ -101,6 +103,7 @@ gpui-pre/src/keymap/context.rs
 gpui-pre/src/path_winding.rs
 gpui-pre/src/platform.rs
 gpui-pre/src/platform/app_menu.rs
+gpui-pre/src/platform/discord_hdr_atlas.rs
 gpui-pre/src/platform/keystroke.rs
 gpui-pre/src/platform_scheduler.rs
 gpui-pre/src/profiler.rs
@@ -130,6 +133,7 @@ gpui-pre/src/text_system/line_wrapper.rs
 gpui-pre/src/text_system/line_wrapper/discord_text_model.rs
 gpui-pre/src/util.rs
 gpui-pre/src/view.rs
+gpui-pre/src/view/discord_a11y_layer.rs
 gpui-pre/src/view/discord_cached.rs
 gpui-pre/src/window.rs
 gpui-pre/src/window/a11y.rs
@@ -144,11 +148,16 @@ gpui-pre/src/window/discord_a11y_popup.rs
 gpui-pre/src/window/discord_cached_views.rs
 gpui-pre/src/window/discord_deferred_layer.rs
 gpui-pre/src/window/discord_gpu_residency.rs
+gpui-pre/src/window/discord_gpu_textures.rs
 gpui-pre/src/window/discord_hit_order.rs
+gpui-pre/src/window/discord_hitbox_mask.rs
+gpui-pre/src/window/discord_hover_recheck.rs
 gpui-pre/src/window/discord_idle_frames.rs
 gpui-pre/src/window/discord_ime_handoff.rs
 gpui-pre/src/window/discord_invalidation.rs
 gpui-pre/src/window/discord_layer_transforms.rs
+gpui-pre/src/window/discord_render_effects.rs
+gpui-pre/src/window/discord_scroll_clip.rs
 gpui-pre/src/window/discord_surfaces.rs
 gpui-pre/src/window/discord_text_model.rs
 gpui-pre/src/window/discord_width_invariance.rs

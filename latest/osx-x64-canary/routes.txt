@@ -5,7 +5,6 @@
 /activities/{}
 /activities/{}/test-mode
 /activities/{}/{}
-/activity
 /ads/ios-attributions/sign-payload
 /age-verification/incode/interview
 /age-verification/incode/session
@@ -200,6 +199,7 @@
 /collectibles-collection-sequenced-offers
 /collectibles-products/{}
 /collectibles-shop
+/conjure
 /conjure/applications/{}/channels
 /conjure/project-limit
 /conjure/projects
@@ -255,6 +255,7 @@
 /discovery/applications/{}/store
 /discovery/applications/{}/store/{}
 /discovery/categories
+/discovery/games
 /discovery/servers
 /dismissible-content/arbitrate
 /download
@@ -280,7 +281,7 @@
 /family-center/{}/restricted-schedule/rules/{}
 /family-center/{}/settings-and-consents
 /family-center/{}/settings-proto
-/feature/boost
+/feature/badges
 /feature/family-center/my-family/{}/{}
 /feature/share
 /feedback-reports
@@ -309,13 +310,14 @@
 /gifs/trending-gifs
 /gifts
 /gifts/{}/login
-/giphy
 /gravity-content
 /gravity-custom-channel-scores
 /gravity-recommended-guilds
+/guild-discovery
 /guilds
 /guilds/automations/email-domain-lookup
 /guilds/automations/email-domain-lookup/verify-code
+/guilds/create
 /guilds/templates/{}
 /guilds/{}
 /guilds/{}/ack/{}/{}
@@ -465,6 +467,7 @@
 /guilds/{}/welcome-screen
 /guilds/{}/widget
 /hub-waitlist/signup
+/icymi
 /index/servers/{}
 /integrations/{}/join
 /interactions
@@ -473,7 +476,6 @@
 /invites/{}
 /join-requests/{}
 /join-requests/{}/interview
-/klipy
 /library
 /library/{}/test-mode
 /library/{}/{}
@@ -488,7 +490,6 @@
 /member-verification-for-hub/{}
 /member-verification-for-hub/{}/{}
 /member-verification/{}
-/message-requests
 /message/attachments
 /messages-log/guild-channels/get
 /messages-log/private-channels/get
@@ -536,6 +537,7 @@
 /private/clip-feedback
 /promotions
 /quest-home
+/quest-home?open_hexagon_perks_modal=true
 /quest-preview
 /quests/@me
 /quests/@me/claimed
@@ -560,12 +562,15 @@
 /quests/{}/reward-code
 /quests/{}/video-progress
 /quests/{}/{}
-/r
 /ra/{}
 /read-states/ack-bulk
 /redeem?code={}
 /referrals/{}
+/register
+/reject-ip
+/reject-mfa
 /releases
+/report
 /reporting/menu/{}
 /reporting/review
 /reporting/unauthenticated/capabilities
@@ -609,7 +614,6 @@
 /sticker-packs/{}
 /stickers/{}
 /stickers/{}/guild
-/store
 /store/email/resend-payment-verification
 /store/eulas/{}
 /store/price-tiers
@@ -639,7 +643,6 @@
 /surveys/{}/session/submit
 /teams?include_payout_account_status=true
 /template/{}
-/tenor
 /terms
 /threads/bulk
 /thumbnails/high/url
@@ -840,6 +843,7 @@
 /voice/{}/match-public-key
 /wasntme/{}
 /webhooks/{}
+/welcome
 /widget-configs/developer
 /widget-configs/featured
 /widget?id={}&theme=dark
