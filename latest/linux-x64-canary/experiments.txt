@@ -1,6 +1,7 @@
 2025-04-desktop-refresh-fast-follows
 2025-04-native-markdown
 2025-08-voice-user-affinity
+2025-09-image-attachment-mezzanine-v2
 2025-09-overlay-state-tracking
 2025-09-premium-trial-offer-action-sheet-ks
 2025-09-sensitive-content-self-harm
@@ -12,7 +13,6 @@
 2025-10-go-live-auto-quality
 2025-10-mobile-home-drawer
 2025-10-video-frame-rate-validation
-2025-11-age-verification-expressive-everywhere
 2025-11-enhanced-jpeg-encoding-on-ios
 2025-11-global-frame-pool-lock
 2025-11-overlay-chat
@@ -120,6 +120,7 @@
 2026-06-clickstream-analytics
 2026-06-content-classification-embedded-activity-filter
 2026-06-contextual-opt-in-nudge-holdout
+2026-06-desktop-tti-http-cdt
 2026-06-game-invites-channel
 2026-06-game-server-hosting-in-shop
 2026-06-gift-acom-order
@@ -161,6 +162,7 @@
 2026-07-vibegrations-guild
 2026-07-vibegrations-user
 2026-08-ad-topic-opt-out-client
+2026-08-android-jank-per-screen
 2026-08-audio-fidelity
 2026-08-automontage
 2026-08-bounties-mobile-quest-bar
@@ -190,6 +192,7 @@
 2026-09-connected-thread-sidebar
 2026-09-declarative-notification-settings-redesign
 2026-09-default-emojis
+2026-09-desktop-tti-shader-cache
 2026-09-desktop-tti-update-check-deadline
 2026-09-desktop-voice-message-recording
 2026-09-friends-sidebar
@@ -236,9 +239,11 @@
 2026-09-user-profile-premium-try-it-out-mobile-refresh
 2026-09-video-background-profile-fetch
 2026-09-voice-connect-feedback
+2026-09-windows-native-premap
 2026-09-youtube-3p
 2026-10-add-server-join-first
 2026-10-android-messages-list-impl
+2026-10-android-mobile-onboarding-friction-negative-test
 2026-10-android-seamless-pip
 2026-10-android-stop-and-pause-video
 2026-10-animated-shop-bundle-previews
@@ -269,6 +274,7 @@
 2026-10-desktop-conjure-native-preview-view
 2026-10-desktop-game-perf
 2026-10-desktop-general-perf
+2026-10-desktop-tti-perf
 2026-10-discord-anniversary
 2026-10-dm-gift-back-button
 2026-10-e2e-latency-measurement
@@ -291,6 +297,9 @@
 2026-10-hd-streaming-contextual-referrals
 2026-10-interest-picker
 2026-10-ios-iap-transaction-apply
+2026-10-ios-jank-per-screen
+2026-10-ios-mobile-onboarding-friction-negative-test
+2026-10-libdiscord-feature-kill-switches
 2026-10-mana-badge-refresh
 2026-10-media-viewer-entrance-jank
 2026-10-media-viewer-improvements
@@ -362,6 +371,7 @@
 2026-11-holiday-ringtone
 2026-11-iar-guild-reporting-desktop
 2026-11-mana-global-banner
+2026-11-media-picture-in-picture
 2026-11-mobile-did-background-app-native
 2026-11-mobile-orb-redemption-thru-orders
 2026-11-mobile-quest-bar-closed-state
@@ -416,6 +426,7 @@
 2026-11-windows-subwindow-capture
 2026-11-wishlist-countdown
 2026-12-account-popout-cleanup
+2026-12-age-verification-rate-limit-ux
 2026-12-amp-up-your-profile-negative-test
 2026-12-bear-claw
 2026-12-community-account-link-onboarding
