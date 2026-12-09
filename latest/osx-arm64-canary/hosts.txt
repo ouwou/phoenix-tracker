@@ -40,6 +40,7 @@ dis.gd
 discord.co
 discord.com
 discord.facepunch.com
+discord.findahelpline.com
 discord.gg
 discord.sjc1.qualtrics.com
 discordapp.com
@@ -74,6 +75,7 @@ maps.googleapis.com
 marvelrivals.com
 media.discordapp.net
 music.amazon.com
+music.amazon.es
 music.amazon.fr
 music.amazon.it
 music.apple.com
@@ -91,6 +93,7 @@ play.google.com
 playbpsr.com
 player.twitch.tv
 player.vimeo.com
+project-phoenix.vibeyard.tools
 promos.discord.gg
 provisional-avatar.libdiscord.invalid
 ptb.discord.com
@@ -119,7 +122,10 @@ staging-template.discord.co
 staging.discord.co
 static-cdn.jtvnw.net
 status.discord.com
+status.shockbyte.com
 steamcommunity.com
+steelseries.com
+stopncii.org
 store.steampowered.com
 stripe.com
 support-apps.discord.com
@@ -143,6 +149,7 @@ www.discordapp.com
 www.ebay.com
 www.facebook.com
 www.funimation.com
+www.game.es
 www.gamelife.it
 www.gamestop.com
 www.google.com

@@ -253,6 +253,7 @@
 2026-10-channel-list-impl-v2
 2026-10-clickable-hero-banner
 2026-10-clips-default-on-geo
+2026-10-clips-drag-and-drop
 2026-10-code-blurple
 2026-10-code-blurple-marketing-holdout
 2026-10-code-blurple-teaser
