@@ -40,8 +40,6 @@ core-foundation@0.10.1
 core-foundation@0.9.4
 core-graphics@0.24.0
 core-text@21.0.0
-coreaudio-rs@0.14.2
-cpal@0.18.2
 crash-handler@0.7.0
 crc32c@0.6.9
 crossbeam-channel@0.5.17
@@ -132,7 +130,6 @@ mio@1.2.4
 muda@0.21.2
 naga-types@30.0.1
 naga@30.0.1
-num-rational@0.4.2
 objc2-app-kit@0.2.2
 objc2-app-kit@0.3.2
 objc2-av-foundation@0.3.2
@@ -189,7 +186,6 @@ reqwest@0.12.28
 reqwest@0.13.5
 resvg@0.50.0
 ring@0.17.14
-rodio@0.23.0
 roxmltree@0.21.2
 rubato@5.0.1
 rusqlite@0.40.2
