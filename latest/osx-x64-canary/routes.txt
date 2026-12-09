@@ -536,7 +536,6 @@
 /private/clip-feedback
 /promotions
 /quest-home
-/quest-home?open_hexagon_perks_modal=true
 /quest-preview
 /quests/@me
 /quests/@me/claimed
@@ -561,6 +560,7 @@
 /quests/{}/reward-code
 /quests/{}/video-progress
 /quests/{}/{}
+/r
 /ra/{}
 /read-states/ack-bulk
 /redeem?code={}
