@@ -1,7 +1,7 @@
 # AGENTS.md
 
 Guidance for an agent working in phoenix-tracker
-(`superempyrean/phoenix-tracker`, public). `README.md` documents what the
+(`ouwou/phoenix-tracker`, public; moved from `superempyrean/phoenix-tracker` in December 2026). `README.md` documents what the
 tracker reads, how the poll works and every table. This file holds what the
 README doesn't: the owner's decisions, how to work here, the state as of
 2026-12-09, and where the tracker meets rekindle. Read both before changing
