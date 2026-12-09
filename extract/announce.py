@@ -52,7 +52,7 @@ import strings  # noqa: E402
 import wintables  # noqa: E402
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-REPO = os.environ.get("GITHUB_REPOSITORY", "superempyrean/phoenix-tracker")
+REPO = os.environ.get("GITHUB_REPOSITORY", "ouwou/phoenix-tracker")
 UA = f"phoenix-tracker (https://github.com/{REPO}, 1)"
 # Discord's embed limits.
 DESCRIPTION = 4096
