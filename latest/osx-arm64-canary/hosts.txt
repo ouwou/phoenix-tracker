@@ -18,7 +18,6 @@ bsky.app
 c.paypal.com
 c.sandbox.paypal.com
 c6.paypal.com
-c61286f0e8f34f8abfd58b0f2d440f99.k2.cloudflarestorage.com
 calendar.google.com
 calendar.yahoo.com
 canary.discord.com
@@ -86,7 +85,6 @@ patreon.com
 pay.google.com
 payments.stripe.com
 paypal.com
-phoenix-errmon.vibeyard.tools
 phoenix-external-reports.vibeyard.tools
 places.googleapis.com
 play.google.com
