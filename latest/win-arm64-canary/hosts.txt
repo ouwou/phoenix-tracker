@@ -78,6 +78,7 @@ marvelrivals.com
 media.discordapp.net
 merchant-ui-api.stripe.com
 music.amazon.com
+music.amazon.es
 music.amazon.fr
 music.amazon.it
 music.apple.com
@@ -148,6 +149,7 @@ www.discordapp.com
 www.ebay.com
 www.facebook.com
 www.funimation.com
+www.game.es
 www.gamelife.it
 www.gamestop.com
 www.google.com
