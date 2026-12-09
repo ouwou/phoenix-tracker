@@ -569,6 +569,7 @@
 /reporting/unauthenticated/{}/verify
 /reporting/{}
 /reset
+/rr
 /safety-flows/task
 /safety-hub/@me
 /safety-hub/request-review/{}
