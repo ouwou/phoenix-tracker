@@ -76,6 +76,7 @@ gpui-pre-windows/src/util.rs
 gpui-pre-windows/src/vsync.rs
 gpui-pre-windows/src/window.rs
 gpui-pre-windows/src/window/discord_a11y_adapters.rs
+gpui-pre-windows/src/window/discord_window_device.rs
 gpui-pre-windows/src/window/discord_windows_adapters_warp.rs
 gpui-pre/src/action.rs
 gpui-pre/src/app.rs
