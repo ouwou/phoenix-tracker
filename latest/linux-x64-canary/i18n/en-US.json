@@ -13957,6 +13957,7 @@
   "INTERACTION_FAIL_TIMEOUT": "{applicationName} didn't respond in time",
   "INTERACTION_FAIL_TIMEOUT_GENERIC": "The application didn't respond in time",
   "INTERACTION_FILE_TYPE_ERROR_BODY": "File must be {types}.",
+  "INTERACTION_FILE_TYPE_VIDEO": "폛\u0001",
   "INTERACTION_FORM_SUBMISSION_APPLICATION": "This form will be submitted to **{applicationName}**. Do not share passwords or other sensitive information.",
   "INTERACTION_FORM_SUBMISSION_FAILED": "Something went wrong. Try again.",
   "INTERACTION_PREMIUM_BUTTON_CTA": "{skuName} - {price}",
