@@ -1,8 +1,7 @@
 # phoenix-tracker
 
-The vocabulary of each Discord Phoenix build that rekindle depends on:
-crate versions, first-party crates, experiment names, imports and file
-hashes for the desktop client, and the wire's constants, the PropId table,
+The vocabulary of each Discord Phoenix build: crate versions, first-party
+crates, experiment names, imports and file hashes for the desktop client, and the wire's constants, the PropId table,
 host methods and the guest's data models for Android. Each table is
 written in the form its source has: the settings schema as `.proto` files,
 enums, flags and keyed tables as JSON, plain lists as text. Every file has
@@ -214,8 +213,6 @@ python -I extract/strings.py --diff win-x64-2.0.100825^ win-x64-2.0.100825
 `--out` writes `message.json` and `synopsis.png`, and `strings.json` with
 `strings.diff` for the strings message. The image uses DejaVu,
 which the Ubuntu runner has, and Pillow's own font where it doesn't.
-
-rekindle's check-build isn't run here. Its resolvers are in a private repository, so it runs on a local machine when a new build is tagged.
 
 ## Desktop tables
 
@@ -454,8 +451,7 @@ Two revisions are read from `latest/win-x64/` at each (`--path` changes
 that). Two directories are compared as they are. The report lists added and
 removed entries per table. For the Android id tables it also lists renames
 (an id whose name changed) and calls out renumbering, a name whose PropId,
-method id or kind index moved, because rekindle's anchors key on those
-numbers. `git diff HEAD~1 -- latest/` shows the same changes line by line.
+method id or kind index moved. `git diff HEAD~1 -- latest/` shows the same changes line by line.
 
 ## Android (paused)
 
@@ -562,7 +558,8 @@ column says what the build confirmed:
   confirmed by the guest's event-name run in the host. The op numbers have
   no cheap check and are manual.
 
-The spec is `docs/research/phoenix-wire-protocol.md` in rekindle-private.
+The spec is a reconstruction of the wire protocol kept outside this
+repository.
 
 How the other tables are found, briefly:
 

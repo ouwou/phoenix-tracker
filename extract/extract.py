@@ -686,7 +686,7 @@ def wire_table(p, host_data, props):
     return Table(
         ["Wire constants. Columns: section, code, name, status, check.",
          "\"extracted\" means the extractor read the value from this build. \"spec\" lines are the recovered",
-         "spec (rekindle's docs/research/phoenix-wire-protocol.md); their check column says what this build confirmed."],
+         "spec (a reconstruction of the wire protocol kept outside this repository); their check column says what this build confirmed."],
         rows)
 
 

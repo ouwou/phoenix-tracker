@@ -1,22 +1,20 @@
 # AGENTS.md
 
-Guidance for an agent working in phoenix-tracker
-(`ouwou/phoenix-tracker`, public; moved from `superempyrean/phoenix-tracker` in December 2026). `README.md` documents what the
-tracker reads, how the poll works and every table. This file holds what the
-README doesn't: the owner's decisions, how to work here, the state as of
-2026-12-09, and where the tracker meets rekindle. Read both before changing
-anything.
+Guidance for an agent working in phoenix-tracker (`ouwou/phoenix-tracker`,
+public). `README.md` documents what the tracker reads, how the poll works
+and every table. This file holds what the README doesn't: the owner's
+decisions, how to work here and the state as of 2026-12-09. Read both
+before changing anything.
 
 ## What this is for
 
 The tracker records the vocabulary of every Discord Phoenix build:
 crates, routes, gateway events, settings, strings and the rest, one entry
-per line so a `git diff` between two tags reads as a changelog. It exists
-for rekindle, the owner's plugin toolkit for Phoenix. rekindle is built in
-`superempyrean/rekindle` (public) with its resolvers in
-`superempyrean/rekindle-private`. The tracker is how the owner learns that
-a new build is out and what changed in it. The Discord webhook is the part
-the owner reads every day.
+per line so a `git diff` between two tags reads as a changelog. It is a
+tracking resource and nothing else: no other project depends on it, and it
+depends on none. The Discord webhook is how the owner learns that a new
+build is out and what changed in it, and is the part the owner reads every
+day.
 
 ## Rules
 
@@ -160,47 +158,20 @@ changes them.
 - **Known gaps:** listed in `ROADMAP.md` (left-out tables) and the
   README's per-target table (readers that miss entries on some targets).
 
-## Where the tracker meets rekindle
+## Packages
 
-- **check-build:** rekindle's check-build resolves rekindle's hook points
-  in a build. Its resolvers are private, so it can't run in this
-  repository's CI (owner, 2026-12-03: "locally whenever"). When a new
-  `win-x64-*` or `win-x64-canary-*` tag appears, run it on the owner's
-  machine from the rekindle-private checkout:
-
-  ```
-  cargo run --release -j 8 --manifest-path tools/phoenix-desktop/native/Cargo.toml --bin check-build -- <DiscordDevelopment.exe or DiscordCanary.exe>
-  ```
-
-  If points are missing, the fix belongs in rekindle-private, not here.
-  On 2026-12-08, 2.0.101081 and 2.0.101086 resolved 44 of 45 points
-  after the slider fix (rekindle `4404b84`). The server menu stays
-  unresolved because Discord's server menu now builds its rows from a
-  new 0x488-byte item instead of the 0x210-byte `MenuItem`. 2.0.101152
-  and 2.0.101172 haven't been checked yet.
-- **Exe name:** from host 2.0.2, the exe is named after the channel
+- **Exe name:** from host 2.0.2, the Windows exe is named after the channel
   (`DiscordDevelopment.exe`, `DiscordCanary.exe`). The package's
   `discord-packaging.json` names it.
 - **Older packages:** the manifest names only the latest build, but the CDN
   keeps older ones by host version:
   `https://<channel>.dl2.discordapp.net/distro/phoenix/<channel>/<platform>/<arch>/<host version>/full.distro`.
   A missing one answers 403.
-- **Status page:** the owner's status page for the whole project,
-  including the tracker, is a private Claude artifact:
-  `https://claude.ai/artifact/CSbLVvaEqYcXjqgXCqd2d1`.
-  - **When:** update it after each commit here and in the rekindle
-    repositories (owner, 2026-12-05).
-  - **How:** the page renders from its database, so an update is a data
-    write, not a republish.
-  - **What:** the tracker has its own area and items.
-- **Sunbird:** `sunbird-tools/sunbird` is another Phoenix mod (EUPL-1.2).
-  It is far ahead of rekindle in plugins and platforms. On 2026-12-09 the
-  owner was weighing a switch to it. The tracker is useful either way.
 
 ## Writing
 
-Everything a person reads follows the same rules as rekindle: commit
-messages, the README, comments, CLI output and the webhook text.
+Everything a person reads follows these rules: commit messages, the
+README, comments, CLI output and the webhook text.
 
 - **Name first.** Start a sentence with the thing, then say what's true of
   it. Don't describe something and reveal its name after a colon.
