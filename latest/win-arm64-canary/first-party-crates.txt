@@ -38,6 +38,7 @@ guild-settings-model
 hash
 hdr
 heartbeat-session
+highlight
 hook-inject
 hook-ipc
 html-text

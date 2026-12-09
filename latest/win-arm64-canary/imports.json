@@ -281,6 +281,7 @@
     "GetCurrentProcessId",
     "GetCurrentThread",
     "GetCurrentThreadId",
+    "GetCurrentThreadStackLimits",
     "GetDateFormatW",
     "GetDiskFreeSpaceA",
     "GetDiskFreeSpaceExW",

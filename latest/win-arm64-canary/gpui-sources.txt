@@ -56,6 +56,7 @@ gpui-pre-windows/src/directx_renderer/discord_video_layers/e3.rs
 gpui-pre-windows/src/directx_renderer/discord_video_layers/shared_pass.rs
 gpui-pre-windows/src/discord_display_pacing.rs
 gpui-pre-windows/src/discord_idle_frames.rs
+gpui-pre-windows/src/discord_main_wake.rs
 gpui-pre-windows/src/discord_vsync_park.rs
 gpui-pre-windows/src/dispatcher.rs
 gpui-pre-windows/src/display.rs

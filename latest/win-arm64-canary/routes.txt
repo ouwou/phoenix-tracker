@@ -396,6 +396,7 @@
 /guilds/{}/premium-guild-subscriptions
 /guilds/{}/premium/subscriptions
 /guilds/{}/premium/subscriptions/{}
+/guilds/{}/preview
 /guilds/{}/products
 /guilds/{}/products/attachments
 /guilds/{}/products/listings
