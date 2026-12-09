@@ -16,6 +16,7 @@ clips
 cloudsync
 conjure
 conjure-model
+cpu-sampler
 crash
 crash-outbox
 crash-reporter
@@ -40,6 +41,7 @@ guild-settings-model
 hash
 hdr
 heartbeat-session
+highlight
 hook-inject
 hook-ipc
 html-text
