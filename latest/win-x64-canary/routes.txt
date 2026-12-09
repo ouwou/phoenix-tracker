@@ -575,6 +575,7 @@
 /reporting/unauthenticated/{}/verify
 /reporting/{}
 /reset
+/s
 /safety-flows/task
 /safety-hub/@me
 /safety-hub/request-review/{}
