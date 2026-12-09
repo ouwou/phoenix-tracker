@@ -166,9 +166,6 @@
     "_NSWorkspaceWillSleepNotification"
   ],
   "/System/Library/Frameworks/AudioToolbox.framework/Versions/A/AudioToolbox": [
-    "_AudioComponentFindNext",
-    "_AudioComponentInstanceDispose",
-    "_AudioComponentInstanceNew",
     "_AudioConverterDispose",
     "_AudioConverterFillComplexBuffer",
     "_AudioConverterGetProperty",
@@ -176,13 +173,7 @@
     "_AudioConverterReset",
     "_AudioConverterSetProperty",
     "_AudioFormatGetProperty",
-    "_AudioFormatGetPropertyInfo",
-    "_AudioOutputUnitStart",
-    "_AudioOutputUnitStop",
-    "_AudioUnitGetProperty",
-    "_AudioUnitInitialize",
-    "_AudioUnitSetProperty",
-    "_AudioUnitUninitialize"
+    "_AudioFormatGetPropertyInfo"
   ],
   "/System/Library/Frameworks/CFNetwork.framework/Versions/A/CFNetwork": [
     "_CFNetworkCopyProxiesForURL",
@@ -215,15 +206,6 @@
   ],
   "/System/Library/Frameworks/ColorSync.framework/Versions/A/ColorSync": [
     "_CGDisplayCreateUUIDFromDisplayID"
-  ],
-  "/System/Library/Frameworks/CoreAudio.framework/Versions/A/CoreAudio": [
-    "_AudioHardwareDestroyAggregateDevice",
-    "_AudioHardwareDestroyProcessTap",
-    "_AudioObjectAddPropertyListener",
-    "_AudioObjectGetPropertyData",
-    "_AudioObjectGetPropertyDataSize",
-    "_AudioObjectRemovePropertyListener",
-    "_AudioObjectSetPropertyData"
   ],
   "/System/Library/Frameworks/CoreFoundation.framework/Versions/A/CoreFoundation": [
     "_CFArrayAppendValue",

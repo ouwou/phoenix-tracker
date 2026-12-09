@@ -53,9 +53,11 @@ etsy.com
 example.com
 facebook.com
 family.k-id.com
+giphy.com
 github.com
 hcaptcha.com
 hooks.stripe.com
+i.giphy.com
 i.imgur.com
 i.scdn.co
 i.ytimg.com
@@ -74,6 +76,7 @@ login.cloudflareaccess.org
 maps.googleapis.com
 marvelrivals.com
 media.discordapp.net
+media.giphy.com
 music.amazon.com
 music.amazon.es
 music.amazon.fr
@@ -130,7 +133,6 @@ store.steampowered.com
 stripe.com
 support-apps.discord.com
 support-dev.discord.com
-support.apple.com
 support.discord.com
 support.google.com
 tiktok.com
