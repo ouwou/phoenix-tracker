@@ -246,6 +246,7 @@
 /developers/teams
 /discoverable-guilds
 /discoverable-guilds/search
+/discovery
 /discovery/applications/categories/{}
 /discovery/applications/{}
 /discovery/applications/{}/store
@@ -310,6 +311,7 @@
 /gravity-custom-channel-scores
 /gravity-recommended-guilds
 /guidelines
+/guild-discovery
 /guilds
 /guilds/automations/email-domain-lookup
 /guilds/automations/email-domain-lookup/verify-code
@@ -569,7 +571,6 @@
 /reporting/unauthenticated/{}/verify
 /reporting/{}
 /reset
-/rr
 /safety-flows/task
 /safety-hub/@me
 /safety-hub/request-review/{}
