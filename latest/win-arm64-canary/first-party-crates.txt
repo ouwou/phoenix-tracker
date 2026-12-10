@@ -35,7 +35,6 @@ gateway
 guild-admin
 guild-discovery-model
 guild-settings-model
-hash
 hdr
 heartbeat-session
 highlight
@@ -121,7 +120,6 @@ runtime-modules
 safety-model
 search
 search-query
-shop-asset-preview
 shop-model
 spellcheck
 state
