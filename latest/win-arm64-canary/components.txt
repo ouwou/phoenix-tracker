@@ -143,8 +143,6 @@ mana_gpui::components::motion::interaction::Tracked
 mana_gpui::components::motion::looping::LoopClock
 mana_gpui::components::motion::looping::LoopSlot
 mana_gpui::components::motion::looping::Looped
-mana_gpui::components::motion::resize::Measured
-mana_gpui::components::motion::resize::MotionResize
 mana_gpui::components::motion::reveal::Measured
 mana_gpui::components::motion::reveal::MotionReveal
 mana_gpui::components::motion::transform::DrawnThrough

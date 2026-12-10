@@ -21,10 +21,8 @@ calendar.yahoo.com
 canary.discord.com
 canary.discordapp.com
 cash.app
-cdn.dicordapp.com
 cdn.discord.com
 cdn.discordapp.com
-cdn.discordpp.com
 challenges.cloudflare.com
 checkout.discord.com
 client.vibeyard.tools
