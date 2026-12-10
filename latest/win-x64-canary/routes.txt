@@ -250,6 +250,7 @@
 /developers/teams
 /discoverable-guilds
 /discoverable-guilds/search
+/discovery
 /discovery/applications
 /discovery/applications/categories/{}
 /discovery/applications/{}
@@ -314,6 +315,7 @@
 /gravity-custom-channel-scores
 /gravity-recommended-guilds
 /guidelines
+/guild-discovery
 /guilds
 /guilds/automations/email-domain-lookup
 /guilds/automations/email-domain-lookup/verify-code
