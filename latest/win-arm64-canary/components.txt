@@ -101,6 +101,7 @@ mana_gpui::components::focus_ring::FocusBackdrop
 mana_gpui::components::focus_ring::FocusRingScope
 mana_gpui::components::focus_ring::ForcedColorsGlobal
 mana_gpui::components::focus_ring::RingsAbove
+mana_gpui::components::focus_ring::RingsBelow
 mana_gpui::components::focus_ring::ScopedDeferred
 mana_gpui::components::focus_ring::SurfaceRings
 mana_gpui::components::focus_within::Drawing
