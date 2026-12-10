@@ -4,7 +4,6 @@ api
 app-chrome
 app-state
 apps-model
-asset-pack
 assets
 async-state
 auth
@@ -138,4 +137,3 @@ views
 voice
 voice-device
 ws
-xxh64
