@@ -368,6 +368,8 @@ web/guild_templates/local_communities.svg
 web/guild_templates/study_groups.svg
 web/ic_box_check_green_18px.svg
 web/ic_check_green_24px.svg
+web/ic_roles_add_primary_300_16px.svg
+web/ic_roles_add_primary_400_16px.svg
 web/ic_x_red_24px.svg
 web/integrations/integrations-dark.svg
 web/integrations/integrations-light.svg

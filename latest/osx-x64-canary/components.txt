@@ -163,6 +163,7 @@ mana_gpui::components::rive::Rive
 mana_gpui::components::rive::State
 mana_gpui::components::rive::files::Cache
 mana_gpui::components::scroller::ManaScrollbar
+mana_gpui::components::selectable::CarriedRoot
 mana_gpui::components::selectable::CarryLeaves
 mana_gpui::components::selectable::DocScope
 mana_gpui::components::selectable::MarkScope
