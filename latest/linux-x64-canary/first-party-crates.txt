@@ -102,7 +102,6 @@ ops-voice
 overlay-model
 perf
 phoenix-access
-phoenix-welcome
 premium-model
 process
 profile-model
@@ -118,7 +117,6 @@ runtime-modules
 safety-model
 search
 search-query
-shop-asset-preview
 shop-model
 spellcheck
 state
