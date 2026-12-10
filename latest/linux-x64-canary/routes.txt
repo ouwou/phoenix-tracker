@@ -237,6 +237,7 @@
 /game-organization-invites/{}
 /game-organization-invites/{}/characters
 /game-organization-invites/{}/join
+/game-organizations
 /game-organizations/linkable/@me/{}
 /game-organizations/{}/{}/invites
 /games
