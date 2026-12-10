@@ -119,7 +119,6 @@ runtime-modules
 safety-model
 search
 search-query
-shop-asset-preview
 shop-model
 spellcheck
 state
