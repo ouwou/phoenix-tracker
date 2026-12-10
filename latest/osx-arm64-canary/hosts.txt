@@ -40,7 +40,6 @@ dis.gd
 discord.co
 discord.com
 discord.facepunch.com
-discord.findahelpline.com
 discord.gg
 discord.sjc1.qualtrics.com
 discordapp.com
@@ -53,11 +52,9 @@ etsy.com
 example.com
 facebook.com
 family.k-id.com
-giphy.com
 github.com
 hcaptcha.com
 hooks.stripe.com
-i.giphy.com
 i.imgur.com
 i.scdn.co
 i.ytimg.com
@@ -76,7 +73,6 @@ login.cloudflareaccess.org
 maps.googleapis.com
 marvelrivals.com
 media.discordapp.net
-media.giphy.com
 music.amazon.com
 music.amazon.es
 music.amazon.fr
@@ -124,14 +120,12 @@ staging-template.discord.co
 staging.discord.co
 static-cdn.jtvnw.net
 status.discord.com
-status.shockbyte.com
 steamcommunity.com
-steelseries.com
-stopncii.org
 store.steampowered.com
 stripe.com
 support-apps.discord.com
 support-dev.discord.com
+support.apple.com
 support.discord.com
 support.google.com
 tiktok.com
