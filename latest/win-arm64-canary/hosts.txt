@@ -68,6 +68,7 @@ js.braintreegateway.com
 js.hcaptcha.com
 js.stripe.com
 kit.cash.app
+learn.microsoft.com
 letterboxd.com
 login.cloudflareaccess.org
 maps.googleapis.com
