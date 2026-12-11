@@ -4,7 +4,7 @@ api
 app-chrome
 app-state
 apps-model
-asset-pack
+assets
 async-state
 auth
 boosting-model
@@ -39,6 +39,7 @@ guild-settings-model
 hash
 hdr
 heartbeat-session
+highlight
 html-text
 http
 identity
@@ -118,7 +119,6 @@ runtime-modules
 safety-model
 search
 search-query
-shop-asset-preview
 shop-model
 spellcheck
 state
@@ -137,4 +137,3 @@ views
 voice
 voice-device
 ws
-xxh64

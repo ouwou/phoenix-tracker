@@ -1,6 +1,7 @@
 2025-04-desktop-refresh-fast-follows
 2025-04-native-markdown
 2025-08-voice-user-affinity
+2025-09-image-attachment-mezzanine-v2
 2025-09-overlay-state-tracking
 2025-09-premium-trial-offer-action-sheet-ks
 2025-09-sensitive-content-self-harm
@@ -12,7 +13,6 @@
 2025-10-go-live-auto-quality
 2025-10-mobile-home-drawer
 2025-10-video-frame-rate-validation
-2025-11-age-verification-expressive-everywhere
 2025-11-enhanced-jpeg-encoding-on-ios
 2025-11-global-frame-pool-lock
 2025-11-overlay-chat
@@ -54,7 +54,6 @@
 2026-02-premium-offer-reminder-xp
 2026-02-process-boost-on-voice
 2026-02-wgc-dirty-regions-all
-2026-03-age-verification-google-wallet
 2026-03-app-guild-validation
 2026-03-audio-effects-probe
 2026-03-block-purchases
@@ -70,7 +69,6 @@
 2026-03-l-3pp
 2026-03-media-play-metrics
 2026-03-muted-video-quest-new-defaults
-2026-03-new-server-boost-system-messages
 2026-03-notification-load-messages
 2026-03-overlay-default-keybind
 2026-03-soundmoji-rendering
@@ -121,6 +119,7 @@
 2026-06-clickstream-analytics
 2026-06-content-classification-embedded-activity-filter
 2026-06-contextual-opt-in-nudge-holdout
+2026-06-desktop-tti-http-cdt
 2026-06-game-invites-channel
 2026-06-game-server-hosting-in-shop
 2026-06-gift-acom-order
@@ -136,6 +135,7 @@
 2026-06-quest-home-layout-visual-tweaks
 2026-06-server-ladder
 2026-06-topical-navigation-guild
+2026-06-web-vitals-monitoring
 2026-06-wmf-cpu-encode-intel
 2026-07-app-channels
 2026-07-attachment-image-ladder
@@ -145,7 +145,6 @@
 2026-07-clips-on-profile-viewer
 2026-07-cobalt
 2026-07-custom-app-store-overlay
-2026-07-expressive-modal-v2
 2026-07-ios-attribution
 2026-07-manual-age-assurance-fallback
 2026-07-mobile-emoji-suggestions
@@ -157,11 +156,14 @@
 2026-07-quest-home-default-banner-removal
 2026-07-reduce-leave-call-gpu
 2026-07-renewable-end-date-sort
+2026-07-shop-this-look-mobile
 2026-07-smag-dm-sidebar-nitro-recommendation
+2026-07-typing-users-css-dots
 2026-07-unobtrusive-device-suggestions
 2026-07-vibegrations-guild
 2026-07-vibegrations-user
 2026-08-ad-topic-opt-out-client
+2026-08-android-jank-per-screen
 2026-08-audio-fidelity
 2026-08-automontage
 2026-08-bounties-mobile-quest-bar
@@ -173,7 +175,6 @@
 2026-08-gsh-subs-activity-bar
 2026-08-mark-channel-unread
 2026-08-mute-aware-noise-cancellation
-2026-08-profile-embed-rendering
 2026-08-rive-web-perf
 2026-08-shop-standalone-pdp-mobile
 2026-08-show-expressive-modal-subtitle-alt
@@ -192,11 +193,11 @@
 2026-09-connected-thread-sidebar
 2026-09-declarative-notification-settings-redesign
 2026-09-default-emojis
+2026-09-desktop-tti-shader-cache
 2026-09-desktop-tti-update-check-deadline
 2026-09-desktop-voice-message-recording
 2026-09-friends-sidebar
 2026-09-game-profiles-v3-communities-tab
-2026-09-game-search-row
 2026-09-guild-members-in-mobile-vc-invites
 2026-09-guild-spaces
 2026-09-halloween-wishlisting-animation
@@ -228,20 +229,22 @@
 2026-09-request-to-stream-new-entry-point
 2026-09-safety-flows-legacy-required-actions
 2026-09-safety-warning-age-text
+2026-09-silp-app-opened-direct-to-discoverable
 2026-09-silp-cta-copy-tests
 2026-09-silp-desktop-app-upsell
 2026-09-silp-direct-to-discoverable
 2026-09-single-cpu-copy
 2026-09-soundboard-echo
-2026-09-soundboard-quick-action
 2026-09-try-display-name-style
 2026-09-update-email-settings-copy-subtext
 2026-09-user-profile-premium-try-it-out-mobile-refresh
 2026-09-video-background-profile-fetch
 2026-09-voice-connect-feedback
+2026-09-windows-native-premap
 2026-09-youtube-3p
 2026-10-add-server-join-first
 2026-10-android-messages-list-impl
+2026-10-android-mobile-onboarding-friction-negative-test
 2026-10-android-seamless-pip
 2026-10-android-stop-and-pause-video
 2026-10-animated-shop-bundle-previews
@@ -256,6 +259,7 @@
 2026-10-channel-list-impl-v2
 2026-10-clickable-hero-banner
 2026-10-clips-default-on-geo
+2026-10-clips-drag-and-drop
 2026-10-code-blurple
 2026-10-code-blurple-marketing-holdout
 2026-10-code-blurple-teaser
@@ -271,7 +275,9 @@
 2026-10-desktop-conjure-native-preview-view
 2026-10-desktop-game-perf
 2026-10-desktop-general-perf
+2026-10-desktop-tti-perf
 2026-10-discord-anniversary
+2026-10-dm-gift-back-button
 2026-10-e2e-latency-measurement
 2026-10-embedded-app-frame-policy
 2026-10-embedded-app-shim-v2
@@ -292,6 +298,9 @@
 2026-10-hd-streaming-contextual-referrals
 2026-10-interest-picker
 2026-10-ios-iap-transaction-apply
+2026-10-ios-jank-per-screen
+2026-10-ios-mobile-onboarding-friction-negative-test
+2026-10-libdiscord-feature-kill-switches
 2026-10-mana-badge-refresh
 2026-10-media-viewer-entrance-jank
 2026-10-media-viewer-improvements
@@ -338,6 +347,7 @@
 2026-11-ad-refresh-immediate-on-focus
 2026-11-android-nitro-gift-orders
 2026-11-android-slayer-storefront-otp-orders
+2026-11-animated-asset-android-masked-video
 2026-11-apex-launch-latch
 2026-11-app-block
 2026-11-badge-social-comparison
@@ -363,8 +373,8 @@
 2026-11-holiday-ringtone
 2026-11-iar-guild-reporting-desktop
 2026-11-mana-global-banner
+2026-11-media-picture-in-picture
 2026-11-mobile-did-background-app-native
-2026-11-mobile-orb-redemption-thru-orders
 2026-11-mobile-quest-bar-closed-state
 2026-11-mobile-quest-bar-standard-cta
 2026-11-mobile-soundboard-sound-creation
@@ -417,14 +427,17 @@
 2026-11-windows-subwindow-capture
 2026-11-wishlist-countdown
 2026-12-account-popout-cleanup
+2026-12-age-verification-rate-limit-ux
 2026-12-amp-up-your-profile-negative-test
 2026-12-bear-claw
 2026-12-community-account-link-onboarding
+2026-12-custom-typing-indicator-desktop
 2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal
 2026-12-desktop-channel-tabs
+2026-12-eea-uk-immediate-delivery-checkbox
 2026-12-gift-nitro-expiration-winback
+2026-12-holiday-gift-card-marketing
 2026-12-krisp-bf16-sgemv
-2026-12-linux-vulkan-video-encode
 2026-12-mega-lettuce
 2026-12-mobile-markdown-preview
 2026-12-phoenix-app-access-desktop
@@ -435,4 +448,5 @@
 2026-12-syntax-highlighting-2
 2026-12-virtual-backgrounds-android
 2026-12-vmaf-on-the-gpu
+2026-12-windows-vsr
 2026-12-word-count-upsell-brand-refresh

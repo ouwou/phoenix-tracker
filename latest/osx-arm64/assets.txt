@@ -234,6 +234,7 @@ settings/safety-raid-protection.svg
 settings/safety-spam-protection.svg
 settings/temp-upload-icon-plus.svg
 settings/temp-upload-icon.svg
+settings/trending-arrow.svg
 settings/verification-role.svg
 setup_progress/boost-gem-illocon.svg
 tutorial/quest_dot.svg
@@ -241,8 +242,11 @@ tutorial/quest_ring_inner.svg
 tutorial/quest_ring_outer.svg
 tutorial/quest_top.svg
 voice/devices_not_found.svg
+voice/feedback-modal-happy-refresh.svg
 voice/feedback-modal-happy.svg
+voice/feedback-modal-neutral-refresh.svg
 voice/feedback-modal-neutral.svg
+voice/feedback-modal-sad-refresh.svg
 voice/feedback-modal-sad.svg
 voice/img_sub_hands.svg
 voice/native_picker_guide.svg
@@ -365,6 +369,8 @@ web/guild_templates/local_communities.svg
 web/guild_templates/study_groups.svg
 web/ic_box_check_green_18px.svg
 web/ic_check_green_24px.svg
+web/ic_roles_add_primary_300_16px.svg
+web/ic_roles_add_primary_400_16px.svg
 web/ic_x_red_24px.svg
 web/integrations/integrations-dark.svg
 web/integrations/integrations-light.svg
