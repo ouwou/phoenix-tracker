@@ -70,7 +70,6 @@ js.braintreegateway.com
 js.hcaptcha.com
 js.stripe.com
 kit.cash.app
-learn.microsoft.com
 letterboxd.com
 login.cloudflareaccess.org
 maps.googleapis.com
@@ -115,6 +114,7 @@ static-cdn.jtvnw.net
 status.discord.com
 status.shockbyte.com
 steamcommunity.com
+steelseries.com
 store.steampowered.com
 stripe.com
 support-apps.discord.com
@@ -144,6 +144,7 @@ www.google.com
 www.googleapis.com
 www.igdb.com
 www.instagram.com
+www.meta.com
 www.micromania.fr
 www.paypal.com
 www.reddit.com
