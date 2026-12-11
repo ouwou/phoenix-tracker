@@ -203,7 +203,6 @@
 /developers/applications/select/game-identity
 /developers/servers/{}
 /developers/teams
-/discovery
 /discovery/applications
 /discovery/applications/categories/{}
 /discovery/applications/{}
@@ -252,7 +251,6 @@
 /gifts/{}/login
 /giphy
 /gravity-content
-/guild-discovery
 /guilds
 /guilds/automations/email-domain-lookup
 /guilds/automations/email-domain-lookup/verify-code
