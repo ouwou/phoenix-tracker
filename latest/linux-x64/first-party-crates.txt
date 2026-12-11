@@ -5,6 +5,7 @@ app-chrome
 app-state
 apps-model
 asset-pack
+assets
 async-state
 auth
 boosting-model
@@ -37,6 +38,7 @@ guild-settings-model
 hash
 hdr
 heartbeat-session
+highlight
 html-text
 http
 identity
@@ -101,6 +103,7 @@ ops-voice
 overlay-model
 perf
 phoenix-access
+phoenix-welcome
 premium-model
 process
 profile-model
