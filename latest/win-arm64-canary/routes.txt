@@ -486,6 +486,7 @@
 /reporting/unauthenticated/{}/verify
 /reporting/{}
 /reset
+/sa
 /safety-flows/task
 /safety-hub/request-review/{}
 /safety-hub/suspended/request-review/{}
