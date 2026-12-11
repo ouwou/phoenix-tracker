@@ -23,7 +23,6 @@ discord_desktop_kit::sidebar_holds::ActionRowsReads
 discord_desktop_kit::sticker_previews::CaretScroll
 discord_desktop_kit::sticker_previews::ContainerScroll
 discord_desktop_kit::text_layout::inline_flow::InlineFlow
-discord_desktop_kit::ui::copy_tooltip::CopyState
 discord_desktop_kit::while_drawn::InWindow
 mana_foundation::components::a11y_relations::A11yAnchor
 mana_foundation::components::a11y_relations::A11yGroupMembers
