@@ -33,7 +33,6 @@ dads.discord.tools
 datadog.discord.tools
 design.discord.tools
 dis.gd
-discord.co
 discord.com
 discord.facepunch.com
 discord.gg
@@ -90,10 +89,6 @@ sandbox.kit.cash.app
 shop-asset-preview.libdiscord.invalid
 sketchfab.com
 soundcloud.com
-staging-gift.discord.co
-staging-invite.discord.co
-staging-template.discord.co
-staging.discord.co
 static-cdn.jtvnw.net
 steamcommunity.com
 steelseries.com

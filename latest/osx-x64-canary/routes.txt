@@ -207,7 +207,6 @@
 /developers/docs/resources/webhook
 /developers/servers/{}
 /developers/teams
-/discovery
 /discovery/applications
 /discovery/applications/categories/{}
 /discovery/applications/{}
@@ -257,7 +256,6 @@
 /giphy
 /gravity-content
 /guidelines
-/guild-discovery
 /guilds
 /guilds/automations/email-domain-lookup
 /guilds/automations/email-domain-lookup/verify-code
