@@ -2206,6 +2206,7 @@ libdiscord/desktop/discord-desktop-channel-members-view/src/activity.rs
 libdiscord/desktop/discord-desktop-channel-members-view/src/activity_popouts.rs
 libdiscord/desktop/discord-desktop-channel-members-view/src/dom_list.rs
 libdiscord/desktop/discord-desktop-channel-members-view/src/member_activity.rs
+libdiscord/desktop/discord-desktop-channel-members-view/src/member_activity_popout.rs
 libdiscord/desktop/discord-desktop-channel-members-view/src/member_looks.rs
 libdiscord/desktop/discord-desktop-channel-members-view/src/view_rows.rs
 libdiscord/desktop/discord-desktop-channel-members/src/autocomplete.rs
@@ -2643,6 +2644,7 @@ libdiscord/desktop/discord-desktop-conjure/src/conjure/pages_view.rs
 libdiscord/desktop/discord-desktop-conjure/src/conjure/preview.rs
 libdiscord/desktop/discord-desktop-conjure/src/conjure/profile_widget_preview.rs
 libdiscord/desktop/discord-desktop-conjure/src/conjure/project_archive.rs
+libdiscord/desktop/discord-desktop-conjure/src/conjure/project_events.rs
 libdiscord/desktop/discord-desktop-conjure/src/conjure/project_history_dialog.rs
 libdiscord/desktop/discord-desktop-conjure/src/conjure/project_list.rs
 libdiscord/desktop/discord-desktop-conjure/src/conjure/project_menu.rs
@@ -3208,6 +3210,7 @@ libdiscord/desktop/discord-desktop-guild-discovery-view/src/accept_invite.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/add_server.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/create_invite.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/game_org_invite.rs
+libdiscord/desktop/discord-desktop-guild-discovery-view/src/hub_email_connection.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/invite_page.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/invite_share.rs
 libdiscord/desktop/discord-desktop-guild-discovery/src/channel_link_card.rs
@@ -3282,6 +3285,9 @@ libdiscord/desktop/discord-desktop-guild-rail/src/rail/pending.rs
 libdiscord/desktop/discord-desktop-guild-rail/src/rail/tile_view.rs
 libdiscord/desktop/discord-desktop-guild-rail/src/rail/view.rs
 libdiscord/desktop/discord-desktop-guild-rail/src/rail_unread.rs
+libdiscord/desktop/discord-desktop-guild-settings-view/src/audit_log_card.rs
+libdiscord/desktop/discord-desktop-guild-settings-view/src/audit_log_core.rs
+libdiscord/desktop/discord-desktop-guild-settings-view/src/audit_log_frame.rs
 libdiscord/desktop/discord-desktop-guild-settings-view/src/badge_grid.rs
 libdiscord/desktop/discord-desktop-guild-settings-view/src/boost_perks.rs
 libdiscord/desktop/discord-desktop-guild-settings-view/src/confirm.rs
@@ -3345,7 +3351,6 @@ libdiscord/desktop/discord-desktop-guild-settings/src/nav/settings/guild/member_
 libdiscord/desktop/discord-desktop-guild-settings/src/nav/settings/guild/members_review.rs
 libdiscord/desktop/discord-desktop-guild-settings/src/nav/settings/guild/members_review_sidebar.rs
 libdiscord/desktop/discord-desktop-guild-settings/src/nav/settings/guild/moderation.rs
-libdiscord/desktop/discord-desktop-guild-settings/src/nav/settings/guild/moderation/audit_core.rs
 libdiscord/desktop/discord-desktop-guild-settings/src/nav/settings/guild/moderation/audit_list_nav.rs
 libdiscord/desktop/discord-desktop-guild-settings/src/nav/settings/guild/moderation/audit_row.rs
 libdiscord/desktop/discord-desktop-guild-settings/src/nav/settings/guild/moderation/bulk_moderation.rs
@@ -3615,7 +3620,6 @@ libdiscord/desktop/discord-desktop-overlay/src/overlay/text_chat.rs
 libdiscord/desktop/discord-desktop-overlay/src/overlay/text_chat_widget.rs
 libdiscord/desktop/discord-desktop-overlay/src/overlay/win.rs
 libdiscord/desktop/discord-desktop-overlay/src/overlay/win_planes.rs
-libdiscord/desktop/discord-desktop-platform/src/account_window.rs
 libdiscord/desktop/discord-desktop-platform/src/activities/app.rs
 libdiscord/desktop/discord-desktop-platform/src/activities/frame_start.rs
 libdiscord/desktop/discord-desktop-platform/src/activities/hooks.rs
@@ -3705,7 +3709,6 @@ libdiscord/desktop/discord-desktop-platform/src/lifecycle/accessibility.rs
 libdiscord/desktop/discord-desktop-platform/src/lifecycle/mod.rs
 libdiscord/desktop/discord-desktop-platform/src/lifecycle/network.rs
 libdiscord/desktop/discord-desktop-platform/src/lifecycle/session.rs
-libdiscord/desktop/discord-desktop-platform/src/lifecycle/viewport.rs
 libdiscord/desktop/discord-desktop-platform/src/logs.rs
 libdiscord/desktop/discord-desktop-platform/src/main_watchdog.rs
 libdiscord/desktop/discord-desktop-platform/src/mem.rs
@@ -3789,6 +3792,7 @@ libdiscord/desktop/discord-desktop-platform/src/webview/webview2_link.rs
 libdiscord/desktop/discord-desktop-platform/src/webview2_check.rs
 libdiscord/desktop/discord-desktop-platform/src/webview_warm.rs
 libdiscord/desktop/discord-desktop-platform/src/win_composition.rs
+libdiscord/desktop/discord-desktop-platform/src/win_dispatcher_queue.rs
 libdiscord/desktop/discord-desktop-platform/src/win_display_color.rs
 libdiscord/desktop/discord-desktop-platform/src/win_page_window.rs
 libdiscord/desktop/discord-desktop-platform/src/win_taskbar.rs
@@ -4114,6 +4118,7 @@ libdiscord/desktop/discord-desktop-safety-view/src/email_verification.rs
 libdiscord/desktop/discord-desktop-safety-view/src/guild_lockdown.rs
 libdiscord/desktop/discord-desktop-safety-view/src/lib.rs
 libdiscord/desktop/discord-desktop-safety-view/src/mention_raid.rs
+libdiscord/desktop/discord-desktop-safety-view/src/mod_action.rs
 libdiscord/desktop/discord-desktop-safety-view/src/raid_followups.rs
 libdiscord/desktop/discord-desktop-safety-view/src/report_raid.rs
 libdiscord/desktop/discord-desktop-safety-view/src/standing.rs
@@ -4351,6 +4356,7 @@ libdiscord/desktop/discord-desktop-user-settings-view/src/content_social/apply.r
 libdiscord/desktop/discord-desktop-user-settings-view/src/content_social/games.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/content_social/mod.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/content_social/restricted.rs
+libdiscord/desktop/discord-desktop-user-settings-view/src/developer.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/gift_inventory/mod.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/gift_inventory/promotions.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/gift_inventory/view.rs
@@ -5392,6 +5398,7 @@ libdiscord/media_engine/components/video/coding/system-video-coding/src/dxva_dec
 libdiscord/media_engine/components/video/coding/system-video-coding/src/hw_adapters.rs
 libdiscord/media_engine/components/video/coding/system-video-coding/src/mf_decode.rs
 libdiscord/media_engine/components/video/coding/system-video-coding/src/mf_decode/playback_probe.rs
+libdiscord/media_engine/components/video/coding/system-video-coding/src/mf_error.rs
 libdiscord/media_engine/components/video/coding/system-video-coding/src/mf_playback_probe.rs
 libdiscord/media_engine/components/video/coding/system-video-coding/src/mf_repack.rs
 libdiscord/media_engine/components/video/coding/system-video-coding/src/readback_buffers.rs
