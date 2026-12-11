@@ -167,7 +167,6 @@
 /checkpoint/complete
 /clips/autoclips/game-capabilities/{}
 /collectibles-products/{}
-/conjure
 /conjure/applications/{}/channels
 /conjure/projects
 /conjure/projects/{}
@@ -208,17 +207,16 @@
 /developers/docs/resources/webhook
 /developers/servers/{}
 /developers/teams
+/discovery
 /discovery/applications
 /discovery/applications/categories/{}
 /discovery/applications/{}
 /discovery/applications/{}/store
 /discovery/applications/{}/store/{}
-/discovery/games
 /discovery/servers
 /dismissible-content/arbitrate
 /download
 /downloads
-/e
 /embeds/video-frame
 /emojis/{}/source
 /entitlements/gift-codes/{}
@@ -236,7 +234,6 @@
 /family-center/{}/restricted-schedule/rules/{}
 /family-center/{}/settings-and-consents
 /family-center/{}/settings-proto
-/feature/badges
 /feature/boost
 /feature/family-center/my-family/{}/{}
 /feedback-reports
@@ -256,13 +253,13 @@
 /gifs/select
 /gifts
 /gifts/{}/login
+/giphy
 /gravity-content
 /guidelines
 /guild-discovery
 /guilds
 /guilds/automations/email-domain-lookup
 /guilds/automations/email-domain-lookup/verify-code
-/guilds/create
 /guilds/templates/{}
 /guilds/{}
 /guilds/{}/ack/{}/{}
@@ -412,7 +409,6 @@
 /guilds/{}/welcome-screen
 /guilds/{}/widget
 /hub-waitlist/signup
-/icymi
 /index/servers/{}
 /integrations/{}/join
 /interactions
@@ -421,6 +417,7 @@
 /invites/{}
 /join-requests/{}
 /join-requests/{}/interview
+/klipy
 /library
 /library/{}/test-mode
 /library/{}/{}
@@ -470,7 +467,6 @@
 /private/clip-feedback
 /quest-home
 /quest-home?filter=reward_virtual_currency
-/quest-home?open_hexagon_perks_modal=true
 /quest-preview
 /quests/creatives/{}/claim-reward
 /quests/creatives/{}/dismiss
@@ -488,14 +484,12 @@
 /quests/{}/reward-code
 /quests/{}/video-progress
 /quests/{}/{}
+/r
 /ra/{}
 /redeem?code={}
 /referrals/{}
-/register
-/reject-ip
 /reject-mfa
 /releases
-/report
 /reporting/menu/{}
 /reporting/review
 /reporting/unauthenticated/menu/{}
@@ -554,6 +548,7 @@
 /surveys/{}/session
 /surveys/{}/session/submit
 /template/{}
+/tenor
 /terms
 /threads/bulk
 /thumbnails/high/url
@@ -689,7 +684,6 @@
 /voice/{}/match-public-key
 /wasntme/{}
 /webhooks/{}
-/welcome
 /widget?id={}&theme=dark
 /wishlists/{}
 /{}
