@@ -37,7 +37,6 @@ dads.discord.tools
 datadog.discord.tools
 design.discord.tools
 dis.gd
-discord.co
 discord.com
 discord.facepunch.com
 discord.gg
@@ -107,10 +106,6 @@ sessionshare.sp-int.playstation.com
 shop-asset-preview.libdiscord.invalid
 sketchfab.com
 soundcloud.com
-staging-gift.discord.co
-staging-invite.discord.co
-staging-template.discord.co
-staging.discord.co
 static-cdn.jtvnw.net
 status.discord.com
 status.shockbyte.com
