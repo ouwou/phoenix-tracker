@@ -33,6 +33,7 @@ gpui-pre-linux/src/linux/wayland/client/discord_file_transfer.rs
 gpui-pre-linux/src/linux/wayland/client/discord_linux_windows.rs
 gpui-pre-linux/src/linux/wayland/client/discord_missing_keymap.rs
 gpui-pre-linux/src/linux/wayland/client/discord_pointer_lock.rs
+gpui-pre-linux/src/linux/wayland/client/discord_second_connection.rs
 gpui-pre-linux/src/linux/wayland/client/discord_text_input.rs
 gpui-pre-linux/src/linux/wayland/client/discord_text_input_v3.rs
 gpui-pre-linux/src/linux/wayland/client/discord_touch.rs
