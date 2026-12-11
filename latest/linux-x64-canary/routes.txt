@@ -462,6 +462,7 @@
 /private/clip-feedback
 /quest-home
 /quest-home?filter=reward_virtual_currency
+/quest-home?open_hexagon_perks_modal=true
 /quest-preview
 /quests/creatives/{}/claim-reward
 /quests/creatives/{}/dismiss
