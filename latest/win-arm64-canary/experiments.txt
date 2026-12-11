@@ -435,6 +435,7 @@
 2026-12-custom-typing-indicator-desktop
 2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal
 2026-12-desktop-channel-tabs
+2026-12-eea-uk-immediate-delivery-checkbox
 2026-12-gift-nitro-expiration-winback
 2026-12-holiday-gift-card-marketing
 2026-12-krisp-bf16-sgemv
@@ -448,4 +449,5 @@
 2026-12-syntax-highlighting-2
 2026-12-virtual-backgrounds-android
 2026-12-vmaf-on-the-gpu
+2026-12-windows-vsr
 2026-12-word-count-upsell-brand-refresh

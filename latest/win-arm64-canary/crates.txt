@@ -157,7 +157,6 @@ rustls-pki-types@1.16.0
 rustls-platform-verifier@0.7.1
 rustls-webpki@0.103.16
 rustls@0.23.46
-rusty-leveldb@4.0.2
 salsa20@0.10.2
 schemars@1.2.3
 seahash@4.1.0
