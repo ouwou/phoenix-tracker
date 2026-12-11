@@ -101,6 +101,7 @@ gpui-pre/src/keymap/context.rs
 gpui-pre/src/path_winding.rs
 gpui-pre/src/platform.rs
 gpui-pre/src/platform/app_menu.rs
+gpui-pre/src/platform/discord_pointer_lock.rs
 gpui-pre/src/platform/keystroke.rs
 gpui-pre/src/platform_scheduler.rs
 gpui-pre/src/profiler.rs
@@ -149,6 +150,7 @@ gpui-pre/src/window/discord_idle_frames.rs
 gpui-pre/src/window/discord_ime_handoff.rs
 gpui-pre/src/window/discord_invalidation.rs
 gpui-pre/src/window/discord_layer_transforms.rs
+gpui-pre/src/window/discord_pointer_lock.rs
 gpui-pre/src/window/discord_surfaces.rs
 gpui-pre/src/window/discord_text_model.rs
 gpui-pre/src/window/discord_width_invariance.rs
