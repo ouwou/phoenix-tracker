@@ -102,9 +102,9 @@ message BroadcastSettings {
 }
 
 message ChannelIconEmoji {
-  google.protobuf.Int32Value id = 1;
+  google.protobuf.Int64Value id = 1;
   google.protobuf.StringValue name = 2;
-  google.protobuf.Int32Value color = 3;
+  google.protobuf.Int64Value color = 3;
 }
 
 message ChannelListSettings {
@@ -170,7 +170,7 @@ message DebugSettings {
 }
 
 message DefaultReactionEmoji {
-  google.protobuf.Int32Value emoji_id = 1;
+  google.protobuf.Int64Value emoji_id = 1;
   google.protobuf.StringValue emoji_name = 2;
   google.protobuf.BoolValue animated = 3;
   google.protobuf.BoolValue disable_double_tap = 4;
@@ -228,9 +228,9 @@ message GuildDismissibleContentState {
 
 message GuildFolder {
   repeated fixed64 guild_ids = 1;
-  google.protobuf.Int32Value id = 2;
+  google.protobuf.Int64Value id = 2;
   google.protobuf.StringValue name = 3;
-  google.protobuf.Int32Value color = 4;
+  google.protobuf.Int64Value color = 4;
 }
 
 message GuildFolders {
@@ -263,8 +263,8 @@ message InAppFeedbackSettings {
 }
 
 message InAppFeedbackState {
-  google.protobuf.Int32Value last_impression_time = 1;
-  google.protobuf.Int32Value opt_out_expiry_time = 2;
+  google.protobuf.Int64Value last_impression_time = 1;
+  google.protobuf.Int64Value opt_out_expiry_time = 2;
 }
 
 message InboxSettings {
@@ -346,7 +346,7 @@ message PrivacySettings {
   google.protobuf.BoolValue show_local_time = 31;
   int32 profile_visibility = 32;
   google.protobuf.BoolValue hide_friend_request_notes = 33;
-  repeated int32 ad_topic_opt_outs = 34;
+  repeated int64 ad_topic_opt_outs = 34;
   google.protobuf.BoolValue swp_message_promotion_opted_out = 35;
   google.protobuf.BoolValue personal_access_opted_out = 36;
   google.protobuf.BoolValue dm_friends_only = 37;
@@ -392,7 +392,7 @@ message StatusSettings {
   CustomStatus custom_status = 2;
   google.protobuf.BoolValue show_current_game = 3;
   fixed64 status_expires_at_ms = 4;
-  google.protobuf.Int32Value status_created_at_ms = 5;
+  google.protobuf.Int64Value status_created_at_ms = 5;
 }
 
 message TextAndImagesSettings {

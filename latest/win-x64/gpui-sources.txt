@@ -75,6 +75,7 @@ gpui-pre-windows/src/system_settings.rs
 gpui-pre-windows/src/touch_keyboard.rs
 gpui-pre-windows/src/tsf.rs
 gpui-pre-windows/src/util.rs
+gpui-pre-windows/src/util/discord_panning_cursors.rs
 gpui-pre-windows/src/vsync.rs
 gpui-pre-windows/src/window.rs
 gpui-pre-windows/src/window/discord_a11y_adapters.rs
