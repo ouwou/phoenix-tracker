@@ -237,7 +237,6 @@
 2026-09-silp-direct-to-discoverable
 2026-09-single-cpu-copy
 2026-09-soundboard-echo
-2026-09-soundboard-quick-action
 2026-09-try-display-name-style
 2026-09-update-email-settings-copy-subtext
 2026-09-user-profile-premium-try-it-out-mobile-refresh
@@ -437,6 +436,7 @@
 2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal
 2026-12-desktop-channel-tabs
 2026-12-gift-nitro-expiration-winback
+2026-12-holiday-gift-card-marketing
 2026-12-krisp-bf16-sgemv
 2026-12-mega-lettuce
 2026-12-mobile-markdown-preview

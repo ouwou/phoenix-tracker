@@ -484,7 +484,6 @@
 /quests/{}/reward-code
 /quests/{}/video-progress
 /quests/{}/{}
-/r
 /ra/{}
 /redeem?code={}
 /referrals/{}
