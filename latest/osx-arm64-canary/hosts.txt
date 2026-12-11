@@ -5,6 +5,7 @@ account.riotgames.com
 aes.sgp.pvp.net
 age-verification-k-id.privately.swiss
 api.lab.amplitude.com
+api.spotify.com
 api.stripe.com
 api.twitch.tv
 apps.apple.com
@@ -69,6 +70,7 @@ js.braintreegateway.com
 js.hcaptcha.com
 js.stripe.com
 kit.cash.app
+learn.microsoft.com
 letterboxd.com
 login.cloudflareaccess.org
 maps.googleapis.com
@@ -142,7 +144,6 @@ www.google.com
 www.googleapis.com
 www.igdb.com
 www.instagram.com
-www.meta.com
 www.micromania.fr
 www.paypal.com
 www.reddit.com
