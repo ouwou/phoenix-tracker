@@ -234,6 +234,7 @@ settings/safety-raid-protection.svg
 settings/safety-spam-protection.svg
 settings/temp-upload-icon-plus.svg
 settings/temp-upload-icon.svg
+settings/trending-arrow.svg
 settings/verification-role.svg
 setup_progress/boost-gem-illocon.svg
 tutorial/quest_dot.svg
