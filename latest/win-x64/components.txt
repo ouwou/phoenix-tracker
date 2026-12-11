@@ -55,6 +55,7 @@ mana_gpui::components::blob_mask::rail::HoverMount
 mana_gpui::components::blob_mask::rail::HoverRegion
 mana_gpui::components::blob_mask::rail::PillPop
 mana_gpui::components::blob_mask::sprite::BlobFillLog
+mana_gpui::components::blob_mask::sprite::BlobImagePaints
 mana_gpui::components::blob_mask::sprite::BlobSprite
 mana_gpui::components::blob_mask::sprite::Pending
 mana_gpui::components::blob_mask::sprite::SpriteSlot

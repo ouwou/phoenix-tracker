@@ -5,6 +5,7 @@ app-chrome
 app-state
 apps-model
 asset-pack
+assets
 async-state
 auth
 boosting-model
@@ -16,6 +17,7 @@ clips
 cloudsync
 conjure
 conjure-model
+cpu-sampler
 crash
 crash-outbox
 crash-reporter
@@ -40,6 +42,7 @@ guild-settings-model
 hash
 hdr
 heartbeat-session
+highlight
 hook-inject
 hook-ipc
 html-text

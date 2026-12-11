@@ -102,9 +102,9 @@ message BroadcastSettings {
 }
 
 message ChannelIconEmoji {
-  google.protobuf.Int64Value id = 1;
+  google.protobuf.Int32Value id = 1;
   google.protobuf.StringValue name = 2;
-  google.protobuf.Int64Value color = 3;
+  google.protobuf.Int32Value color = 3;
 }
 
 message ChannelListSettings {
@@ -170,7 +170,7 @@ message DebugSettings {
 }
 
 message DefaultReactionEmoji {
-  google.protobuf.Int64Value emoji_id = 1;
+  google.protobuf.Int32Value emoji_id = 1;
   google.protobuf.StringValue emoji_name = 2;
   google.protobuf.BoolValue animated = 3;
   google.protobuf.BoolValue disable_double_tap = 4;
@@ -228,9 +228,9 @@ message GuildDismissibleContentState {
 
 message GuildFolder {
   repeated fixed64 guild_ids = 1;
-  google.protobuf.Int64Value id = 2;
+  google.protobuf.Int32Value id = 2;
   google.protobuf.StringValue name = 3;
-  google.protobuf.Int64Value color = 4;
+  google.protobuf.Int32Value color = 4;
 }
 
 message GuildFolders {
@@ -263,8 +263,8 @@ message InAppFeedbackSettings {
 }
 
 message InAppFeedbackState {
-  google.protobuf.Int64Value last_impression_time = 1;
-  google.protobuf.Int64Value opt_out_expiry_time = 2;
+  google.protobuf.Int32Value last_impression_time = 1;
+  google.protobuf.Int32Value opt_out_expiry_time = 2;
 }
 
 message InboxSettings {
@@ -364,6 +364,8 @@ message SafetySettings {
   bool ignore_profile_speedbump_disabled = 2;
   SpendingLimitSettings spending_limit_settings = 3;
   google.protobuf.BoolValue subscription_purchases_allowed = 4;
+  google.protobuf.BoolValue dm_friends_only_override = 5;
+  int32 profile_visibility_override = 6;
 }
 
 message SelfHarmContentSettings {
@@ -390,7 +392,7 @@ message StatusSettings {
   CustomStatus custom_status = 2;
   google.protobuf.BoolValue show_current_game = 3;
   fixed64 status_expires_at_ms = 4;
-  google.protobuf.Int64Value status_created_at_ms = 5;
+  google.protobuf.Int32Value status_created_at_ms = 5;
 }
 
 message TextAndImagesSettings {

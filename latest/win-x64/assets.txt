@@ -241,8 +241,11 @@ tutorial/quest_ring_inner.svg
 tutorial/quest_ring_outer.svg
 tutorial/quest_top.svg
 voice/devices_not_found.svg
+voice/feedback-modal-happy-refresh.svg
 voice/feedback-modal-happy.svg
+voice/feedback-modal-neutral-refresh.svg
 voice/feedback-modal-neutral.svg
+voice/feedback-modal-sad-refresh.svg
 voice/feedback-modal-sad.svg
 voice/img_sub_hands.svg
 voice/native_picker_guide.svg

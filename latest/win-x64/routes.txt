@@ -250,6 +250,7 @@
 /developers/teams
 /discoverable-guilds
 /discoverable-guilds/search
+/discovery
 /discovery/applications
 /discovery/applications/categories/{}
 /discovery/applications/{}
@@ -314,6 +315,7 @@
 /gravity-custom-channel-scores
 /gravity-recommended-guilds
 /guidelines
+/guild-discovery
 /guilds
 /guilds/automations/email-domain-lookup
 /guilds/automations/email-domain-lookup/verify-code
@@ -400,6 +402,7 @@
 /guilds/{}/premium-guild-subscriptions
 /guilds/{}/premium/subscriptions
 /guilds/{}/premium/subscriptions/{}
+/guilds/{}/preview
 /guilds/{}/products
 /guilds/{}/products/attachments
 /guilds/{}/products/listings
@@ -535,6 +538,7 @@
 /private/clip-feedback
 /promotions
 /quest-home
+/quest-home?open_hexagon_perks_modal=true
 /quest-preview
 /quests/@me
 /quests/@me/claimed
@@ -573,7 +577,6 @@
 /reporting/unauthenticated/{}/verify
 /reporting/{}
 /reset
-/s
 /safety-flows/task
 /safety-hub/@me
 /safety-hub/request-review/{}
