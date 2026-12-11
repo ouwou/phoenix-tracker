@@ -243,6 +243,7 @@
 /game-organization-invites/{}/join
 /game-organizations
 /game-organizations/linkable/@me/{}
+/game-organizations/{}
 /game-organizations/{}/{}/invites
 /games
 /games/detectable
@@ -497,6 +498,7 @@
 /reporting/unauthenticated/{}/verify
 /reporting/{}
 /reset
+/s
 /safety-flows/task
 /safety-hub/request-review/{}
 /safety-hub/suspended/request-review/{}
