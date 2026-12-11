@@ -235,6 +235,7 @@
 /game-organization-invites/{}/join
 /game-organizations
 /game-organizations/linkable/@me/{}
+/game-organizations/{}
 /game-organizations/{}/{}/invites
 /games
 /games/detectable
