@@ -33,7 +33,6 @@ dads.discord.tools
 datadog.discord.tools
 design.discord.tools
 dis.gd
-discord.co
 discord.com
 discord.facepunch.com
 discord.gg
@@ -55,6 +54,7 @@ i.scdn.co
 i.ytimg.com
 id.embark.games
 images-ext-1.discordapp.net
+images-ext-2.discordapp.net
 img.youtube.com
 infinitynikki.infoldgames.com
 instagram.com
@@ -66,6 +66,7 @@ letterboxd.com
 login.cloudflareaccess.org
 maps.googleapis.com
 marvelrivals.com
+media.discord.com
 media.discordapp.net
 myaccount.ea.com
 ns.adobe.com
@@ -90,12 +91,7 @@ shockbyte.com
 shop-asset-preview.libdiscord.invalid
 sketchfab.com
 soundcloud.com
-staging-gift.discord.co
-staging-invite.discord.co
-staging-template.discord.co
-staging.discord.co
 static-cdn.jtvnw.net
-status.shockbyte.com
 steamcommunity.com
 store.steampowered.com
 stripe.com

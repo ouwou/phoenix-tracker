@@ -189,7 +189,6 @@ subtle@2.6.1
 svgtypes@0.16.2
 symphonia-bundle-flac@0.5.5
 symphonia-bundle-mp3@0.5.5
-symphonia-codec-alac@0.5.5
 symphonia-codec-pcm@0.5.5
 symphonia-codec-vorbis@0.5.5
 symphonia-core@0.5.5
