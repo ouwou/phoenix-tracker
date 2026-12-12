@@ -244,7 +244,8 @@ def settings(r):
 
 def _set_settings(c):
     """The rows of settings() from the function that sets a setting by its key,
-    found by its "unknown setting" error. None unless it has every boolean key."""
+    found by its "unknown setting" error. None unless it has every boolean key
+    and every literal that starts like a setting key was read."""
     bools = {tuple(names) for names in c.str_luts().values()
              if "status.show_current_game" in names and all(SETTING.fullmatch(n.encode()) for n in names)}
     if len(bools) != 1:
@@ -254,9 +255,11 @@ def _set_settings(c):
     starts = [f[0] for f in funcs]
     setters = {funcs[bisect.bisect_right(starts, s) - 1] for va in c.literal_vas(b"\x10unknown setting \xc0\x00")
                for s in sites.get(va - c.img.base, ())}
+    groups = tuple({k.split(".")[0].encode() + b"." for k in kind})
     for start, end in sorted(setters):
-        keys = {k.decode() for k in compares.compared(c, start, end) if SETTING.fullmatch(k)}
-        if keys >= set(kind):
+        found, unread = compares.compared(c, start, end)
+        keys = {k.decode() for k in found if SETTING.fullmatch(k)}
+        if keys >= set(kind) and not any(c.d.startswith(groups, c.roff(rva)) for rva in unread):
             return [f"{k}\tbool\t{kind[k]}" if k in kind else f"{k}\t-\t-" for k in sorted(keys)]
     return None
 

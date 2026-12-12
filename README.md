@@ -315,8 +315,8 @@ The other tables are read the same way, from what the code points at:
   the function that sets a setting compares its argument with, read by
   `extract/compares.py`. That function also takes
   `notifications.upcoming_server_event_notifications`, which the array never
-  listed. If a boolean setting is missing from it, the reader returns
-  nothing and the run fails. The ids of the
+  listed. If a boolean setting is missing from it, or the length of a key
+  can't be told, the reader returns nothing and the run fails. The ids of the
   boolean settings come from the function that maps that enum to its key,
   compiled to a table of lengths (u64 up to 2.0.2, bytes from 2.0.3) and a
   table of offsets. A key of another kind is `null`. Build 2498's
