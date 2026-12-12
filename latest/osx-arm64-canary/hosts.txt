@@ -52,10 +52,12 @@ etsy.com
 example.com
 facebook.com
 family.k-id.com
+giphy.com
 github.com
 hcaptcha.com
 hooks.stripe.com
 i.dis.gd
+i.giphy.com
 i.imgur.com
 i.scdn.co
 i.ytimg.com
@@ -75,6 +77,7 @@ login.cloudflareaccess.org
 maps.googleapis.com
 marvelrivals.com
 media.discordapp.net
+media.giphy.com
 music.amazon.com
 music.amazon.es
 music.amazon.fr
