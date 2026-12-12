@@ -117,6 +117,7 @@
 /channels/{}/linked-lobby
 /channels/{}/media-post-preview
 /channels/{}/messages
+/channels/{}/messages/ack
 /channels/{}/messages/announcement
 /channels/{}/messages/pins
 /channels/{}/messages/pins/{}
@@ -213,6 +214,7 @@
 /entitlements/gift-codes/{}
 /entitlements/gift-codes/{}/redeem
 /entitlements/partner-promotions/{}
+/error/reason
 /events/{}
 /events/{}/{}
 /events/{}/{}/{}
