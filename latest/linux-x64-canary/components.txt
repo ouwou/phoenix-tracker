@@ -122,6 +122,7 @@ mana_gpui::components::lottie_icon::State
 mana_gpui::components::min_content::Measured
 mana_gpui::components::min_content::MinContentText
 mana_gpui::components::misc::SkeletonSpec
+mana_gpui::components::modal_card_box::InModal
 mana_gpui::components::motion::animate::ChangeSlot
 mana_gpui::components::motion::animate::ColorAndValue
 mana_gpui::components::motion::animate::ColorSlot

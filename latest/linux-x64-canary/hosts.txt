@@ -136,6 +136,5 @@ www.walmart.com
 www.xbox.com
 www.youtube.com
 x.com
-xbox.com
 youtu.be
 youtube.com

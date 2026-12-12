@@ -15,6 +15,7 @@
 2025-10-video-frame-rate-validation
 2025-11-enhanced-jpeg-encoding-on-ios
 2025-11-global-frame-pool-lock
+2025-11-mana-context-menu
 2025-11-overlay-chat
 2025-11-shockbyte-degraded
 2025-11-video-end-card-v2
@@ -47,8 +48,10 @@
 2026-02-gifting-modal-redesign
 2026-02-go-live-hdr
 2026-02-join-game-community-cta
+2026-02-lazy-load-all-images
 2026-02-longer-group-dm-invites
 2026-02-mana-playground-access
+2026-02-mobile-visual-refresh
 2026-02-mobile-volume-output-slider-removal
 2026-02-non-dm-gifting-modal-redesign
 2026-02-premium-offer-reminder-xp
@@ -75,6 +78,7 @@
 2026-03-soundmoji-sending
 2026-03-steelseries-3p-recurring
 2026-03-surface-direct-renderer
+2026-03-video-capture-device-no-reuse
 2026-03-wysiwyg-user-profile-editing
 2026-04-attachment-quality-metrics
 2026-04-browser-transceiver-padding-removal
@@ -135,6 +139,7 @@
 2026-06-quest-home-layout-visual-tweaks
 2026-06-server-ladder
 2026-06-topical-navigation-guild
+2026-06-upscale-small-captured-frames
 2026-06-web-vitals-monitoring
 2026-06-wmf-cpu-encode-intel
 2026-07-app-channels
@@ -149,6 +154,7 @@
 2026-07-manual-age-assurance-fallback
 2026-07-mobile-emoji-suggestions
 2026-07-nitro-floating-subscribe
+2026-07-nvenc-reconstructed-frames
 2026-07-onyx
 2026-07-orbchievements
 2026-07-parental-consent-warning-fetch
@@ -436,6 +442,7 @@
 2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal
 2026-12-desktop-channel-tabs
 2026-12-eea-uk-immediate-delivery-checkbox
+2026-12-family-center-subscription-parental-consent
 2026-12-gift-nitro-expiration-winback
 2026-12-holiday-gift-card-marketing
 2026-12-krisp-bf16-sgemv
@@ -443,6 +450,7 @@
 2026-12-mobile-markdown-preview
 2026-12-phoenix-app-access-desktop
 2026-12-phoenix-rollout-desktop
+2026-12-screen-share-dtx-av-sync
 2026-12-soundboard-mobile-nux
 2026-12-soundboard-new-sounds-badge-mobile
 2026-12-steam-streaming-audio-device-warning
