@@ -17,7 +17,8 @@ LITERAL_ROUTE = re.compile(r"(?=/[a-z@])" + ROUTE.pattern)
 URL_HOST = re.compile(r"(?:https?|wss?)://([a-z0-9-]+(?:\.[a-z0-9-]+)+)(.?)")
 HOSTNAME = re.compile(r"[a-z0-9-]+(?:\.[a-z0-9-]+)+")
 SETTING = re.compile(rb"[a-z_]+\.[a-z0-9_.]+")
-VERSION = re.compile(r"\d+\.\d+\.\d+-[a-z]+\.(\d{14})\.g([0-9a-f]{7,12})")
+# From 2.0.101497 the date sits between the timestamp and the sha.
+VERSION = re.compile(r"\d+\.\d+\.\d+-[a-z]+\.(\d{14})(?:\.\d{4}-\d\d-\d\d)?\.g([0-9a-f]{7,12})")
 
 
 class Reader:
