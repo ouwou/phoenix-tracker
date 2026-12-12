@@ -7,6 +7,7 @@ discord_desktop_kit::discovery_header::MoreState
 discord_desktop_kit::discovery_header::MoreTab
 discord_desktop_kit::discovery_header::Trigger
 discord_desktop_kit::emoji_button::Sprite
+discord_desktop_kit::expression_picker_refresh::inspector::Presence
 discord_desktop_kit::fn_view::FnView
 discord_desktop_kit::member_activity_badge::HostedStat
 discord_desktop_kit::settings::boost::BannerUploader
@@ -23,7 +24,6 @@ discord_desktop_kit::sidebar_holds::ActionRowsReads
 discord_desktop_kit::sticker_previews::CaretScroll
 discord_desktop_kit::sticker_previews::ContainerScroll
 discord_desktop_kit::text_layout::inline_flow::InlineFlow
-discord_desktop_kit::ui::copy_tooltip::CopyState
 discord_desktop_kit::while_drawn::InWindow
 mana_foundation::components::a11y_relations::A11yAnchor
 mana_foundation::components::a11y_relations::A11yGroupMembers
@@ -95,6 +95,7 @@ mana_gpui::components::focus_reveal::Measure
 mana_gpui::components::focus_ring::FocusBackdrop
 mana_gpui::components::focus_ring::FocusRingScope
 mana_gpui::components::focus_ring::RingsAbove
+mana_gpui::components::focus_ring::RingsBelow
 mana_gpui::components::focus_ring::ScopedDeferred
 mana_gpui::components::focus_ring::SurfaceRings
 mana_gpui::components::focus_within::Drawing
@@ -136,8 +137,6 @@ mana_gpui::components::motion::interaction::Tracked
 mana_gpui::components::motion::looping::LoopClock
 mana_gpui::components::motion::looping::LoopSlot
 mana_gpui::components::motion::looping::Looped
-mana_gpui::components::motion::resize::Measured
-mana_gpui::components::motion::resize::MotionResize
 mana_gpui::components::motion::reveal::Measured
 mana_gpui::components::motion::reveal::MotionReveal
 mana_gpui::components::motion::transform::DrawnThrough
@@ -162,6 +161,7 @@ mana_gpui::components::rive::Rive
 mana_gpui::components::rive::State
 mana_gpui::components::rive::files::Cache
 mana_gpui::components::scroller::ManaScrollbar
+mana_gpui::components::selectable::CarriedRoot
 mana_gpui::components::selectable::CarryLeaves
 mana_gpui::components::selectable::DocScope
 mana_gpui::components::selectable::MarkScope
