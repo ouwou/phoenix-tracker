@@ -15,8 +15,6 @@ discord_desktop_kit::settings::key_recorder::KeyRecorder
 discord_desktop_kit::settings::kit::CopyField
 discord_desktop_kit::settings::kit::CopyFieldState
 discord_desktop_kit::settings::kit::NoticeBar
-discord_desktop_kit::settings::kit::SettingChevron
-discord_desktop_kit::settings::kit::SettingPanel
 discord_desktop_kit::settings::kit::SlideSlot
 discord_desktop_kit::settings::sticky::StickyHeader
 discord_desktop_kit::settings::sticky::StickySide
@@ -55,7 +53,6 @@ mana_gpui::components::blob_mask::rail::HoverMount
 mana_gpui::components::blob_mask::rail::HoverRegion
 mana_gpui::components::blob_mask::rail::PillPop
 mana_gpui::components::blob_mask::sprite::BlobFillLog
-mana_gpui::components::blob_mask::sprite::BlobImagePaints
 mana_gpui::components::blob_mask::sprite::BlobSprite
 mana_gpui::components::blob_mask::sprite::Pending
 mana_gpui::components::blob_mask::sprite::SpriteSlot
@@ -142,7 +139,6 @@ mana_gpui::components::motion::reveal::Measured
 mana_gpui::components::motion::reveal::MotionReveal
 mana_gpui::components::motion::transform::DrawnThrough
 mana_gpui::components::motion::transform::Transformed
-mana_gpui::components::primary_baseline::PrimaryBaseline
 mana_gpui::components::pseudo_state::PseudoState
 mana_gpui::components::radio_indicator::Circles
 mana_gpui::components::radio_indicator::RadioIndicator

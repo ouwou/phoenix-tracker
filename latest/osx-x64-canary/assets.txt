@@ -80,6 +80,8 @@ game_library/cloud_sync/img_cloudupload_dark.svg
 game_library/cloud_sync/img_cloudupload_light.svg
 game_library/img_empty_game_library_dark.svg
 game_library/img_empty_game_library_light.svg
+go_live/preview-not-available-dark.svg
+go_live/preview-not-available-light.svg
 guild_home/home_server_placeholder_dark.svg
 guild_home/home_server_placeholder_light.svg
 illocons/apple.svg
