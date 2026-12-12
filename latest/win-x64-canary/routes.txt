@@ -215,6 +215,7 @@
 /dismissible-content/arbitrate
 /download
 /downloads
+/e
 /embeds/video-frame
 /emojis/{}/source
 /entitlements/gift-codes/{}
