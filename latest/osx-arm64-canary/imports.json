@@ -412,6 +412,7 @@
     "_CTFontCreateWithName",
     "_CTFontDescriptorCopyAttribute",
     "_CTFontDescriptorCreateWithAttributes",
+    "_CTFontDescriptorCreateWithNameAndSize",
     "_CTFontDrawGlyphs",
     "_CTFontGetAdvancesForGlyphs",
     "_CTFontGetAscent",

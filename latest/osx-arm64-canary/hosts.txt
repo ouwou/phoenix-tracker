@@ -107,7 +107,6 @@ shop-asset-preview.libdiscord.invalid
 sketchfab.com
 soundcloud.com
 static-cdn.jtvnw.net
-status.discord.com
 status.shockbyte.com
 steamcommunity.com
 store.steampowered.com
@@ -139,7 +138,6 @@ www.google.com
 www.googleapis.com
 www.igdb.com
 www.instagram.com
-www.meta.com
 www.micromania.fr
 www.paypal.com
 www.reddit.com
