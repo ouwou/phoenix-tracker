@@ -237,7 +237,7 @@ against `delta_manifest.json` before anything is written.
 | `hosts.txt` | host names in URLs, and bare host names under the same domains |
 | `gateway-opcodes.json` | gateway opcodes, name to number |
 | `gateway-events.json` | dispatch events the client registers a handler for, sorted by name |
-| `settings.json` | setting keys in the client's order, with the id of each boolean setting |
+| `settings.json` | setting keys in the client's order, or sorted from 2.0.101396, with the id of each boolean setting |
 | `proto/discord_protos/discord_users/v1/*.proto` | the user-settings protobuf schema |
 | `i18n/en-GB.json` | message keys of both message catalogs, with their en-GB text |
 | `i18n/en-US.json` | message keys with the English text the code holds for each |
@@ -303,7 +303,13 @@ The other tables are read the same way, from what the code points at:
   record holds a domain name and a slice of `{name, handler}` entries. The
   records are 32 or 40 bytes. The file lists each event name once, from
   both tables.
-- `settings.json` lists the static `&[&str]` of setting keys. The ids of the
+- `settings.json` lists the static `&[&str]` of setting keys. From
+  2.0.101396 the build has no such array. The keys are then the names that
+  the function that sets a setting compares its argument with, read by
+  `extract/compares.py`. That function also takes
+  `notifications.upcoming_server_event_notifications`, which the array never
+  listed. If a boolean setting is missing from it, the reader returns
+  nothing and the run fails. The ids of the
   boolean settings come from the function that maps that enum to its key,
   compiled to a table of lengths (u64 up to 2.0.2, bytes from 2.0.3) and a
   table of offsets. A key of another kind is `null`. Build 2498's

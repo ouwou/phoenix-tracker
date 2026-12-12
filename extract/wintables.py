@@ -1,10 +1,12 @@
 """The tables read from Discord.exe's code: routes, hosts, the gateway,
 settings and the build's identity. See README.md for what each holds."""
 
+import bisect
 import datetime
 import re
 import struct
 
+import compares
 import pearm64
 import pecode
 import peflow
@@ -199,7 +201,9 @@ def opcodes(r):
 
 def settings(r):
     """Setting keys from the static &[&str] of every key, with the boolean
-    kinds' ids from the enum-to-name table that holds only keys."""
+    kinds' ids from the enum-to-name table that holds only keys. From
+    2.0.101396 the build has no such array, and the keys are the names the
+    function that sets a setting compares its argument with, sorted."""
     c = r.code
     sl = r.slices()
     keys = None
@@ -218,13 +222,32 @@ def settings(r):
                 return None
             keys = names
     if keys is None:
-        return None
+        return _set_settings(c)
     # A build can hold the same table twice, from two copies of the function.
     bools = {tuple(names) for names in c.str_luts().values() if len(names) > 4 and set(names) <= set(keys)}
     if len(bools) != 1:
         return None
     kind = {k: i for i, k in enumerate(bools.pop())}
     return [f"{k}\tbool\t{kind[k]}" if k in kind else f"{k}\t-\t-" for k in keys]
+
+
+def _set_settings(c):
+    """The rows of settings() from the function that sets a setting by its key,
+    found by its "unknown setting" error. None unless it has every boolean key."""
+    bools = {tuple(names) for names in c.str_luts().values()
+             if "status.show_current_game" in names and all(SETTING.fullmatch(n.encode()) for n in names)}
+    if len(bools) != 1:
+        return None
+    kind = {k: i for i, k in enumerate(bools.pop())}
+    sites, funcs = c.lea_sites(), c.functions()
+    starts = [f[0] for f in funcs]
+    setters = {funcs[bisect.bisect_right(starts, s) - 1] for va in c.literal_vas(b"\x10unknown setting \xc0\x00")
+               for s in sites.get(va - c.img.base, ())}
+    for start, end in sorted(setters):
+        keys = {k.decode() for k in compares.compared(c, start, end) if SETTING.fullmatch(k)}
+        if keys >= set(kind):
+            return [f"{k}\tbool\t{kind[k]}" if k in kind else f"{k}\t-\t-" for k in sorted(keys)]
+    return None
 
 
 def build_identity(r):

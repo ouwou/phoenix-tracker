@@ -264,7 +264,8 @@ def tables(unpacked, target, update=None, hashes=None):
     out["gateway-events.json"] = sorted({x.split("\t")[0] for x in wintables.gateway_events(code)})
     keys = wintables.settings(code)
     if keys is not None:
-        # Setting keys in the order of the client's list of them. A bool setting has its id in the
+        # Setting keys in the order of the client's list of them, or sorted from 2.0.101396, which
+        # has no list. A bool setting has its id in the
         # client's table of boolean setting names; the other kinds aren't named in the build (null).
         out["settings.json"] = {k: ({"kind": "bool", "id": int(i)} if kind == "bool" else None)
                                 for k, kind, i in (x.split("\t") for x in keys)}
