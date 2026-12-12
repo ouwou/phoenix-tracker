@@ -38,6 +38,7 @@ hash
 hdr
 heartbeat-session
 highlight
+host-rt
 html-text
 http
 identity

@@ -93,7 +93,6 @@ shop-asset-preview.libdiscord.invalid
 sketchfab.com
 soundcloud.com
 static-cdn.jtvnw.net
-status.discord.com
 steamcommunity.com
 steelseries.com
 store.steampowered.com
