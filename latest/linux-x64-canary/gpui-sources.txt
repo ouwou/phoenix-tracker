@@ -14,7 +14,6 @@ gpui-base/src/focus_trap.rs
 gpui-base/src/reduce_motion.rs
 gpui-base/src/root.rs
 gpui-base/src/scrollbar.rs
-gpui-base/src/text/inline.rs
 gpui-base/src/text_boundary.rs
 gpui-base/src/text_selection.rs
 gpui-pre-http-client/src/http_client.rs

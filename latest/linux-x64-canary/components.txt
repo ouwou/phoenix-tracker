@@ -86,6 +86,7 @@ mana_gpui::components::floating::host::Host
 mana_gpui::components::floating::host::view::PopupView
 mana_gpui::components::floating::host::windows::PopupWindows
 mana_gpui::components::floating::layers::Layer
+mana_gpui::components::floating::motion::HiddenDraw
 mana_gpui::components::focus_jump_section::LayerStop
 mana_gpui::components::focus_reveal::Hook
 mana_gpui::components::focus_reveal::Measure
