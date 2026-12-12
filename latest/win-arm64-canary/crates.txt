@@ -175,6 +175,7 @@ sha2@0.10.9
 sharded-slab@0.1.7
 simdutf8@0.1.5
 simplecss@0.2.2
+skrifa@0.49.0
 slab@0.4.12
 slotmap@1.1.1
 smallvec@1.16.5

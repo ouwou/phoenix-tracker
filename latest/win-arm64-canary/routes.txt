@@ -79,6 +79,7 @@
 /billing/premium/switch-plan?plan_id={}&load_id={}
 /billing/promotions/{}
 /billing/verify-purchase-request
+/c
 /captcha/decider
 /captcha/{}
 /cdn-cgi/access/authorized
