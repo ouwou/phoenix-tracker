@@ -35,13 +35,13 @@ design.discord.tools
 dis.gd
 discord.com
 discord.facepunch.com
+discord.findahelpline.com
 discord.gg
 discord.sjc1.qualtrics.com
 discordapp.com
 discordapp.net
 discordstatus.com
 dl.discordapp.net
-docs.discord.com
 embed.music.apple.com
 etsy.com
 example.com
@@ -77,7 +77,6 @@ phoenix-external-reports.vibeyard.tools
 places.googleapis.com
 play.google.com
 playbpsr.com
-promos.discord.gg
 provisional-avatar.libdiscord.invalid
 ptb.discord.com
 pub-3d1a098fcb8443d186ffd2d8a48a32bf.r2.dev
@@ -90,8 +89,10 @@ shop-asset-preview.libdiscord.invalid
 sketchfab.com
 soundcloud.com
 static-cdn.jtvnw.net
+status.shockbyte.com
 steamcommunity.com
 steelseries.com
+stopncii.org
 store.steampowered.com
 stripe.com
 support-apps.discord.com
@@ -132,6 +133,5 @@ www.walmart.com
 www.xbox.com
 www.youtube.com
 x.com
-xbox.com
 youtu.be
 youtube.com
