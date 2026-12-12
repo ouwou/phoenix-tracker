@@ -235,6 +235,7 @@ against `delta_manifest.json` before anything is written.
 | `exports.txt` | the executable's exports, if any |
 | `routes.txt` | route templates with their arguments as `{}` (`/channels/{}/messages`), and routes without arguments (`/users/@me`) |
 | `hosts.txt` | host names in URLs, and bare host names under the same domains |
+| `paths.txt` | the environment variables the client reads (`LIBDISCORD_DATA_DIR`), and folder names with Phoenix in them (`-PhoenixData`) |
 | `gateway-opcodes.json` | gateway opcodes, name to number |
 | `gateway-events.json` | dispatch events the client registers a handler for, sorted by name |
 | `settings.json` | setting keys in the client's order, or sorted from 2.0.101396, with the id of each boolean setting |
@@ -303,6 +304,12 @@ The other tables are read the same way, from what the code points at:
   record holds a domain name and a slice of `{name, handler}` entries. The
   records are 32 or 40 bytes. The file lists each event name once, from
   both tables.
+- `paths.txt` takes the literals passed in registers that read as a
+  `DISCORD_` or `LIBDISCORD_` variable and aren't a message key. A few enum
+  names such as `DISCORD_RTC_DEBUG_POPOUT` read the same and are listed too.
+  Other file and folder names are left out. The
+  compiler inlines some of them in one build and not in the next, so they
+  would come and go without a change in Discord.
 - `settings.json` lists the static `&[&str]` of setting keys. From
   2.0.101396 the build has no such array. The keys are then the names that
   the function that sets a setting compares its argument with, read by

@@ -52,7 +52,7 @@ EXPERIMENT = re.compile(r"20\d\d-\d\d-[a-z][a-z0-9_-]*[a-z0-9]")
 # Every table file the extractor writes, apart from the .proto files under proto/.
 TABLES = (
     "build.json", "crates.txt", "first-party-crates.txt", "vendored-crates.txt", "sources.txt",
-    "gpui-sources.txt", "experiments.txt", "imports.json", "exports.txt", "routes.txt", "hosts.txt",
+    "gpui-sources.txt", "experiments.txt", "imports.json", "exports.txt", "routes.txt", "hosts.txt", "paths.txt",
     "gateway-opcodes.json", "gateway-events.json", "settings.json", "crash-reporter.json",
     "analytics.json", "flags.json", "channel-types.json", "keybinds.json", "slash-commands.txt",
     "assets.txt", "components.txt", "tokens.json", "i18n/en-GB.json", "i18n/en-US.json", "locales.txt",
@@ -256,6 +256,7 @@ def tables(unpacked, target, update=None, hashes=None):
         for rva, lens in sorted(code.literals()[1].items()):
             print(f"routes.txt: left out the literal at {rva:#x}, its uses pass lengths {lens}", file=sys.stderr)
     out["hosts.txt"] = wintables.hosts(code)
+    out["paths.txt"] = wintables.paths(code)
     ops = wintables.opcodes(code)
     if ops is not None:
         # Gateway opcodes, name to number, from the client's opcode-indexed name table.
@@ -324,6 +325,7 @@ def tables(unpacked, target, update=None, hashes=None):
         # Message keys of both catalogs with their en-GB text: "" where en-GB has no translation
         # yet, and for a key only the second catalog has, since it has no en-GB file.
         out["i18n/en-GB.json"] = keys
+        out["paths.txt"] = [x for x in out["paths.txt"] if x not in keys]
         out["locales.txt"] = locales
         english = i18n.english(code, keys)
         if english is not None:

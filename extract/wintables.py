@@ -19,6 +19,9 @@ LITERAL_ROUTE = re.compile(r"(?=/[a-z@])" + ROUTE.pattern)
 URL_HOST = re.compile(r"(?:https?|wss?)://([a-z0-9-]+(?:\.[a-z0-9-]+)+)(.?)")
 HOSTNAME = re.compile(r"[a-z0-9-]+(?:\.[a-z0-9-]+)+")
 SETTING = re.compile(rb"[a-z_]+\.[a-z0-9_.]+")
+ENV = re.compile(r"(?:LIB)?DISCORD_[A-Z0-9_]*[A-Z0-9]")
+# A wrong length runs into the next literal, so only a capitalised word may follow the name.
+FOLDER = re.compile(r"(?:-Phoenix|[Dd]iscord[ -]?[Pp]hoenix)(?:[A-Z][a-z]+)?")
 # From 2.0.101497 the date sits between the timestamp and the sha.
 VERSION = re.compile(r"\d+\.\d+\.\d+-[a-z]+\.(\d{14})(?:\.\d{4}-\d\d-\d\d)?\.g([0-9a-f]{7,12})")
 
@@ -103,6 +106,14 @@ def hosts(r):
     out |= {s for s in exact if HOSTNAME.fullmatch(s) and not s[0].isdigit()
             and ".".join(s.split(".")[-2:]) in domains}
     return sorted(out)
+
+
+def paths(r):
+    """The environment variables the client reads and the folder names with
+    Phoenix in them. A message key can read like a variable, so the caller
+    drops those."""
+    return sorted({s for s in r.args() if ENV.fullmatch(s)}
+                  | {s for s in r.args() | set(r.slices().values()) if FOLDER.fullmatch(s)})
 
 
 def _entry(c, off):
