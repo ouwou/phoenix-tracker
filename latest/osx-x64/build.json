@@ -5,6 +5,8 @@
   "channel": "development",
   "build": "2.0.101497",
   "bundle_version": "2.0.101497",
+  "git_sha": "5d078b930953ca14233a6ffbad37d9658dde23c4",
+  "build_timestamp": "2026-12-11T18:10:15Z",
   "rustc_commits": ["739adecd444342128b4ef32cbbd8352856cb1651"],
   "host_version": "2.0.101497",
   "package": {"sha256": "8e58cb20f3e3e535d95c2a65274b510cc41e00e0fe044ed3ade36fee1e783773", "size": 348450684},
