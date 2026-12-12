@@ -358,11 +358,9 @@
 2026-11-checkpoint-intro
 2026-11-console-connection-coachmark
 2026-11-cross-platform-game-bar
-2026-11-cti-desktop-viewer
 2026-11-cti-new-presets
 2026-11-cuj-survey-card
 2026-11-desktop-oop-media
-2026-11-desktop-window-occlusion-killswitch
 2026-11-discord-labs
 2026-11-eclair
 2026-11-embedded-app-platform-trace-detail
@@ -406,6 +404,8 @@
 2026-11-quest-home-tile-single-elements-pt-2
 2026-11-quest-home-tile-single-elements-pt-3
 2026-11-reaction-menu-redesign
+2026-11-redeemed-discount-from-api
+2026-11-remote-voice-controls
 2026-11-return-full-quest-status-in-decision
 2026-11-screen-share-dtx
 2026-11-server-cap-upsell-brand-refresh
@@ -431,6 +431,7 @@
 2026-12-amp-up-your-profile-negative-test
 2026-12-bear-claw
 2026-12-community-account-link-onboarding
+2026-12-contextual-mention-badge-colors
 2026-12-custom-typing-indicator-desktop
 2026-12-dcf-skip-rearbitration-on-unchanged-pool-removal
 2026-12-desktop-channel-tabs
@@ -444,6 +445,7 @@
 2026-12-phoenix-rollout-desktop
 2026-12-soundboard-mobile-nux
 2026-12-soundboard-new-sounds-badge-mobile
+2026-12-steam-streaming-audio-device-warning
 2026-12-super-lettuce
 2026-12-syntax-highlighting-2
 2026-12-virtual-backgrounds-android

@@ -43,6 +43,7 @@ heartbeat-session
 highlight
 hook-inject
 hook-ipc
+host-rt
 html-text
 http
 identity
