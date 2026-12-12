@@ -255,7 +255,6 @@ voice/native_picker_guide.svg
 voice/platform-playstation.svg
 voice/platform-xbox.svg
 voice/playstation5.svg
-voice/star_badge.svg
 voice/voice_channel_teapot.svg
 web/android.svg
 web/app_directory/confused-clyde.svg
