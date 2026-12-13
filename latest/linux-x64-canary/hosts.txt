@@ -25,7 +25,6 @@ cdn.discordapp.com
 challenges.cloudflare.com
 checkout.discord.com
 ciscobinary.openh264.org
-client.vibeyard.tools
 creator-support.discord.com
 crunchyroll.com
 d3ogqhtsivkon3.cloudfront.net
@@ -69,7 +68,6 @@ login.cloudflareaccess.org
 maps.googleapis.com
 marvelrivals.com
 media.discordapp.net
-merchant-ui-api.stripe.com
 myaccount.ea.com
 ns.adobe.com
 open.spotify.com
