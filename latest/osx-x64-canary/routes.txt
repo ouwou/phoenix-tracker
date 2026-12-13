@@ -167,6 +167,8 @@
 /checkpoint/complete
 /clips/autoclips/game-capabilities/{}
 /collectibles-products/{}
+/conjure
+/conjure/app/{}
 /conjure/applications/{}/channels
 /conjure/projects
 /conjure/projects/{}
@@ -212,6 +214,7 @@
 /discovery/applications/{}
 /discovery/applications/{}/store
 /discovery/applications/{}/store/{}
+/discovery/games
 /discovery/servers
 /dismissible-content/arbitrate
 /download
@@ -225,6 +228,7 @@
 /events/{}
 /events/{}/{}
 /events/{}/{}/{}
+/family-center
 /family-center/more-activity/{}/{}/{}/{}
 /family-center/share-iar-with-parents
 /family-center/{}/activity
@@ -233,6 +237,7 @@
 /family-center/{}/restricted-schedule/rules/{}
 /family-center/{}/settings-and-consents
 /family-center/{}/settings-proto
+/feature/badges
 /feature/family-center/my-family/{}/{}
 /feedback-reports
 /friend-suggestions/{}
@@ -254,9 +259,11 @@
 /gifts/{}/login
 /gravity-content
 /guidelines
+/guild-discovery
 /guilds
 /guilds/automations/email-domain-lookup
 /guilds/automations/email-domain-lookup/verify-code
+/guilds/create
 /guilds/templates/{}
 /guilds/{}
 /guilds/{}/ack/{}/{}
@@ -406,6 +413,7 @@
 /guilds/{}/welcome-screen
 /guilds/{}/widget
 /hub-waitlist/signup
+/icymi
 /index/servers/{}
 /integrations/{}/join
 /interactions
@@ -482,7 +490,11 @@
 /ra/{}
 /redeem?code={}
 /referrals/{}
+/register
+/reject-ip
+/reject-mfa
 /releases
+/report
 /reporting/menu/{}
 /reporting/review
 /reporting/unauthenticated/menu/{}
@@ -675,6 +687,7 @@
 /voice/{}/match-public-key
 /wasntme/{}
 /webhooks/{}
+/welcome
 /widget?id={}&theme=dark
 /wishlists/{}
 /{}
