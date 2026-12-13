@@ -116,6 +116,7 @@ qr
 quests-model
 reducers
 reporting
+resource
 rive-files
 rn-strings
 runtime-modules
