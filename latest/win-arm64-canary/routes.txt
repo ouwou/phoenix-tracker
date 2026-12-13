@@ -499,6 +499,7 @@
 /safety-hub/suspended/request-review/{}
 /science
 /servers
+/session/stalls
 /settings-proto
 /settings/advanced/activate-application-test-mode
 /settings/changelogs/{}
