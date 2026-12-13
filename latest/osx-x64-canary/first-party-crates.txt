@@ -106,6 +106,7 @@ outbox
 overlay-model
 perf
 phoenix-access
+png
 premium-model
 process
 profile-model
