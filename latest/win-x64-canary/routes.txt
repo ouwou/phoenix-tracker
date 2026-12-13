@@ -60,6 +60,8 @@
 /auth/register
 /auth/reset
 /auth/revert
+/auth/sessions
+/auth/sessions/debug/notifications
 /auth/sessions/logout
 /auth/verify
 /auth/verify/resend
@@ -164,6 +166,7 @@
 /channels/{}/{}/mod-report
 /channels/{}/{}/{}
 /channels/{}/{}/{}/{}
+/checkpoint
 /checkpoint/complete
 /clips/autoclips/game-capabilities/{}
 /collectibles-products/{}
@@ -226,6 +229,7 @@
 /events/{}/{}/{}
 /family-center
 /family-center/more-activity/{}/{}/{}/{}
+/family-center/share-iar-with-parents
 /family-center/{}/activity
 /family-center/{}/consents
 /family-center/{}/restricted-schedule/rule
@@ -439,6 +443,7 @@
 /mod-report/{}/close
 /mod-report/{}/reopen
 /oauth2/account-linking-campaigns
+/oauth2/account-linking-campaigns/detectable-apps
 /oauth2/applications/{}/assets
 /oauth2/applications/{}/rpc
 /oauth2/authorize
@@ -496,6 +501,7 @@
 /safety-hub/suspended/request-review/{}
 /science
 /servers
+/session/stalls
 /settings-proto
 /settings/advanced/activate-application-test-mode
 /settings/changelogs/{}
@@ -510,6 +516,7 @@
 /shop?tab={}
 /shop?tab={}&applicationId={}
 /shop?tab={}&category={}
+/soundboard-sounds/catalog
 /soundboard-sounds/{}/guild/{}
 /stage-instances
 /stage-instances/{}
@@ -553,11 +560,13 @@
 /users/@me/achievements/{}/claim
 /users/@me/agreements
 /users/@me/application-identities/{}/{}/config
+/users/@me/applications/role-connections
 /users/@me/applications/{}/entitlement-ticket
 /users/@me/applications/{}/entitlements
 /users/@me/applications/{}/ticket
 /users/@me/avatars/{}
 /users/@me/badges/settings
+/users/@me/billing/checkout-recovery
 /users/@me/billing/invoice
 /users/@me/billing/payment-sources
 /users/@me/billing/payment-sources/validate-billing-address
@@ -590,6 +599,8 @@
 /users/@me/claim-premium-collectibles-product
 /users/@me/clan
 /users/@me/connections/{}/{}
+/users/@me/contextual-referral-upsell-dismissals
+/users/@me/custom-themes
 /users/@me/developer-portal/onboarding
 /users/@me/devices
 /users/@me/devices/sync
@@ -615,6 +626,7 @@
 /users/@me/library/{}/{}
 /users/@me/library/{}/{}/installed
 /users/@me/linked-users
+/users/@me/meaningfully-online
 /users/@me/mentions/{}
 /users/@me/mfa/codes-verification
 /users/@me/mfa/sms/disable
@@ -639,6 +651,7 @@
 /users/@me/saved-messages
 /users/@me/saved-messages/bookmarks
 /users/@me/saved-messages/{}/{}
+/users/@me/scheduled-messages
 /users/@me/scheduled-messages/{}
 /users/@me/scheduled-messages/{}/send
 /users/@me/settings-proto/{}
