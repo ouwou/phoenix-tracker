@@ -5005,7 +5005,6 @@ libdiscord/desktop/discord-desktop/src/windows.rs
 libdiscord/desktop/discord-desktop/src/workspace.rs
 libdiscord/desktop/discord-desktop/src/workspace/forwarders.rs
 libdiscord/desktop/discord-desktop/src/workspace/forwarders/frame.rs
-libdiscord/desktop/discord-desktop/src/workspace/forwarders/frame_page.rs
 libdiscord/desktop/discord-desktop/src/workspace/forwarders/overlay_draw.rs
 libdiscord/desktop/discord-desktop/src/workspace/forwarders/window_root.rs
 libdiscord/desktop/discord-desktop/src/workspace/header_ui.rs
