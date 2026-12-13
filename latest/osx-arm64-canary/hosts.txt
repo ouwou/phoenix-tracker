@@ -5,7 +5,6 @@ account.riotgames.com
 aes.sgp.pvp.net
 age-verification-k-id.privately.swiss
 api.lab.amplitude.com
-api.spotify.com
 api.stripe.com
 api.twitch.tv
 apps.apple.com
@@ -38,6 +37,7 @@ design.discord.tools
 dis.gd
 discord.com
 discord.facepunch.com
+discord.findahelpline.com
 discord.gg
 discord.sjc1.qualtrics.com
 discordapp.com
@@ -68,7 +68,6 @@ js.braintreegateway.com
 js.hcaptcha.com
 js.stripe.com
 kit.cash.app
-learn.microsoft.com
 letterboxd.com
 login.cloudflareaccess.org
 maps.googleapis.com
@@ -108,6 +107,8 @@ soundcloud.com
 static-cdn.jtvnw.net
 status.shockbyte.com
 steamcommunity.com
+steelseries.com
+stopncii.org
 store.steampowered.com
 stripe.com
 support-apps.discord.com
