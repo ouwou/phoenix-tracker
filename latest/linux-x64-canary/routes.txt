@@ -165,7 +165,9 @@
 /checkpoint/complete
 /clips/autoclips/game-capabilities/{}
 /collectibles-products/{}
+/conjure/app/{}
 /conjure/applications/{}/channels
+/conjure/projects
 /conjure/projects/{}
 /conjure/projects/{}/collaborator-install
 /conjure/projects/{}/preview-dm
@@ -596,6 +598,7 @@
 /users/@me/claim-premium-collectibles-product
 /users/@me/clan
 /users/@me/connections/{}/{}
+/users/@me/contextual-referral-upsell-dismissals
 /users/@me/custom-themes
 /users/@me/developer-portal/onboarding
 /users/@me/devices
