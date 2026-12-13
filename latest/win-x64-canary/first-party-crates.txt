@@ -110,6 +110,7 @@ overlay-model
 overlay-proto
 perf
 phoenix-access
+png
 premium-model
 process
 profile-model
