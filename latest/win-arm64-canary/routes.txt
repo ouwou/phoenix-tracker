@@ -1,3 +1,4 @@
+/@me/{}
 /activate
 /activities
 /activities/shelf
