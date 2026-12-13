@@ -24,7 +24,6 @@ cdn.discord.com
 cdn.discordapp.com
 challenges.cloudflare.com
 checkout.discord.com
-client.vibeyard.tools
 creator-support.discord.com
 crunchyroll.com
 d3ogqhtsivkon3.cloudfront.net
