@@ -186,5 +186,6 @@ mana_gpui::components::text::DisplayText
 mana_gpui::components::text::OnBaseline
 mana_gpui::components::text::Text
 mana_gpui::components::tooltip_trigger::TooltipProbe
+mana_gpui::components::tooltip_trigger::TooltipTriggerElement
 mana_gpui::components::virtual_list::element::VirtualList
 mana_gpui::components::virtual_list::views::FitProbe

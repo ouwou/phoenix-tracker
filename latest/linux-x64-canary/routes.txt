@@ -162,6 +162,7 @@
 /channels/{}/{}/mod-report
 /channels/{}/{}/{}
 /channels/{}/{}/{}/{}
+/checkpoint
 /checkpoint/complete
 /clips/autoclips/game-capabilities/{}
 /collectibles-products/{}
@@ -498,6 +499,7 @@
 /safety-hub/suspended/request-review/{}
 /science
 /servers
+/session/stalls
 /settings-proto
 /settings/advanced/activate-application-test-mode
 /settings/changelogs/{}
