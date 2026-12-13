@@ -73,6 +73,7 @@ maps.googleapis.com
 marvelrivals.com
 media.discord.com
 media.discordapp.net
+merchant-ui-api.stripe.com
 music.amazon.com
 music.amazon.es
 music.amazon.fr
