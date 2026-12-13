@@ -49,6 +49,7 @@ log
 lottie
 markup
 matching
+math
 media
 members
 messaging
