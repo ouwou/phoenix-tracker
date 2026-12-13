@@ -68,6 +68,7 @@ login.cloudflareaccess.org
 maps.googleapis.com
 marvelrivals.com
 media.discordapp.net
+merchant-ui-api.stripe.com
 myaccount.ea.com
 ns.adobe.com
 open.spotify.com
