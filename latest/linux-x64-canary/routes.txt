@@ -483,7 +483,6 @@
 /ra/{}
 /redeem?code={}
 /referrals/{}
-/reject-mfa
 /releases
 /reporting/menu/{}
 /reporting/review
