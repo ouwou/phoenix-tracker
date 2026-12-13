@@ -34,13 +34,13 @@ design.discord.tools
 dis.gd
 discord.com
 discord.facepunch.com
+discord.findahelpline.com
 discord.gg
 discord.sjc1.qualtrics.com
 discordapp.com
 discordapp.net
 discordstatus.com
 dl.discordapp.net
-docs.discord.com
 embed.music.apple.com
 etsy.com
 example.com
@@ -89,8 +89,10 @@ shop-asset-preview.libdiscord.invalid
 sketchfab.com
 soundcloud.com
 static-cdn.jtvnw.net
+status.shockbyte.com
 steamcommunity.com
 steelseries.com
+stopncii.org
 store.steampowered.com
 stripe.com
 support-apps.discord.com
