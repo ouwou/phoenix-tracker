@@ -561,7 +561,8 @@
     "PdhRemoveCounter"
   ],
   "powrprof.dll": [
-    "CallNtPowerInformation"
+    "CallNtPowerInformation",
+    "PowerDeterminePlatformRoleEx"
   ],
   "propsys.dll": [
     "InitPropVariantFromCLSID",
