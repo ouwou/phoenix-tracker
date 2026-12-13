@@ -162,7 +162,6 @@
 /channels/{}/{}/mod-report
 /channels/{}/{}/{}
 /channels/{}/{}/{}/{}
-/checkpoint
 /checkpoint/complete
 /clips/autoclips/game-capabilities/{}
 /collectibles-products/{}
