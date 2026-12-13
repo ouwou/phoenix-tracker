@@ -90,6 +90,7 @@ mana_gpui::components::floating::motion::HiddenDraw
 mana_gpui::components::focus_jump_section::LayerStop
 mana_gpui::components::focus_reveal::Hook
 mana_gpui::components::focus_reveal::Measure
+mana_gpui::components::focus_ring::CarriedRingScope
 mana_gpui::components::focus_ring::FocusBackdrop
 mana_gpui::components::focus_ring::FocusRingScope
 mana_gpui::components::focus_ring::ForcedColorsGlobal
