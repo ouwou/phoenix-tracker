@@ -39,7 +39,6 @@ guild-admin
 guild-discovery-model
 guild-settings-model
 hdr
-heartbeat-session
 highlight
 hook-inject
 hook-ipc
@@ -105,7 +104,6 @@ ops-surfaces
 ops-uploads
 ops-user-settings
 ops-voice
-outbox
 overlay-model
 overlay-proto
 perf
