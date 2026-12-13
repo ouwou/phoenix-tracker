@@ -38,7 +38,6 @@ guild-discovery-model
 guild-settings-model
 hash
 hdr
-heartbeat-session
 highlight
 host-rt
 html-text
@@ -102,7 +101,6 @@ ops-surfaces
 ops-uploads
 ops-user-settings
 ops-voice
-outbox
 overlay-model
 perf
 phoenix-access
