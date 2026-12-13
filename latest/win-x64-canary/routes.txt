@@ -166,6 +166,7 @@
 /checkpoint/complete
 /clips/autoclips/game-capabilities/{}
 /collectibles-products/{}
+/conjure/app/{}
 /conjure/applications/{}/channels
 /conjure/projects
 /conjure/projects/{}
