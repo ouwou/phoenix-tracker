@@ -7,6 +7,7 @@
 /activity
 /age-verification/incode/interview
 /age-verification/incode/session
+/age-verification/manual-review
 /age-verification/verify
 /ai/summarize-thread/{}
 /api/guilds/{}/widget.json
@@ -60,6 +61,7 @@
 /auth/verify
 /auth/verify/resend
 /beaker
+/billing/gift-card/create-on-demand-pin
 /billing/gift-card/redeem
 /billing/guild-subscriptions/purchase?guild_id={}&load_id={}
 /billing/guild-subscriptions/purchase?guild_id={}&load_id={}&flow_type={}
@@ -164,6 +166,7 @@
 /clips/autoclips/game-capabilities/{}
 /collectibles-products/{}
 /conjure/applications/{}/channels
+/conjure/projects
 /conjure/projects/{}
 /conjure/projects/{}/collaborator-install
 /conjure/projects/{}/preview-dm
@@ -428,6 +431,7 @@
 /messages-log/guild-channels/get
 /messages-log/private-channels/get
 /messages/explicit-media
+/metrics/v2
 /mfa/finish
 /mod
 /mod-report/{}/close
@@ -566,10 +570,12 @@
 /users/@me/billing/payment-sources/{}
 /users/@me/billing/payments/{}
 /users/@me/billing/payments/{}/void
+/users/@me/billing/paypal/billing-agreement-tokens
 /users/@me/billing/stripe/payment-elements/setup-intents
 /users/@me/billing/stripe/payment-intents/payments/{}
 /users/@me/billing/stripe/setup-intents
 /users/@me/billing/subscriptions
+/users/@me/billing/subscriptions/preview
 /users/@me/billing/subscriptions/{}
 /users/@me/billing/subscriptions/{}/eligible-users
 /users/@me/billing/subscriptions/{}/invites
@@ -581,9 +587,11 @@
 /users/@me/billing/subscriptions/{}/preview
 /users/@me/billing/subscriptions/{}/reactivation-offers/{}/redeem
 /users/@me/billing/user-offer
+/users/@me/billing/user-offer/ack
 /users/@me/billing/user-offer/trigger
 /users/@me/billing/wallet/{}/information
 /users/@me/captcha/verify
+/users/@me/channels
 /users/@me/channels/bulk-leave
 /users/@me/claim-premium-collectibles-product
 /users/@me/clan
