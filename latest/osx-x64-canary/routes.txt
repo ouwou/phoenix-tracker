@@ -219,7 +219,6 @@
 /dismissible-content/arbitrate
 /download
 /downloads
-/e
 /embeds/video-frame
 /emojis/{}/source
 /entitlements/gift-codes/{}
@@ -506,6 +505,7 @@
 /safety-hub/suspended/request-review/{}
 /science
 /servers
+/session/stalls
 /settings-proto
 /settings/advanced/activate-application-test-mode
 /settings/changelogs/{}
