@@ -592,7 +592,9 @@
     "_IOPMAssertionCreateWithName",
     "_IOPMAssertionRelease",
     "_IOPSCopyPowerSourcesInfo",
+    "_IOPSCopyPowerSourcesList",
     "_IOPSCreateLimitedPowerNotification",
+    "_IOPSGetPowerSourceDescription",
     "_IOPSGetProvidingPowerSourceType",
     "_IORegistryEntryCreateCFProperties",
     "_IORegistryEntryCreateCFProperty",
@@ -701,6 +703,7 @@
     "_kSecValueData"
   ],
   "/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration": [
+    "_SCDynamicStoreCopyComputerName",
     "_SCDynamicStoreCopyProxies",
     "_SCDynamicStoreCreate",
     "_SCDynamicStoreCreateRunLoopSource",
