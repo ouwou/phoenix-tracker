@@ -22,6 +22,7 @@ canary.discordapp.com
 cash.app
 cdn.discord.com
 cdn.discordapp.com
+cdn.discordapp.comimages-ext-.discordapp.net
 challenges.cloudflare.com
 checkout.discord.com
 client.vibeyard.tools
@@ -35,7 +36,6 @@ design.discord.tools
 dis.gd
 discord.com
 discord.facepunch.com
-discord.findahelpline.com
 discord.gg
 discord.sjc1.qualtrics.com
 discordapp.com
@@ -93,7 +93,6 @@ soundcloud.com
 static-cdn.jtvnw.net
 steamcommunity.com
 steelseries.com
-stopncii.org
 store.steampowered.com
 stripe.com
 support-apps.discord.com
