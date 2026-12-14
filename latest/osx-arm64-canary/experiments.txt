@@ -309,7 +309,6 @@
 2026-10-libdiscord-feature-kill-switches
 2026-10-mana-badge-refresh
 2026-10-media-viewer-entrance-jank
-2026-10-media-viewer-improvements
 2026-10-media-viewer-video-perf-android
 2026-10-mobile-image-load-metrics
 2026-10-mobile-markdown-format-menu
