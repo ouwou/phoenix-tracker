@@ -175,6 +175,7 @@
 /conjure/projects
 /conjure/projects/{}
 /conjure/projects/{}/collaborator-install
+/conjure/projects/{}/discord-mcp-access
 /conjure/projects/{}/preview-dm
 /conjure/projects/{}/remix-ticket
 /conjure/projects/{}/server
