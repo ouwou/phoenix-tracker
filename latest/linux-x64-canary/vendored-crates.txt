@@ -1,9 +1,10 @@
 accesskit_atspi_common
 accesskit_consumer
 cosmic-text
+gpui
 gpui-base
-gpui-pre
-gpui-pre-http-client
-gpui-pre-linux
-gpui-pre-scheduler
-gpui-pre-wgpu
+gpui_http_client
+gpui_platform_linux
+gpui_renderer_wgpu
+gpui_scheduler
+zed-xim-ctext
