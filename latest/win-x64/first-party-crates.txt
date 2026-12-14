@@ -39,10 +39,10 @@ guild-admin
 guild-discovery-model
 guild-settings-model
 hdr
-heartbeat-session
 highlight
 hook-inject
 hook-ipc
+host-rt
 html-text
 http
 identity
@@ -52,6 +52,7 @@ log
 lottie
 markup
 matching
+math
 media
 members
 messaging
@@ -108,6 +109,7 @@ overlay-model
 overlay-proto
 perf
 phoenix-access
+png
 premium-model
 process
 profile-model
@@ -117,6 +119,7 @@ qr
 quests-model
 reducers
 reporting
+resource
 rive-files
 rn-strings
 runtime-modules
