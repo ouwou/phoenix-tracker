@@ -5,6 +5,7 @@ searching the bytes for text. Rust packs its string literals back to back
 with no separators, so only a pointer and a length give a literal's extent.
 """
 
+import bisect
 import re
 import struct
 
@@ -33,6 +34,9 @@ STR_LUT = re.compile(rb"(?s)\x48\x8d[\x05\x0d\x15\x1d\x35\x3d](.{4})[\x48\x49\x4
 # The same with u8 lengths, as 2.0.3's rustc compiles it: movzx r, byte [lens+i] for the second
 STR_LUT8 = re.compile(rb"(?s)\x48\x8d[\x05\x0d\x15\x1d\x35\x3d](.{4})[\x40-\x4f]?\x0f\xb6[\x04\x0c\x14\x1c\x2c\x34\x3c]"
                       rb"[\x00-\x3f]\x48\x8d[\x05\x0d\x15\x1d\x35\x3d](.{4})[\x48\x49\x4c]\x63.[\x80-\xbf]")
+# The same with the names' absolute addresses: mov r, [ptrs+i*8] for the last
+PTR_LUT = re.compile(rb"(?s)\x48\x8d[\x05\x0d\x15\x1d\x35\x3d](.{4})[\x40-\x4f]?\x0f\xb6[\x04\x0c\x14\x1c\x2c\x34\x3c]"
+                     rb"[\x00-\x3f]\x48\x8d[\x05\x0d\x15\x1d\x35\x3d](.{4})[\x48\x49\x4c]\x8b.[\xc0-\xff]")
 
 
 def _modrm_mem(d, o, bare=False):
@@ -277,6 +281,34 @@ class Code:
             except UnicodeDecodeError:
                 return None
         return names
+
+    def ptr_luts(self):
+        """Enum-to-&str functions compiled to a table of u8 lengths and one of
+        addresses (u64), apart from each other. Neither says where it ends, so
+        the names stop at the next address the code loads after either table,
+        or at the first entry that isn't text. Returns {addresses rva: [names]}."""
+        found = {}
+        lo, hi = self._text_span()
+        loaded = sorted(self.leas())
+
+        def room(rva):
+            i = bisect.bisect_right(loaded, rva)
+            return loaded[i] - rva if i < len(loaded) else 256
+
+        for m in PTR_LUT.finditer(self.d, lo, hi):
+            lens = self._text_rva(m.end(1)) + struct.unpack("<i", m.group(1))[0]
+            ptrs = self._text_rva(m.end(2)) + struct.unpack("<i", m.group(2))[0]
+            if lens not in self.rdata or ptrs not in self.rdata:
+                continue
+            names = []
+            for i in range(min(room(lens), room(ptrs) // 8)):
+                name = self.str_at(self.qword(self.roff(ptrs) + 8 * i), self.d[self.roff(lens) + i])
+                if name is None:
+                    break
+                names.append(name)
+            if names:
+                found[ptrs] = names
+        return found
 
     # Pointer tables in .rdata
 

@@ -419,7 +419,9 @@ The other tables are read the same way, from what the code points at:
   name's offset in it.
 - `keybinds.json` lists the keybind actions, a protobuf enum whose names
   compile to a table of lengths (u64, or bytes from 2.0.3) and a table of
-  offsets from the second table's start, indexed by value.
+  offsets from the second table's start, indexed by value. Some macOS x64
+  builds, such as 2.0.101582, only have a table of absolute addresses. It
+  ends where the next table the code loads begins.
 - `slash-commands.txt` comes from
   every `&[&str]` in `.rdata` that holds `tableflip`. 2498 has two: the
   one a typed command is checked against (`gif`, `tts`, `me` and five

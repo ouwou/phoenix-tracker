@@ -5,7 +5,8 @@ on). Its names compile to two tables: their lengths (u64, or u8 from
 2.0.3's rustc), then i32 offsets from the start of that second table, one
 per value. The offsets table follows the names in .rdata, so it is found
 by searching forward from the names for an entry that points back at the
-first one.
+first one. Some macOS builds (2.0.101582) hold only a table of absolute
+addresses instead, found from the code that loads it.
 
 The built-in slash commands are `&[&str]` tables in .rdata. A typed
 command is checked against them, so every run of `&str` entries that
@@ -54,6 +55,9 @@ def keybind_actions(code):
                 names = _rel_table(code, t)
                 if names:
                     found.add(tuple(names))
+    if not found and code.arch == "x64":
+        found = {tuple(names) for names in code.ptr_luts().values() if names[0] == FIRST_KEYBIND
+                 and len(names) > 1 and all(UPPER.fullmatch(s.encode()) for s in names)}
     return list(found.pop()) if len(found) == 1 else None
 
 
