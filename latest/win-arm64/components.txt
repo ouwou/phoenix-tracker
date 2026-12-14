@@ -2,6 +2,7 @@ discord_desktop_kit::activity_status::ActivityStatus
 discord_desktop_kit::activity_status::LineDrawnGuard
 discord_desktop_kit::chat::dm_welcome::GuildStackPart
 discord_desktop_kit::clip_comments::ClipCommentMessages
+discord_desktop_kit::commerce_parts::BenefitEmoji
 discord_desktop_kit::content_image::UnknownGame
 discord_desktop_kit::discovery_header::MoreState
 discord_desktop_kit::discovery_header::MoreTab
@@ -16,8 +17,6 @@ discord_desktop_kit::settings::key_recorder::KeyRecorder
 discord_desktop_kit::settings::kit::CopyField
 discord_desktop_kit::settings::kit::CopyFieldState
 discord_desktop_kit::settings::kit::NoticeBar
-discord_desktop_kit::settings::kit::SettingChevron
-discord_desktop_kit::settings::kit::SettingPanel
 discord_desktop_kit::settings::kit::SlideSlot
 discord_desktop_kit::settings::sticky::StickyHeader
 discord_desktop_kit::settings::sticky::StickySide
@@ -56,7 +55,6 @@ mana_gpui::components::blob_mask::rail::HoverMount
 mana_gpui::components::blob_mask::rail::HoverRegion
 mana_gpui::components::blob_mask::rail::PillPop
 mana_gpui::components::blob_mask::sprite::BlobFillLog
-mana_gpui::components::blob_mask::sprite::BlobImagePaints
 mana_gpui::components::blob_mask::sprite::BlobSprite
 mana_gpui::components::blob_mask::sprite::Pending
 mana_gpui::components::blob_mask::sprite::SpriteSlot
@@ -94,9 +92,11 @@ mana_gpui::components::floating::host::Host
 mana_gpui::components::floating::host::view::PopupView
 mana_gpui::components::floating::host::windows::PopupWindows
 mana_gpui::components::floating::layers::Layer
+mana_gpui::components::floating::motion::HiddenDraw
 mana_gpui::components::focus_jump_section::LayerStop
 mana_gpui::components::focus_reveal::Hook
 mana_gpui::components::focus_reveal::Measure
+mana_gpui::components::focus_ring::CarriedRingScope
 mana_gpui::components::focus_ring::FocusBackdrop
 mana_gpui::components::focus_ring::FocusRingScope
 mana_gpui::components::focus_ring::ForcedColorsGlobal
@@ -116,6 +116,7 @@ mana_gpui::components::image_loading_overlay::LoadState
 mana_gpui::components::image_loading_overlay::Stretched
 mana_gpui::components::layers::AnnouncementLog
 mana_gpui::components::layers::ModalBody
+mana_gpui::components::layers::ModalBodymana_g
 mana_gpui::components::layers::ModalFrame
 mana_gpui::components::layers::ModalSurface
 mana_gpui::components::layers::ScrimFrame
@@ -130,6 +131,7 @@ mana_gpui::components::lottie_icon::State
 mana_gpui::components::min_content::Measured
 mana_gpui::components::min_content::MinContentText
 mana_gpui::components::misc::SkeletonSpec
+mana_gpui::components::modal_card_box::InModal
 mana_gpui::components::motion::animate::ChangeSlot
 mana_gpui::components::motion::animate::ColorAndValue
 mana_gpui::components::motion::animate::ColorSlot
@@ -140,6 +142,8 @@ mana_gpui::components::motion::effects::HoverScale
 mana_gpui::components::motion::effects::ScaleFade
 mana_gpui::components::motion::interaction::InteractionFlags
 mana_gpui::components::motion::interaction::Tracked
+mana_gpui::components::motion::layer_presence::Driver
+mana_gpui::components::motion::layer_presence::OnLayer
 mana_gpui::components::motion::looping::LoopClock
 mana_gpui::components::motion::looping::LoopSlot
 mana_gpui::components::motion::looping::Looped
@@ -147,7 +151,6 @@ mana_gpui::components::motion::reveal::Measured
 mana_gpui::components::motion::reveal::MotionReveal
 mana_gpui::components::motion::transform::DrawnThrough
 mana_gpui::components::motion::transform::Transformed
-mana_gpui::components::primary_baseline::PrimaryBaseline
 mana_gpui::components::pseudo_state::PseudoState
 mana_gpui::components::radio_indicator::Circles
 mana_gpui::components::radio_indicator::RadioIndicator
@@ -193,5 +196,6 @@ mana_gpui::components::text::DisplayText
 mana_gpui::components::text::OnBaseline
 mana_gpui::components::text::Text
 mana_gpui::components::tooltip_trigger::TooltipProbe
+mana_gpui::components::tooltip_trigger::TooltipTriggerElement
 mana_gpui::components::virtual_list::element::VirtualList
 mana_gpui::components::virtual_list::views::FitProbe
