@@ -22,6 +22,8 @@ SETTING = re.compile(rb"[a-z_]+\.[a-z0-9_.]+")
 ENV = re.compile(r"(?:LIB)?DISCORD_[A-Z0-9_]*[A-Z0-9]")
 # A wrong length runs into the next literal, so only a capitalised word may follow the name.
 FOLDER = re.compile(r"(?:-Phoenix|[Dd]iscord[ -]?[Pp]hoenix)(?:[A-Z][a-z]+)?")
+# The largest record _listed_keys() reads a setting key from, in bytes.
+RECORD_MAX = 64
 # From 2.0.101497 the date sits between the timestamp and the sha.
 VERSION = re.compile(r"\d+\.\d+\.\d+-[a-z]+\.(\d{14})(?:\.\d{4}-\d\d-\d\d)?\.g([0-9a-f]{7,12})")
 
@@ -214,7 +216,7 @@ def settings(r):
     """Setting keys from the static &[&str] of every key, with the boolean
     kinds' ids from the enum-to-name table that holds only keys. From
     2.0.101396 the build has no such array, and the keys are the names the
-    function that sets a setting compares its argument with, sorted."""
+    functions that set a setting look for, sorted."""
     c = r.code
     sl = r.slices()
     keys = None
@@ -233,7 +235,7 @@ def settings(r):
                 return None
             keys = names
     if keys is None:
-        return _set_settings(c)
+        return _set_settings(r)
     # A build can hold the same table twice, from two copies of the function.
     bools = {tuple(names) for names in c.str_luts().values() if len(names) > 4 and set(names) <= set(keys)}
     if len(bools) != 1:
@@ -242,10 +244,42 @@ def settings(r):
     return [f"{k}\tbool\t{kind[k]}" if k in kind else f"{k}\t-\t-" for k in keys]
 
 
-def _set_settings(c):
-    """The rows of settings() from the function that sets a setting by its key,
-    found by its "unknown setting" error. None unless it has every boolean key
-    and every literal that starts like a setting key was read."""
+def _listed_keys(r, start, end, known):
+    """The setting keys in the tables of records the function at rvas start to
+    end loads. A record starts with its key's &str, and the address loaded can
+    be that of a later field. A table counts if it holds a key in `known`."""
+    c, sl = r.code, r.slices()
+
+    def key(o):
+        s = sl.get(o)
+        return s if s is not None and SETTING.fullmatch(s.encode()) else None
+
+    out = set()
+    for rva, sites in c.lea_sites().items():
+        if not any(start <= s < end for s in sites):
+            continue
+        at = c.roff(rva)
+        o = next((o for o in range(at, at - RECORD_MAX, -8) if key(o)), None)
+        size = o and next((n for n in range(16, RECORD_MAX + 1, 8) if key(o + n) or key(o - n)), None)
+        if not size:
+            continue
+        while key(o - size):
+            o -= size
+        names = []
+        while name := key(o + size * len(names)):
+            names.append(name)
+        if known.intersection(names):
+            out.update(names)
+    return out
+
+
+def _set_settings(r):
+    """The rows of settings() from the functions that set a setting, found by
+    their "unknown setting" error: the names they compare the key with and,
+    from 2.0.101587, the table of keys they search first. None unless they
+    have every boolean key and every literal that starts like a setting key
+    was read."""
+    c = r.code
     bools = {tuple(names) for names in c.str_luts().values()
              if "status.show_current_game" in names and all(SETTING.fullmatch(n.encode()) for n in names)}
     if len(bools) != 1:
@@ -256,12 +290,15 @@ def _set_settings(c):
     setters = {funcs[bisect.bisect_right(starts, s) - 1] for va in c.literal_vas(b"\x10unknown setting \xc0\x00")
                for s in sites.get(va - c.img.base, ())}
     groups = tuple({k.split(".")[0].encode() + b"." for k in kind})
-    for start, end in sorted(setters):
+    keys = set()
+    for start, end in setters:
         found, unread = compares.compared(c, start, end)
-        keys = {k.decode() for k in found if SETTING.fullmatch(k)}
-        if keys >= set(kind) and not any(c.d.startswith(groups, c.roff(rva)) for rva in unread):
-            return [f"{k}\tbool\t{kind[k]}" if k in kind else f"{k}\t-\t-" for k in sorted(keys)]
-    return None
+        if any(c.d.startswith(groups, c.roff(rva)) for rva in unread):
+            return None
+        keys |= {k.decode() for k in found if SETTING.fullmatch(k)} | _listed_keys(r, start, end, set(kind))
+    if not keys >= set(kind):
+        return None
+    return [f"{k}\tbool\t{kind[k]}" if k in kind else f"{k}\t-\t-" for k in sorted(keys)]
 
 
 def build_identity(r):
