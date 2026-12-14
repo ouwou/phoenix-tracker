@@ -437,6 +437,7 @@
     "_CTLineCreateWithAttributedString",
     "_CTLineGetGlyphRuns",
     "_CTLineGetTypographicBounds",
+    "_CTParagraphStyleCreate",
     "_CTRunGetAttributes",
     "_CTRunGetGlyphCount",
     "_CTRunGetGlyphs",
@@ -475,7 +476,8 @@
     "_kCTFontVendorURLNameKey",
     "_kCTFontVersionNameKey",
     "_kCTFontWeightTrait",
-    "_kCTFontWidthTrait"
+    "_kCTFontWidthTrait",
+    "_kCTParagraphStyleAttributeName"
   ],
   "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo": [
     "_CVBufferCopyAttachment",
@@ -1249,6 +1251,7 @@
     "_class_addIvar",
     "_class_addMethod",
     "_class_addProtocol",
+    "_class_conformsToProtocol",
     "_class_getInstanceMethod",
     "_class_getInstanceVariable",
     "_class_getMethodImplementation",
