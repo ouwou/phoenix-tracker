@@ -1,3 +1,4 @@
+Listen to Lofi Beats with Wumpus
 activities/activities_tile_refresh.svg
 auth/captcha-sunglasses.svg
 auth/claim-success.svg
@@ -80,6 +81,8 @@ game_library/cloud_sync/img_cloudupload_dark.svg
 game_library/cloud_sync/img_cloudupload_light.svg
 game_library/img_empty_game_library_dark.svg
 game_library/img_empty_game_library_light.svg
+go_live/preview-not-available-dark.svg
+go_live/preview-not-available-light.svg
 guild_home/home_server_placeholder_dark.svg
 guild_home/home_server_placeholder_light.svg
 illocons/apple.svg
@@ -253,7 +256,6 @@ voice/native_picker_guide.svg
 voice/platform-playstation.svg
 voice/platform-xbox.svg
 voice/playstation5.svg
-voice/star_badge.svg
 voice/voice_channel_teapot.svg
 web/android.svg
 web/app_directory/confused-clyde.svg
