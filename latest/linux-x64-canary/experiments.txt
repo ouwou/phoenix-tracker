@@ -435,6 +435,7 @@
 2026-11-windows-subwindow-capture
 2026-11-wishlist-countdown
 2026-12-account-popout-cleanup
+2026-12-account-popout-hide-badges-menu-item
 2026-12-age-verification-rate-limit-ux
 2026-12-amp-up-your-profile-negative-test
 2026-12-bear-claw

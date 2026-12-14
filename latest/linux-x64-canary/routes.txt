@@ -163,7 +163,6 @@
 /channels/{}/{}/{}
 /channels/{}/{}/{}/{}
 /checkpoint
-/checkpoint/complete
 /clips/autoclips/game-capabilities/{}
 /collectibles-products/{}
 /conjure/app/{}
