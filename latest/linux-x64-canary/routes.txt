@@ -163,6 +163,7 @@
 /channels/{}/{}/{}
 /channels/{}/{}/{}/{}
 /checkpoint
+/checkpoint/complete
 /clips/autoclips/game-capabilities/{}
 /collectibles-products/{}
 /conjure/app/{}
@@ -237,6 +238,7 @@
 /feature/family-center/my-family/{}/{}
 /feedback-reports
 /friend-suggestions/{}
+/g
 /game-organization-invites/{}
 /game-organization-invites/{}/characters
 /game-organization-invites/{}/join
