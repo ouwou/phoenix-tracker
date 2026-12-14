@@ -6,8 +6,8 @@
     "osx-arm64": {"build": "2.0.101497", "channel": "development", "build_timestamp": "2026-12-11T18:10:15Z"},
     "linux-arm64": {"build": "20261202182935", "channel": "development", "build_timestamp": "2026-12-02T18:29:35Z"},
     "osx-x64": {"build": "2.0.101497", "channel": "development", "build_timestamp": "2026-12-11T18:10:15Z"},
-    "win-x64-canary": {"build": "2.0.101591", "channel": "canary", "build_timestamp": "2026-12-14T02:44:10Z"},
-    "win-arm64-canary": {"build": "2.0.101591", "channel": "canary", "build_timestamp": "2026-12-14T02:44:10Z"},
+    "win-x64-canary": {"build": "2.0.101596", "channel": "canary", "build_timestamp": "2026-12-14T03:36:08Z"},
+    "win-arm64-canary": {"build": "2.0.101596", "channel": "canary", "build_timestamp": "2026-12-14T03:36:08Z"},
     "linux-x64-canary": {"build": "20261214033608", "channel": "canary", "build_timestamp": "2026-12-14T03:36:08Z"},
     "osx-arm64-canary": {"build": "2.0.101596", "channel": "canary", "build_timestamp": "2026-12-14T03:36:08Z"},
     "osx-x64-canary": {"build": "2.0.101596", "channel": "canary", "build_timestamp": "2026-12-14T03:36:08Z"}
