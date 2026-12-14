@@ -426,7 +426,8 @@ The other tables are read the same way, from what the code points at:
   more) and the same list without `gif`.
 - `assets.txt` lists the names in the asset table that holds the
   translation files: SVG icons, Lottie animations, JSON and the
-  Windows icons, 515 in 2498.
+  Windows icons, 515 in 2498. A descriptor gives the table's start and
+  length, since a struct beside it can read as one more entry.
 - `tokens.json` reads the client's token file, the one JSON document in
   `.rdata` with a `themes` array, each theme holding `colors` by token.
   The client parses it into one table per theme of `0xRRGGBBAA` words in

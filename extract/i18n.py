@@ -84,8 +84,8 @@ def xxh64(b):
 
 def table(code):
     """The asset table's entries as [(name, index)] sorted by name, and the
-    file offset just past them, where the records start. None if the build
-    has no table with .slots files in it."""
+    file offset where its records start. None if the build has no table with
+    .slots files in it."""
     d, r = code.d, code.rdata
     m = next((m for lo, hi in pe.spans(r) if (m := SLOTS.search(d, lo, hi))), None)
     if m is None:
@@ -104,16 +104,24 @@ def table(code):
         lo -= 24
     while entry(hi + 24):
         hi += 24
-    count = (hi + 24 - lo) // 24
-    # The table's descriptor: the entries as a slice, then the records. In a
-    # PE the records follow the entries; in an ELF they are in .rodata.
-    recs = hi + 24
-    for o in code.find_qwords(code.img.base + code.rva_of(lo), count):
-        at = code.img.off(struct.unpack_from("<Q", d, o + 16)[0] - code.img.base)
-        if at is not None:
-            recs = at
-            break
-    return [entry(o) for o in range(lo, hi + 24, 24)], recs
+    ents = [entry(o) for o in range(lo, hi + 24, 24)]
+    # The table's descriptor: the entries as a slice, then the records as one.
+    # A struct beside the table can read as an entry too, so the table is the
+    # part of the run the descriptor names. Without a descriptor it is the
+    # whole run, and the records follow it.
+    va = code.img.base + code.rva_of(lo)
+    for a, b in pe.spans(r):
+        a += -a % 8
+        q = np.frombuffer(d, dtype="<u8", count=(b - a) // 8, offset=a)
+        p, n = q[:-3], q[1:-2]
+        for i in np.flatnonzero((p >= va) & (p <= va + hits[0] - lo) & (n > 0) & (n <= len(ents))):
+            p0, n0, recs, m = (int(x) for x in q[i:i + 4])
+            first, off = divmod(p0 - va, 24)
+            part = ents[first:first + n0]
+            at = code.img.off(recs - code.img.base) if recs >= code.img.base else None
+            if not off and at is not None and len(part) == n0 and m == 1 + max(x for _, x in part):
+                return part, at
+    return ents, hi + 24
 
 
 def assets(code):
