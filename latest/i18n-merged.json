@@ -6,11 +6,11 @@
     "osx-arm64": {"build": "2.0.101497", "channel": "development", "build_timestamp": "2026-12-11T18:10:15Z"},
     "linux-arm64": {"build": "20261202182935", "channel": "development", "build_timestamp": "2026-12-02T18:29:35Z"},
     "osx-x64": {"build": "2.0.101497", "channel": "development", "build_timestamp": "2026-12-11T18:10:15Z"},
-    "win-x64-canary": {"build": "2.0.101661", "channel": "canary", "build_timestamp": "2026-12-14T18:26:58Z"},
-    "win-arm64-canary": {"build": "2.0.101661", "channel": "canary", "build_timestamp": "2026-12-14T18:26:58Z"},
-    "linux-x64-canary": {"build": "20261214182658", "channel": "canary", "build_timestamp": "2026-12-14T18:26:58Z"},
-    "osx-arm64-canary": {"build": "2.0.101661", "channel": "canary", "build_timestamp": "2026-12-14T18:26:58Z"},
-    "osx-x64-canary": {"build": "2.0.101661", "channel": "canary", "build_timestamp": "2026-12-14T18:26:58Z"}
+    "win-x64-canary": {"build": "2.0.101675", "channel": "canary", "build_timestamp": "2026-12-14T20:32:28Z"},
+    "win-arm64-canary": {"build": "2.0.101675", "channel": "canary", "build_timestamp": "2026-12-14T20:32:28Z"},
+    "linux-x64-canary": {"build": "20261214203228", "channel": "canary", "build_timestamp": "2026-12-14T20:32:28Z"},
+    "osx-arm64-canary": {"build": "2.0.101675", "channel": "canary", "build_timestamp": "2026-12-14T20:32:28Z"},
+    "osx-x64-canary": {"build": "2.0.101675", "channel": "canary", "build_timestamp": "2026-12-14T20:32:28Z"}
   },
   "keys": {
     "A11Y_ANNOUNCEMENT_AVATAR_UPDATED": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Avatar updated"},
@@ -9878,7 +9878,7 @@
     "EMOJI_STUDIO_ROTATE": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Rotate"},
     "EMOJI_STUDIO_SELECT_SERVER": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Select Server"},
     "EMOJI_STUDIO_TOO_MANY_EMOJI": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"]},
-    "EMOJI_STUDIO_UPLOADED_IMAGE": {"os": ["win", "osx", "linux"], "channels": ["canary"], "en-US": "Uploaded image"},
+    "EMOJI_STUDIO_UPLOADED_IMAGE": {"os": ["linux"], "channels": ["canary"], "en-US": "Uploaded image"},
     "EMOJI_STUDIO_UPLOAD_TO": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Upload to"},
     "EMOJI_STUDIO_ZOOM_IN": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Zoom in"},
     "EMOJI_STUDIO_ZOOM_OUT": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Zoom out"},
