@@ -3947,6 +3947,7 @@ libdiscord/desktop/discord-desktop-platform/src/lifecycle/accessibility.rs
 libdiscord/desktop/discord-desktop-platform/src/lifecycle/mod.rs
 libdiscord/desktop/discord-desktop-platform/src/lifecycle/network.rs
 libdiscord/desktop/discord-desktop-platform/src/lifecycle/session.rs
+libdiscord/desktop/discord-desktop-platform/src/lifecycle/viewport.rs
 libdiscord/desktop/discord-desktop-platform/src/logs.rs
 libdiscord/desktop/discord-desktop-platform/src/look_up.rs
 libdiscord/desktop/discord-desktop-platform/src/main_watchdog.rs
@@ -4822,6 +4823,7 @@ libdiscord/desktop/discord-desktop-voice/src/lib.rs
 libdiscord/desktop/discord-desktop-voice/src/nav/settings/guild/sound_upload.rs
 libdiscord/desktop/discord-desktop-voice/src/rows.rs
 libdiscord/desktop/discord-desktop-voice/src/rows/activity_popouts.rs
+libdiscord/desktop/discord-desktop-voice/src/rows/hangout_window.rs
 libdiscord/desktop/discord-desktop-voice/src/rows/voice_glue.rs
 libdiscord/desktop/discord-desktop-voice/src/rows/workspace_actions.rs
 libdiscord/desktop/discord-desktop-voice/src/ui/accessories/stream_request.rs
@@ -4899,6 +4901,7 @@ libdiscord/desktop/discord-desktop-voice/src/voice/pass_controller.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/pass_controller_guest.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/ping_chip.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/pip.rs
+libdiscord/desktop/discord-desktop-voice/src/voice/pip_entry.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/pip_window.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/ptt.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/redraw_scope.rs
@@ -5223,7 +5226,6 @@ libdiscord/desktop/leyline/src/ai/shimmer/mod.rs
 libdiscord/desktop/leyline/src/ai/shimmer/wave.rs
 libdiscord/desktop/leyline/src/animated_border_card.rs
 libdiscord/desktop/leyline/src/avatar.rs
-libdiscord/desktop/leyline/src/badge.rs
 libdiscord/desktop/leyline/src/badge/native.rs
 libdiscord/desktop/leyline/src/baseline_slot.rs
 libdiscord/desktop/leyline/src/bidi_row.rs
