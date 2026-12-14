@@ -18621,8 +18621,6 @@
   "SOUNDBOARD_CATEGORY_TOP_SOUNDS": "Top Sounds in {guildName}",
   "SOUNDBOARD_CONTEXT_MENU_DOWNLOAD_SOUND": "Download Sound",
   "SOUNDBOARD_CONTEXT_MENU_EDIT_SOUND": "Edit Sound",
-  "SOUNDBOARD_DESKTOP_COACHMARK_BODY": "Bring on the chaos with sounds everyone in voice can hear.",
-  "SOUNDBOARD_DESKTOP_COACHMARK_TITLE": "Make some noise with Soundboard!",
   "SOUNDBOARD_DOWNLOAD_SOUND_FAILED_BODY": "Discord failed to download that sound for some reason. Sorry about that.",
   "SOUNDBOARD_DOWNLOAD_SOUND_FAILED_TITLE": "Sound Download Failed",
   "SOUNDBOARD_ECHO_ARIA_LABEL": "play sound {name}",
