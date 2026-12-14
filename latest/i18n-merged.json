@@ -6,7 +6,7 @@
     "osx-arm64": {"build": "2.0.101497", "channel": "development", "build_timestamp": "2026-12-11T18:10:15Z"},
     "linux-arm64": {"build": "20261202182935", "channel": "development", "build_timestamp": "2026-12-02T18:29:35Z"},
     "osx-x64": {"build": "2.0.101497", "channel": "development", "build_timestamp": "2026-12-11T18:10:15Z"},
-    "win-x64-canary": {"build": "2.0.101599", "channel": "canary", "build_timestamp": "2026-12-14T05:21:32Z"},
+    "win-x64-canary": {"build": "2.0.101605", "channel": "canary", "build_timestamp": "2026-12-14T06:33:54Z"},
     "win-arm64-canary": {"build": "2.0.101605", "channel": "canary", "build_timestamp": "2026-12-14T06:33:54Z"},
     "linux-x64-canary": {"build": "20261214063354", "channel": "canary", "build_timestamp": "2026-12-14T06:33:54Z"},
     "osx-arm64-canary": {"build": "2.0.101605", "channel": "canary", "build_timestamp": "2026-12-14T06:33:54Z"},
