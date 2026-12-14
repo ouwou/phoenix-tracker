@@ -3541,6 +3541,7 @@ libdiscord/desktop/discord-desktop-guild-settings-view/src/sticker_boosters.rs
 libdiscord/desktop/discord-desktop-guild-settings-view/src/sticker_progress.rs
 libdiscord/desktop/discord-desktop-guild-settings-view/src/stickers.rs
 libdiscord/desktop/discord-desktop-guild-settings-view/src/stickers_tiers.rs
+libdiscord/desktop/discord-desktop-guild-settings-view/src/template.rs
 libdiscord/desktop/discord-desktop-guild-settings-view/src/tier_close_hint.rs
 libdiscord/desktop/discord-desktop-guild-settings-view/src/welcome_screen.rs
 libdiscord/desktop/discord-desktop-guild-settings-view/src/withdraw.rs
@@ -3595,7 +3596,6 @@ libdiscord/desktop/discord-desktop-guild-settings/src/nav/settings/guild/roles_p
 libdiscord/desktop/discord-desktop-guild-settings/src/nav/settings/guild/roles_page/intro.rs
 libdiscord/desktop/discord-desktop-guild-settings/src/nav/settings/guild/roles_page/links.rs
 libdiscord/desktop/discord-desktop-guild-settings/src/nav/settings/guild/roles_page/page.rs
-libdiscord/desktop/discord-desktop-guild-settings/src/nav/settings/guild/template.rs
 libdiscord/desktop/discord-desktop-guild-settings/src/nav/settings/guild/welcome_screen.rs
 libdiscord/desktop/discord-desktop-guild-settings/src/nav/settings/guild_integrations.rs
 libdiscord/desktop/discord-desktop-guild-settings/src/nav/settings/guild_pages.rs
@@ -4066,8 +4066,6 @@ libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_analytics.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_campaign_perks.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_clips_ea_card.rs
-libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_marketing.rs
-libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_marketing_banner.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_name_hold.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_premium_group.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_referral_banner.rs
@@ -4234,6 +4232,7 @@ libdiscord/desktop/discord-desktop-profile/src/nav/name_style_flywheel.rs
 libdiscord/desktop/discord-desktop-profile/src/nav/orb_void.rs
 libdiscord/desktop/discord-desktop-profile/src/nav/orb_void/darkening.rs
 libdiscord/desktop/discord-desktop-profile/src/nav/orb_void/sound.rs
+libdiscord/desktop/discord-desktop-profile/src/nav/orb_void/sound/score.rs
 libdiscord/desktop/discord-desktop-profile/src/nav/orb_void/stage.rs
 libdiscord/desktop/discord-desktop-profile/src/nav/orb_void/volume.rs
 libdiscord/desktop/discord-desktop-profile/src/nav/private_profile.rs
@@ -4751,6 +4750,7 @@ libdiscord/desktop/discord-desktop-voice-view/src/nitro_sounds_upsell.rs
 libdiscord/desktop/discord-desktop-voice-view/src/rtc_menu.rs
 libdiscord/desktop/discord-desktop-voice-view/src/rtc_panel.rs
 libdiscord/desktop/discord-desktop-voice-view/src/rtc_popout.rs
+libdiscord/desktop/discord-desktop-voice-view/src/soundboard_coachmark.rs
 libdiscord/desktop/discord-desktop-voice-view/src/stage_audience.rs
 libdiscord/desktop/discord-desktop-voice-view/src/stage_call.rs
 libdiscord/desktop/discord-desktop-voice-view/src/stage_invite.rs
@@ -5195,6 +5195,7 @@ libdiscord/desktop/leyline/src/ai/shimmer/mod.rs
 libdiscord/desktop/leyline/src/ai/shimmer/wave.rs
 libdiscord/desktop/leyline/src/animated_border_card.rs
 libdiscord/desktop/leyline/src/avatar.rs
+libdiscord/desktop/leyline/src/badge.rs
 libdiscord/desktop/leyline/src/badge/native.rs
 libdiscord/desktop/leyline/src/baseline_slot.rs
 libdiscord/desktop/leyline/src/bidi_row.rs
