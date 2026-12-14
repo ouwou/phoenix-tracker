@@ -1,3 +1,4 @@
+/@me/{}
 /activate
 /activities
 /activities/shelf
@@ -119,6 +120,7 @@
 /channels/{}/linked-lobby
 /channels/{}/media-post-preview
 /channels/{}/messages
+/channels/{}/messages/ack
 /channels/{}/messages/announcement
 /channels/{}/messages/pins
 /channels/{}/messages/pins/{}
@@ -164,10 +166,12 @@
 /checkpoint/complete
 /clips/autoclips/game-capabilities/{}
 /collectibles-products/{}
+/conjure/app/{}
 /conjure/applications/{}/channels
 /conjure/projects
 /conjure/projects/{}
 /conjure/projects/{}/collaborator-install
+/conjure/projects/{}/discord-mcp-access
 /conjure/projects/{}/preview-dm
 /conjure/projects/{}/remix-ticket
 /conjure/projects/{}/server
@@ -217,6 +221,7 @@
 /entitlements/gift-codes/{}
 /entitlements/gift-codes/{}/redeem
 /entitlements/partner-promotions/{}
+/error/reason
 /events/{}
 /events/{}/{}
 /events/{}/{}/{}
@@ -481,7 +486,6 @@
 /ra/{}
 /redeem?code={}
 /referrals/{}
-/reject-mfa
 /releases
 /reporting/menu/{}
 /reporting/review
@@ -496,6 +500,7 @@
 /safety-hub/suspended/request-review/{}
 /science
 /servers
+/session/stalls
 /settings-proto
 /settings/advanced/activate-application-test-mode
 /settings/changelogs/{}

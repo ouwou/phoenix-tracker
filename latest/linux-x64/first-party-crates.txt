@@ -36,8 +36,8 @@ guild-discovery-model
 guild-settings-model
 hash
 hdr
-heartbeat-session
 highlight
+host-rt
 html-text
 http
 identity
@@ -47,6 +47,7 @@ log
 lottie
 markup
 matching
+math
 media
 members
 messaging
@@ -102,6 +103,7 @@ ops-voice
 overlay-model
 perf
 phoenix-access
+png
 premium-model
 process
 profile-model
@@ -111,6 +113,7 @@ qr
 quests-model
 reducers
 reporting
+resource
 rive-files
 rn-strings
 runtime-modules

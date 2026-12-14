@@ -487,6 +487,7 @@
     "xkb_keymap_layout_get_name",
     "xkb_keymap_mod_get_index",
     "xkb_keymap_new_from_buffer",
+    "xkb_keymap_new_from_string",
     "xkb_keymap_num_layouts",
     "xkb_keymap_num_layouts_for_key",
     "xkb_keymap_ref",

@@ -25,7 +25,6 @@ cdn.discordapp.com
 challenges.cloudflare.com
 checkout.discord.com
 ciscobinary.openh264.org
-client.vibeyard.tools
 creator-support.discord.com
 crunchyroll.com
 d3ogqhtsivkon3.cloudfront.net
@@ -93,7 +92,6 @@ shop-asset-preview.libdiscord.invalid
 sketchfab.com
 soundcloud.com
 static-cdn.jtvnw.net
-status.discord.com
 steamcommunity.com
 steelseries.com
 store.steampowered.com
@@ -137,6 +135,5 @@ www.walmart.com
 www.xbox.com
 www.youtube.com
 x.com
-xbox.com
 youtu.be
 youtube.com
