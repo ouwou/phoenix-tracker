@@ -159,6 +159,9 @@
     "_NSPasteboardURLReadingFileURLsOnlyKey",
     "_NSTouchBarItemIdentifierCandidateList",
     "_NSTouchBarItemIdentifierCharacterPicker",
+    "_NSWindowDidBecomeKeyNotification",
+    "_NSWindowDidChangeOcclusionStateNotification",
+    "_NSWindowDidChangeScreenNotification",
     "_NSWindowDidEnterFullScreenNotification",
     "_NSWindowDidExitFullScreenNotification",
     "_NSWindowWillExitFullScreenNotification",
@@ -412,6 +415,7 @@
     "_CTFontCreateWithName",
     "_CTFontDescriptorCopyAttribute",
     "_CTFontDescriptorCreateWithAttributes",
+    "_CTFontDescriptorCreateWithNameAndSize",
     "_CTFontDrawGlyphs",
     "_CTFontGetAdvancesForGlyphs",
     "_CTFontGetAscent",
@@ -433,6 +437,7 @@
     "_CTLineCreateWithAttributedString",
     "_CTLineGetGlyphRuns",
     "_CTLineGetTypographicBounds",
+    "_CTParagraphStyleCreate",
     "_CTRunGetAttributes",
     "_CTRunGetGlyphCount",
     "_CTRunGetGlyphs",
@@ -471,7 +476,8 @@
     "_kCTFontVendorURLNameKey",
     "_kCTFontVersionNameKey",
     "_kCTFontWeightTrait",
-    "_kCTFontWidthTrait"
+    "_kCTFontWidthTrait",
+    "_kCTParagraphStyleAttributeName"
   ],
   "/System/Library/Frameworks/CoreVideo.framework/Versions/A/CoreVideo": [
     "_CVBufferCopyAttachment",
@@ -591,7 +597,9 @@
     "_IOPMAssertionCreateWithName",
     "_IOPMAssertionRelease",
     "_IOPSCopyPowerSourcesInfo",
+    "_IOPSCopyPowerSourcesList",
     "_IOPSCreateLimitedPowerNotification",
+    "_IOPSGetPowerSourceDescription",
     "_IOPSGetProvidingPowerSourceType",
     "_IORegistryEntryCreateCFProperties",
     "_IORegistryEntryCreateCFProperty",
@@ -700,6 +708,7 @@
     "_kSecValueData"
   ],
   "/System/Library/Frameworks/SystemConfiguration.framework/Versions/A/SystemConfiguration": [
+    "_SCDynamicStoreCopyComputerName",
     "_SCDynamicStoreCopyProxies",
     "_SCDynamicStoreCreate",
     "_SCDynamicStoreCreateRunLoopSource",
@@ -1242,6 +1251,7 @@
     "_class_addIvar",
     "_class_addMethod",
     "_class_addProtocol",
+    "_class_conformsToProtocol",
     "_class_getInstanceMethod",
     "_class_getInstanceVariable",
     "_class_getMethodImplementation",
