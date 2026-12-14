@@ -545,6 +545,7 @@
 /subscription-plans/{}/subscription-group-listing
 /surveys/{}/session
 /surveys/{}/session/submit
+/system/proxy/{}
 /template/{}
 /tenor
 /terms
