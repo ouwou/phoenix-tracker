@@ -1,3 +1,4 @@
+Listen to Lofi Beats with Wumpus
 activities/activities_tile_refresh.svg
 auth/captcha-sunglasses.svg
 auth/claim-success.svg
