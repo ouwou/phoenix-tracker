@@ -1,9 +1,10 @@
 accesskit_consumer
 accesskit_windows
+gpui
 gpui-base
-gpui-pre
-gpui-pre-http-client
-gpui-pre-platform
-gpui-pre-scheduler
-gpui-pre-util
-gpui-pre-windows
+gpui_http_client
+gpui_platform
+gpui_platform_windows
+gpui_renderer_d3d11
+gpui_scheduler
+gpui_util

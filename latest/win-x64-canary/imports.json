@@ -345,7 +345,6 @@
     "GetTickCount64",
     "GetTimeFormatW",
     "GetTimeZoneInformation",
-    "GetTimeZoneInformationForYear",
     "GetUserDefaultLCID",
     "GetUserDefaultLocaleName",
     "GetUserDefaultUILanguage",
