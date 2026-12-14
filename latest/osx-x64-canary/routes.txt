@@ -690,7 +690,6 @@
 /webhooks/{}
 /widget?id={}&theme=dark
 /wishlists/{}
-/z
 /{}
 /{}/{}
 /{}/{}/{}
