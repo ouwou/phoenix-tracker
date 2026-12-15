@@ -492,6 +492,27 @@ removed entries per table. For the Android id tables it also lists renames
 (an id whose name changed) and calls out renumbering, a name whose PropId,
 method id or kind index moved. `git diff HEAD~1 -- latest/` shows the same changes line by line.
 
+## When an entry first showed up
+
+```sh
+python -I extract/firstseen.py 'overlay'
+python -I extract/firstseen.py 'mcp' --target win-x64-canary --table routes.txt
+```
+
+`firstseen.py` matches a regular expression, without case, against every
+entry of every table in the history, such as a message's key and text, a
+route or a host. Each matching entry gets a line with the build it first
+showed up in and the day the tracker recorded that build, and the last
+build that had it if it's gone. A JSON table whose keys are unique is
+followed by key, so a message whose text changed is one entry. Without
+`--target` every target is read, and the earliest counts.
+
+A date reads `by 2026-12-05` when the entry can be older than that build.
+That is when it came with the target's first tables or with a new table,
+or when a build was extracted again, after a reader fix. A reader fix
+pushed while a new build was waiting shows the fixed entries under that
+build instead, as if they were new.
+
 ## Android (paused)
 
 Android isn't polled because no public source lists new alpha version codes without a login, and CI can't find a new build without one. Its builds come from the APKs, fetched by hand, and
