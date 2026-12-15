@@ -407,6 +407,7 @@
 /guilds/{}/welcome-screen
 /guilds/{}/widget
 /hub-waitlist/signup
+/i
 /index/servers/{}
 /integrations/{}/join
 /interactions
@@ -495,7 +496,6 @@
 /reporting/{}
 /reset
 /sa
-/safety-flows/task
 /safety-hub/request-review/{}
 /safety-hub/suspended/request-review/{}
 /science
@@ -594,7 +594,6 @@
 /users/@me/billing/user-offer/ack
 /users/@me/billing/user-offer/trigger
 /users/@me/billing/wallet/{}/information
-/users/@me/captcha/verify
 /users/@me/channels
 /users/@me/channels/bulk-leave
 /users/@me/claim-premium-collectibles-product
