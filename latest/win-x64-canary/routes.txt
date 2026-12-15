@@ -594,7 +594,6 @@
 /users/@me/billing/user-offer/ack
 /users/@me/billing/user-offer/trigger
 /users/@me/billing/wallet/{}/information
-/users/@me/captcha/verify
 /users/@me/channels
 /users/@me/channels/bulk-leave
 /users/@me/claim-premium-collectibles-product
@@ -604,7 +603,6 @@
 /users/@me/custom-themes
 /users/@me/developer-portal/onboarding
 /users/@me/devices
-/users/@me/devices/sync
 /users/@me/devices/sync-token
 /users/@me/email
 /users/@me/email-settings
