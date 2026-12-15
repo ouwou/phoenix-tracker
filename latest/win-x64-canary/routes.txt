@@ -675,7 +675,6 @@
 /users/{}/sessions/{}/activities/{}/{}
 /voice/public-keys
 /voice/{}/match-public-key
-/w0
 /wasntme/{}
 /webhooks/{}
 /widget?id={}&theme=dark

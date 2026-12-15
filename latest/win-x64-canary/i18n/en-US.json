@@ -31,7 +31,6 @@
   "A11Y_ANNOUNCEMENT_USER_LEAVE_GROUP_DM_FAILED": "Failed to leave the group",
   "A11Y_ANNOUNCEMENT_USER_LEAVE_GUILD": "You have left the server",
   "A11Y_ANNOUNCEMENT_VOICE_CHANNEL_EFFECTS_DOUBLE": "{firstUsername} and {secondUsername} reacted {emojiNames}.",
-  "A11Y_ANNOUNCEMENT_VOICE_CHANNEL_EFFECTS_MULTIPLE": "{firstUsername}, {secondUsername} and {count, plural, one {# other} other {# others}} reacted {emojiNames}.",
   "A11Y_ANNOUNCEMENT_VOICE_CHANNEL_EFFECTS_SINGLE": "{firstUsername} reacted {emojiNames}.",
   "A11Y_BREADCRUMB_LABEL": "Breadcrumb",
   "A11Y_FORWARD_RECIPIENT_ADDED": "Added {name}. {count, plural, =0 {No recipients selected} one {# recipient selected} other {# recipients selected}}.",
