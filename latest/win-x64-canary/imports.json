@@ -492,7 +492,6 @@
     "UnmapViewOfFile",
     "UnregisterApplicationRestart",
     "UnregisterWait",
-    "UnregisterWaitEx",
     "UpdateProcThreadAttribute",
     "VirtualProtect",
     "VirtualQuery",
