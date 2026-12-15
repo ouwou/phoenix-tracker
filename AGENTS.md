@@ -3,7 +3,7 @@
 Guidance for an agent working in phoenix-tracker (`ouwou/phoenix-tracker`,
 public). `README.md` documents what the tracker reads, how the poll works
 and every table. This file holds what the README doesn't: the owner's
-decisions, how to work here and the state as of 2026-12-09. Read both
+decisions, how to work here and the state as of 2026-12-14. Read both
 before changing anything.
 
 ## What this is for
@@ -110,11 +110,12 @@ changes them.
 - **Installers:** a change in the installer route's state gets its own
   embed (2026-12-06).
 
-## Where things stand (2026-12-09)
+## Where things stand (2026-12-14)
 
 - **Desktop:** all twelve development and canary targets are polled.
-  Latest: development 2.0.101081 on Windows and macOS,
-  linux-x64 20261208164519, canary 2.0.101172. The chain of `tick` runs
+  Latest: development 2.0.101686 on Windows and macOS,
+  linux-x64 20261214150924, canary 2.0.101700 and linux-x64-canary
+  20261214220410. The chain of `tick` runs
   keeps the 15-minute interval. A tick waits on the `poll-interval`
   environment (14-minute wait timer), and the cron restarts the chain if
   it stops.
@@ -130,6 +131,25 @@ changes them.
     each `{` before `"themes"`. linux-x64 had silently kept an old
     `tokens.json` since about 2026-12-06. linux-x64-canary had none
     before the refresh.
+- **Reader fixes on 2026-12-14:**
+  - **Settings, assets and keybinds** (`4339961`, `76e792e`, `6d7e655`):
+    from 2.0.101587 the setter searches a table that holds 49 of the
+    setting keys. The asset table's extent comes from its descriptor.
+    osx-x64 2.0.101582 holds the keybind names only in a table of
+    addresses.
+  - **`hosts.txt`** (`fd0d581`): `extract/hosts.py` reads it, from every
+    form the code keeps a host in. Each target gained about 117 hosts,
+    among them `conjure.town` and `conjure.city`. The owner has had to
+    point out missing hosts many times. After any change that touches
+    the table, check every URL and host-like string in the binary
+    against it, on each OS.
+  - **en-US** (`371853e`): Intel macOS 2.0.101557 to 2.0.101582 make each
+    message's record in a helper function. The reader found 25 percent
+    of the texts there, so those builds kept the previous `en-US.json`.
+    Every target gained about 1,150 texts. Those builds still miss about
+    35 keys whose code picks a key and a text with `cmov`.
+  - **`extract/firstseen.py`** (`4a46eaf`) prints the build an entry
+    first showed up in.
 - **The installer route no longer takes `phoenix`.** Since about
   2026-12-07 18:00 UTC,
   `https://discord.com/api/downloads/distributions/phoenix/installers/latest?...`
