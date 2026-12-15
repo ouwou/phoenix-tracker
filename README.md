@@ -365,11 +365,16 @@ The other tables are read the same way, from what the code points at:
 - `i18n/en-US.json` is the English text the code holds for each key,
   since neither catalog has a US English file. Before a call passes a
   key and its hash, it stores a 32-byte record (the text's pointer and
-  length, 1, then 0) and passes the record's address too. The reader
-  takes the last record stored before each hash and after the previous
-  call's. Where the record is stored through another register, or in a
-  `match` arm that jumps to a shared call, it follows the record's
-  address through the function instead. Messages declared statically
+  length, 1, then 0) and passes the record's address too. Some builds,
+  such as Intel macOS 2.0.101557 to 2.0.101582, call a small function to
+  store it instead. The reader counts a call as one of those when the
+  function only stores its second and third arguments, 1 and 0 at the
+  address in its first. It takes the last record made before each
+  hash and after the previous call's. A record made before a jump away
+  belongs to another arm, so the reader then follows the record's
+  address through the function instead. It does the same where the
+  record is stored through another register, or in a `match` arm that
+  jumps to a shared call or runs into one. Messages declared statically
   are `{&str key, &str text, u64 hash}` in `.rdata`. For a key neither
   of these gives a text, the reader also takes a static
   `{&str key, &str text}` whose text follows the key's bytes or that
@@ -384,13 +389,16 @@ The other tables are read the same way, from what the code points at:
   Where a key also has a hashed text, the two agree on every such key
   in 2.0.1's Windows, Linux and macOS builds, and the three agree on the
   text of every key they share. A key whose texts disagree is left out,
-  unless one text is more common than the others. 2.0.3 gives the text
-  of 21748 of its 22173 keys. 334 of the other 425 have no en-GB text
-  either. On 2.0.1's Windows build, 44 keys have an en-GB text but no
-  English, and 25 of them appear nowhere in the code. If
-  fewer than 90 percent of the keys get a text, the code has changed
-  shape and the reader returns nothing. On
-  arm64 an outlined helper builds the record, and only x64 code is read.
+  unless one text is more common than the others. win-x64-canary
+  2.0.101675 gives the text of 22172 of its 22602 keys. 327 of the other
+  430 have no en-GB text either. Intel macOS 2.0.101557 to 2.0.101582
+  miss about 35 more, where the code picks one of two keys and texts with
+  `cmov` and works out the lengths from the condition. On 2.0.1's
+  Windows build, 44 keys have an en-GB text but no English, and 25 of
+  them appear nowhere in the code. If fewer than 90 percent of the keys
+  get a text, the code has changed shape and the reader returns nothing.
+  On arm64 an outlined helper builds the record, and only x64 code is
+  read.
 - `crash-reporter.json` reads the crash reporter's table of known mods
   (`crash-reporter/src/injected.rs`), found as the run of records a
   function holding one of that file's panic locations loads. In 2498 a

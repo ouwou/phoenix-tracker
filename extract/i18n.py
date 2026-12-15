@@ -17,6 +17,7 @@ has a US English file: the code holds the English text of each message
 
 import bisect
 import collections
+import itertools
 import re
 import struct
 
@@ -43,6 +44,12 @@ TEXT_LOCALE = "en-GB"
 RECORD_WINDOW = 768
 # and qword [m], 0 or mov qword [m], 0: the record's last word.
 ZERO = re.compile(rb"(?s)[\x48\x49](?:\x83(?=[\x20-\x27\x60-\x67\xa0-\xa7])|\xc7(?=[\x00-\x07\x40-\x47\x80-\x87]))")
+# How far into a function _Makers reads, in bytes.
+MAKER_MAX = 64
+# How far after the lea of a text _made_len() looks for the call that makes its record, in bytes.
+MADE_MAX = 20
+# The 32-bit name of a register a length is loaded into.
+LEN32 = {"rdx": "edx", "rsi": "esi", "rcx": "ecx", "r8": "r8d", "r9": "r9d"}
 # english() reads nothing when it finds the text of fewer of the keys than this.
 # 2.0.1's code gives 96 percent, so less means the code changed shape.
 ENGLISH_MIN = 0.9
@@ -293,6 +300,47 @@ def _names(code, hashes):
     return out
 
 
+def _made_len(code, makers, lite, lea, end):
+    """The length of the &str a lea loads, if the code then passes it to a
+    function that makes a call's record of it (_Makers): the instructions
+    up to that call load the length into the next argument register, and
+    none of them jumps."""
+    d = code.d
+    text, n, pushed = makers.args[1], None, None
+    for i, ins in enumerate(lite.disasm_lite(d[lea:end + MADE_MAX], code._text_rva(lea))):
+        mnemonic, ops = ins[2], ins[3]
+        if i == 0:
+            if mnemonic != "lea" or not ops.startswith(text + ","):
+                return None
+        elif mnemonic == "call":
+            try:
+                target = int(ops, 16)
+            except ValueError:
+                return None
+            return n if makers[target] else None
+        elif mnemonic in ("mov", "push", "pop", "lea", "xor") or mnemonic.startswith("mov"):
+            dst = ops.split(",")[0]
+            if mnemonic == "push":
+                pushed = _imm(ops)
+            elif mnemonic == "pop" and dst == makers.args[2]:
+                n = pushed
+            elif mnemonic == "mov" and dst == LEN32[makers.args[2]]:
+                n = _imm(ops.split(", ")[1])
+            elif dst in (text, makers.args[2], LEN32[makers.args[2]]):
+                n = None
+        else:
+            return None
+    return None
+
+
+def _imm(op):
+    """An immediate operand's value as Capstone prints it, or None."""
+    try:
+        return int(op, 16)
+    except ValueError:
+        return None
+
+
 def _record_len(d, lea, end):
     """The length of the &str a lea loads, if the code stores it as a call's
     record: the pointer to [b+x], an imm32 length to [b+x+8] and 0 to
@@ -330,8 +378,8 @@ def english(reader, keys):
 
     Two places hold a text with the key's hash beside it:
     - a call site stores the text in a 32-byte record (the text's pointer
-      and length, 1, then 0) and passes the record's address with the key
-      and its hash. A call's record is the last one stored before the hash
+      and length, 1, then 0), or calls a function that does (_Makers), and
+      passes the record's address with the key and its hash. A call's record is the last one stored before the hash
       and after the previous call's. Where that finds none for a key, the
       record's address is followed through the code (_record_texts()). It
       is also followed where another call comes between the record and the
@@ -368,6 +416,7 @@ def english(reader, keys):
     sites, doubt, bare = collections.defaultdict(list), [], set()
     lite, full = Cs(CS_ARCH_X86, CS_MODE_64), Cs(CS_ARCH_X86, CS_MODE_64)
     full.detail = True
+    makers = _Makers(code)
     for m in (SYSV_HASH_ARG if code.sysv else HASH_ARG).finditer(d, lo, hi):
         key = names.get(struct.unpack("<Q", m.group(1))[0])
         start, prev = max(prev, m.start() - RECORD_WINDOW), m.end()
@@ -380,6 +429,8 @@ def english(reader, keys):
             if rva not in code.rdata:
                 continue
             n = _record_len(d, lea.start(), lea.end())
+            if n is None:
+                n = _made_len(code, makers, lite, lea.start(), lea.end())
             if n is not None and 0 < n < 8192:
                 o = code.roff(rva)
                 try:
@@ -390,14 +441,14 @@ def english(reader, keys):
                     text, src = t, (lea.start(), rva)
         if text is None:
             bare.add(key)
-        elif ok := _passed(code, lite, full, *src, m.start()):
+        elif ok := _passed(code, makers, lite, full, *src, m.start()):
             hashed[key].append(text)
         else:
             doubt.append((key, text, ok is None))
     for k, t, unseen in doubt:
         if unseen and k not in bare:
             hashed[k].append(t)
-    for k, t in _record_texts(code, {a: k for k, at in sites.items() if k not in hashed for a in at}):
+    for k, t in _record_texts(code, makers, {a: k for k, at in sites.items() if k not in hashed for a in at}):
         hashed[k].append(t)
     for k, t, _ in set(doubt):
         if k not in hashed:
@@ -444,16 +495,58 @@ def english(reader, keys):
     return dict(sorted(out.items()))
 
 
-def _passed(code, lite, full, lea, rva, at):
+class _Makers(dict):
+    """{rva: whether the function there only makes a call's record}: it
+    stores its second and third arguments (the text's pointer and length), 1
+    and 0 where its first points, and returns. Some builds call one where
+    others store the record in place. Functions are read when first asked
+    about."""
+
+    def __init__(self, code):
+        self.code = code
+        self.args, _, self.volatile = peflow.SYSV if code.sysv else peflow.WIN
+        self.cs = Cs(CS_ARCH_X86, CS_MODE_64)
+        self.cs.detail = True
+
+    def __missing__(self, rva):
+        self[rva] = False  # a function that calls itself isn't one
+        self[rva] = self._makes(rva)
+        return self[rva]
+
+    def _makes(self, rva):
+        code = self.code
+        if rva not in code.text:
+            return False
+        o = rva - code.text.va + code.text.raw
+        body = code.d[o:o + MAKER_MAX]
+        if b"\xc3" not in body:
+            return False
+        flow, at = _Frame(self), ("record", 0)
+        for r, v in zip(self.args, (("addr", at), ("arg", 1), ("arg", 2))):
+            flow.regs[r] = v
+        for ins in self.cs.disasm(body, rva):
+            if ins.mnemonic == "ret":
+                return [flow.mem.get(("record", i)) for i in (0, 8, 16, 24)] == [("arg", 1), ("arg", 2), ("imm", 1), ("imm", 0)]
+            if ins.mnemonic == "call" or ins.mnemonic[0] == "j":
+                return False
+            flow.step(ins, code, self.volatile)
+        return False
+
+
+def _passed(code, makers, lite, full, lea, rva, at):
     """Whether the call after the hash at file offset `at` can be passed the
     record of the text at `rva`, which the lea at file offset `lea` loads:
     True if no call comes between them or the code from the lea on (see
     _Frame) shows the record the hashed call is passed holding the text,
-    False if it shows another record, None if it doesn't show which."""
-    if not any(mn == "call" for _, _, mn, _ in lite.disasm_lite(code.d[lea:at], 0)):
+    False if it shows another record or the code from the lea on jumps away
+    before the hash, None if it doesn't show which."""
+    between = {mn for _, _, mn, _ in lite.disasm_lite(code.d[lea:at], 0)}
+    if between & {"jmp", "ret"}:
+        return False
+    if "call" not in between:
         return True
     args, stack, volatile = peflow.SYSV if code.sysv else peflow.WIN
-    flow, hashed = _Frame(), code._text_rva(at)
+    flow, hashed = _Frame(makers), code._text_rva(at)
     for ins in full.disasm(code.d[lea:at + 32], code._text_rva(lea)):
         if ins.mnemonic == "call" and ins.address > hashed:
             rec = flow.regs.get(args[4]) if len(args) > 4 else flow.mem.get(("rsp", stack))
@@ -462,20 +555,21 @@ def _passed(code, lite, full, lea, rva, at):
     return None
 
 
-def _record_texts(code, sites):
+def _record_texts(code, makers, sites):
     """(key, text) for the hashed call sites in `sites` ({rva of the hash's
     movabs: key}): the call's fifth argument is the record's address, and the
     record is the text's &str, 1 and 0 stored there. If the fifth argument
     isn't known, the record is the last one stored since the previous call,
     with a length the code may have loaded into a register first. Each
     function is read from its start in address order (see _Frame). At a
-    jump target the code can't fall into, the values known are the ones
-    every jump to it agrees on, if all of them are forward jumps and every
-    jump in the function is known (_jumps()). This is how a switch's arm
+    jump target, the values known are the ones every way to it agrees on
+    (the jumps and the code before it), if all the jumps are forward ones
+    and every jump in the function is known (_jumps()). This is how a switch's arm
     keeps a text loaded before the switch's jump. Otherwise everything is
     forgotten at the target of a jump read before the call. Each jump within
     the function is also followed along the path it takes (_path()), for an
-    arm that stores the record and jumps to the call. A call that two paths
+    arm that stores the record and jumps to the call, and so is code that
+    falls into a jump target between a hash and its call. A call that two paths
     reach with the same record counts once."""
     if not sites:
         return []
@@ -495,10 +589,7 @@ def _record_texts(code, sites):
     full.detail = True
     out = set()
 
-    def record(flow):
-        rec = flow.regs.get(args[4]) if len(args) > 4 else flow.mem.get(("rsp", stack))
-        if rec is None and flow.last is not None:
-            rec = ("addr", flow.last)
+    def recorded(flow, rec):
         if rec and rec[0] == "addr":
             base, o = rec[1]
             p, n, one, zero = (flow.mem.get((base, o + i)) for i in (0, 8, 16, 24))
@@ -506,20 +597,39 @@ def _record_texts(code, sites):
                 return _str(code, p[1], n[1])
         return None
 
+    def record(flow):
+        rec = flow.regs.get(args[4]) if len(args) > 4 else flow.mem.get(("rsp", stack))
+        # A value from before the path is as good as unknown unless a record was made through it.
+        if rec is None or rec[0] == "addr" and isinstance(rec[1][0], tuple) and recorded(flow, rec) is None:
+            rec = ("addr", flow.last) if flow.last is not None else None
+        return recorded(flow, rec)
+
+    def follow(flow, key, at):
+        # The hashed calls on the path from `at`, in the function the loop below is reading.
+        for ins in _path(full, d, off, a, b, at):
+            key = ss.get(ins.address, key)
+            if ins.mnemonic == "call" and key is not None:
+                if (t := record(flow)) is not None:
+                    out.add((ins.address, key, t))
+                key = None
+            flow.step(ins, code, volatile)
+
     for (a, b), ss in by_func.items():
         off = a - text.va + text.raw
         end = min(max(ss) + 0x40, b)
         early = {int(o, 16) for _, _, mn, o in lite.disasm_lite(d[off:off + end - a], a)
                  if mn[0] == "j" and o.startswith("0x")}
         targets, back, switches, known, _ = _jumps(code, lite, off, a, b)
-        flow, pending, falls, jumps = _Frame(), None, False, collections.defaultdict(list)
+        flow, pending, falls, jumps = _Frame(makers), None, False, collections.defaultdict(list)
         for ins in full.disasm(d[off:off + end - a], a):
             if ins.address in targets:
                 came = jumps.pop(ins.address, [])
-                if known and not falls and ins.address not in back and len(came) == targets[ins.address]:
-                    flow, pending = _Frame.agreed(came), None
+                if falls and pending is not None:
+                    follow(flow.copy(), pending, ins.address)
+                if known and ins.address not in back and len(came) == targets[ins.address]:
+                    flow, pending = _Frame.agreed(came + [flow] if falls else came), None
                 elif ins.address in early:
-                    flow, pending = _Frame(), None
+                    flow, pending = _Frame(makers), None
             if ins.address in ss:
                 pending = ss[ins.address]
             for to in switches.get(ins.address) or ():
@@ -528,25 +638,20 @@ def _record_texts(code, sites):
             if (to := _jump(ins, a, b)) is not None:
                 if to > ins.address:
                     jumps[to].append(flow.copy())
-                tail, key = flow.copy(), pending
-                for ins2 in _path(full, d, off, a, b, to):
-                    if ins2.address in ss:
-                        key = ss[ins2.address]
-                    if ins2.mnemonic == "call" and key is not None:
-                        if (t := record(tail)) is not None:
-                            out.add((ins2.address, key, t))
-                        key = None
-                    tail.step(ins2, code, volatile)
+                follow(flow.copy(), pending, to)
             if ins.mnemonic == "call" and pending is not None:
                 if (t := record(flow)) is not None:
                     out.add((ins.address, pending, t))
                 pending = None
             if ins.mnemonic in ("jmp", "ret"):
-                flow, pending = _Frame(), None
+                flow, pending = _Frame(makers), None
             else:
                 flow.step(ins, code, volatile)
             falls = ins.mnemonic not in ("jmp", "ret", "ud2", "int3")
     return [(k, t) for _, k, t in out]
+
+
+_VALUES = itertools.count()
 
 
 class _Frame:
@@ -554,15 +659,18 @@ class _Frame:
     memory slots ((register, offset), for the register's value when it was
     stored through) holding an .rdata address ("ptr", rva), a constant
     ("imm", n) or a slot's address ("addr", slot). A register that holds a
-    slot's address stands for that slot. rsp keeps its slots throughout."""
+    slot's address stands for that slot. rsp keeps its slots throughout. A
+    register copied before anything was known of it gets a value of its own,
+    the base of the slots stored through either copy."""
 
-    def __init__(self):
+    def __init__(self, makers):
+        self.makers = makers
         self.regs, self.mem, self.push = {}, {}, None
         # The slot of the last record (a pointer, a constant, 1 and 0) stored since the last call.
         self.last = None
 
     def copy(self):
-        c = _Frame()
+        c = _Frame(self.makers)
         c.regs, c.mem, c.push, c.last = dict(self.regs), dict(self.mem), self.push, self.last
         return c
 
@@ -627,6 +735,9 @@ class _Frame:
                 v = ("imm", o1.imm & 0xFFFFFFFFFFFFFFFF)
             elif o1.type == x86.X86_OP_REG and o0.size == 8:
                 v = regs.get(rn(o1.reg))
+                if v is None and rn(o1.reg) != "rsp":
+                    # A value from before what was read: copies of it are still the same value.
+                    v = regs[rn(o1.reg)] = ("addr", (("value", next(_VALUES)), 0))
             elif o1.type == x86.X86_OP_MEM and o0.size == 8 and (sl := self.slot(ins, o1.mem)):
                 v = mem.get(sl)
             else:
@@ -642,6 +753,8 @@ class _Frame:
                 self._record_at(sl)
         elif mn in ("add", "sub") and o0.type == x86.X86_OP_REG and o1.type == x86.X86_OP_IMM                 and (v := regs.get(rn(o0.reg))) and v[0] == "addr":
             regs[rn(o0.reg)] = ("addr", (v[1][0], v[1][1] + (o1.imm if mn == "add" else -o1.imm)))
+        elif mn == "xor" and o0.type == o1.type == x86.X86_OP_REG and o0.reg == o1.reg:
+            self.set(rn(o0.reg), ("imm", 0))
         elif mn == "push" and o0.type == x86.X86_OP_IMM:
             self.push = ("imm", o0.imm & 0xFFFFFFFFFFFFFFFF)
         elif mn == "pop" and self.push is not None:
@@ -649,8 +762,15 @@ class _Frame:
             self.push = None
         elif mn == "call":
             self.last = None
+            at, p, n = (regs.get(r) for r in self.makers.args[:3])
+            made = o0.type == x86.X86_OP_IMM and at and at[0] == "addr" and self.makers[o0.imm]
             for r in volatile:
                 self.set(r, None)
+            if made:
+                self._clobber(at[1], 32)
+                for i, v in enumerate((p, n, ("imm", 1), ("imm", 0))):
+                    mem[(at[1][0], at[1][1] + 8 * i)] = v
+                self._record_at(at[1])
         else:
             for w in ins.regs_access()[1]:
                 self.set(rn(w), None)
@@ -961,7 +1081,9 @@ def _path(full, d, off, a, b, at):
     another jmp, TAIL instructions at most."""
     n = 0
     while True:
-        for ins in full.disasm(d[off + at - a:off + b - a], at):
+        # Capstone reads all it's given at once, so give it no more than the path can use.
+        size = min(b - at, 16 * (TAIL + 2 - n))
+        for ins in full.disasm(d[off + at - a:off + at - a + size], at):
             n += 1
             if ins.mnemonic == "jmp" and (to := _jump(ins, a, b)) is not None and n <= TAIL:
                 at = to
