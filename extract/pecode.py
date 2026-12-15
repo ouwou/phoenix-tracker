@@ -17,6 +17,8 @@ _LITE = Cs(CS_ARCH_X86, CS_MODE_64)
 
 # lea r64, [rip+disp32]
 LEA = re.compile(rb"(?s)[\x48\x4c]\x8d[\x05\x0d\x15\x1d\x25\x2d\x35\x3d](.{4})")
+# movups xmm, [rip+x]: 16 bytes of a literal the code copies inline.
+LOAD16 = re.compile(rb"(?s)\x0f\x10[\x05\x0d\x15\x1d\x25\x2d\x35\x3d](.{4})")
 # After a lea into rcx, rdx or r8 (keyed by REX and modrm): the load of the next argument register.
 ARG_LEN = {
     (0x48, 0x0D): re.compile(rb"(?s)\xba(.{4})|\x6a(.)\x5a"),              # rcx; edx
@@ -158,6 +160,12 @@ class Code:
                     out.add(rva)
             self._leas = out
         return self._leas
+
+    def inline_loads(self):
+        """Every .rdata address a movups in .text loads."""
+        lo, hi = self._text_span()
+        at = (self._text_rva(m.end()) + struct.unpack("<i", m.group(1))[0] for m in LOAD16.finditer(self.d, lo, hi))
+        return {rva for rva in at if rva in self.rdata}
 
     def arg_strs(self):
         """&str literals the code builds as (pointer, length): a lea of the

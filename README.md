@@ -40,9 +40,9 @@ the &str tables are in `.data.rel.ro` and the bytes they point at in
 `win-arm64` has every `win-x64` table except `analytics.json`, the
 settings schema (`proto/`) and `i18n/en-US.json`, whose readers only know the x64 code. Its code is read in `extract/pearm64.py`:
 an address is an adrp and an add, and a literal's length is the constant
-stored or passed beside it. The same build gives a few routes and hosts
-on one architecture that the other's code shapes hide, so `routes.txt` and
-`hosts.txt` differ between the two targets by about 1 to 5 percent. The other tables match, apart from what
+stored or passed beside it. The same build gives a few routes on one
+architecture that the other's code shapes hide, so `routes.txt` differs
+between the two targets by about 1 to 5 percent. The other tables match, apart from what
 each architecture compiles in (`fearless_neon.rs`, a few crates).
 
 The Linux and macOS targets read `bin/discord-phoenix` and
@@ -72,10 +72,10 @@ because their readers miss or misread entries in that target's code:
 `tokens.json` match `win-x64` 2498 entry for entry where a target has them.
 `i18n/en-GB.json` differs by the 30 to 40 keys whose name is only in one
 OS's code, such as `AUDIO_MACOS_DEFAULT`, and `i18n/en-US.json` by the
-texts of those keys. `routes.txt` and `hosts.txt` differ by up to 12
-percent. Most of it is code only one OS has, such as
-`dbus.freedesktop.org` in Linux's hosts. The rest is code shapes, as between the
-two Windows targets. The crate and source lists differ by what each OS
+texts of those keys. `routes.txt` differs by up to 12 percent and
+`hosts.txt` by 2 to 4. Most of it is code only one OS has, such as
+`dbus.freedesktop.org` in Linux's hosts and `media.discord.com` in
+Windows'. The rest is code shapes, as between the two Windows targets. The crate and source lists differ by what each OS
 compiles in: `accesskit_atspi_common`, `gpui-pre-linux` and `cosmic-text` on
 Linux, `accesskit_macos` and `gpui-pre-macos` on macOS, and `crash-wer`,
 `hook-inject`, `overlay-proto` and `wumpus-hook` only on Windows.
@@ -234,7 +234,7 @@ against `delta_manifest.json` before anything is written.
 | `imports.json` | the executable's imports, functions by DLL |
 | `exports.txt` | the executable's exports, if any |
 | `routes.txt` | route templates with their arguments as `{}` (`/channels/{}/messages`), and routes without arguments (`/users/@me`) |
-| `hosts.txt` | host names in URLs, and bare host names under the same domains |
+| `hosts.txt` | host names in URLs, and the bare host names the code holds |
 | `paths.txt` | the environment variables the client reads (`LIBDISCORD_DATA_DIR`), and folder names with Phoenix in them (`-PhoenixData`) |
 | `gateway-opcodes.json` | gateway opcodes, name to number |
 | `gateway-events.json` | dispatch events the client registers a handler for, sorted by name |
@@ -292,10 +292,24 @@ The other tables are read the same way, from what the code points at:
   source paths, file names and fragments of longer strings.
   Literals that read as a path but aren't routes are listed too
   (`/bin/sh`, `/thumbnails/high/url`).
-- `hosts.txt` takes hosts from templates and stored slices, plus literals
-  passed in registers whose host ends the string or a `/`, `:` or `?`
-  follows it and whose top-level domain an exact URL also uses. Bare names
-  count only under a domain a URL names.
+- `hosts.txt` (`extract/hosts.py`) takes the host of every URL the code
+  holds, in each form rustc leaves one in: a template, a stored slice, an
+  enum's table of names or a message's en-GB text; a literal at an
+  address the code loads, or that a table of addresses or of 32-bit
+  offsets holds; a literal passed in registers; and a string the code
+  compares with or writes from constants, 8 or 16 bytes at a time
+  (`extract/compares.py`). Intel macOS builds write whole URLs that way
+  (`wss://gateway.discord.gg`). A literal with no length beside it ends
+  where a `/`, `:`, `?` or `#` follows the host. Otherwise it ends at the
+  next literal the code loads or at the next URL, and it can run on into
+  a literal whose address isn't known. Such a host counts only if its
+  top-level domain is one a certain host has, and so does one from a
+  literal whose length can belong to something else. A name with no URL
+  around it, such as `tenor.com` or `.discordsays.com`, counts if it's
+  under a domain a URL names, if URLs name two domains or more under its
+  top-level domain, or if a host stands next to it in a stored list. That
+  leaves out the OAuth2 scopes (`guilds.members.read`), source files
+  (`main.rs`) and class names (`referral.invalid`).
 - `gateway-opcodes.json` is the client's opcode-indexed table of names: a
   pointer per opcode, null for unused numbers, after a table of their
   lengths. From 2.0.3 the lengths are bytes and the table starts with

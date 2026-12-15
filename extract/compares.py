@@ -19,6 +19,9 @@ kept until a jump target. On x64 the constants are also carried along the
 forward jumps to it, path by path, and a test of a known flag drops the paths
 that can't take the jump. Where the rest disagree, the possible values are
 kept. The comparisons of one name end at a branch.
+
+rustc copies a short literal into a new string the same way, storing
+constants at offsets from its start. strings() reads those too.
 """
 
 import struct
@@ -37,6 +40,7 @@ class _Names:
     def __init__(self):
         self.found, self.seen = set(), {}
         self.passed, self.read = set(), set()  # rvas of literals passed to a call, and of those with a length
+        self.made, self.stored = set(), {}  # strings stored piece by piece, and the bytes by base register
 
     def meet(self, a, b):
         """Two values compared: ("const", bytes) and ("load", base, offset, size)."""
@@ -54,11 +58,29 @@ class _Names:
             if 0 < n < LONGEST:
                 self.found.add(bytes(code.d[code.roff(ptr[1]):code.roff(ptr[1]) + n]))
 
+    def store(self, base, off, v, size):
+        # A string's bytes are on the heap. Stores to the stack are spilled constants and locals.
+        if v and v[0] == "const" and len(v[1]) >= size and base not in ("rsp", "rbp", "sp", "x29"):
+            self.stored.setdefault(base, {}).update(zip(range(off, off + size), v[1]))
+
+    def moved(self, base):
+        """The register `base` is written: what was stored through it is done."""
+        at = self.stored.pop(base, {})
+        run = bytearray()
+        for i in sorted(at):
+            if i - 1 not in at:
+                run.clear()
+            run.append(at[i])
+            if i + 1 not in at:
+                self.made.add(bytes(run))
+
     def end(self):
         for at in self.seen.values():
             if len(at) == max(at) + 1:
                 self.found.add(bytes(at[i] for i in range(len(at))))
         self.seen.clear()
+        for base in list(self.stored):
+            self.moved(base)
 
 
 def _x64(code, start, body):
@@ -208,6 +230,10 @@ def _x64(code, start, body):
             v = value(i, ops[1]) if mn == "mov" else None
             regs[slot] = v if v and v[0] in ("const", "any") else None
         dst = reg(i, ops[0].reg) if ops and ops[0].type == x86.X86_OP_REG else None
+        if mn[:3] == "mov" and ops[0].type == x86.X86_OP_MEM and not ops[0].mem.index and ops[0].mem.base:
+            names.store(reg(i, ops[0].mem.base), ops[0].mem.disp, value(i, ops[1]), ops[0].size)
+        if dst in names.stored and ops[0].access & CS_AC_WRITE:
+            names.moved(dst)
         if len(ops) == 2 and dst:
             if mn == "lea" and ops[1].mem.base == x86.X86_REG_RIP:
                 rva = i.address + i.size + ops[1].mem.disp
@@ -247,11 +273,12 @@ def _x64(code, start, body):
                 if o.type == x86.X86_OP_REG and o.access & CS_AC_WRITE:
                     regs.pop(reg(i, o.reg), None)
     names.end()
-    return names.found, names.passed - names.read
+    return names
 
 
 # arm64 loads, by the size of one register where the mnemonic gives it.
 _LOADS = {"ldr": 0, "ldur": 0, "ldp": 0, "ldrb": 1, "ldurb": 1, "ldrh": 2, "ldurh": 2}
+_STORES = {"str": 0, "stur": 0, "stp": 0, "strb": 1, "sturb": 1, "strh": 2, "sturh": 2}
 
 
 def _arm64(code, start, body):
@@ -303,6 +330,14 @@ def _arm64(code, start, body):
                 size = _LOADS[mn] or {"w": 4, "x": 8, "d": 8, "q": 16}.get(i.reg_name(o.reg)[0], 0)
                 regs[reg(i, o.reg)] = ("load", base, mem.disp + k * size, size) if size else None
             continue
+        if mn in _STORES and ops[-1].type == arm64.ARM64_OP_MEM and not ops[-1].mem.index:
+            mem = ops[-1].mem
+            for k, o in enumerate(ops[:-1]):
+                size = _STORES[mn] or {"w": 4, "x": 8}.get(i.reg_name(o.reg)[0], 0)
+                names.store(reg(i, mem.base), mem.disp + k * size, value(i, o), size)
+            continue
+        if ops and ops[0].type == arm64.ARM64_OP_REG and reg(i, ops[0].reg) in names.stored:
+            names.moved(reg(i, ops[0].reg))
         if mn in ("mov", "movz") and len(ops) == 2:
             v = value(i, ops[1])
             if v and v[0] == "const" and ops[1].shift.value:
@@ -322,12 +357,25 @@ def _arm64(code, start, body):
         if mn not in ("cmp", "ccmp", "cmn", "tst") and mn[:2] != "st" and ops and ops[0].type == arm64.ARM64_OP_REG:
             regs.pop(reg(i, ops[0].reg), None)
     names.end()
-    return names.found, names.passed - names.read
+    return names
+
+
+def _names(code, start, end):
+    o = start - code.text.va + code.text.raw
+    return (_arm64 if code.arch == "arm64" else _x64)(code, start, code.d[o:o + end - start])
 
 
 def compared(code, start, end):
     """The byte strings the function at rvas start to end compares a string with,
     or passes to a call with their length, and the rvas of the literals it
     passes to a call without one certain length."""
-    o = start - code.text.va + code.text.raw
-    return (_arm64 if code.arch == "arm64" else _x64)(code, start, code.d[o:o + end - start])
+    names = _names(code, start, end)
+    return names.found, names.passed - names.read
+
+
+def strings(code, start, end):
+    """The text among the byte strings the function at rvas start to end
+    compares a string with, passes to a call with their length or stores
+    piece by piece."""
+    names = _names(code, start, end)
+    return {b.decode("ascii") for b in names.found | names.made if b.isascii() and b.decode("ascii").isprintable()}

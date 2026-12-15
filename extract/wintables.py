@@ -1,5 +1,5 @@
-"""The tables read from Discord.exe's code: routes, hosts, the gateway,
-settings and the build's identity. See README.md for what each holds."""
+"""The tables read from Discord.exe's code: routes, the gateway, settings
+and the build's identity. See README.md for what each holds."""
 
 import bisect
 import datetime
@@ -16,8 +16,6 @@ DOMAIN = re.compile(rb"[a-z][a-z0-9_]*")
 ROUTE = re.compile(r"(?:/(?:[a-z0-9@][a-z0-9@_.-]*|\{\}))+(?:\?[a-z0-9_]+=[^\s]*)?")
 # A route without arguments. No API path starts with a digit, but "/0" is a literal too.
 LITERAL_ROUTE = re.compile(r"(?=/[a-z@])" + ROUTE.pattern)
-URL_HOST = re.compile(r"(?:https?|wss?)://([a-z0-9-]+(?:\.[a-z0-9-]+)+)(.?)")
-HOSTNAME = re.compile(r"[a-z0-9-]+(?:\.[a-z0-9-]+)+")
 SETTING = re.compile(rb"[a-z_]+\.[a-z0-9_.]+")
 ENV = re.compile(r"(?:LIB)?DISCORD_[A-Z0-9_]*[A-Z0-9]")
 # A wrong length runs into the next literal, so only a capitalised word may follow the name.
@@ -79,35 +77,6 @@ def routes(r):
     strings NOT_ROUTE matches."""
     found = {t for t in r.templates() if t.startswith("/") and ROUTE.fullmatch(t)}
     return sorted(x for x in found | r.literals()[0] if not NOT_ROUTE.fullmatch(x))
-
-
-def hosts(r):
-    """Host names in URLs, and bare host names under a domain those URLs name.
-
-    Templates and stored slices have exact extents. A literal passed in
-    registers can carry the wrong length, so a URL from one counts only when
-    its host ends the string or a /, : or ? follows it, and its last label is
-    a top-level domain that an exact URL uses."""
-    exact = r.templates() | set(r.slices().values())
-    found = {}
-    for s in exact:
-        for m in URL_HOST.finditer(s):
-            found.setdefault(m.group(1), []).append(m.group(2) == "")
-    tlds = {h.rsplit(".", 1)[1] for h in found}
-    for s in r.args():
-        for m in URL_HOST.finditer(s):
-            if m.group(1).rsplit(".", 1)[1] in tlds and (not m.group(2) or m.group(2) in "/:?"):
-                found.setdefault(m.group(1), []).append(m.group(2) == "")
-    out = set()
-    for h, ends in found.items():
-        # A string that ends at the host may be a prefix the code compares against.
-        if all(ends) and any(o != h and o.startswith(h) for o in found):
-            continue
-        out.add(h)
-    domains = {".".join(h.split(".")[-2:]) for h in out}
-    out |= {s for s in exact if HOSTNAME.fullmatch(s) and not s[0].isdigit()
-            and ".".join(s.split(".")[-2:]) in domains}
-    return sorted(out)
 
 
 def paths(r):

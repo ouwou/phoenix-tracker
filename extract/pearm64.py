@@ -190,6 +190,30 @@ class Code(pecode.Code):
             self._leas = {int(x) for x in v[pe.mask(self.rdata, v)]}
         return self._leas
 
+    def text_constants(self):
+        """(instruction index, 8 bytes) for each register movk fills with
+        its fourth quarter, the other three having been set shortly before."""
+        w = self.w
+        last = np.nonzero((w & 0xFFE00000) == 0xF2E00000)[0]  # movk x, #imm, lsl #48
+        x = w[last].astype(np.int64)
+        rd, val = x & 31, ((x >> 5) & 0xFFFF) << 48
+        have = np.full(len(last), 8)
+        for k in range(1, LOOK + 1):
+            j = np.maximum(last - k, 0)
+            y = w[j].astype(np.int64)
+            part = (y >> 21) & 3
+            hit = ((y & 31) == rd) & np.isin(y & 0xFF800000, (0xF2800000, 0xD2800000)) & (have >> part & 1 == 0)
+            # A 32-bit movz sets the first quarter too.
+            hit |= ((y & 31) == rd) & ((y & 0xFFE00000) == 0x52800000) & (have & 1 == 0)
+            val = np.where(hit, val | (((y >> 5) & 0xFFFF) << (16 * part)), val)
+            have = np.where(hit, have | (1 << part), have)
+        full = have == 15
+        return [(i, v.to_bytes(8, "little")) for i, v in zip(last[full].tolist(), val[full].tolist()) if v >= 0]
+
+    def inline_loads(self):
+        # A literal isn't aligned, so the code makes its address with an add: leas() has it.
+        return set()
+
     def arg_strs(self):
         out = set()
         d = self.d

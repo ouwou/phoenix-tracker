@@ -26,6 +26,7 @@ import commands  # noqa: E402
 import elf  # noqa: E402
 import components  # noqa: E402
 import flags  # noqa: E402
+import hosts  # noqa: E402
 import i18n  # noqa: E402
 import injected  # noqa: E402
 import macho  # noqa: E402
@@ -255,7 +256,6 @@ def tables(unpacked, target, update=None, hashes=None):
         out["routes.txt"] = wintables.routes(code)
         for rva, lens in sorted(code.literals()[1].items()):
             print(f"routes.txt: left out the literal at {rva:#x}, its uses pass lengths {lens}", file=sys.stderr)
-    out["hosts.txt"] = wintables.hosts(code)
     out["paths.txt"] = wintables.paths(code)
     ops = wintables.opcodes(code)
     if ops is not None:
@@ -320,6 +320,8 @@ def tables(unpacked, target, update=None, hashes=None):
         out["tokens.json"] = {name: {"dark": dark, "light": light, "offset": off}
                               for name, off, dark, light in (x.split("\t") for x in colours)}
     msgs = i18n.read(code)
+    # The en-GB texts can name a host the English ones don't show the reader.
+    out["hosts.txt"] = hosts.read(code, msgs[0].values() if msgs else ())
     if msgs is not None:
         keys, locales, _ = msgs
         # Message keys of both catalogs with their en-GB text: "" where en-GB has no translation
