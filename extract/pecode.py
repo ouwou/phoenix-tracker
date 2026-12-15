@@ -9,7 +9,11 @@ import bisect
 import re
 import struct
 
+from capstone import CS_ARCH_X86, CS_MODE_64, Cs
+
 import pe
+
+_LITE = Cs(CS_ARCH_X86, CS_MODE_64)
 
 # lea r64, [rip+disp32]
 LEA = re.compile(rb"(?s)[\x48\x4c]\x8d[\x05\x0d\x15\x1d\x25\x2d\x35\x3d](.{4})")
@@ -66,6 +70,17 @@ def _modrm_mem(d, o, bare=False):
 # mov [base+disp], r64 and mov qword [base+disp], imm32
 STORE = re.compile(rb"(?s)[\x48-\x4f]\x89")
 STORE_IMM = re.compile(rb"(?s)[\x48\x49]\xc7")
+
+
+def _straight(d, a, b):
+    """Whether the code from a runs into an instruction at b with no jump,
+    call or return before it: a length loaded there is on the path of the
+    lea that ends at a, and its register still holds it."""
+    for _, size, mnemonic, _ in _LITE.disasm_lite(d[a:b], 0):
+        if mnemonic in ("jmp", "call", "ret"):
+            return False
+        a += size
+    return a == b
 
 
 def _stored_len(d, lea, end):
@@ -147,8 +162,11 @@ class Code:
     def arg_strs(self):
         """&str literals the code builds as (pointer, length): a lea of the
         pointer, then either the length in the next argument register
-        (rcx/rdx, rdx/r8, r8/r9; rdi/rsi and on under System V) or the pointer stored to memory with the
-        length stored 8 bytes after it."""
+        (rcx/rdx, rdx/r8, r8/r9; rdi/rsi and on under System V) before any
+        jump, call or return, or the pointer stored to memory with the
+        length stored 8 bytes after it. A match arm that loads only the
+        pointer jumps to code it shares with the others, and the length
+        after the jump is the next arm's."""
         out = set()
         lo, hi = self._text_span()
         d = self.d
@@ -160,7 +178,7 @@ class Code:
             pat = (SYSV_ARG_LEN if self.sysv else ARG_LEN).get((d[m.start()], d[m.start() + 2]))
             if pat is not None:
                 w = pat.search(d, m.end(), m.end() + 16)
-                if w:
+                if w and _straight(d, m.end(), w.start()):
                     n = struct.unpack("<I", w.group(1))[0] if w.group(1) is not None else w.group(2)[0]
             if n is None:
                 n = _stored_len(d, m.start(), m.end())
