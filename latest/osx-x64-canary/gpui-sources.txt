@@ -135,6 +135,7 @@ gpui_platform_macos/src/gpui_platform_macos.rs
 gpui_platform_macos/src/keyboard.rs
 gpui_platform_macos/src/pasteboard.rs
 gpui_platform_macos/src/platform.rs
+gpui_platform_macos/src/platform/discord_open.rs
 gpui_platform_macos/src/quick_look.rs
 gpui_platform_macos/src/system_notifications.rs
 gpui_platform_macos/src/window.rs
