@@ -7,7 +7,6 @@ accesskit_windows/src/node.rs
 accesskit_windows/src/text.rs
 accesskit_windows/src/util.rs
 gpui-base/src/auto_scroll.rs
-gpui-base/src/global_state.rs
 gpui-base/src/scrollbar.rs
 gpui-base/src/text_boundary.rs
 gpui-base/src/text_selection.rs

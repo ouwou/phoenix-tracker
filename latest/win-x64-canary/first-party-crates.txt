@@ -49,6 +49,7 @@ identity
 inbox-model
 intl
 log
+lossless-jpeg
 lottie
 markup
 matching
