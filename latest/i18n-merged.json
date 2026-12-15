@@ -6,11 +6,11 @@
     "osx-arm64": {"build": "2.0.101686", "channel": "development", "build_timestamp": "2026-12-14T15:09:24Z"},
     "linux-arm64": {"build": "20261202182935", "channel": "development", "build_timestamp": "2026-12-02T18:29:35Z"},
     "osx-x64": {"build": "2.0.101686", "channel": "development", "build_timestamp": "2026-12-14T15:09:24Z"},
-    "win-x64-canary": {"build": "2.0.101745", "channel": "canary", "build_timestamp": "2026-12-15T13:40:27Z"},
-    "win-arm64-canary": {"build": "2.0.101745", "channel": "canary", "build_timestamp": "2026-12-15T13:40:27Z"},
-    "linux-x64-canary": {"build": "20261215134027", "channel": "canary", "build_timestamp": "2026-12-15T13:40:27Z"},
-    "osx-arm64-canary": {"build": "2.0.101745", "channel": "canary", "build_timestamp": "2026-12-15T13:40:27Z"},
-    "osx-x64-canary": {"build": "2.0.101745", "channel": "canary", "build_timestamp": "2026-12-15T13:40:27Z"}
+    "win-x64-canary": {"build": "2.0.101784", "channel": "canary", "build_timestamp": "2026-12-15T17:03:04Z"},
+    "win-arm64-canary": {"build": "2.0.101784", "channel": "canary", "build_timestamp": "2026-12-15T17:03:04Z"},
+    "linux-x64-canary": {"build": "20261215170304", "channel": "canary", "build_timestamp": "2026-12-15T17:03:04Z"},
+    "osx-arm64-canary": {"build": "2.0.101784", "channel": "canary", "build_timestamp": "2026-12-15T17:03:04Z"},
+    "osx-x64-canary": {"build": "2.0.101784", "channel": "canary", "build_timestamp": "2026-12-15T17:03:04Z"}
   },
   "keys": {
     "A11Y_ANNOUNCEMENT_AVATAR_UPDATED": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Avatar updated"},
@@ -1949,6 +1949,7 @@
     "CHARACTER_COUNT_CLOSE_TO_LIMIT": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "{count} characters remaining"},
     "CHARACTER_COUNT_LIMIT_REACHED": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Character limit reached"},
     "CHARACTER_COUNT_OVER_LIMIT": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Message is too long"},
+    "CHARACTER_COUNT_SELECT_OVERFLOW": {"os": ["win", "osx", "linux"], "channels": ["canary"], "en-US": "{count} characters remaining. Select the text over the limit"},
     "CHAT": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Chat"},
     "CHAT_ATTACH_APP_LAUNCHER": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "App Launcher"},
     "CHAT_ATTACH_INVITE_TO_LISTEN": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Invite {channel} to Listen to {name}"},
@@ -22119,7 +22120,7 @@
     "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_4": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Friendship multiverse detected - time for a crossover episode! 🎬"},
     "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_BODY_5": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Your friends haven't met their friends yet - time for a legendary crossover! ⚡️"},
     "USER_PROFILE_MUTUAL_FRIENDS_EMPTY_HEADING": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "You don't have any friends in common"},
-    "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Mutual Friends"},
+    "USER_PROFILE_MUTUAL_FRIENDS_PLACEHOLDER": {"os": ["win", "osx", "linux"], "channels": ["development"], "en-US": "Mutual Friends"},
     "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_A11Y_LABEL": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "{name}, view profile"},
     "USER_PROFILE_MUTUAL_FRIEND_VIEW_PROFILE_WITH_PRESENCE_A11Y_LABEL": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "{name}, {presence}, view profile"},
     "USER_PROFILE_MUTUAL_GUILDS": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "{count, plural, one {# Mutual Server} other {# Mutual Servers}}"},
