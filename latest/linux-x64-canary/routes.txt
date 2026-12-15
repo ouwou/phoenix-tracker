@@ -680,7 +680,6 @@
 /users/{}/sessions/{}/activities/{}/{}
 /voice/public-keys
 /voice/{}/match-public-key
-/w
 /wasntme/{}
 /webhooks/{}
 /widget?id={}&theme=dark
