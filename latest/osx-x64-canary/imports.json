@@ -662,9 +662,7 @@
     "_CAFrameRateRangeDefault"
   ],
   "/System/Library/Frameworks/Security.framework/Versions/A/Security": [
-    "_AuthorizationCopyRights",
     "_AuthorizationCreate",
-    "_AuthorizationFree",
     "_SecCertificateCopyData",
     "_SecCertificateCopySubjectSummary",
     "_SecCertificateCreateWithData",
@@ -1159,7 +1157,6 @@
     "_vm_page_size",
     "_vprintf",
     "_vsnprintf",
-    "_wait",
     "_waitpid",
     "_wcslen",
     "_write",
