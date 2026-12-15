@@ -12,6 +12,7 @@ channels
 chat-model
 chrono-node
 client
+client-integrity
 clips
 cloudsync
 conjure

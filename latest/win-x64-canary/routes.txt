@@ -419,6 +419,7 @@
 /invites/{}
 /join-requests/{}
 /join-requests/{}/interview
+/l
 /library
 /library/{}/test-mode
 /library/{}/{}
