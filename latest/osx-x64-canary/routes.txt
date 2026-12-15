@@ -412,6 +412,7 @@
 /guilds/{}/webhooks
 /guilds/{}/welcome-screen
 /guilds/{}/widget
+/h0
 /hub-waitlist/signup
 /index/servers/{}
 /integrations/{}/join
@@ -469,6 +470,7 @@
 /premium-marketing/promotions/{}/components
 /privacy
 /private/clip-feedback
+/q
 /quest-home
 /quest-home?filter=reward_virtual_currency
 /quest-home?open_hexagon_perks_modal=true
@@ -601,7 +603,6 @@
 /users/@me/billing/user-offer/ack
 /users/@me/billing/user-offer/trigger
 /users/@me/billing/wallet/{}/information
-/users/@me/captcha/verify
 /users/@me/channels
 /users/@me/channels/bulk-leave
 /users/@me/claim-premium-collectibles-product
