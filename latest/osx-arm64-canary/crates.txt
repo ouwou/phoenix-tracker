@@ -127,6 +127,7 @@ naga@31.0.1
 objc2-app-kit@0.2.2
 objc2-app-kit@0.3.2
 objc2-av-foundation@0.3.2
+objc2-avf-audio@0.3.2
 objc2-core-foundation@0.3.2
 objc2-core-text@0.3.2
 objc2-encode@4.1.0

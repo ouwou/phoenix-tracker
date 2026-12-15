@@ -1,4 +1,9 @@
 {
+  "/System/Library/Frameworks/AVFAudio.framework/Versions/A/AVFAudio": [
+    "_AVSpeechUtteranceDefaultSpeechRate",
+    "_AVSpeechUtteranceMaximumSpeechRate",
+    "_AVSpeechUtteranceMinimumSpeechRate"
+  ],
   "/System/Library/Frameworks/AVFoundation.framework/Versions/A/AVFoundation": [
     "_AVLayerVideoGravityResize",
     "_AVMediaTypeAudio",
