@@ -412,7 +412,6 @@
 /guilds/{}/webhooks
 /guilds/{}/welcome-screen
 /guilds/{}/widget
-/h0
 /hub-waitlist/signup
 /index/servers/{}
 /integrations/{}/join
@@ -470,7 +469,6 @@
 /premium-marketing/promotions/{}/components
 /privacy
 /private/clip-feedback
-/q
 /quest-home
 /quest-home?filter=reward_virtual_currency
 /quest-home?open_hexagon_perks_modal=true
