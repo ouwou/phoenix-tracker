@@ -23,6 +23,7 @@ dcf
 dev
 devtools-model
 disk
+dispatch
 emoji-data
 errmon
 exediff

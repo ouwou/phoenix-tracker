@@ -486,7 +486,6 @@
     "UnmapViewOfFile",
     "UnregisterApplicationRestart",
     "UnregisterWait",
-    "UnregisterWaitEx",
     "UpdateProcThreadAttribute",
     "VerSetConditionMask",
     "VerifyVersionInfoW",
