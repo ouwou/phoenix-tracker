@@ -419,7 +419,6 @@
 /invites/{}
 /join-requests/{}
 /join-requests/{}/interview
-/l
 /library
 /library/{}/test-mode
 /library/{}/{}
@@ -676,6 +675,7 @@
 /users/{}/sessions/{}/activities/{}/{}
 /voice/public-keys
 /voice/{}/match-public-key
+/w0
 /wasntme/{}
 /webhooks/{}
 /widget?id={}&theme=dark

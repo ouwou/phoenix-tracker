@@ -47,6 +47,7 @@ host-rt
 html-text
 http
 identity
+image-sizes
 inbox-model
 intl
 log
