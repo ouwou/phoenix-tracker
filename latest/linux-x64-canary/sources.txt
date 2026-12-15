@@ -694,6 +694,7 @@ libdiscord/crates/disk/src/persist.rs
 libdiscord/crates/disk/src/push.rs
 libdiscord/crates/disk/src/request_rows.rs
 libdiscord/crates/disk/src/requote.rs
+libdiscord/crates/disk/src/secret_layers.rs
 libdiscord/crates/disk/src/secret_policy.rs
 libdiscord/crates/disk/src/secrets.rs
 libdiscord/crates/disk/src/sqlite.rs
@@ -957,6 +958,7 @@ libdiscord/crates/log/src/pseudonymize.rs
 libdiscord/crates/log/src/redact.rs
 libdiscord/crates/log/src/redact/gate.rs
 libdiscord/crates/log/src/redact/upload.rs
+libdiscord/crates/lossless-jpeg/src/lib.rs
 libdiscord/crates/lottie/src/blur.rs
 libdiscord/crates/lottie/src/expressions.rs
 libdiscord/crates/lottie/src/lib.rs
@@ -2015,6 +2017,7 @@ libdiscord/desktop/discord-desktop-app-api/src/voice/stage_ops.rs
 libdiscord/desktop/discord-desktop-app-api/src/voice/user_items.rs
 libdiscord/desktop/discord-desktop-app-api/src/workspace.rs
 libdiscord/desktop/discord-desktop-apps-view/src/activity_feedback.rs
+libdiscord/desktop/discord-desktop-apps-view/src/activity_instance_press.rs
 libdiscord/desktop/discord-desktop-apps-view/src/app_channel_page.rs
 libdiscord/desktop/discord-desktop-apps-view/src/app_dm_dialogs.rs
 libdiscord/desktop/discord-desktop-apps-view/src/app_invite_cards.rs
@@ -2839,6 +2842,7 @@ libdiscord/desktop/discord-desktop-conjure/src/features_ui/conjure/composer_hint
 libdiscord/desktop/discord-desktop-conjure/src/features_ui/conjure/conjure_card.rs
 libdiscord/desktop/discord-desktop-conjure/src/features_ui/conjure/connect_tool.rs
 libdiscord/desktop/discord-desktop-conjure/src/features_ui/conjure/control_bar.rs
+libdiscord/desktop/discord-desktop-conjure/src/features_ui/conjure/copy_bar.rs
 libdiscord/desktop/discord-desktop-conjure/src/features_ui/conjure/debug_log.rs
 libdiscord/desktop/discord-desktop-conjure/src/features_ui/conjure/debug_log/agent.rs
 libdiscord/desktop/discord-desktop-conjure/src/features_ui/conjure/debug_log/trace.rs
@@ -4524,6 +4528,7 @@ libdiscord/desktop/discord-desktop-shop-view/src/gift_analytics.rs
 libdiscord/desktop/discord-desktop-shop-view/src/navigation.rs
 libdiscord/desktop/discord-desktop-shop-view/src/promotion_indicator.rs
 libdiscord/desktop/discord-desktop-shop-view/src/sale_hero.rs
+libdiscord/desktop/discord-desktop-shop-view/src/shop_product_details.rs
 libdiscord/desktop/discord-desktop-shop-view/src/storefront.rs
 libdiscord/desktop/discord-desktop-shop-view/src/wallet.rs
 libdiscord/desktop/discord-desktop-shop-view/src/wishlist_card.rs
@@ -4535,7 +4540,6 @@ libdiscord/desktop/discord-desktop-shop/src/features_ui/shop_calendar.rs
 libdiscord/desktop/discord-desktop-shop/src/features_ui/shop_catalog.rs
 libdiscord/desktop/discord-desktop-shop/src/features_ui/shop_feed.rs
 libdiscord/desktop/discord-desktop-shop/src/features_ui/shop_jumble.rs
-libdiscord/desktop/discord-desktop-shop/src/features_ui/shop_product_details.rs
 libdiscord/desktop/discord-desktop-shop/src/game_shop.rs
 libdiscord/desktop/discord-desktop-shop/src/lib.rs
 libdiscord/desktop/discord-desktop-shop/src/nav/collectibles_gift_section.rs
