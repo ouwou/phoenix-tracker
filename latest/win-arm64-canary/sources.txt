@@ -158,6 +158,9 @@ libdiscord/crates/chat-model/src/raging_demon.rs
 libdiscord/crates/chrono-node/src/common.rs
 libdiscord/crates/chrono-node/src/moment.rs
 libdiscord/crates/chrono-node/src/regex.rs
+libdiscord/crates/client-integrity/src/collect/mod.rs
+libdiscord/crates/client-integrity/src/desktop.rs
+libdiscord/crates/client-integrity/src/tools.rs
 libdiscord/crates/client/src/applications.rs
 libdiscord/crates/client/src/batch_gate.rs
 libdiscord/crates/client/src/build_expiry.rs
@@ -682,6 +685,7 @@ libdiscord/crates/crash/src/sdk/consent.rs
 libdiscord/crates/crash/src/sdk/csp.rs
 libdiscord/crates/crash/src/sdk/errmon.rs
 libdiscord/crates/crash/src/sdk/hook_dumps.rs
+libdiscord/crates/crash/src/sdk/integrity.rs
 libdiscord/crates/crash/src/sdk/live_minidump.rs
 libdiscord/crates/crash/src/sdk/mod.rs
 libdiscord/crates/crash/src/sdk/non_fatal.rs
@@ -1965,6 +1969,7 @@ libdiscord/desktop/discord-desktop-app-api/src/nav/moderation.rs
 libdiscord/desktop/discord-desktop-app-api/src/nav/nitro_memo.rs
 libdiscord/desktop/discord-desktop-app-api/src/nav/premium_account_gate.rs
 libdiscord/desktop/discord-desktop-app-api/src/nav/premium_upsell.rs
+libdiscord/desktop/discord-desktop-app-api/src/nav/premium_upsell/roadblock.rs
 libdiscord/desktop/discord-desktop-app-api/src/nav/purchase_authentication.rs
 libdiscord/desktop/discord-desktop-app-api/src/nav/purchase_authentication/controller.rs
 libdiscord/desktop/discord-desktop-app-api/src/nav/safety_toasts.rs
@@ -3384,6 +3389,7 @@ libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/channel_
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/editor.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/image_text_edit.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/leaderboard.rs
+libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/leaderboard/podium.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/nux.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/playground/draft_notice.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/pointer_reorder.rs

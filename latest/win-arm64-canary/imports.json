@@ -209,6 +209,7 @@
     "AttachConsole",
     "CancelIo",
     "CancelIoEx",
+    "CheckRemoteDebuggerPresent",
     "CloseHandle",
     "CloseThreadpoolTimer",
     "CompareStringOrdinal",
