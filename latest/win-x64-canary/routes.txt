@@ -46,6 +46,8 @@
 /applications/{}/widget-configs
 /applications/{}/widget/refresh
 /applications/{}/{}/{}
+/assets/content/036a2a2052128642bed9dd7babcfec3d7e5a42d3d294ef000b40350ecca12bc0
+/assets/content/8f774ab3b8482a9fd205e8b7285cc372448c4893d8fe9b50d37ddb70c922240d
 /attachments/refresh-urls
 /attachments/{}
 /auth/authorize-ip
@@ -448,6 +450,7 @@
 /oauth2/applications/{}/assets
 /oauth2/applications/{}/rpc
 /oauth2/authorize
+/oauth2/device/finish
 /oauth2/token
 /oauth2/tokens/{}
 /outbound-promotions/{}/claim
@@ -558,6 +561,7 @@
 /user-offers/{}/{}
 /user/id
 /users/@me
+/users/@me/achievements/unread-ack
 /users/@me/achievements/{}/claim
 /users/@me/agreements
 /users/@me/application-identities/{}/{}/config
@@ -568,6 +572,7 @@
 /users/@me/avatars/{}
 /users/@me/badges/settings
 /users/@me/billing/checkout-recovery
+/users/@me/billing/churn-user-offer
 /users/@me/billing/invoice
 /users/@me/billing/payment-sources
 /users/@me/billing/payment-sources/validate-billing-address
@@ -635,6 +640,8 @@
 /users/@me/mfa/webauthn/credentials/{}
 /users/@me/notes/{}
 /users/@me/notification-settings
+/users/@me/notification-settings/declarative
+/users/@me/notification-settings/effective
 /users/@me/outbound-promotions/codes
 /users/@me/partner-perks/{}
 /users/@me/partner-perks/{}/activation-status
