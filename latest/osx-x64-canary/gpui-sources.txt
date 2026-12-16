@@ -9,6 +9,7 @@ accesskit_macos/src/node.rs
 accesskit_macos/src/subclass.rs
 accesskit_macos/src/util.rs
 gpui-base/src/auto_scroll.rs
+gpui-base/src/global_state.rs
 gpui-base/src/macos_accessibility.rs
 gpui-base/src/scrollbar.rs
 gpui-base/src/text_boundary.rs
@@ -84,10 +85,13 @@ gpui/src/text_system/discord_last_resort.rs
 gpui/src/text_system/line.rs
 gpui/src/text_system/line/discord_text_model.rs
 gpui/src/text_system/line_layout.rs
+gpui/src/text_system/line_layout/discord_bidi.rs
+gpui/src/text_system/line_layout/discord_transforms.rs
 gpui/src/text_system/line_wrapper.rs
 gpui/src/text_system/line_wrapper/discord_text_model.rs
 gpui/src/util.rs
 gpui/src/view.rs
+gpui/src/view/discord_a11y_layer.rs
 gpui/src/view/discord_cached.rs
 gpui/src/window.rs
 gpui/src/window/a11y.rs
