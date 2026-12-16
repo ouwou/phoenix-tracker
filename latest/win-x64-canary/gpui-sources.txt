@@ -7,6 +7,7 @@ accesskit_windows/src/node.rs
 accesskit_windows/src/text.rs
 accesskit_windows/src/util.rs
 gpui-base/src/auto_scroll.rs
+gpui-base/src/global_state.rs
 gpui-base/src/scrollbar.rs
 gpui-base/src/text_boundary.rs
 gpui-base/src/text_selection.rs
@@ -83,6 +84,9 @@ gpui/src/text_system/discord_last_resort.rs
 gpui/src/text_system/line.rs
 gpui/src/text_system/line/discord_text_model.rs
 gpui/src/text_system/line_layout.rs
+gpui/src/text_system/line_layout/discord_bidi.rs
+gpui/src/text_system/line_layout/discord_ink.rs
+gpui/src/text_system/line_layout/discord_transforms.rs
 gpui/src/text_system/line_wrapper.rs
 gpui/src/text_system/line_wrapper/discord_text_model.rs
 gpui/src/util.rs
