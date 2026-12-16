@@ -41,7 +41,6 @@
 2026-02-callkit-metric-collection
 2026-02-capture-target-window
 2026-02-desktop-new-user-onboarding
-2026-02-expiring-powerup-coachmark
 2026-02-friends-list
 2026-02-game-server-tab-always-on
 2026-02-gift-cards
@@ -453,8 +452,10 @@
 2026-12-gift-nitro-expiration-winback
 2026-12-holiday-gift-card-marketing
 2026-12-krisp-bf16-sgemv
+2026-12-media-viewer-channel-media
 2026-12-mega-lettuce
 2026-12-mobile-markdown-preview
+2026-12-mobile-shop-search
 2026-12-phoenix-app-access-desktop
 2026-12-phoenix-nitro-marketing
 2026-12-phoenix-rollout-desktop

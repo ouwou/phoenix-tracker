@@ -3,6 +3,7 @@ accesskit_consumer/src/text.rs
 accesskit_consumer/src/tree.rs
 accesskit_windows/src/adapter.rs
 accesskit_windows/src/context.rs
+accesskit_windows/src/discord_switch_word.rs
 accesskit_windows/src/node.rs
 accesskit_windows/src/text.rs
 accesskit_windows/src/util.rs

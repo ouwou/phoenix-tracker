@@ -42,6 +42,8 @@
 /applications/{}/widget-configs
 /applications/{}/widget/refresh
 /applications/{}/{}/{}
+/assets/content/036a2a2052128642bed9dd7babcfec3d7e5a42d3d294ef000b40350ecca12bc0
+/assets/content/8f774ab3b8482a9fd205e8b7285cc372448c4893d8fe9b50d37ddb70c922240d
 /attachments/refresh-urls
 /attachments/{}
 /auth/authorize-ip
