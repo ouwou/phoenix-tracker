@@ -190,7 +190,9 @@
     "HidD_GetManufacturerString",
     "HidD_GetPreparsedData",
     "HidD_GetProductString",
-    "HidP_GetCaps"
+    "HidP_GetButtonCaps",
+    "HidP_GetCaps",
+    "HidP_GetUsages"
   ],
   "imm32.dll": [
     "ImmAssociateContextEx",
@@ -301,6 +303,7 @@
     "GetDiskFreeSpaceA",
     "GetDiskFreeSpaceExW",
     "GetDiskFreeSpaceW",
+    "GetDriveTypeW",
     "GetDynamicTimeZoneInformation",
     "GetEnvironmentStringsW",
     "GetEnvironmentVariableW",
@@ -331,6 +334,7 @@
     "GetOEMCP",
     "GetOverlappedResult",
     "GetPackageFullName",
+    "GetPackagesByPackageFamily",
     "GetPriorityClass",
     "GetProcAddress",
     "GetProcessHandleCount",
@@ -705,6 +709,7 @@
     "GetPropW",
     "GetQueueStatus",
     "GetRawInputData",
+    "GetRawInputDeviceInfoW",
     "GetShellWindow",
     "GetSysColor",
     "GetSystemMetrics",
@@ -823,6 +828,12 @@
     "timeEndPeriod"
   ],
   "wintrust.dll": [
+    "CryptCATAdminAcquireContext2",
+    "CryptCATAdminCalcHashFromFileHandle2",
+    "CryptCATAdminEnumCatalogFromHash",
+    "CryptCATAdminReleaseCatalogContext",
+    "CryptCATAdminReleaseContext",
+    "CryptCATCatalogInfoFromContext",
     "WTHelperGetProvSignerFromChain",
     "WTHelperProvDataFromStateData",
     "WinVerifyTrust"
