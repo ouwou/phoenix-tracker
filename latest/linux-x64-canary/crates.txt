@@ -146,7 +146,6 @@ memmap2@0.9.12
 minidump-writer@0.12.0
 miniz_oxide@0.8.9
 miniz_oxide@0.9.1
-mio@1.2.4
 naga-types@31.0.1
 naga@31.0.1
 nix@0.30.1

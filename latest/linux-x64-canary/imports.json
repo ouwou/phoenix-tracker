@@ -255,7 +255,6 @@
     "setsid",
     "setsockopt",
     "setuid",
-    "shm_unlink",
     "shutdown",
     "sigaction",
     "sigaddset",
