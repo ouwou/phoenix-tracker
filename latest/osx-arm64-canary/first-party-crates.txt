@@ -20,7 +20,6 @@ conjure-model
 crash
 crash-outbox
 crash-reporter
-crash-wer
 dcf
 dev
 devtools-model
