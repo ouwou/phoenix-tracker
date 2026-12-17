@@ -1,3 +1,1 @@
 __mh_execute_header
-_discord_host_abi
-_discord_main_v1
