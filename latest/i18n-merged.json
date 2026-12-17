@@ -8,9 +8,9 @@
     "osx-x64": {"build": "2.0.101686", "channel": "development", "build_timestamp": "2026-12-14T15:09:24Z"},
     "win-x64-canary": {"build": "2.0.101900", "channel": "canary", "build_timestamp": "2026-12-16T22:07:27Z"},
     "win-arm64-canary": {"build": "2.0.101900", "channel": "canary", "build_timestamp": "2026-12-16T22:07:27Z"},
-    "linux-x64-canary": {"build": "20261216220727", "channel": "canary", "build_timestamp": "2026-12-16T22:07:27Z"},
-    "osx-arm64-canary": {"build": "2.0.101900", "channel": "canary", "build_timestamp": "2026-12-16T22:07:27Z"},
-    "osx-x64-canary": {"build": "2.0.101900", "channel": "canary", "build_timestamp": "2026-12-16T22:07:27Z"}
+    "linux-x64-canary": {"build": "20261216232304", "channel": "canary", "build_timestamp": "2026-12-16T23:23:04Z"},
+    "osx-arm64-canary": {"build": "2.0.101905", "channel": "canary", "build_timestamp": "2026-12-16T23:23:04Z"},
+    "osx-x64-canary": {"build": "2.0.101905", "channel": "canary", "build_timestamp": "2026-12-16T23:23:04Z"}
   },
   "keys": {
     "A11Y_ANNOUNCEMENT_AVATAR_UPDATED": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Avatar updated"},
