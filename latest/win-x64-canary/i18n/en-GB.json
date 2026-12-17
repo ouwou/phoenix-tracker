@@ -18391,6 +18391,7 @@
   "QUESTS_SERIES_COMPLETED_COUNT": "{completed, number} of {total, number} Complete",
   "QUESTS_SERIES_COMPLETE_ALL_TO_CLAIM": "{count, plural, one {Complete # Quest to claim} other {Complete all # Quests to claim}}",
   "QUESTS_SERIES_COMPLETE_ALL_TO_EARN": "Complete all {count, number} to earn",
+  "QUESTS_SERIES_COMPLETE_TO_EARN": "",
   "QUESTS_SERIES_DAYS_LEFT": "{days, plural, one {# day left} other {# days left}}",
   "QUESTS_SERIES_HOURS_LEFT": "{hours, plural, one {# hour left} other {# hours left}}",
   "QUESTS_SERIES_QUESTS_TO_COMPLETE": "Quests to complete",
