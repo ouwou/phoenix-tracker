@@ -9,7 +9,6 @@ accesskit_macos/src/node.rs
 accesskit_macos/src/subclass.rs
 accesskit_macos/src/util.rs
 gpui-base/src/auto_scroll.rs
-gpui-base/src/global_state.rs
 gpui-base/src/macos_accessibility.rs
 gpui-base/src/scrollbar.rs
 gpui-base/src/text_boundary.rs
