@@ -330,7 +330,6 @@
 2026-10-pinot-member-notice
 2026-10-pinot-summary-management
 2026-10-profile-read-state
-2026-10-recurring-referral-reminder
 2026-10-request-to-stream-non-games
 2026-10-restore-first-unread-recovery
 2026-10-rust-bf-deal
@@ -443,6 +442,7 @@
 2026-12-amp-up-your-profile-negative-test
 2026-12-bear-claw
 2026-12-call-live-reporting-v1
+2026-12-chat-layout-setting
 2026-12-community-account-link-onboarding
 2026-12-contextual-mention-badge-colors
 2026-12-custom-typing-indicator-desktop
