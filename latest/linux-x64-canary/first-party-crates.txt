@@ -29,6 +29,7 @@ exediff
 experiments
 expressions
 feature-registry
+gamepad
 games
 games-scan
 gateway
