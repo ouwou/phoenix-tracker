@@ -3337,6 +3337,7 @@ libdiscord/desktop/discord-desktop-forums-view/src/add_tags.rs
 libdiscord/desktop/discord-desktop-forums-view/src/browser.rs
 libdiscord/desktop/discord-desktop-forums-view/src/card.rs
 libdiscord/desktop/discord-desktop-forums-view/src/checklist.rs
+libdiscord/desktop/discord-desktop-forums-view/src/nav/forum_card/shared.rs
 libdiscord/desktop/discord-desktop-forums-view/src/post_form.rs
 libdiscord/desktop/discord-desktop-forums-view/src/post_form_open.rs
 libdiscord/desktop/discord-desktop-forums-view/src/post_form_view.rs
@@ -3350,7 +3351,6 @@ libdiscord/desktop/discord-desktop-forums/src/nav/channel_follow_bar.rs
 libdiscord/desktop/discord-desktop-forums/src/nav/forum.rs
 libdiscord/desktop/discord-desktop-forums/src/nav/forum_card.rs
 libdiscord/desktop/discord-desktop-forums/src/nav/forum_card/reaction_tip.rs
-libdiscord/desktop/discord-desktop-forums/src/nav/forum_card/shared.rs
 libdiscord/desktop/discord-desktop-forums/src/nav/forum_checklist.rs
 libdiscord/desktop/discord-desktop-forums/src/nav/forum_explicit_media.rs
 libdiscord/desktop/discord-desktop-forums/src/nav/forum_modals.rs
@@ -3667,6 +3667,7 @@ libdiscord/desktop/discord-desktop-inbox-view/src/for_later_coachmark.rs
 libdiscord/desktop/discord-desktop-inbox-view/src/for_later_intro.rs
 libdiscord/desktop/discord-desktop-inbox-view/src/inbox_empty_state.rs
 libdiscord/desktop/discord-desktop-inbox-view/src/nav/inbox/collapsed_row.rs
+libdiscord/desktop/discord-desktop-inbox-view/src/nav/inbox/sticky.rs
 libdiscord/desktop/discord-desktop-inbox-view/src/notification_center.rs
 libdiscord/desktop/discord-desktop-inbox-view/src/notification_settings.rs
 libdiscord/desktop/discord-desktop-inbox/src/lib.rs
@@ -3679,7 +3680,6 @@ libdiscord/desktop/discord-desktop-inbox/src/nav/inbox.rs
 libdiscord/desktop/discord-desktop-inbox/src/nav/inbox/box_row.rs
 libdiscord/desktop/discord-desktop-inbox/src/nav/inbox/row_view.rs
 libdiscord/desktop/discord-desktop-inbox/src/nav/inbox/scheduled.rs
-libdiscord/desktop/discord-desktop-inbox/src/nav/inbox/sticky.rs
 libdiscord/desktop/discord-desktop-inbox/src/nav/notifications_inbox.rs
 libdiscord/desktop/discord-desktop-inbox/src/reaction_notifications.rs
 libdiscord/desktop/discord-desktop-inbox/src/ui/favorites.rs
@@ -5740,6 +5740,7 @@ libdiscord/media_engine/engine/oop-media/src/direct.rs
 libdiscord/media_engine/engine/oop-media/src/library.rs
 libdiscord/media_engine/engine/oop-media/src/link.rs
 libdiscord/media_engine/engine/oop-media/src/playback.rs
+libdiscord/media_engine/engine/oop-media/src/rgba_forward.rs
 libdiscord/media_engine/engine/oop-media/src/shared_audio.rs
 libdiscord/media_engine/engine/oop-media/src/sounds.rs
 libdiscord/media_engine/engine/oop-media/src/streams.rs
