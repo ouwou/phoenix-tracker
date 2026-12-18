@@ -83,6 +83,13 @@
   "bcryptprimitives.dll": [
     "ProcessPrng"
   ],
+  "cfgmgr32.dll": [
+    "CM_Get_DevNode_PropertyW",
+    "CM_Get_Device_Interface_ListW",
+    "CM_Get_Device_Interface_List_SizeW",
+    "CM_Get_Device_Interface_PropertyW",
+    "CM_Locate_DevNodeW"
+  ],
   "comctl32.dll": [
     "DefSubclassProc",
     "GetWindowSubclass",
@@ -137,6 +144,9 @@
     "DCompositionCreateDevice",
     "DCompositionCreateDevice3"
   ],
+  "dinput8.dll": [
+    "DirectInput8Create"
+  ],
   "dwmapi.dll": [
     "DwmFlush",
     "DwmGetCompositionTimingInfo",
@@ -160,8 +170,6 @@
     "CreateDIBSection",
     "CreateSolidBrush",
     "D3DKMTCloseAdapter",
-    "D3DKMTGetMultiPlaneOverlayCaps",
-    "D3DKMTOpenAdapterFromGdiDisplayName",
     "D3DKMTOpenAdapterFromLuid",
     "D3DKMTQueryAdapterInfo",
     "DeleteDC",
@@ -175,6 +183,16 @@
     "SetStretchBltMode",
     "SetTextColor",
     "StretchBlt"
+  ],
+  "hid.dll": [
+    "HidD_FreePreparsedData",
+    "HidD_GetAttributes",
+    "HidD_GetManufacturerString",
+    "HidD_GetPreparsedData",
+    "HidD_GetProductString",
+    "HidP_GetButtonCaps",
+    "HidP_GetCaps",
+    "HidP_GetUsages"
   ],
   "imm32.dll": [
     "ImmAssociateContextEx",
@@ -209,6 +227,7 @@
     "AttachConsole",
     "CancelIo",
     "CancelIoEx",
+    "CheckRemoteDebuggerPresent",
     "CloseHandle",
     "CloseThreadpoolTimer",
     "CompareStringOrdinal",
@@ -257,6 +276,7 @@
     "FlsGetValue",
     "FlsSetValue",
     "FlushFileBuffers",
+    "FlushInstructionCache",
     "FlushViewOfFile",
     "FormatMessageA",
     "FormatMessageW",
@@ -283,6 +303,7 @@
     "GetDiskFreeSpaceA",
     "GetDiskFreeSpaceExW",
     "GetDiskFreeSpaceW",
+    "GetDriveTypeW",
     "GetDynamicTimeZoneInformation",
     "GetEnvironmentStringsW",
     "GetEnvironmentVariableW",
@@ -313,6 +334,7 @@
     "GetOEMCP",
     "GetOverlappedResult",
     "GetPackageFullName",
+    "GetPackagesByPackageFamily",
     "GetPriorityClass",
     "GetProcAddress",
     "GetProcessHandleCount",
@@ -336,6 +358,7 @@
     "GetSystemTimes",
     "GetTempPathA",
     "GetTempPathW",
+    "GetThreadPreferredUILanguages",
     "GetThreadPriority",
     "GetThreadTimes",
     "GetTickCount",
@@ -344,7 +367,6 @@
     "GetTimeZoneInformation",
     "GetUserDefaultLCID",
     "GetUserDefaultLocaleName",
-    "GetUserDefaultUILanguage",
     "GetUserPreferredUILanguages",
     "GetVersionExW",
     "GetWindowsDirectoryW",
@@ -486,7 +508,6 @@
     "UnmapViewOfFile",
     "UnregisterApplicationRestart",
     "UnregisterWait",
-    "UnregisterWaitEx",
     "UpdateProcThreadAttribute",
     "VerSetConditionMask",
     "VerifyVersionInfoW",
@@ -553,7 +574,9 @@
     "PdhAddEnglishCounterW",
     "PdhCloseQuery",
     "PdhCollectQueryData",
+    "PdhEnumObjectItemsW",
     "PdhEnumObjectsW",
+    "PdhGetCounterInfoW",
     "PdhGetFormattedCounterArrayW",
     "PdhGetFormattedCounterValue",
     "PdhOpenQueryW",
@@ -573,7 +596,8 @@
     "GetMappedFileNameW",
     "GetModuleFileNameExW",
     "GetModuleInformation",
-    "GetProcessMemoryInfo"
+    "GetProcessMemoryInfo",
+    "QueryWorkingSetEx"
   ],
   "shell32.dll": [
     "CommandLineToArgvW",
@@ -685,6 +709,7 @@
     "GetPropW",
     "GetQueueStatus",
     "GetRawInputData",
+    "GetRawInputDeviceInfoW",
     "GetShellWindow",
     "GetSysColor",
     "GetSystemMetrics",
@@ -803,6 +828,12 @@
     "timeEndPeriod"
   ],
   "wintrust.dll": [
+    "CryptCATAdminAcquireContext2",
+    "CryptCATAdminCalcHashFromFileHandle2",
+    "CryptCATAdminEnumCatalogFromHash",
+    "CryptCATAdminReleaseCatalogContext",
+    "CryptCATAdminReleaseContext",
+    "CryptCATCatalogInfoFromContext",
     "WTHelperGetProvSignerFromChain",
     "WTHelperProvDataFromStateData",
     "WinVerifyTrust"
