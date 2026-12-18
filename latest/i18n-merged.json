@@ -7,10 +7,10 @@
     "linux-arm64": {"build": "20261202182935", "channel": "development", "build_timestamp": "2026-12-02T18:29:35Z"},
     "osx-x64": {"build": "2.0.101991", "channel": "development", "build_timestamp": "2026-12-18T12:34:40Z"},
     "win-x64-canary": {"build": "2.0.102000", "channel": "canary", "build_timestamp": "2026-12-18T16:38:40Z"},
-    "win-arm64-canary": {"build": "2.0.102000", "channel": "canary", "build_timestamp": "2026-12-18T16:38:40Z"},
-    "linux-x64-canary": {"build": "20261218163840", "channel": "canary", "build_timestamp": "2026-12-18T16:38:40Z"},
-    "osx-arm64-canary": {"build": "2.0.102000", "channel": "canary", "build_timestamp": "2026-12-18T16:38:40Z"},
-    "osx-x64-canary": {"build": "2.0.102000", "channel": "canary", "build_timestamp": "2026-12-18T16:38:40Z"}
+    "win-arm64-canary": {"build": "2.0.102020", "channel": "canary", "build_timestamp": "2026-12-18T19:31:41Z"},
+    "linux-x64-canary": {"build": "20261218193141", "channel": "canary", "build_timestamp": "2026-12-18T19:31:41Z"},
+    "osx-arm64-canary": {"build": "2.0.102020", "channel": "canary", "build_timestamp": "2026-12-18T19:31:41Z"},
+    "osx-x64-canary": {"build": "2.0.102020", "channel": "canary", "build_timestamp": "2026-12-18T19:31:41Z"}
   },
   "keys": {
     "A11Y_ANNOUNCEMENT_AVATAR_UPDATED": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Avatar updated"},
@@ -1135,6 +1135,7 @@
     "AV_ERROR_CODE_WITH_LINK": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Error: [{errorCode}]({helpDeskURL})"},
     "BACK": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Back"},
     "BACK_ACCESSIBILITY_HINT": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Navigate back to the previous screen"},
+    "BACK_TO": {"os": ["win", "osx", "linux"], "channels": ["canary"]},
     "BACK_TO_LOGIN": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Back to Login"},
     "BADGES": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Badges"},
     "BADGE_CUSTOMIZATION_BADGE_MORE_OPTIONS": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "More options, badge {position}, {badgeName}"},
@@ -1755,6 +1756,7 @@
     "CAPTCHA_FAILED_UNSUPPORTED": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "The captcha failed, your device is unsupported."},
     "CAPTCHA_OPEN_BROWSER": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Open Browser"},
     "CARD_NUMBER": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Card Number"},
+    "CATEGORIES": {"os": ["win", "osx", "linux"], "channels": ["canary"]},
     "CATEGORY": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Category"},
     "CATEGORY_A11Y_LABEL": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "{categoryName} (category)"},
     "CATEGORY_FAVORITE": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Favorites"},
@@ -9349,6 +9351,7 @@
     "DESKTOP_THREAD_TRACKER_CLOSE_OTHERS_TITLE": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Not Your Thread"},
     "DESKTOP_THREAD_TRACKER_CLOSE_THREAD": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Close and Leave Thread"},
     "DESKTOP_THREAD_TRACKER_EMPTY": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "No threads you've joined were started by {name}."},
+    "DESKTOP_THREAD_TRACKER_INCLUDE_POSTED_IN": {"os": ["win", "osx", "linux"], "channels": ["canary"], "en-US": "Include threads they posted in"},
     "DESKTOP_THREAD_TRACKER_LEAVE_FAILED": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "The thread was closed, but you couldn't leave it."},
     "DESKTOP_THREAD_TRACKER_NEW_TAB": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "New Thread Tracker Tab"},
     "DESKTOP_THREAD_TRACKER_NEW_THREAD": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "New Thread"},
