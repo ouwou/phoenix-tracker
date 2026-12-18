@@ -465,7 +465,7 @@
 2026-12-screen-share-dtx-av-sync
 2026-12-soundboard-mobile-nux
 2026-12-soundboard-new-sounds-badge-mobile
-2026-12-steam-friend-matching
+2026-12-steam-friend-matching-desktop
 2026-12-steam-streaming-audio-device-warning
 2026-12-super-lettuce
 2026-12-syntax-highlighting-2
