@@ -84,10 +84,13 @@ gpui/src/text_system/discord_last_resort.rs
 gpui/src/text_system/line.rs
 gpui/src/text_system/line/discord_text_model.rs
 gpui/src/text_system/line_layout.rs
+gpui/src/text_system/line_layout/discord_bidi.rs
+gpui/src/text_system/line_layout/discord_transforms.rs
 gpui/src/text_system/line_wrapper.rs
 gpui/src/text_system/line_wrapper/discord_text_model.rs
 gpui/src/util.rs
 gpui/src/view.rs
+gpui/src/view/discord_a11y_layer.rs
 gpui/src/view/discord_cached.rs
 gpui/src/window.rs
 gpui/src/window/a11y.rs
@@ -135,6 +138,7 @@ gpui_platform_macos/src/gpui_platform_macos.rs
 gpui_platform_macos/src/keyboard.rs
 gpui_platform_macos/src/pasteboard.rs
 gpui_platform_macos/src/platform.rs
+gpui_platform_macos/src/platform/discord_open.rs
 gpui_platform_macos/src/quick_look.rs
 gpui_platform_macos/src/system_notifications.rs
 gpui_platform_macos/src/window.rs

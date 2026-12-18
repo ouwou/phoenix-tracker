@@ -80,8 +80,6 @@ game_library/cloud_sync/img_cloudupload_dark.svg
 game_library/cloud_sync/img_cloudupload_light.svg
 game_library/img_empty_game_library_dark.svg
 game_library/img_empty_game_library_light.svg
-go_live/preview-not-available-dark.svg
-go_live/preview-not-available-light.svg
 guild_home/home_server_placeholder_dark.svg
 guild_home/home_server_placeholder_light.svg
 illocons/apple.svg
@@ -352,8 +350,6 @@ web/gifts/standard/chest/chest-idle.lottiejson
 web/gifts/standard/chest/chest-loop.lottiejson
 web/gifts/standard/coffee/coffee-idle.lottiejson
 web/gifts/standard/coffee/coffee-loop.lottiejson
-web/go_live/preview-not-available-dark.svg
-web/go_live/preview-not-available-light.svg
 web/guild_boosting/gem_with_sparkle.svg
 web/guild_role_subscriptions/bird_watching_map.svg
 web/guild_settings/img_server_widget.svg

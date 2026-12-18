@@ -12,6 +12,7 @@ channels
 chat-model
 chrono-node
 client
+client-integrity
 clips
 cloudsync
 conjure
@@ -19,6 +20,7 @@ conjure-model
 crash
 crash-outbox
 crash-reporter
+crash-wer
 dcf
 dev
 devtools-model
@@ -30,6 +32,7 @@ exediff
 experiments
 expressions
 feature-registry
+gamepad
 games
 games-scan
 gateway
@@ -43,9 +46,11 @@ host-rt
 html-text
 http
 identity
+image-sizes
 inbox-model
 intl
 log
+lossless-jpeg
 lottie
 markup
 matching
