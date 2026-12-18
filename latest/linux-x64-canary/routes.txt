@@ -643,7 +643,6 @@
 /users/@me/notes/{}
 /users/@me/notification-settings
 /users/@me/notification-settings/declarative
-/users/@me/notification-settings/effective
 /users/@me/outbound-promotions/codes
 /users/@me/partner-perks/{}
 /users/@me/partner-perks/{}/activation-status
