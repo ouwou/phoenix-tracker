@@ -468,7 +468,6 @@
 /premium-marketing/promotions/{}/components
 /privacy
 /private/clip-feedback
-/qj
 /quest-home
 /quest-home?filter=reward_virtual_currency
 /quest-home?open_hexagon_perks_modal=true
