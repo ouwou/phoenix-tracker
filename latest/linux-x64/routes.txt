@@ -42,6 +42,8 @@
 /applications/{}/widget-configs
 /applications/{}/widget/refresh
 /applications/{}/{}/{}
+/assets/content/036a2a2052128642bed9dd7babcfec3d7e5a42d3d294ef000b40350ecca12bc0
+/assets/content/8f774ab3b8482a9fd205e8b7285cc372448c4893d8fe9b50d37ddb70c922240d
 /attachments/refresh-urls
 /attachments/{}
 /auth/authorize-ip
@@ -476,6 +478,7 @@
 /quests/{}/dismissible-content/{}/dismiss
 /quests/{}/enroll
 /quests/{}/heartbeat
+/quests/{}/in-platform/check
 /quests/{}/preview
 /quests/{}/preview/complete
 /quests/{}/preview/status
@@ -545,6 +548,7 @@
 /subscription-plans/{}/subscription-group-listing
 /surveys/{}/session
 /surveys/{}/session/submit
+/system/proxy/{}
 /template/{}
 /tenor
 /terms
@@ -595,7 +599,6 @@
 /users/@me/billing/user-offer/ack
 /users/@me/billing/user-offer/trigger
 /users/@me/billing/wallet/{}/information
-/users/@me/captcha/verify
 /users/@me/channels
 /users/@me/channels/bulk-leave
 /users/@me/claim-premium-collectibles-product
@@ -607,6 +610,7 @@
 /users/@me/devices
 /users/@me/devices/sync
 /users/@me/devices/sync-token
+/users/@me/dms/{}
 /users/@me/email
 /users/@me/email-settings
 /users/@me/email/verify-code

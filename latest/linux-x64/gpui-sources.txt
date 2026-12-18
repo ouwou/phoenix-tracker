@@ -84,6 +84,8 @@ gpui/src/text_system/discord_last_resort.rs
 gpui/src/text_system/line.rs
 gpui/src/text_system/line/discord_text_model.rs
 gpui/src/text_system/line_layout.rs
+gpui/src/text_system/line_layout/discord_bidi.rs
+gpui/src/text_system/line_layout/discord_transforms.rs
 gpui/src/text_system/line_wrapper.rs
 gpui/src/text_system/line_wrapper/discord_text_model.rs
 gpui/src/util.rs
@@ -150,6 +152,7 @@ gpui_platform_linux/src/linux/wayland/window/discord_text_input.rs
 gpui_platform_linux/src/linux/x11/client.rs
 gpui_platform_linux/src/linux/x11/client/discord_cursor_images.rs
 gpui_platform_linux/src/linux/x11/client/discord_file_transfer.rs
+gpui_platform_linux/src/linux/x11/client/discord_key_repeat.rs
 gpui_platform_linux/src/linux/x11/client/discord_modifier_sides.rs
 gpui_platform_linux/src/linux/x11/client/discord_refresh_park.rs
 gpui_platform_linux/src/linux/x11/client/discord_steam_deck.rs
