@@ -484,6 +484,7 @@
 /quests/{}/dismissible-content/{}/dismiss
 /quests/{}/enroll
 /quests/{}/heartbeat
+/quests/{}/in-platform/check
 /quests/{}/preview
 /quests/{}/preview/complete
 /quests/{}/preview/status
@@ -614,6 +615,7 @@
 /users/@me/devices
 /users/@me/devices/sync
 /users/@me/devices/sync-token
+/users/@me/dms/{}
 /users/@me/email
 /users/@me/email-settings
 /users/@me/email/verify-code
