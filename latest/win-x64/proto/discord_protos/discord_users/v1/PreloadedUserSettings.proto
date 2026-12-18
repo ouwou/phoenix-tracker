@@ -33,6 +33,7 @@ message PreloadedUserSettings {
   InAppFeedbackSettings in_app_feedback_settings = 25;
   AppVersionSettings app_version_settings = 26;
   ConjureSettings conjure = 27;
+  LabsSettings labs = 28;
 }
 
 message AdsSettings {
@@ -87,6 +88,7 @@ message AudioContextSetting {
   float volume = 2;
   fixed64 modified_at = 3;
   bool soundboard_muted = 4;
+  fixed64 soundboard_muted_until_ms = 5;
 }
 
 message AudioSettings {
@@ -276,6 +278,14 @@ message KeywordFilterSettings {
   google.protobuf.BoolValue profanity = 1;
   google.protobuf.BoolValue sexual_content = 2;
   google.protobuf.BoolValue slurs = 3;
+}
+
+message LabSettings {
+  int64 seen_at = 1;
+}
+
+message LabsSettings {
+  map<string, LabSettings> labs = 1;
 }
 
 message LocalizationSettings {
