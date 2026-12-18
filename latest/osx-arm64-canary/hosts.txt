@@ -52,6 +52,8 @@ dc-telemetry.net
 dcams.app
 dealer.spotify.com
 design.discord.tools
+desktop-embeds.discord.com
+desktop-embeds.localhost
 dis.gd
 discord.co
 discord.com
