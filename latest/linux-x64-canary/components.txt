@@ -2,11 +2,7 @@ discord_desktop_kit::activity_status::ActivityStatus
 discord_desktop_kit::activity_status::LineDrawnGuard
 discord_desktop_kit::chat::dm_welcome::GuildStackPart
 discord_desktop_kit::clip_comments::ClipCommentMessages
-discord_desktop_kit::commerce_parts::BenefitEmoji
 discord_desktop_kit::content_image::UnknownGame
-discord_desktop_kit::discovery_header::MoreState
-discord_desktop_kit::discovery_header::MoreTab
-discord_desktop_kit::discovery_header::Trigger
 discord_desktop_kit::emoji_button::Sprite
 discord_desktop_kit::expression_picker_refresh::inspector::Presence
 discord_desktop_kit::fn_view::FnView
