@@ -17,6 +17,7 @@ clips
 cloudsync
 conjure
 conjure-model
+cpu-sampler
 crash
 crash-outbox
 crash-reporter

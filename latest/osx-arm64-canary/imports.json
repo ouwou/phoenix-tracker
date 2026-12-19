@@ -1065,6 +1065,7 @@
     "_pthread_key_create",
     "_pthread_mach_thread_np",
     "_pthread_main_np",
+    "_pthread_main_thread_np",
     "_pthread_mutex_destroy",
     "_pthread_mutex_init",
     "_pthread_mutex_lock",
