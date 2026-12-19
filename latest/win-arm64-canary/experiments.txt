@@ -219,7 +219,6 @@
 2026-09-mobile-nlp-search-user-flag
 2026-09-mobile-quest-home-sort-priority
 2026-09-mobile-quest-reward-button-to-secondary-button
-2026-09-mobile-request-to-stream
 2026-09-multi-sku-embed-rendering
 2026-09-ndi6
 2026-09-new-orb-reward-visuals
@@ -317,7 +316,6 @@
 2026-10-mobile-timestamp-updating
 2026-10-mobile-widget-editing
 2026-10-native-markdown-setting
-2026-10-nitro-gift-acom
 2026-10-nitro-settings-marketing-page-refresh
 2026-10-nitro-tab-remove-account-age-restriction
 2026-10-open-in-favorites-guild
@@ -379,7 +377,6 @@
 2026-11-holiday-ringtone
 2026-11-iar-guild-reporting-desktop
 2026-11-labs-test-long-copy
-2026-11-mana-global-banner
 2026-11-media-picture-in-picture
 2026-11-mobile-did-background-app-native
 2026-11-mobile-quest-bar-closed-state
@@ -456,6 +453,7 @@
 2026-12-ios-platform-aec-only
 2026-12-krisp-bf16-sgemv
 2026-12-labs-test
+2026-12-mana-global-banner-promotion
 2026-12-media-viewer-channel-media
 2026-12-mega-lettuce
 2026-12-mobile-markdown-preview
