@@ -634,6 +634,8 @@
 /users/@me/guilds/{}
 /users/@me/guilds/{}/member/ack-dm-upsell-settings
 /users/@me/invites
+/users/@me/labs
+/users/@me/labs/{}
 /users/@me/library/{}/{}
 /users/@me/library/{}/{}/installed
 /users/@me/linked-users
