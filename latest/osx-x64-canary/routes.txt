@@ -186,6 +186,7 @@
 /conjuring/projects/{}/ack/{}
 /connections/{}/authorize
 /connections/{}/callback
+/connections/{}/callback/session-handoff
 /connections/{}/error
 /connections/{}/link-dispatch-auth-callback
 /connections/{}/success
@@ -386,7 +387,6 @@
 /guilds/{}/roles/{}/member-ids
 /guilds/{}/roles/{}/members
 /guilds/{}/rooms/{}
-/guilds/{}/rooms/{}/connect
 /guilds/{}/rooms/{}/objects
 /guilds/{}/rooms/{}/objects/{}
 /guilds/{}/rooms/{}/objects/{}/update
