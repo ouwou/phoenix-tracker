@@ -185,11 +185,13 @@
 /conjure/projects/{}/ws-ticket
 /conjure/{}
 /conjuring/projects/{}/ack/{}
+/connections/{}
 /connections/{}/authorize
 /connections/{}/authorize-continue
 /connections/{}/callback
 /connections/{}/callback/session-handoff
 /connections/{}/error
+/connections/{}/link-authorize
 /connections/{}/link-dispatch-auth-callback
 /connections/{}/success
 /consoles/connect-request

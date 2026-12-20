@@ -3923,6 +3923,7 @@ libdiscord/desktop/discord-desktop-overlay/src/overlay/diagnostics.rs
 libdiscord/desktop/discord-desktop-overlay/src/overlay/disabled_survey.rs
 libdiscord/desktop/discord-desktop-overlay/src/overlay/feed.rs
 libdiscord/desktop/discord-desktop-overlay/src/overlay/focus_main_app_modal.rs
+libdiscord/desktop/discord-desktop-overlay/src/overlay/gpu_boost.rs
 libdiscord/desktop/discord-desktop-overlay/src/overlay/gpu_boost/seam.rs
 libdiscord/desktop/discord-desktop-overlay/src/overlay/ingame.rs
 libdiscord/desktop/discord-desktop-overlay/src/overlay/notification_kinds.rs
@@ -4154,6 +4155,7 @@ libdiscord/desktop/discord-desktop-premium-view/src/features_ui/premium_marketin
 libdiscord/desktop/discord-desktop-premium-view/src/features_ui/premium_marketing/shop_reward_modal.rs
 libdiscord/desktop/discord-desktop-premium-view/src/features_ui/reverse_trial_modal.rs
 libdiscord/desktop/discord-desktop-premium-view/src/features_ui/third_party_tab_popover.rs
+libdiscord/desktop/discord-desktop-premium-view/src/nav/gift_code_page.rs
 libdiscord/desktop/discord-desktop-premium-view/src/nav/nitro_home_xbox_modal.rs
 libdiscord/desktop/discord-desktop-premium-view/src/nav/premium_cancel_flow.rs
 libdiscord/desktop/discord-desktop-premium-view/src/nav/settings/user/boost_cancel.rs
@@ -4174,7 +4176,7 @@ libdiscord/desktop/discord-desktop-premium/src/nav/gift_accept.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/gift_card_redeem.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/gift_cards_marketing.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/gift_coachmark.rs
-libdiscord/desktop/discord-desktop-premium/src/nav/gift_code_page.rs
+libdiscord/desktop/discord-desktop-premium/src/nav/gift_code_page_host.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/gift_confirmation.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/gift_expiration.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/gift_expiration_winback.rs
@@ -4220,7 +4222,6 @@ libdiscord/desktop/discord-desktop-premium/src/nav/premium_checkout_card.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/premium_checkout_modal.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/premium_checkout_source_plans.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/premium_checkout_switch.rs
-libdiscord/desktop/discord-desktop-premium/src/nav/premium_checkout_what_you_lose.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/premium_checkout_wow.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/premium_gift_checkout.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/premium_gift_checkout/bulk.rs
@@ -4857,6 +4858,7 @@ libdiscord/desktop/discord-desktop-user-settings-view/src/mfa.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/mfa_setup.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/nav/changelog.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/nav/connection_authorize_continue.rs
+libdiscord/desktop/discord-desktop-user-settings-view/src/nav/connection_link_authorize.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/nav/connection_link_dispatch.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/nav/connection_verify_error.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/nav/dm_settings_upsell.rs
@@ -5070,6 +5072,7 @@ libdiscord/desktop/discord-desktop-voice/src/features_ui/video_guard.rs
 libdiscord/desktop/discord-desktop-voice/src/lib.rs
 libdiscord/desktop/discord-desktop-voice/src/rows.rs
 libdiscord/desktop/discord-desktop-voice/src/rows/activity_popouts.rs
+libdiscord/desktop/discord-desktop-voice/src/rows/hangout_window.rs
 libdiscord/desktop/discord-desktop-voice/src/rows/voice_glue.rs
 libdiscord/desktop/discord-desktop-voice/src/rows/workspace_actions.rs
 libdiscord/desktop/discord-desktop-voice/src/ui/sidebar_voice/member.rs
