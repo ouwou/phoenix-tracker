@@ -624,11 +624,9 @@ libdiscord/crates/conjure-model/src/cards.rs
 libdiscord/crates/conjure-model/src/cards/plan_automod.rs
 libdiscord/crates/conjure-model/src/cards/plan_bot.rs
 libdiscord/crates/conjure-model/src/cards/plan_sections.rs
-libdiscord/crates/conjure-model/src/chat/deep_links.rs
 libdiscord/crates/conjure-model/src/chat/history.rs
 libdiscord/crates/conjure-model/src/chat/mentions.rs
 libdiscord/crates/conjure-model/src/chat/mod.rs
-libdiscord/crates/conjure-model/src/chat/reveal.rs
 libdiscord/crates/conjure-model/src/chat/revealed_text.rs
 libdiscord/crates/conjure-model/src/chat/step_line.rs
 libdiscord/crates/conjure-model/src/chat/step_log.rs
@@ -2757,7 +2755,6 @@ libdiscord/desktop/discord-desktop-clips/src/clips/recap.rs
 libdiscord/desktop/discord-desktop-clips/src/clips/sound.rs
 libdiscord/desktop/discord-desktop-clips/src/lib.rs
 libdiscord/desktop/discord-desktop-commerce/src/features_ui/nitro_home/xbox.rs
-libdiscord/desktop/discord-desktop-commerce/src/features_ui/nitro_subscriber/mod.rs
 libdiscord/desktop/discord-desktop-commerce/src/features_ui/premium_marketing/playground/mod.rs
 libdiscord/desktop/discord-desktop-commerce/src/features_ui/premium_marketing/premium_tab_tooltip.rs
 libdiscord/desktop/discord-desktop-commerce/src/features_ui/slayer_storefront/playground/mod.rs
@@ -3652,6 +3649,7 @@ libdiscord/desktop/discord-desktop-kit-view/src/app_embed.rs
 libdiscord/desktop/discord-desktop-kit-view/src/backdrop_video.rs
 libdiscord/desktop/discord-desktop-kit-view/src/bundle_art.rs
 libdiscord/desktop/discord-desktop-kit-view/src/chat/autocomplete_row.rs
+libdiscord/desktop/discord-desktop-kit-view/src/chat/expression_picker_refresh/nitro.rs
 libdiscord/desktop/discord-desktop-kit-view/src/checkout/add_payment_modal.rs
 libdiscord/desktop/discord-desktop-kit-view/src/commerce_parts.rs
 libdiscord/desktop/discord-desktop-kit-view/src/cosmetics.rs
@@ -3826,6 +3824,7 @@ libdiscord/desktop/discord-desktop-nitro-home-view/src/churn_discount.rs
 libdiscord/desktop/discord-desktop-nitro-home-view/src/comparison/legacy.rs
 libdiscord/desktop/discord-desktop-nitro-home-view/src/features_ui/gifting_badge_progress.rs
 libdiscord/desktop/discord-desktop-nitro-home-view/src/features_ui/nitro_home/mod.rs
+libdiscord/desktop/discord-desktop-nitro-home-view/src/features_ui/nitro_subscriber/content.rs
 libdiscord/desktop/discord-desktop-nitro-home-view/src/features_ui/nitro_subscriber/hero_art.rs
 libdiscord/desktop/discord-desktop-nitro-home-view/src/features_ui/perk_card.rs
 libdiscord/desktop/discord-desktop-nitro-home-view/src/features_ui/playground/nitro.rs
@@ -5035,6 +5034,7 @@ libdiscord/desktop/discord-desktop-voice/src/features_ui/video_guard.rs
 libdiscord/desktop/discord-desktop-voice/src/lib.rs
 libdiscord/desktop/discord-desktop-voice/src/rows.rs
 libdiscord/desktop/discord-desktop-voice/src/rows/activity_popouts.rs
+libdiscord/desktop/discord-desktop-voice/src/rows/hangout_window.rs
 libdiscord/desktop/discord-desktop-voice/src/rows/voice_glue.rs
 libdiscord/desktop/discord-desktop-voice/src/rows/workspace_actions.rs
 libdiscord/desktop/discord-desktop-voice/src/ui/sidebar_voice/member.rs
@@ -5208,7 +5208,6 @@ libdiscord/desktop/discord-desktop-workspace/src/chat/autocomplete.rs
 libdiscord/desktop/discord-desktop-workspace/src/chat/context_menu.rs
 libdiscord/desktop/discord-desktop-workspace/src/chat/expression_picker.rs
 libdiscord/desktop/discord-desktop-workspace/src/chat/expression_picker_refresh/chrome.rs
-libdiscord/desktop/discord-desktop-workspace/src/chat/expression_picker_refresh/nitro.rs
 libdiscord/desktop/discord-desktop-workspace/src/chat/for_later.rs
 libdiscord/desktop/discord-desktop-workspace/src/chat/uploads/staging.rs
 libdiscord/desktop/discord-desktop-workspace/src/custom_keybinds.rs
