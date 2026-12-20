@@ -21565,6 +21565,7 @@
   "USER_SENT_A_VIDEO": "{username} sent a video",
   "USER_SENT_FILES": "{username} sent {count} files",
   "USER_SENT_VOICE_MESSAGE": "{username} sent a voice message",
+  "USER_SETTINGS": "User Settings",
   "USER_SETTINGS_ACCESSIBILITY_DISPLAY_NAVIGATOR": "Change your app theme",
   "USER_SETTINGS_ACCOUNT_ADD_EMAIL_A11Y_LABEL": "Add an email address",
   "USER_SETTINGS_ACCOUNT_ADD_PHONE_A11Y_LABEL": "Add a phone number",
