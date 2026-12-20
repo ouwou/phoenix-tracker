@@ -72,7 +72,6 @@ error-graph@0.1.1
 etagere@0.2.15
 event-listener@5.4.2
 fastrand@2.5.0
-fdeflate@0.3.7
 filetime@0.2.29
 findshlibs@0.10.2
 flate2@1.1.11
