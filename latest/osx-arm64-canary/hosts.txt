@@ -103,6 +103,7 @@ img.litix.io
 img.youtube.com
 infinitynikki.infoldgames.com
 instagram.com
+invent.kde.org
 itunes.apple.com
 js.braintreegateway.com
 js.hcaptcha.com
