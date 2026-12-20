@@ -33,7 +33,6 @@ canary.discordapp.com
 cash.app
 cdn.discord.com
 cdn.discordapp.com
-cdn.discordapp.comcleancrashoomunclean
 challenges.cloudflare.com
 checkout.discord.com
 checkoutshopper-live.adyen.com
