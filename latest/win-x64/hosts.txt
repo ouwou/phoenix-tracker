@@ -33,6 +33,7 @@ canary.discordapp.com
 cash.app
 cdn.discord.com
 cdn.discordapp.com
+cdn.discordapp.comvoice
 challenges.cloudflare.com
 checkout.discord.com
 checkoutshopper-live.adyen.com
@@ -52,8 +53,6 @@ dc-telemetry.net
 dcams.app
 dealer.spotify.com
 design.discord.tools
-desktop-embeds.discord.com
-desktop-embeds.localhost
 dis.gd
 discord.co
 discord.com
