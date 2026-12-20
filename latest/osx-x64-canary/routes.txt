@@ -389,11 +389,6 @@
 /guilds/{}/roles/{}/connections/unassign
 /guilds/{}/roles/{}/member-ids
 /guilds/{}/roles/{}/members
-/guilds/{}/rooms/{}
-/guilds/{}/rooms/{}/objects
-/guilds/{}/rooms/{}/objects/{}
-/guilds/{}/rooms/{}/objects/{}/update
-/guilds/{}/rooms/{}/update
 /guilds/{}/scheduled-events
 /guilds/{}/skus/{}
 /guilds/{}/soundboard-sounds
@@ -625,6 +620,7 @@
 /users/@me/embedded-survey/action
 /users/@me/embedded-survey/{}
 /users/@me/embedded-surveys/{}/responses
+/users/@me/entitlements/gift-codes
 /users/@me/entitlements/gift-codes/{}
 /users/@me/game-relationships/{}/{}
 /users/@me/game-servers/{}
