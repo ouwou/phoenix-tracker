@@ -46,7 +46,6 @@ etagere@0.2.15
 event-listener@5.4.2
 exr@1.74.3
 fax@0.2.7
-fdeflate@0.3.7
 filetime@0.2.29
 findshlibs@0.10.2
 flate2@1.1.11
