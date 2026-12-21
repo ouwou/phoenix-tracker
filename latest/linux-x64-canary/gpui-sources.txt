@@ -107,6 +107,7 @@ gpui/src/view/discord_cached.rs
 gpui/src/window.rs
 gpui/src/window/a11y.rs
 gpui/src/window/a11y/debug.rs
+gpui/src/window/a11y/discord_a11y_incremental.rs
 gpui/src/window/a11y/discord_a11y_listener.rs
 gpui/src/window/a11y/discord_a11y_listener/discord_a11y_segments.rs
 gpui/src/window/a11y/discord_a11y_listener/discord_a11y_splice.rs
