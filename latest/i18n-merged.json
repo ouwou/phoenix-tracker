@@ -6,11 +6,11 @@
     "osx-arm64": {"build": "2.0.102043", "channel": "development", "build_timestamp": "2026-12-20T04:59:57Z"},
     "linux-arm64": {"build": "20261202182935", "channel": "development", "build_timestamp": "2026-12-02T18:29:35Z"},
     "osx-x64": {"build": "2.0.102043", "channel": "development", "build_timestamp": "2026-12-20T04:59:57Z"},
-    "win-x64-canary": {"build": "2.0.102041", "channel": "canary", "build_timestamp": "2026-12-20T19:03:57Z"},
-    "win-arm64-canary": {"build": "2.0.102041", "channel": "canary", "build_timestamp": "2026-12-20T19:03:57Z"},
-    "linux-x64-canary": {"build": "20261220190357", "channel": "canary", "build_timestamp": "2026-12-20T19:03:57Z"},
-    "osx-arm64-canary": {"build": "2.0.102041", "channel": "canary", "build_timestamp": "2026-12-20T19:03:57Z"},
-    "osx-x64-canary": {"build": "2.0.102041", "channel": "canary", "build_timestamp": "2026-12-20T19:03:57Z"}
+    "win-x64-canary": {"build": "2.0.102044", "channel": "canary", "build_timestamp": "2026-12-20T22:11:19Z"},
+    "win-arm64-canary": {"build": "2.0.102044", "channel": "canary", "build_timestamp": "2026-12-20T22:11:19Z"},
+    "linux-x64-canary": {"build": "20261220221119", "channel": "canary", "build_timestamp": "2026-12-20T22:11:19Z"},
+    "osx-arm64-canary": {"build": "2.0.102044", "channel": "canary", "build_timestamp": "2026-12-20T22:11:19Z"},
+    "osx-x64-canary": {"build": "2.0.102044", "channel": "canary", "build_timestamp": "2026-12-20T22:11:19Z"}
   },
   "keys": {
     "A11Y_ANNOUNCEMENT_AVATAR_UPDATED": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Avatar updated"},
@@ -15191,7 +15191,7 @@
     "INTERACTION_FILE_TYPE_AUDIO": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"]},
     "INTERACTION_FILE_TYPE_ERROR_BODY": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "File must be {types}."},
     "INTERACTION_FILE_TYPE_IMAGE": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"]},
-    "INTERACTION_FILE_TYPE_VIDEO": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "xԮY"},
+    "INTERACTION_FILE_TYPE_VIDEO": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"]},
     "INTERACTION_FORM_SUBMISSION_APPLICATION": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "This form will be submitted to **{applicationName}**. Do not share passwords or other sensitive information."},
     "INTERACTION_FORM_SUBMISSION_FAILED": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Something went wrong. Try again."},
     "INTERACTION_PREMIUM_BUTTON_CTA": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "{skuName} - {price}"},
