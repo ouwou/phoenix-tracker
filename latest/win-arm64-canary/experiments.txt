@@ -362,6 +362,7 @@
 2026-11-checkpoint-intro
 2026-11-clips-live-ranking
 2026-11-console-connection-coachmark
+2026-11-copy-refresh-v2
 2026-11-cross-platform-game-bar
 2026-11-cti-new-presets
 2026-11-cuj-survey-card
