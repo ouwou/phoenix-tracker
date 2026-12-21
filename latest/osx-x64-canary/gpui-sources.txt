@@ -31,7 +31,6 @@ gpui/src/damage/discord_render_effects.rs
 gpui/src/damage/discord_scroll_blit.rs
 gpui/src/debug_overlay.rs
 gpui/src/discord_bounds_tree.rs
-gpui/src/discord_frame_steps.rs
 gpui/src/discord_path_curves.rs
 gpui/src/discord_scene_sort.rs
 gpui/src/element.rs
