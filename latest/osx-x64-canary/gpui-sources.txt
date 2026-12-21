@@ -88,6 +88,7 @@ gpui/src/svg_renderer.rs
 gpui/src/svg_renderer/discord_mask_coverage.rs
 gpui/src/tab_stop.rs
 gpui/src/taffy.rs
+gpui/src/taffy/discord_child_guard.rs
 gpui/src/text_system.rs
 gpui/src/text_system/discord_last_resort.rs
 gpui/src/text_system/line.rs
