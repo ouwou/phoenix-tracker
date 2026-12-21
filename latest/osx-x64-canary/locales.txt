@@ -4,6 +4,8 @@ da
 de
 el
 en-GB
+en-US-x-crv2
+en-US-x-crv3
 es-419
 es-ES
 fi
