@@ -8,9 +8,9 @@
     "osx-x64": {"build": "2.0.102043", "channel": "development", "build_timestamp": "2026-12-20T04:59:57Z"},
     "win-x64-canary": {"build": "2.0.102045", "channel": "canary", "build_timestamp": "2026-12-21T01:32:38Z"},
     "win-arm64-canary": {"build": "2.0.102045", "channel": "canary", "build_timestamp": "2026-12-21T01:32:38Z"},
-    "linux-x64-canary": {"build": "20261221013238", "channel": "canary", "build_timestamp": "2026-12-21T01:32:38Z"},
-    "osx-arm64-canary": {"build": "2.0.102045", "channel": "canary", "build_timestamp": "2026-12-21T01:32:38Z"},
-    "osx-x64-canary": {"build": "2.0.102045", "channel": "canary", "build_timestamp": "2026-12-21T01:32:38Z"}
+    "linux-x64-canary": {"build": "20261221043157", "channel": "canary", "build_timestamp": "2026-12-21T04:31:57Z"},
+    "osx-arm64-canary": {"build": "2.0.102046", "channel": "canary", "build_timestamp": "2026-12-21T04:31:57Z"},
+    "osx-x64-canary": {"build": "2.0.102046", "channel": "canary", "build_timestamp": "2026-12-21T04:31:57Z"}
   },
   "keys": {
     "A11Y_ANNOUNCEMENT_AVATAR_UPDATED": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Avatar updated"},
@@ -4202,8 +4202,10 @@
     "CONJURE_MOVE_PROJECT_HINT_CHECK_TOGETHER": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "After the move, I will help you make sure everything still works."},
     "CONJURE_MOVE_PROJECT_HINT_SERVER_TO_SERVER": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "If it’s already added, it’ll be live in the new server right away."},
     "CONJURE_MOVE_PROJECT_PERSONAL_BODY": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Move this to a server. Want to keep a personal version too? [Make a Copy]({onMakeCopy}) instead."},
+    "CONJURE_MOVE_PROJECT_PERSONAL_BODY_NO_COPY": {"os": ["osx", "linux"], "channels": ["canary"], "en-US": "Move this to a server."},
     "CONJURE_MOVE_PROJECT_REFUSED": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Can’t move this project to that server. Try a different one."},
     "CONJURE_MOVE_PROJECT_SERVER_BODY": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Move this to another server or make it personal. You can also [Make a Copy]({onMakeCopy}) instead."},
+    "CONJURE_MOVE_PROJECT_SERVER_BODY_NO_COPY": {"os": ["osx", "linux"], "channels": ["canary"], "en-US": "Move this to another server or make it personal."},
     "CONJURE_MOVE_PROJECT_SETTLING": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Conjure is getting your app ready for its new home."},
     "CONJURE_MOVE_PROJECT_SUBMIT": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Move"},
     "CONJURE_MOVE_PROJECT_TITLE": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Move {projectName}"},
