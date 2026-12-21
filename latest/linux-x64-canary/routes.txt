@@ -516,6 +516,7 @@
 /shop?tab={}
 /shop?tab={}&applicationId={}
 /shop?tab={}&category={}
+/soundboard-sounds/catalog
 /soundboard-sounds/{}/guild/{}
 /stage-instances
 /stage-instances/{}

@@ -22113,6 +22113,7 @@
   "VOICE_CHANNEL_DEAFENED": "Deafened",
   "VOICE_CHANNEL_HIDE_NAMES": "Hide Names",
   "VOICE_CHANNEL_IGNORED_USER_JOIN_WARNING_V2": "{n, plural, one {Someone you ignored is} other {People you ignored are}} here. If you join, they will still be ignored.",
+  "VOICE_CHANNEL_IGNORED_USER_WARNING_V2": "Someone you ignored has joined. If you leave, they will still be ignored.",
   "VOICE_CHANNEL_LOCAL_MUTED": "Muted for me",
   "VOICE_CHANNEL_MUTED": "Muted",
   "VOICE_CHANNEL_MUTED_CUSTOM_JOIN_SOUND": "Join Without Entrance Sound",
