@@ -6062,6 +6062,7 @@
   "DESKTOP_CONTENT_INVENTORY_DEBUG_STAFF_ONLY": "",
   "DESKTOP_CONTENT_INVENTORY_DEBUG_TITLE": "",
   "DESKTOP_CONTEXT_MENU": "Context Menu",
+  "DESKTOP_COPY_HIGHLIGHT_WAS": "",
   "DESKTOP_CORE_STOPPED_BODY": "Messages, calls and your connection won't update until Discord restarts. Error: {message}. Logs: {path}",
   "DESKTOP_CORE_STOPPED_NO_LOG_FOLDER": "standard error only",
   "DESKTOP_CORE_STOPPED_TITLE": "Discord stopped working in the background",
