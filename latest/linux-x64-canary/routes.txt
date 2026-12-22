@@ -648,6 +648,7 @@
 /users/@me/outbound-promotions/codes
 /users/@me/partner-perks/{}
 /users/@me/partner-perks/{}/activation-status
+/users/@me/phone
 /users/@me/premium-group/invites/{}
 /users/@me/profile-read-states/{}
 /users/@me/referrals/eligibility
