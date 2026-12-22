@@ -448,7 +448,6 @@
 /oauth2/applications/{}/assets
 /oauth2/applications/{}/rpc
 /oauth2/authorize
-/oauth2/device/finish
 /oauth2/token
 /oauth2/tokens/{}
 /outbound-promotions/{}/claim
