@@ -251,7 +251,6 @@
 2026-10-android-seamless-pip
 2026-10-android-stop-and-pause-video
 2026-10-animated-shop-bundle-previews
-2026-10-app-store-consent-reinstate-endpoint
 2026-10-avx512-entropy-histogram
 2026-10-badges-unread-state
 2026-10-bloons-bf-deal
@@ -342,7 +341,6 @@
 2026-10-summary-reminder-notif-re-revival
 2026-10-timestamp-editor
 2026-10-users-list-impl
-2026-10-video-player-playback-speed
 2026-10-voice-quality-scoring
 2026-10-web-screen-share-audio
 2026-10-windows-playout-buffer-duration
