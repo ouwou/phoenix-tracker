@@ -1976,6 +1976,7 @@ libdiscord/desktop/discord-desktop-app-api/src/kit/profile_api/parts.rs
 libdiscord/desktop/discord-desktop-app-api/src/lazy.rs
 libdiscord/desktop/discord-desktop-app-api/src/media_viewer.rs
 libdiscord/desktop/discord-desktop-app-api/src/media_viewer/author.rs
+libdiscord/desktop/discord-desktop-app-api/src/media_viewer/media_pip.rs
 libdiscord/desktop/discord-desktop-app-api/src/media_viewer/video.rs
 libdiscord/desktop/discord-desktop-app-api/src/menu.rs
 libdiscord/desktop/discord-desktop-app-api/src/mfa.rs
@@ -4819,6 +4820,8 @@ libdiscord/desktop/discord-desktop-user-settings-view/src/gift_inventory/view.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/hexagon.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/language.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/mfa.rs
+libdiscord/desktop/discord-desktop-user-settings-view/src/mfa_keys.rs
+libdiscord/desktop/discord-desktop-user-settings-view/src/mfa_keys/register.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/mfa_setup.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/nav/changelog.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/nav/connection_authorize_continue.rs
@@ -5033,6 +5036,7 @@ libdiscord/desktop/discord-desktop-voice/src/features_ui/video_guard.rs
 libdiscord/desktop/discord-desktop-voice/src/lib.rs
 libdiscord/desktop/discord-desktop-voice/src/rows.rs
 libdiscord/desktop/discord-desktop-voice/src/rows/activity_popouts.rs
+libdiscord/desktop/discord-desktop-voice/src/rows/hangout_window.rs
 libdiscord/desktop/discord-desktop-voice/src/rows/voice_glue.rs
 libdiscord/desktop/discord-desktop-voice/src/rows/workspace_actions.rs
 libdiscord/desktop/discord-desktop-voice/src/ui/sidebar_voice/member.rs
