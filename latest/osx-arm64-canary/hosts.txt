@@ -150,6 +150,8 @@ paypal.com
 paypalobjects.com
 phoenix-external-reports.vibeyard.tools
 places.googleapis.com
+platform.twitter.com
+platform.x.com
 play.google.com
 playbpsr.com
 player.twitch.tv
