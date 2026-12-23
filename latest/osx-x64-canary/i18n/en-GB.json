@@ -21304,6 +21304,7 @@
   "SYSTEM_SERVICE_UPSELL_SUBTITLE_2": "To enable, install Discord System Helper. [Learn more]({helpCenterLink})",
   "SYSTEM_SERVICE_UPSELL_TITLE_KEYBINDS_NOT_PLAYING": "Due to system permissions, keybinds may not work in certain games.",
   "SYSTEM_SERVICE_UPSELL_TITLE_KEYBINDS_PLAYING": "Due to system permissions, keybinds aren’t working during gameplay.",
+  "SYSTEM_TRAY_CHECK_FOR_UPDATES": "Check for Updates...",
   "SYSTEM_TRAY_OPEN_APP": "Open {appName}",
   "SYSTEM_TRAY_QUIT_APP": "Quit {appName}",
   "TAKE_ME_THERE": "Take me there",
