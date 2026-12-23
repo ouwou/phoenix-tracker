@@ -2297,6 +2297,7 @@ libdiscord/desktop/discord-desktop-boosting/src/ui/sidebar/boost_row.rs
 libdiscord/desktop/discord-desktop-call-model/src/call_models.rs
 libdiscord/desktop/discord-desktop-call-model/src/camera_press.rs
 libdiscord/desktop/discord-desktop-cef/src/capture.rs
+libdiscord/desktop/discord-desktop-cef/src/clipboard.rs
 libdiscord/desktop/discord-desktop-cef/src/cookies.rs
 libdiscord/desktop/discord-desktop-cef/src/first_frame.rs
 libdiscord/desktop/discord-desktop-cef/src/gpu_linux.rs

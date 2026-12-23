@@ -39,6 +39,7 @@ checkoutshopper-live.adyen.com
 checkoutshopper-test.adyen.com
 ciscobinary.openh264.org
 client.vibeyard.tools
+clipboard-bridge.discord.invalid
 clips.twitch.tv
 cloudflareaccess.com
 conjure.city
