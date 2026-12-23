@@ -68,6 +68,7 @@ mana_gpui::components::dismiss::Token
 mana_gpui::components::field::CurrentFieldA11y
 mana_gpui::components::field::FieldScope
 mana_gpui::components::field::InFloatingSurface
+mana_gpui::components::field::InHorizontalField
 mana_gpui::components::field::InVerticalField
 mana_gpui::components::field::inline_tail::InlineTail
 mana_gpui::components::field::status_slide::StatusSlide
