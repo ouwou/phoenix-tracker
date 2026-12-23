@@ -711,6 +711,7 @@
     "GetMessageTime",
     "GetMessageW",
     "GetMonitorInfoW",
+    "GetParent",
     "GetPointerInfo",
     "GetPointerType",
     "GetProcessWindowStation",
