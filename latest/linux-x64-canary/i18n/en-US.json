@@ -3421,7 +3421,7 @@
   "CONJURE_COPY_BAR_ACTION_SEE_WHAT_CHANGED": "See What Changed",
   "CONJURE_COPY_BAR_ACTION_SEE_WHY": "See Why",
   "CONJURE_COPY_BAR_ACTION_WHAT_CHANGED": "What Changed?",
-  "CONJURE_COPY_BAR_AUTO_ON": "Auto-updates on",
+  "CONJURE_COPY_BAR_AUTO_ON": "Auto-update is enabled",
   "CONJURE_COPY_BAR_COPIED_FROM": "Copied from {name}",
   "CONJURE_COPY_BAR_COPIED_UNNAMED": "Copied from original project",
   "CONJURE_COPY_BAR_FAILED_NOTICE": "Couldn’t update. Still running the previous version.",

@@ -1997,6 +1997,7 @@ libdiscord/desktop/discord-desktop-app-api/src/nav/game_organization_link_accoun
 libdiscord/desktop/discord-desktop-app-api/src/nav/game_profile.rs
 libdiscord/desktop/discord-desktop-app-api/src/nav/gift_options.rs
 libdiscord/desktop/discord-desktop-app-api/src/nav/invite_gates.rs
+libdiscord/desktop/discord-desktop-app-api/src/nav/marketing_cta.rs
 libdiscord/desktop/discord-desktop-app-api/src/nav/member.rs
 libdiscord/desktop/discord-desktop-app-api/src/nav/mentions_filter.rs
 libdiscord/desktop/discord-desktop-app-api/src/nav/menus.rs
@@ -3857,7 +3858,6 @@ libdiscord/desktop/discord-desktop-nitro-home-view/src/features_ui/playground/ni
 libdiscord/desktop/discord-desktop-nitro-home-view/src/features_ui/premium_marketing/billing_settings_banner.rs
 libdiscord/desktop/discord-desktop-nitro-home-view/src/hero.rs
 libdiscord/desktop/discord-desktop-nitro-home-view/src/hero/art.rs
-libdiscord/desktop/discord-desktop-nitro-home-view/src/hero/banner.rs
 libdiscord/desktop/discord-desktop-nitro-home-view/src/hero/offer.rs
 libdiscord/desktop/discord-desktop-nitro-home-view/src/monthly_rewards.rs
 libdiscord/desktop/discord-desktop-nitro-home-view/src/nav/nitro_home_referral_modal/contextual.rs
@@ -5447,6 +5447,7 @@ libdiscord/desktop/leyline/src/choice.rs
 libdiscord/desktop/leyline/src/clamp.rs
 libdiscord/desktop/leyline/src/color_picker.rs
 libdiscord/desktop/leyline/src/combo_box.rs
+libdiscord/desktop/leyline/src/component_el.rs
 libdiscord/desktop/leyline/src/components.rs
 libdiscord/desktop/leyline/src/context_menu.rs
 libdiscord/desktop/leyline/src/countdown.rs
