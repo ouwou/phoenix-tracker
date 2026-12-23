@@ -2351,6 +2351,7 @@ libdiscord/desktop/discord-desktop-cef/src/page.rs
 libdiscord/desktop/discord-desktop-cef/src/paint.rs
 libdiscord/desktop/discord-desktop-cef/src/process_name.rs
 libdiscord/desktop/discord-desktop-cef/src/rc.rs
+libdiscord/desktop/discord-desktop-cef/src/refresh.rs
 libdiscord/desktop/discord-desktop-cef/src/remote.rs
 libdiscord/desktop/discord-desktop-cef/src/runtime.rs
 libdiscord/desktop/discord-desktop-cef/src/sdr_macos.rs
