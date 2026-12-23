@@ -558,6 +558,7 @@
 /user-offers/create/{}/{}
 /user-offers/{}/{}
 /user/id
+/users/@me
 /users/@me/achievements/unread-ack
 /users/@me/achievements/{}/claim
 /users/@me/agreements
