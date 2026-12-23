@@ -31,18 +31,14 @@ calendar.google.com
 calendar.yahoo.com
 canary.discord.com
 canary.discordapp.com
-canary.discordapp.om
 cash.app
 cdn.discord.com
 cdn.discordapp.com
 challenges.cloudflare.com
-challenges.cloudflare.comhttps
 challenges.cloudflare.comttps
 checkout.discord.com
 checkoutshopper-live.adyen.com
-checkoutshopper-live.adyen.comhttps
 checkoutshopper-test.adyen.com
-checkoutshopper-test.adyen.comhttps
 client.vibeyard.tools
 clips.twitch.tv
 cloudflareaccess.com
@@ -71,8 +67,6 @@ discord.gift
 discord.media
 discord.new
 discord.sjc1.qualtrics.com
-discordap.com
-discordapp.co
 discordapp.com
 discordapp.net
 discordappcom.cloudflareaccess.com
@@ -100,14 +94,11 @@ gateway.discord.gg
 giphy.com
 github.com
 gitlab.com
-hcaptcha.cmhttps
 hcaptcha.com
 hcaptcha.comhttps
-hcptcha.comhttps
 hooks.slack.com
 hooks.stripe.com
 hooks.stripe.comhttps
-hooks.tripe.comhttps
 i.dis.gd
 i.giphy.com
 i.imgur.com
@@ -125,7 +116,7 @@ itunes.apple.com
 js.braintreegateway.com
 js.hcaptcha.com
 js.stripe.comhttps
-kit.cash.apphttps
+kit.cash.app
 klipy.com
 latency.discord.media
 learn.microsoft.com
@@ -147,7 +138,6 @@ musc.amazon.in
 musi.amazon.com.br
 music.amaon.com.au
 music.amazn.co.uk
-music.amazo.co.uk
 music.amazon.ca
 music.amazon.co.br
 music.amazon.co.jp
@@ -162,8 +152,6 @@ music.amazon.es
 music.amazon.fr
 music.amazon.in
 music.amazon.it
-music.amazonco.jp
-music.amzon.com
 music.apple.com
 myaccount.ea.com
 nofiltr.org
@@ -188,7 +176,6 @@ platorm.x.com
 play.google.com
 playbpsr.com
 player.twitch.tvhttps
-player.vimeo.cmhttps
 player.vimeo.comhttps
 player.vimeo.omhttps
 project-phoenix.vibeyard.tools
@@ -196,7 +183,6 @@ promos.discord.gg
 provisional-avatar.libdiscord.invalid
 ptb.discord.com
 ptb.discordapp.com
-ptb.discordappcom
 pub-3d1a098fcb8443d186ffd2d8a48a32bf.r2.dev
 public.rive.app
 recaptch.google.com
@@ -208,8 +194,6 @@ remote-auth-gateway.discord.gg
 roblox.com
 router-stg.discordapp.net
 router.discordapp.net
-sandbox.kit.ash.appdiscord
-sandbox.kit.cas.appdiscord
 sandbox.kit.cash.appdiscord
 sesion-share.playstation.com
 session-share.playstation.com
