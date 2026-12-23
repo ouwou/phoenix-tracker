@@ -4144,7 +4144,6 @@ libdiscord/desktop/discord-desktop-premium-view/src/nav/tenure_badge_modal.rs
 libdiscord/desktop/discord-desktop-premium-view/src/purchase_follow_up.rs
 libdiscord/desktop/discord-desktop-premium/src/app_openers.rs
 libdiscord/desktop/discord-desktop-premium/src/composer_gift_button.rs
-libdiscord/desktop/discord-desktop-premium/src/features_ui/gift_tier_card.rs
 libdiscord/desktop/discord-desktop-premium/src/features_ui/playground/nitro_cancellation.rs
 libdiscord/desktop/discord-desktop-premium/src/features_ui/premium_cancellation.rs
 libdiscord/desktop/discord-desktop-premium/src/features_ui/premium_cancellation/profile_card.rs
