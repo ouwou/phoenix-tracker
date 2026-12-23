@@ -147,4 +147,5 @@ view-rules
 views
 voice
 voice-device
+voice-session
 ws
