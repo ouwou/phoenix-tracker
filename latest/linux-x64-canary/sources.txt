@@ -2311,6 +2311,7 @@ libdiscord/desktop/discord-desktop-cef/src/page.rs
 libdiscord/desktop/discord-desktop-cef/src/paint.rs
 libdiscord/desktop/discord-desktop-cef/src/process_name.rs
 libdiscord/desktop/discord-desktop-cef/src/rc.rs
+libdiscord/desktop/discord-desktop-cef/src/refresh.rs
 libdiscord/desktop/discord-desktop-cef/src/remote.rs
 libdiscord/desktop/discord-desktop-cef/src/runtime.rs
 libdiscord/desktop/discord-desktop-cef/src/video_stream.rs
@@ -4115,6 +4116,7 @@ libdiscord/desktop/discord-desktop-platform/src/window_controls.rs
 libdiscord/desktop/discord-desktop-platform/src/window_state.rs
 libdiscord/desktop/discord-desktop-platform/src/x11_clipboard_html.rs
 libdiscord/desktop/discord-desktop-platform/src/x11_files.rs
+libdiscord/desktop/discord-desktop-platform/src/x11_refresh.rs
 libdiscord/desktop/discord-desktop-premium-view/src/features_ui/checkout.rs
 libdiscord/desktop/discord-desktop-premium-view/src/features_ui/checkout/balance_checkbox.rs
 libdiscord/desktop/discord-desktop-premium-view/src/features_ui/checkout/gift_plan_option.rs
