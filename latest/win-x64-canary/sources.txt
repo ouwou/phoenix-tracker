@@ -4045,6 +4045,7 @@ libdiscord/desktop/discord-desktop-platform/src/hang_watch.rs
 libdiscord/desktop/discord-desktop-platform/src/hidden_purge.rs
 libdiscord/desktop/discord-desktop-platform/src/jump_list/mod.rs
 libdiscord/desktop/discord-desktop-platform/src/jump_list/windows.rs
+libdiscord/desktop/discord-desktop-platform/src/jump_list/writes.rs
 libdiscord/desktop/discord-desktop-platform/src/keep_awake.rs
 libdiscord/desktop/discord-desktop-platform/src/keyboard_layout.rs
 libdiscord/desktop/discord-desktop-platform/src/launch.rs
