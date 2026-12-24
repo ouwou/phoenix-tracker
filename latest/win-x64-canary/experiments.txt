@@ -370,6 +370,7 @@
 2026-11-game-exit-promo-bloons
 2026-11-game-stats-widget-skip-connect-modal
 2026-11-generic-user-offers
+2026-11-generic-user-offers-android
 2026-11-gifting-post-purchase-modal
 2026-11-holiday-ringtone
 2026-11-iar-guild-reporting-desktop
@@ -450,6 +451,7 @@
 2026-12-ios-platform-aec-only
 2026-12-ios-skip-image-paste-check
 2026-12-krisp-bf16-sgemv
+2026-12-labs-encouragement
 2026-12-labs-test
 2026-12-mana-global-banner-promotion
 2026-12-media-viewer-channel-media
