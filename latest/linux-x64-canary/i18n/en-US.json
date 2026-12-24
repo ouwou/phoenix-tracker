@@ -16803,7 +16803,6 @@
   "PINNED_CHANNELS": "Pinned Channels",
   "PINNED_MESSAGES": "Pinned Messages",
   "PINNED_MESSAGES_PRO_TIP_BODY_CHANNEL": "Users with the 'Pin Messages' permission can pin a message from its context menu.",
-  "PINNED_MESSAGES_PRO_TIP_BODY_DMS": "You can pin a message from its context menu.",
   "PINNED_POST": "Pinned",
   "PINOT_ADMIN_NOTICE_BODY": "Choose channels and content that can appear on the web.",
   "PINOT_ADMIN_NOTICE_CTA": "Manage Web Presence",
