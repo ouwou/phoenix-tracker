@@ -674,7 +674,6 @@
 /users/@me/wishlists/{}/items/{}
 /users/@me/{}/{}/ack
 /users/disable-email-notifications
-/users/disable-server-highlight-notifications
 /users/{}
 /users/{}/application-identities
 /users/{}/badges
