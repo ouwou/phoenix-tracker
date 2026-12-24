@@ -170,6 +170,7 @@
 /collectibles-products/{}
 /conjure/app/{}
 /conjure/applications/{}/channels
+/conjure/projects
 /conjure/projects/{}
 /conjure/projects/{}/collaborator-install
 /conjure/projects/{}/discord-mcp-access
@@ -440,7 +441,6 @@
 /mod
 /mod-report/{}/close
 /mod-report/{}/reopen
-/n
 /oauth2/account-linking-campaigns
 /oauth2/account-linking-campaigns/detectable-apps
 /oauth2/applications/{}/assets
@@ -554,7 +554,6 @@
 /threads/bulk
 /thumbnails/high/url
 /tutorial/indicators/{}
-/u0
 /unfurler/embed-urls
 /user-attachments
 /user-offers/create/{}/{}
