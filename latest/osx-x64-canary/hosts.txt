@@ -70,7 +70,7 @@ discordappcom.cloudflareaccess.com
 discordmerch.com
 discordsays.com
 discordsez.com
-discordstatus.com
+discordstatus.commana
 discordvibeapps.co
 discordvibeapps.com
 dl.discordapp.net
