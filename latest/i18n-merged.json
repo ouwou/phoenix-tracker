@@ -8,9 +8,9 @@
     "osx-x64": {"build": "2.0.102043", "channel": "development", "build_timestamp": "2026-12-20T04:59:57Z"},
     "win-x64-canary": {"build": "2.0.102201", "channel": "canary", "build_timestamp": "2026-12-24T08:48:50Z"},
     "win-arm64-canary": {"build": "2.0.102201", "channel": "canary", "build_timestamp": "2026-12-24T08:48:50Z"},
-    "linux-x64-canary": {"build": "20261224084850", "channel": "canary", "build_timestamp": "2026-12-24T08:48:50Z"},
-    "osx-arm64-canary": {"build": "2.0.102201", "channel": "canary", "build_timestamp": "2026-12-24T08:48:50Z"},
-    "osx-x64-canary": {"build": "2.0.102201", "channel": "canary", "build_timestamp": "2026-12-24T08:48:50Z"}
+    "linux-x64-canary": {"build": "20261224113145", "channel": "canary", "build_timestamp": "2026-12-24T11:31:45Z"},
+    "osx-arm64-canary": {"build": "2.0.102202", "channel": "canary", "build_timestamp": "2026-12-24T11:31:45Z"},
+    "osx-x64-canary": {"build": "2.0.102202", "channel": "canary", "build_timestamp": "2026-12-24T11:31:45Z"}
   },
   "keys": {
     "A11Y_ANNOUNCEMENT_AVATAR_UPDATED": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Avatar updated"},
@@ -11668,6 +11668,7 @@
     "GAME_ORGANIZATION_LINK_STEP_SELECT_CHANNELS_TITLE": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "{displayNoun, select, ALLIANCE {Link your alliance chat to a channel} CLAN {Link your clan chat to a channel} other {Link your guild chat to a channel}}"},
     "GAME_ORGANIZATION_LINK_SUCCESS_SUBTITLE": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "{displayNoun, select, ALLIANCE {Roles now sync with alliance rank, chat connects across {gameName} and Discord, and members with permission can send alliance invites.} CLAN {Roles now sync with clan rank, chat connects across {gameName} and Discord, and members with permission can send clan invites.} other {Roles now sync with guild rank, chat connects across {gameName} and Discord, and members with permission can send guild invites.}}"},
     "GAME_ORGANIZATION_LINK_SUCCESS_TITLE": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "{gameOrganizationName} is linked to this server"},
+    "GAME_ORGANIZATION_MANAGED_ROLE_EXPLANATION": {"os": ["osx", "linux"], "channels": ["canary"], "en-US": "{displayNoun, select, ALLIANCE {This role is automatically managed by {gameName}. Members with this rank in the {gameOrganizationName} alliance get this role when they link their account. It cannot be manually assigned to members or deleted.} CLAN {This role is automatically managed by {gameName}. Members with this rank in the {gameOrganizationName} clan get this role when they link their account. It cannot be manually assigned to members or deleted.} other {This role is automatically managed by {gameName}. Members with this rank in the {gameOrganizationName} guild get this role when they link their account. It cannot be manually assigned to members or deleted.}}"},
     "GAME_ORGANIZATION_MEMBER_COUNT": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "{count}/{max}"},
     "GAME_ORGANIZATION_NOUN_GUILD": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Guild"},
     "GAME_ORGANIZATION_NOUN_GUILD_LOWERCASE": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"]},
@@ -19721,6 +19722,7 @@
     "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_KICK_USER": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "$[{actorName}](actorHook) kicked $[{targetName}](targetHook)"},
     "REPORT_TO_MOD_ACTION_SYSTEM_MESSAGE_TIMEOUT_USER": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "$[{actorName}](actorHook) timed out $[{targetName}](targetHook)"},
     "REPORT_TO_MOD_BREADCRUMBS_TITLE": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Flagged for"},
+    "REPORT_TO_MOD_CHANNEL_CONTEXT_MENU_LABEL": {"os": ["osx", "linux"], "channels": ["canary"], "en-US": "Mod Queue Channel Actions"},
     "REPORT_TO_MOD_CHAT_BANNER_BUTTON": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Reopen"},
     "REPORT_TO_MOD_CHAT_BANNER_HEADER": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "This flag has been resolved"},
     "REPORT_TO_MOD_CONTEXT_MENU_LABEL": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Flag to Mods"},
