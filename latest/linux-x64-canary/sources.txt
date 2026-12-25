@@ -649,6 +649,7 @@ libdiscord/crates/conjure-model/src/remix.rs
 libdiscord/crates/conjure-model/src/server_widget.rs
 libdiscord/crates/conjure-model/src/settings_asks.rs
 libdiscord/crates/conjure-model/src/streaming/viewer.rs
+libdiscord/crates/conjure-model/src/views.rs
 libdiscord/crates/conjure-model/src/worker.rs
 libdiscord/crates/conjure/src/chat_toasts.rs
 libdiscord/crates/conjure/src/debug_time.rs
@@ -2382,7 +2383,6 @@ libdiscord/desktop/discord-desktop-channel-list/src/rows.rs
 libdiscord/desktop/discord-desktop-channel-list/src/server_menu.rs
 libdiscord/desktop/discord-desktop-channel-list/src/user_limit.rs
 libdiscord/desktop/discord-desktop-channel-list/src/waveform_styles.rs
-libdiscord/desktop/discord-desktop-channel-members-view/src/activity.rs
 libdiscord/desktop/discord-desktop-channel-members-view/src/activity_popouts.rs
 libdiscord/desktop/discord-desktop-channel-members-view/src/cloud_play_coachmark.rs
 libdiscord/desktop/discord-desktop-channel-members-view/src/dom_list.rs
@@ -3657,6 +3657,7 @@ libdiscord/desktop/discord-desktop-inbox/src/ui/favorites.rs
 libdiscord/desktop/discord-desktop-inbox/src/ui/favorites/actions.rs
 libdiscord/desktop/discord-desktop-inbox/src/ui/inbox_toast.rs
 libdiscord/desktop/discord-desktop-kit-view/src/activity_status.rs
+libdiscord/desktop/discord-desktop-kit-view/src/activity_status/native.rs
 libdiscord/desktop/discord-desktop-kit-view/src/app_embed.rs
 libdiscord/desktop/discord-desktop-kit-view/src/backdrop_video.rs
 libdiscord/desktop/discord-desktop-kit-view/src/bundle_art.rs
@@ -4152,6 +4153,7 @@ libdiscord/desktop/discord-desktop-premium-view/src/nav/premium_announcement_mod
 libdiscord/desktop/discord-desktop-premium-view/src/nav/premium_announcement_two_panel.rs
 libdiscord/desktop/discord-desktop-premium-view/src/nav/premium_announcement_video_led.rs
 libdiscord/desktop/discord-desktop-premium-view/src/nav/premium_cancel_flow.rs
+libdiscord/desktop/discord-desktop-premium-view/src/nav/settings/user/billing_receipt.rs
 libdiscord/desktop/discord-desktop-premium-view/src/nav/settings/user/boost_cancel.rs
 libdiscord/desktop/discord-desktop-premium-view/src/nav/settings/user/payment_source_edit.rs
 libdiscord/desktop/discord-desktop-premium-view/src/nav/settings/user/premium_group.rs
@@ -4338,7 +4340,6 @@ libdiscord/desktop/discord-desktop-profile/src/features_ui/playground/identity_e
 libdiscord/desktop/discord-desktop-profile/src/features_ui/profile_badges.rs
 libdiscord/desktop/discord-desktop-profile/src/lib.rs
 libdiscord/desktop/discord-desktop-profile/src/nav/activity_card.rs
-libdiscord/desktop/discord-desktop-profile/src/nav/activity_status.rs
 libdiscord/desktop/discord-desktop-profile/src/nav/badge_customization.rs
 libdiscord/desktop/discord-desktop-profile/src/nav/badge_directory.rs
 libdiscord/desktop/discord-desktop-profile/src/nav/badge_directory/detail.rs
