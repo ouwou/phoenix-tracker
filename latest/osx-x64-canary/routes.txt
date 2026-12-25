@@ -1,4 +1,3 @@
-/@
 /@me/{}
 /activate
 /activities
@@ -266,7 +265,6 @@
 /gifs/select
 /gifts
 /gifts/{}/login
-/giphy
 /gravity-content
 /guidelines
 /guilds
@@ -423,7 +421,6 @@
 /invites/{}
 /join-requests/{}
 /join-requests/{}/interview
-/klipy
 /library
 /library/{}/test-mode
 /library/{}/{}
@@ -555,7 +552,6 @@
 /surveys/{}/session
 /surveys/{}/session/submit
 /template/{}
-/tenor
 /terms
 /threads/bulk
 /thumbnails/high/url
@@ -696,6 +692,7 @@
 /webhooks/{}
 /widget?id={}&theme=dark
 /wishlists/{}
+/z
 /{}
 /{}/{}
 /{}/{}/{}
