@@ -66,7 +66,6 @@
 /auth/sessions/logout
 /auth/verify
 /auth/verify/resend
-/b
 /beaker
 /billing/gift-card/create-on-demand-pin
 /billing/gift-card/redeem
@@ -266,6 +265,7 @@
 /gifs/select
 /gifts
 /gifts/{}/login
+/giphy
 /gravity-content
 /guidelines
 /guilds
@@ -422,6 +422,7 @@
 /invites/{}
 /join-requests/{}
 /join-requests/{}/interview
+/klipy
 /library
 /library/{}/test-mode
 /library/{}/{}
@@ -552,6 +553,7 @@
 /surveys/{}/session
 /surveys/{}/session/submit
 /template/{}
+/tenor
 /terms
 /threads/bulk
 /thumbnails/high/url
