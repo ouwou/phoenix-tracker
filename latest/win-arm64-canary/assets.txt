@@ -488,6 +488,7 @@ web/media_channel/locked_embed.svg
 web/member_safety/application_review.svg
 web/member_safety/no_results.svg
 web/member_safety/person_alert.svg
+web/member_verification/short_answer.svg
 web/mfa-server.svg
 web/now_playing/now-playing-play-circle.svg
 web/pins/empty-pin-light.svg
