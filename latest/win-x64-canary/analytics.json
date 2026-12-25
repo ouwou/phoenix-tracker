@@ -5,6 +5,7 @@
     "app_background",
     "app_opened",
     "gateway_connected",
+    "guild_viewed",
     "ready_payload_received",
     "session_start_client"
   ],
