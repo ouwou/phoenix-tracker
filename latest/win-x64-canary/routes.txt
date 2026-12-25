@@ -602,6 +602,7 @@
 /users/@me/claim-premium-collectibles-product
 /users/@me/clan
 /users/@me/connections/{}/{}
+/users/@me/contextual-referral-upsell-dismissals
 /users/@me/custom-themes
 /users/@me/developer-portal/onboarding
 /users/@me/devices
@@ -673,7 +674,6 @@
 /users/@me/wishlists/{}/items/{}
 /users/@me/{}/{}/ack
 /users/disable-email-notifications
-/users/disable-server-highlight-notifications
 /users/{}
 /users/{}/application-identities
 /users/{}/badges
