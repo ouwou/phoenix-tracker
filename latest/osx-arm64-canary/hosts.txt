@@ -57,6 +57,7 @@ desktop-embeds.localhost
 dis.gd
 discord.co
 discord.com
+discord.comhttps
 discord.facepunch.com
 discord.findahelpline.com
 discord.gg
