@@ -8,9 +8,9 @@
     "osx-x64": {"build": "2.0.102043", "channel": "development", "build_timestamp": "2026-12-20T04:59:57Z"},
     "win-x64-canary": {"build": "2.0.102218", "channel": "canary", "build_timestamp": "2026-12-25T11:02:24Z"},
     "win-arm64-canary": {"build": "2.0.102218", "channel": "canary", "build_timestamp": "2026-12-25T11:02:24Z"},
-    "linux-x64-canary": {"build": "20261225110224", "channel": "canary", "build_timestamp": "2026-12-25T11:02:24Z"},
-    "osx-arm64-canary": {"build": "2.0.102218", "channel": "canary", "build_timestamp": "2026-12-25T11:02:24Z"},
-    "osx-x64-canary": {"build": "2.0.102218", "channel": "canary", "build_timestamp": "2026-12-25T11:02:24Z"}
+    "linux-x64-canary": {"build": "20261225133137", "channel": "canary", "build_timestamp": "2026-12-25T13:31:37Z"},
+    "osx-arm64-canary": {"build": "2.0.102219", "channel": "canary", "build_timestamp": "2026-12-25T13:31:37Z"},
+    "osx-x64-canary": {"build": "2.0.102219", "channel": "canary", "build_timestamp": "2026-12-25T13:31:37Z"}
   },
   "keys": {
     "A11Y_ANNOUNCEMENT_AVATAR_UPDATED": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Avatar updated"},
@@ -4882,6 +4882,10 @@
     "CONJURE_SETTINGS_SAVE_FAILED": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Those didn’t save properly. Try again."},
     "CONJURE_SETTINGS_SECRET_CHANGE": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Change"},
     "CONJURE_SETTINGS_SECRET_CHANGE_ARIA": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Change {label}"},
+    "CONJURE_SETTINGS_SECRET_OPTIONS_ARIA": {"os": ["osx", "linux"], "channels": ["canary"], "en-US": "{label} options"},
+    "CONJURE_SETTINGS_SECRET_REMOVE": {"os": ["osx", "linux"], "channels": ["canary"], "en-US": "Remove"},
+    "CONJURE_SETTINGS_SECRET_REMOVE_PENDING": {"os": ["osx", "linux"], "channels": ["canary"], "en-US": "Will be removed when you save."},
+    "CONJURE_SETTINGS_SECRET_UNDO_REMOVE_ARIA": {"os": ["osx", "linux"], "channels": ["canary"], "en-US": "Undo removing {label}"},
     "CONJURE_SETTINGS_SECTION_EDITOR": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Editor"},
     "CONJURE_SETTINGS_SECTION_PROJECT_CONTENT": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Includes"},
     "CONJURE_SETTINGS_SECTION_SECRETS": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Secrets"},
@@ -15385,7 +15389,7 @@
     "INTERACTION_FILE_TYPE_AUDIO": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"]},
     "INTERACTION_FILE_TYPE_ERROR_BODY": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "File must be {types}."},
     "INTERACTION_FILE_TYPE_IMAGE": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"]},
-    "INTERACTION_FILE_TYPE_VIDEO": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "\u0006xfZ"},
+    "INTERACTION_FILE_TYPE_VIDEO": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "i\u0012y\u0018"},
     "INTERACTION_FORM_SUBMISSION_APPLICATION": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "This form will be submitted to **{applicationName}**. Do not share passwords or other sensitive information."},
     "INTERACTION_FORM_SUBMISSION_FAILED": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Something went wrong. Try again."},
     "INTERACTION_PREMIUM_BUTTON_CTA": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "{skuName} - {price}"},
