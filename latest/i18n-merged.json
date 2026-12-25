@@ -8,9 +8,9 @@
     "osx-x64": {"build": "2.0.102043", "channel": "development", "build_timestamp": "2026-12-20T04:59:57Z"},
     "win-x64-canary": {"build": "2.0.102220", "channel": "canary", "build_timestamp": "2026-12-25T16:02:04Z"},
     "win-arm64-canary": {"build": "2.0.102220", "channel": "canary", "build_timestamp": "2026-12-25T16:02:04Z"},
-    "linux-x64-canary": {"build": "20261225160204", "channel": "canary", "build_timestamp": "2026-12-25T16:02:04Z"},
-    "osx-arm64-canary": {"build": "2.0.102220", "channel": "canary", "build_timestamp": "2026-12-25T16:02:04Z"},
-    "osx-x64-canary": {"build": "2.0.102220", "channel": "canary", "build_timestamp": "2026-12-25T16:02:04Z"}
+    "linux-x64-canary": {"build": "20261225200233", "channel": "canary", "build_timestamp": "2026-12-25T20:02:33Z"},
+    "osx-arm64-canary": {"build": "2.0.102221", "channel": "canary", "build_timestamp": "2026-12-25T20:02:33Z"},
+    "osx-x64-canary": {"build": "2.0.102221", "channel": "canary", "build_timestamp": "2026-12-25T20:02:33Z"}
   },
   "keys": {
     "A11Y_ANNOUNCEMENT_AVATAR_UPDATED": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Avatar updated"},
@@ -4244,6 +4244,7 @@
     "CONJURE_MODELS_FAST_LABEL": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Priority"},
     "CONJURE_MODELS_FAST_NOTE": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Faster, more MP."},
     "CONJURE_MODELS_MODEL_LABEL": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Model"},
+    "CONJURE_MODELS_PANEL_ARIA": {"os": ["osx", "linux"], "channels": ["canary"], "en-US": "Model settings"},
     "CONJURE_MODELS_THINKING_LABEL": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Thinking"},
     "CONJURE_MOVE_PROGRESS_SUBTITLE_FROM_SERVER_TO_PERSONAL": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "This will remove it from {from} and make it personal."},
     "CONJURE_MOVE_PROGRESS_SUBTITLE_FROM_SERVER_TO_SERVER": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "This will remove it from {from} and move it to {to}."},
