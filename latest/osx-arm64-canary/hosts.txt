@@ -143,6 +143,7 @@ ns.adobe.com
 o64374.ingest.us.sentry.io
 open.spotify.com
 outlook.live.com
+pages.vibeyard.tools
 patreon.com
 pay.google.com
 payments.stripe.com
@@ -213,6 +214,7 @@ twitter.com
 updates.discord.com
 upload.libdiscord.invalid
 venmo.com
+vibeyard.tools
 vrchat.com
 w.soundcloud.com
 watchanimeattheoffice.com
