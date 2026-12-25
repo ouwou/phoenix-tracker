@@ -595,6 +595,7 @@
 /users/@me/billing/subscriptions/{}/preview
 /users/@me/billing/subscriptions/{}/reactivation-offers/{}/redeem
 /users/@me/billing/user-offer
+/users/@me/billing/user-offer/ack
 /users/@me/billing/user-offer/trigger
 /users/@me/billing/wallet/{}/information
 /users/@me/channels
