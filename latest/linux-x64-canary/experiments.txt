@@ -474,5 +474,6 @@
 2026-12-syntax-highlighting-2
 2026-12-virtual-backgrounds-android
 2026-12-vmaf-on-the-gpu
+2026-12-waterwheels-discover-content-types
 2026-12-windows-vsr
 2026-12-word-count-upsell-brand-refresh
