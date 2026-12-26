@@ -34,6 +34,7 @@ canary.discordapp.com
 cash.app
 cdn.discord.com
 cdn.discordapp.com
+cdn.discordapp.comassets
 challenges.cloudflare.com
 challenges.cloudflare.comttps
 checkout.discord.com
