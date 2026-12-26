@@ -8,9 +8,9 @@
     "osx-x64": {"build": "2.0.102043", "channel": "development", "build_timestamp": "2026-12-20T04:59:57Z"},
     "win-x64-canary": {"build": "2.0.102221", "channel": "canary", "build_timestamp": "2026-12-25T20:02:33Z"},
     "win-arm64-canary": {"build": "2.0.102221", "channel": "canary", "build_timestamp": "2026-12-25T20:02:33Z"},
-    "linux-x64-canary": {"build": "20261225200233", "channel": "canary", "build_timestamp": "2026-12-25T20:02:33Z"},
-    "osx-arm64-canary": {"build": "2.0.102221", "channel": "canary", "build_timestamp": "2026-12-25T20:02:33Z"},
-    "osx-x64-canary": {"build": "2.0.102221", "channel": "canary", "build_timestamp": "2026-12-25T20:02:33Z"}
+    "linux-x64-canary": {"build": "20261225230229", "channel": "canary", "build_timestamp": "2026-12-25T23:02:29Z"},
+    "osx-arm64-canary": {"build": "2.0.102222", "channel": "canary", "build_timestamp": "2026-12-25T23:02:29Z"},
+    "osx-x64-canary": {"build": "2.0.102222", "channel": "canary", "build_timestamp": "2026-12-25T23:02:29Z"}
   },
   "keys": {
     "A11Y_ANNOUNCEMENT_AVATAR_UPDATED": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Avatar updated"},
@@ -20627,6 +20627,7 @@
     "SELECT_CHANNEL_OR_CATEGORY": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Select a channel or category…"},
     "SELECT_EMOJI": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Select emoji"},
     "SELECT_IMAGE_MODAL_CHOOSE_GIF": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Choose GIF"},
+    "SELECT_IMAGE_MODAL_OPTIONS_LIST_A11Y_LABEL": {"os": ["osx", "linux"], "channels": ["canary"], "en-US": "Image selection options"},
     "SELECT_IMAGE_MODAL_TITLE": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Select an Image"},
     "SELECT_IMAGE_MODAL_UPLOAD_IMAGE_OR_VIDEO": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Upload Image or Video"},
     "SELECT_PLACEHOLDER": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Select..."},
