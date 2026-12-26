@@ -76,6 +76,7 @@ ops-auth
 ops-boosting
 ops-chat
 ops-clips
+ops-conference-mode
 ops-conjure
 ops-devtools
 ops-discovery
