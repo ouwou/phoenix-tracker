@@ -623,7 +623,6 @@ libdiscord/crates/conjure-model/src/chat/timeline.rs
 libdiscord/crates/conjure-model/src/chat/turn_plan.rs
 libdiscord/crates/conjure-model/src/chat/turns.rs
 libdiscord/crates/conjure-model/src/chat/view.rs
-libdiscord/crates/conjure-model/src/connection.rs
 libdiscord/crates/conjure-model/src/debug.rs
 libdiscord/crates/conjure-model/src/debug/launch_trace_file.rs
 libdiscord/crates/conjure-model/src/debug/trace.rs
@@ -3288,7 +3287,6 @@ libdiscord/desktop/discord-desktop-forums-view/src/card_pills.rs
 libdiscord/desktop/discord-desktop-forums-view/src/checklist.rs
 libdiscord/desktop/discord-desktop-forums-view/src/game_invite_post.rs
 libdiscord/desktop/discord-desktop-forums-view/src/invite_card.rs
-libdiscord/desktop/discord-desktop-forums-view/src/nav/channel_follow_bar.rs
 libdiscord/desktop/discord-desktop-forums-view/src/nav/forum_card/invite.rs
 libdiscord/desktop/discord-desktop-forums-view/src/nav/forum_card/media.rs
 libdiscord/desktop/discord-desktop-forums-view/src/nav/forum_card/reaction_tip.rs
@@ -3441,6 +3439,7 @@ libdiscord/desktop/discord-desktop-guild-discovery/src/nav/guild_directory.rs
 libdiscord/desktop/discord-desktop-guild-discovery/src/nav/guild_popout.rs
 libdiscord/desktop/discord-desktop-guild-discovery/src/nav/guild_space.rs
 libdiscord/desktop/discord-desktop-guild-discovery/src/nav/guild_space_row.rs
+libdiscord/desktop/discord-desktop-guild-discovery/src/nav/guild_space_scroller.rs
 libdiscord/desktop/discord-desktop-guild-discovery/src/nav/hub_email_connection.rs
 libdiscord/desktop/discord-desktop-guild-discovery/src/nav/hub_real_name.rs
 libdiscord/desktop/discord-desktop-guild-discovery/src/nav/invite_accept.rs
@@ -3829,7 +3828,6 @@ libdiscord/desktop/discord-desktop-markup/src/math.rs
 libdiscord/desktop/discord-desktop-markup/src/math/element.rs
 libdiscord/desktop/discord-desktop-markup/src/nav/channel_topic.rs
 libdiscord/desktop/discord-desktop-markup/src/nav/voice_status.rs
-libdiscord/desktop/discord-desktop-media-viewer-view/src/attachment_player.rs
 libdiscord/desktop/discord-desktop-media-viewer-view/src/audio.rs
 libdiscord/desktop/discord-desktop-media-viewer-view/src/clip.rs
 libdiscord/desktop/discord-desktop-media-viewer-view/src/clip_mention_bar.rs
@@ -4437,7 +4435,6 @@ libdiscord/desktop/discord-desktop-profile/src/ui/accessories/cards/profile_them
 libdiscord/desktop/discord-desktop-profile/src/ui/user_panel.rs
 libdiscord/desktop/discord-desktop-quests-view/src/features_ui/bounty_video.rs
 libdiscord/desktop/discord-desktop-quests-view/src/features_ui/discovery_header_tabs.rs
-libdiscord/desktop/discord-desktop-quests-view/src/features_ui/dvp_end_screen.rs
 libdiscord/desktop/discord-desktop-quests-view/src/features_ui/native_survey/conjoint.rs
 libdiscord/desktop/discord-desktop-quests-view/src/features_ui/native_survey/maxdiff.rs
 libdiscord/desktop/discord-desktop-quests-view/src/features_ui/native_survey/rank.rs
@@ -4459,7 +4456,6 @@ libdiscord/desktop/discord-desktop-quests-view/src/lib.rs
 libdiscord/desktop/discord-desktop-quests-view/src/nav/hexagon_perks_modal.rs
 libdiscord/desktop/discord-desktop-quests-view/src/nav/orb_loop.rs
 libdiscord/desktop/discord-desktop-quests-view/src/nav/orbs_pill_overlay.rs
-libdiscord/desktop/discord-desktop-quests-view/src/nav/quest_claim.rs
 libdiscord/desktop/discord-desktop-quests-view/src/nav/quest_game_sheet.rs
 libdiscord/desktop/discord-desktop-quests-view/src/nav/quest_nitro_cta.rs
 libdiscord/desktop/discord-desktop-quests-view/src/nav/quest_reward_orbs.rs
@@ -5149,6 +5145,7 @@ libdiscord/desktop/discord-desktop-voice/src/voice/feedback.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/focused_view.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/go_live.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/go_live_capture.rs
+libdiscord/desktop/discord-desktop-voice/src/voice/gpu_fallback.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/hangout_window.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/invited_to_speak_notice.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/join_ops.rs
