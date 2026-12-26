@@ -2080,6 +2080,7 @@ libdiscord/desktop/discord-desktop-apps-view/src/activity_instance_press.rs
 libdiscord/desktop/discord-desktop-apps-view/src/app_channel_page.rs
 libdiscord/desktop/discord-desktop-apps-view/src/app_directory.rs
 libdiscord/desktop/discord-desktop-apps-view/src/app_directory_about.rs
+libdiscord/desktop/discord-desktop-apps-view/src/app_directory_app_header.rs
 libdiscord/desktop/discord-desktop-apps-view/src/app_directory_browse.rs
 libdiscord/desktop/discord-desktop-apps-view/src/app_directory_carousel.rs
 libdiscord/desktop/discord-desktop-apps-view/src/app_directory_profile.rs
@@ -3873,7 +3874,9 @@ libdiscord/desktop/discord-desktop-message-row/src/lib.rs
 libdiscord/desktop/discord-desktop-nitro-home-view/src/backdrop.rs
 libdiscord/desktop/discord-desktop-nitro-home-view/src/bento.rs
 libdiscord/desktop/discord-desktop-nitro-home-view/src/bento/xbox.rs
+libdiscord/desktop/discord-desktop-nitro-home-view/src/campaign_perks.rs
 libdiscord/desktop/discord-desktop-nitro-home-view/src/cancel_flow.rs
+libdiscord/desktop/discord-desktop-nitro-home-view/src/card_tracking.rs
 libdiscord/desktop/discord-desktop-nitro-home-view/src/churn_discount.rs
 libdiscord/desktop/discord-desktop-nitro-home-view/src/comparison/legacy.rs
 libdiscord/desktop/discord-desktop-nitro-home-view/src/features_ui/gifting_badge_progress.rs
@@ -3893,8 +3896,8 @@ libdiscord/desktop/discord-desktop-nitro-home-view/src/leave_squad.rs
 libdiscord/desktop/discord-desktop-nitro-home-view/src/monthly_rewards.rs
 libdiscord/desktop/discord-desktop-nitro-home-view/src/nav/nitro_home_referral_modal/contextual.rs
 libdiscord/desktop/discord-desktop-nitro-home-view/src/nav/nitro_home_referral_modal/trial_sent.rs
-libdiscord/desktop/discord-desktop-nitro-home-view/src/nav/third_party_promotion_countdown.rs
 libdiscord/desktop/discord-desktop-nitro-home-view/src/nav/upsell_body.rs
+libdiscord/desktop/discord-desktop-nitro-home-view/src/partner_rewards/mod.rs
 libdiscord/desktop/discord-desktop-nitro-home-view/src/plan_cards.rs
 libdiscord/desktop/discord-desktop-nitro-home-view/src/reads.rs
 libdiscord/desktop/discord-desktop-nitro-home-view/src/referral_friends.rs
@@ -4274,7 +4277,6 @@ libdiscord/desktop/discord-desktop-premium/src/nav/settings/user/nitro_referral_
 libdiscord/desktop/discord-desktop-premium/src/nav/settings/user/xbox_game_pass_perks.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/squad_wow.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/tenure_level_up.rs
-libdiscord/desktop/discord-desktop-premium/src/nav/third_party_promotions_modal.rs
 libdiscord/desktop/discord-desktop-premium/src/ui/accessories/gift.rs
 libdiscord/desktop/discord-desktop-premium/src/user_settings_nitro.rs
 libdiscord/desktop/discord-desktop-private-channels-view/src/clean_up_gdms.rs

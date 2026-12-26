@@ -7547,6 +7547,7 @@
   "DESKTOP_DEVTOOLS_PERF_GAME_HITCHES_SUB": "reports with a hitch",
   "DESKTOP_DEVTOOLS_PERF_GAME_HITCHES_TIP": "A report whose slowest frame was at least one 60 Hz refresh longer than its average and at least twice the average.",
   "DESKTOP_DEVTOOLS_PERF_GAME_HITCH_HOOK": "frame {max} (avg {avg}) · overlay draw max {draw}",
+  "DESKTOP_DEVTOOLS_PERF_GAME_HITCH_MONITOR": "jump {spike} (avg frame {avg})",
   "DESKTOP_DEVTOOLS_PERF_GAME_HOOK": "Overlay Hook",
   "DESKTOP_DEVTOOLS_PERF_GAME_JITTER": "Largest Jump",
   "DESKTOP_DEVTOOLS_PERF_GAME_JITTER_MAX": "p95 · max {max}",

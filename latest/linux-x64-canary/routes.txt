@@ -58,7 +58,6 @@
 /auth/register
 /auth/reset
 /auth/revert
-/auth/sessions
 /auth/sessions/debug/notifications
 /auth/sessions/logout
 /auth/verify
