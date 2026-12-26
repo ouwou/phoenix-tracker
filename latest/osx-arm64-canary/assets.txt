@@ -46,6 +46,7 @@ chat/group-join.svg
 chat/group-leave.svg
 chat/guild-product-purchase-card.svg
 chat/media-post-share-prompt.svg
+chat/poll-no-votes.svg
 chat/premium-emoji-dark.svg
 chat/premium-emoji-light.svg
 chat/reply-badge.svg
