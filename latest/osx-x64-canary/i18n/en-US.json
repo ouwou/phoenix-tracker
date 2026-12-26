@@ -17286,7 +17286,6 @@
   "PREMIUM_GROUP_INVITE_CANCEL_FAILURE_BODY": "This invite was already accepted. You can manage your squad members in Subscription Settings.",
   "PREMIUM_GROUP_INVITE_CANCEL_FAILURE_BUTTON_TEXT": "Manage Members",
   "PREMIUM_GROUP_INVITE_CANCEL_FAILURE_HEADER": "Invite already accepted",
-  "PREMIUM_GROUP_INVITE_EMBED_RECEIVER_BODY": "Join {senderName}’s {premiumGroupProductName} plan, and enjoy {premiumGroupProductName} perks at no cost to you.",
   "PREMIUM_GROUP_INVITE_EMBED_RECEIVER_BODY_ACCEPTED_INVITE": "{senderName}’s squad just got a whole lot better.",
   "PREMIUM_GROUP_INVITE_EMBED_RECEIVER_BUTTON": "See Invite",
   "PREMIUM_GROUP_INVITE_EMBED_RECEIVER_HEADER": "Nitro is now yours",
