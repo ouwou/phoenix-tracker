@@ -6,11 +6,11 @@
     "osx-arm64": {"build": "2.0.102043", "channel": "development", "build_timestamp": "2026-12-20T04:59:57Z"},
     "linux-arm64": {"build": "20261202182935", "channel": "development", "build_timestamp": "2026-12-02T18:29:35Z"},
     "osx-x64": {"build": "2.0.102043", "channel": "development", "build_timestamp": "2026-12-20T04:59:57Z"},
-    "win-x64-canary": {"build": "2.0.102222", "channel": "canary", "build_timestamp": "2026-12-25T23:02:29Z"},
-    "win-arm64-canary": {"build": "2.0.102222", "channel": "canary", "build_timestamp": "2026-12-25T23:02:29Z"},
-    "linux-x64-canary": {"build": "20261225230229", "channel": "canary", "build_timestamp": "2026-12-25T23:02:29Z"},
-    "osx-arm64-canary": {"build": "2.0.102222", "channel": "canary", "build_timestamp": "2026-12-25T23:02:29Z"},
-    "osx-x64-canary": {"build": "2.0.102222", "channel": "canary", "build_timestamp": "2026-12-25T23:02:29Z"}
+    "win-x64-canary": {"build": "2.0.102223", "channel": "canary", "build_timestamp": "2026-12-26T01:23:51Z"},
+    "win-arm64-canary": {"build": "2.0.102223", "channel": "canary", "build_timestamp": "2026-12-26T01:23:51Z"},
+    "linux-x64-canary": {"build": "20261226012351", "channel": "canary", "build_timestamp": "2026-12-26T01:23:51Z"},
+    "osx-arm64-canary": {"build": "2.0.102223", "channel": "canary", "build_timestamp": "2026-12-26T01:23:51Z"},
+    "osx-x64-canary": {"build": "2.0.102223", "channel": "canary", "build_timestamp": "2026-12-26T01:23:51Z"}
   },
   "keys": {
     "A11Y_ANNOUNCEMENT_AVATAR_UPDATED": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Avatar updated"},
@@ -9391,7 +9391,7 @@
     "DESKTOP_PLAYGROUND_THEME_ONYX": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Onyx"},
     "DESKTOP_PREFERENCES": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Preferences"},
     "DESKTOP_PREMIUM_APPS_PURCHASE_SUCCESS": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Success!"},
-    "DESKTOP_PROFILE_BANNER_UPDATED": {"os": ["win", "osx"], "channels": ["development", "canary"], "en-US": "Profile banner updated"},
+    "DESKTOP_PROFILE_BANNER_UPDATED": {"os": ["win", "osx"], "channels": ["development"], "en-US": "Profile banner updated"},
     "DESKTOP_QR_CODE_LINK": {"os": ["linux"], "channels": ["development"]},
     "DESKTOP_QR_LOGIN_FAILED_E": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "QR login failed: {e}"},
     "DESKTOP_QR_LOGIN_TASK_STOPPED": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "QR login task stopped"},
@@ -15297,6 +15297,7 @@
     "INTEGRATIONS_APPLICATION_BUTTON": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Manage"},
     "INTEGRATIONS_APPLICATION_COMMAND_CHANNEL_ADD_BUTTON": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Add Channels"},
     "INTEGRATIONS_APPLICATION_COMMAND_CHANNEL_SEARCH_PLACEHOLDER": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "e.g. #general"},
+    "INTEGRATIONS_APPLICATION_COMMAND_DEFAULT_MEMBER_PERMISSIONS_MODAL_ARIA_LABEL": {"os": ["win", "osx", "linux"], "channels": ["canary"], "en-US": "Modal showing the permissions required by a user to use the command by default"},
     "INTEGRATIONS_APPLICATION_COMMAND_DEFAULT_MEMBER_PERMISSIONS_MODAL_HEADER": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Required Permissions"},
     "INTEGRATIONS_APPLICATION_COMMAND_DEFAULT_MEMBER_PERMISSIONS_SECTION_DESCRIPTION": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Members **need server permissions** to use this command. To override this, add members or roles below."},
     "INTEGRATIONS_APPLICATION_COMMAND_OVERRIDE_SECTION_CHANNEL_HEADER": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Channel Overrides"},
