@@ -9097,7 +9097,6 @@
   "DESKTOP_SEND_FEEDBACK_RATE_LIMITED_MOMENT": "",
   "DESKTOP_SEND_FEEDBACK_SENT_TOAST": "",
   "DESKTOP_SERVICES": "Services",
-  "DESKTOP_SETTINGS_PERMISSIONS_DELETE_BODY": "Are you sure you want to delete {name} permissions? This action cannot be undone.",
   "DESKTOP_SHOP_CHECKOUT_AWAITING_BODY": "Confirm the payment in your browser. This updates by itself once your bank has confirmed it.",
   "DESKTOP_SHOP_CHECKOUT_CHECK_AGAIN": "Check Again",
   "DESKTOP_SHOP_CHECKOUT_REOPEN_BROWSER": "Open Browser Again",
