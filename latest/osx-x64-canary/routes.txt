@@ -241,6 +241,7 @@
 /events/{}
 /events/{}/{}
 /events/{}/{}/{}
+/f
 /family-center
 /family-center/more-activity/{}/{}/{}/{}
 /family-center/share-iar-with-parents
@@ -434,7 +435,6 @@
 /library/{}/{}
 /login
 /login?redirect_to={}
-/m
 /me/notifications/player?connection_id={}
 /me/player/devices
 /me/player/pause
