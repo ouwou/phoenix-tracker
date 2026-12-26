@@ -449,6 +449,7 @@
 /mod
 /mod-report/{}/close
 /mod-report/{}/reopen
+/n
 /oauth2/account-linking-campaigns
 /oauth2/account-linking-campaigns/detectable-apps
 /oauth2/applications/{}/assets
