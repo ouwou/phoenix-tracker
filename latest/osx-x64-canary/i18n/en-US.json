@@ -7117,7 +7117,6 @@
   "DESKTOP_DEVTOOLS_MEDIA_VSR_SKIP_VIEW_NOT_LARGER": "skipped: view not larger than input",
   "DESKTOP_DEVTOOLS_MEDIA_VSR_SKIP_VIEW_TOO_SMALL": "skipped: view below VSR's 480p minimum output",
   "DESKTOP_DEVTOOLS_MEDIA_VSR_STARTING": "Starting",
-  "DESKTOP_DEVTOOLS_MEDIA_VSR_UNKNOWN_READY_STATE": "Not available: unknown ready state {state}",
   "DESKTOP_DEVTOOLS_MEMORY_HISTORY": "Last Two Minutes",
   "DESKTOP_DEVTOOLS_MENUS_CONTEXT_MENUS": "Context Menus",
   "DESKTOP_DEVTOOLS_MENUS_CONTEXT_MENUS_HELP": "Select a menu and click Open to trigger it as a context menu at the button position.",
