@@ -456,7 +456,6 @@
 /oauth2/tokens/{}
 /outbound-promotions/{}/claim
 /outbound/audio
-/oz
 /partner-sdk/applications/{}/application-storefront
 /partner-sdk/applications/{}/storefront/skus/{}
 /partner-sdk/applications/{}/storefront/skus/{}/eligibility
@@ -691,7 +690,6 @@
 /users/{}/sessions/{}/activities/{}/{}
 /voice/public-keys
 /voice/{}/match-public-key
-/w
 /wasntme/{}
 /webhooks/{}
 /widget?id={}&theme=dark
