@@ -18,7 +18,6 @@
 /application-directory-static/applications/{}
 /application-directory-static/applications/{}/similar
 /application-directory/applications/{}/embed
-/application/id
 /applications/non-games/detectable
 /applications/public
 /applications/storefront/interactions/premium-button/{}
