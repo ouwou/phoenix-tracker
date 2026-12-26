@@ -3140,8 +3140,12 @@ libdiscord/desktop/discord-desktop-expression-picker-view/src/legacy_emoji/rows.
 libdiscord/desktop/discord-desktop-expression-picker-view/src/nav_actions.rs
 libdiscord/desktop/discord-desktop-expression-picker-view/src/popout.rs
 libdiscord/desktop/discord-desktop-expression-picker-view/src/role_upsell.rs
+libdiscord/desktop/discord-desktop-expression-picker-view/src/section_collapse.rs
+libdiscord/desktop/discord-desktop-expression-picker-view/src/section_rows.rs
 libdiscord/desktop/discord-desktop-expression-picker-view/src/sticker.rs
 libdiscord/desktop/discord-desktop-expression-picker-view/src/sticker/draw.rs
+libdiscord/desktop/discord-desktop-expression-picker-view/src/sticker/refresh.rs
+libdiscord/desktop/discord-desktop-expression-picker-view/src/sticker/refreshed_tab.rs
 libdiscord/desktop/discord-desktop-expressions-view/src/autocomplete.rs
 libdiscord/desktop/discord-desktop-expressions-view/src/chat/accessories/sticker_flight.rs
 libdiscord/desktop/discord-desktop-expressions-view/src/chat/emoji_picker_trial_nux.rs
@@ -3183,9 +3187,7 @@ libdiscord/desktop/discord-desktop-expressions/src/expression_picker_refresh/opt
 libdiscord/desktop/discord-desktop-expressions/src/expression_picker_refresh/reaction_search.rs
 libdiscord/desktop/discord-desktop-expressions/src/expression_picker_refresh/search.rs
 libdiscord/desktop/discord-desktop-expressions/src/expression_picker_refresh/sort.rs
-libdiscord/desktop/discord-desktop-expressions/src/expression_picker_refresh/sticker/category_list.rs
 libdiscord/desktop/discord-desktop-expressions/src/expression_picker_refresh/sticker/inspector.rs
-libdiscord/desktop/discord-desktop-expressions/src/expression_picker_refresh/sticker/list.rs
 libdiscord/desktop/discord-desktop-expressions/src/expression_picker_refresh/sticker/mod.rs
 libdiscord/desktop/discord-desktop-expressions/src/features_ui/gif_fav_button.rs
 libdiscord/desktop/discord-desktop-expressions/src/gif_picker.rs
@@ -3677,7 +3679,6 @@ libdiscord/desktop/discord-desktop-kit-view/src/app_embed.rs
 libdiscord/desktop/discord-desktop-kit-view/src/backdrop_video.rs
 libdiscord/desktop/discord-desktop-kit-view/src/chat/autocomplete.rs
 libdiscord/desktop/discord-desktop-kit-view/src/chat/expression_picker.rs
-libdiscord/desktop/discord-desktop-kit-view/src/chat/expression_picker_refresh/chrome.rs
 libdiscord/desktop/discord-desktop-kit-view/src/chat/expression_picker_refresh/nitro.rs
 libdiscord/desktop/discord-desktop-kit-view/src/chat/upload_card.rs
 libdiscord/desktop/discord-desktop-kit-view/src/checkout/add_payment_modal.rs
