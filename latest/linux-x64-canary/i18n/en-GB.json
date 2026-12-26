@@ -20031,6 +20031,7 @@
   "SELECT_CHANNEL_OR_CATEGORY": "Select a channel or category…",
   "SELECT_EMOJI": "Select emoji",
   "SELECT_IMAGE_MODAL_CHOOSE_GIF": "Choose GIF",
+  "SELECT_IMAGE_MODAL_OPTIONS_LIST_A11Y_LABEL": "",
   "SELECT_IMAGE_MODAL_TITLE": "Select an Image",
   "SELECT_IMAGE_MODAL_UPLOAD_IMAGE_OR_VIDEO": "Upload Image or Video",
   "SELECT_PLACEHOLDER": "Select...",
