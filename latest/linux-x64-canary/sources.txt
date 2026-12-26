@@ -4527,6 +4527,7 @@ libdiscord/desktop/discord-desktop-safety-view/src/mod_view.rs
 libdiscord/desktop/discord-desktop-safety-view/src/mod_view/audit_log.rs
 libdiscord/desktop/discord-desktop-safety-view/src/mod_view/dates.rs
 libdiscord/desktop/discord-desktop-safety-view/src/mod_view/draw.rs
+libdiscord/desktop/discord-desktop-safety-view/src/mod_view/load.rs
 libdiscord/desktop/discord-desktop-safety-view/src/mod_view/permissions.rs
 libdiscord/desktop/discord-desktop-safety-view/src/nav/age_verification_vendor.rs
 libdiscord/desktop/discord-desktop-safety-view/src/nav/family_center.rs
@@ -4897,6 +4898,7 @@ libdiscord/desktop/discord-desktop-user-settings-view/src/notifications/email.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/notifications/mod.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/notifications/overview.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/notifications/sounds.rs
+libdiscord/desktop/discord-desktop-user-settings-view/src/page_nav.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/platform/app_icon_editor.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/platform/client_themes_editor.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/settings/sidebar_badges.rs

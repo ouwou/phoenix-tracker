@@ -18031,6 +18031,7 @@
   "PROFILE_INCOMING_GAME_FRIEND_REQUEST": "**{username}** sent you a **Game Friend** request from $[](applicationIcon) **{applicationName}**.",
   "PROFILE_JOIN_VOICE_CHANNEL": "Join Voice Channel",
   "PROFILE_PRIVACY_ACTIVITY_SHARING_SUMMARY": "Control how your game and app activity is shared—what's visible and who sees it. You're sharing activity with **{guildName} and {count, plural, one {# other server} other {# other servers}}**.",
+  "PROFILE_PRIVACY_ACTIVITY_SHARING_SUMMARY_NONE": "Control how your game and app activity is shared—what's visible and who sees it. **You're currently not sharing activity in any servers.**",
   "PROFILE_PRIVACY_ACTIVITY_SHARING_SUMMARY_SINGLE": "Control how your game and app activity is shared—what's visible and who sees it. You're sharing activity with **{guildName}**.",
   "PROFILE_PRIVACY_CATEGORY_TITLE": "Profile Privacy",
   "PROFILE_PRIVACY_FRIENDS_AND_ALL_GUILDS": "Friends & All Servers",
