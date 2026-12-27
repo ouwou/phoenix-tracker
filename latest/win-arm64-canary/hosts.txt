@@ -35,7 +35,6 @@ cash.app
 cdn.discorapp.com
 cdn.discord.com
 cdn.discordapp.com
-cdn.discordappcom
 challenges.cloudflare.com
 challenges.cloudflare.comttps
 checkout.discord.com
