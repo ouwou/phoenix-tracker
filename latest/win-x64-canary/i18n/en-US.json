@@ -13349,7 +13349,6 @@
   "GUILD_SETTINGS_DISCOVERY_CHECKLIST_AGE_DESCRIPTION_FAILING": "Servers in Discovery need to be at least {minimumGuildAge, plural, one {# week} other {# weeks}} old. Please check back on {passDate}.",
   "GUILD_SETTINGS_DISCOVERY_CHECKLIST_AGE_FAILING": "Server Too Young",
   "GUILD_SETTINGS_DISCOVERY_CHECKLIST_ASSET_FAILING": "One or more of your server assets are not appropriate for Discovery!",
-  "GUILD_SETTINGS_DISCOVERY_CHECKLIST_COMMUNICATOR_FAILING_ACTION": "Increase number of weekly communicators",
   "GUILD_SETTINGS_DISCOVERY_CHECKLIST_COMMUNICATOR_FAILING_ACTION_DETAILS": "A communicator is someone who has talked (voice or text) in the server. Hosting community events and seeding discussion topics are great ways to encourage more people to talk.",
   "GUILD_SETTINGS_DISCOVERY_CHECKLIST_COMMUNICATOR_PROGRESS_LABEL": "avg weekly communicators in your server",
   "GUILD_SETTINGS_DISCOVERY_CHECKLIST_DOES_NOT_PASS": "Your server currently **$[does not](doesNotHook)** meet the requirements for Server Discovery",
