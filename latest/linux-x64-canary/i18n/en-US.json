@@ -1610,6 +1610,7 @@
   "BYPASS_JOIN_APPLICATIONS_EXPLAINER": "New members joining through this link will join immediately without going through join applications.",
   "BYPASS_SLOWMODE": "Bypass Slowmode",
   "CAD_NAME": "Canadian Dollar",
+  "CALENDAR_CHANNEL_LOCATION": "Discord: {guildName} server, {channelName}",
   "CALENDAR_NEXT_MONTH_LABEL": "Next month",
   "CALENDAR_PREVIOUS_MONTH_LABEL": "Previous month",
   "CALL": "Call",

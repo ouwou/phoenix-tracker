@@ -414,8 +414,8 @@
 /guilds/{}/webhooks
 /guilds/{}/welcome-screen
 /guilds/{}/widget
-/h
 /hub-waitlist/signup
+/i
 /index/servers/{}
 /integrations/{}/join
 /interactions
