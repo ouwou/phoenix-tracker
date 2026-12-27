@@ -427,6 +427,7 @@
 /library/{}/{}
 /login
 /login?redirect_to={}
+/m
 /me/notifications/player?connection_id={}
 /me/player/devices
 /me/player/pause
@@ -693,6 +694,7 @@
 /webhooks/{}
 /widget?id={}&theme=dark
 /wishlists/{}
+/z
 /{}
 /{}/{}
 /{}/{}/{}
