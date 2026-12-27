@@ -177,6 +177,7 @@ session-share.playstation.com
 sessionshare.sp-int.playstation.com
 shockbyte.com
 shop-asset-preview.libdiscord.invalid
+sketchfab.com
 soundcloud.com
 squarecdn.com
 staging-cdn.discord.co
