@@ -3208,7 +3208,6 @@ libdiscord/desktop/discord-desktop-features-ui/src/default_app_icon.rs
 libdiscord/desktop/discord-desktop-features-ui/src/dm_list_rows.rs
 libdiscord/desktop/discord-desktop-features-ui/src/features_ui/account_link_prompt_header.rs
 libdiscord/desktop/discord-desktop-features-ui/src/features_ui/animated_border_card.rs
-libdiscord/desktop/discord-desktop-features-ui/src/features_ui/animated_counter.rs
 libdiscord/desktop/discord-desktop-features-ui/src/features_ui/app_icons.rs
 libdiscord/desktop/discord-desktop-features-ui/src/features_ui/app_message_embed.rs
 libdiscord/desktop/discord-desktop-features-ui/src/features_ui/assets.rs
@@ -5002,6 +5001,7 @@ libdiscord/desktop/discord-desktop-voice-view/src/activity_join_tile.rs
 libdiscord/desktop/discord-desktop-voice-view/src/activity_popouts.rs
 libdiscord/desktop/discord-desktop-voice-view/src/activity_select.rs
 libdiscord/desktop/discord-desktop-voice-view/src/call.rs
+libdiscord/desktop/discord-desktop-voice-view/src/call_echo_motion.rs
 libdiscord/desktop/discord-desktop-voice-view/src/call_echoes.rs
 libdiscord/desktop/discord-desktop-voice-view/src/call_feedback.rs
 libdiscord/desktop/discord-desktop-voice-view/src/call_grid.rs
