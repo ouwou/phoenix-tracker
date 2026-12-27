@@ -97,6 +97,7 @@
 /channels/@me/{}
 /channels/preload-messages
 /channels/recipients/@me/batch-reject
+/channels/xxx/messages
 /channels/{}
 /channels/{}/add-safety-warning
 /channels/{}/application-command-index
@@ -230,7 +231,6 @@
 /dismissible-content/arbitrate
 /download
 /downloads
-/e
 /embeds/video-frame
 /emojis/{}/source
 /entitlements/gift-codes/{}
@@ -680,6 +680,7 @@
 /users/@me/{}/{}/ack
 /users/disable-email-notifications
 /users/disable-server-highlight-notifications
+/users/xxx/profile
 /users/{}
 /users/{}/application-identities
 /users/{}/badges
