@@ -21428,7 +21428,7 @@
   "TEXTAREA_ACTIONS_SUGGESTIONS": "Suggestions",
   "TEXTAREA_PLACEHOLDER": "Message {channel}",
   "TEXT_ACTIONS_MENU_LABEL": "Text Actions",
-  "TEXT_CHANNEL": "Text Channel",
+  "TEXT_CHANNEL": "",
   "TEXT_CHANNELS": "Text Channels",
   "TEXT_CHANNELS_MATCHING": "Text channels matching **{prefix}**",
   "TEXT_CHANNEL_TYPE": "Text",
