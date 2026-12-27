@@ -2835,6 +2835,7 @@ libdiscord/desktop/discord-desktop-conjure/src/conjure/discord_access.rs
 libdiscord/desktop/discord-desktop-conjure/src/conjure/effort.rs
 libdiscord/desktop/discord-desktop-conjure/src/conjure/enter_submits.rs
 libdiscord/desktop/discord-desktop-conjure/src/conjure/entry_host.rs
+libdiscord/desktop/discord-desktop-conjure/src/conjure/focus_keeper.rs
 libdiscord/desktop/discord-desktop-conjure/src/conjure/invite.rs
 libdiscord/desktop/discord-desktop-conjure/src/conjure/landing.rs
 libdiscord/desktop/discord-desktop-conjure/src/conjure/landing_view.rs
@@ -3947,7 +3948,6 @@ libdiscord/desktop/discord-desktop-overlay/src/overlay/text_chat.rs
 libdiscord/desktop/discord-desktop-overlay/src/overlay/text_chat_widget.rs
 libdiscord/desktop/discord-desktop-overlay/src/overlay/win.rs
 libdiscord/desktop/discord-desktop-overlay/src/overlay/win_planes.rs
-libdiscord/desktop/discord-desktop-platform/src/account_window.rs
 libdiscord/desktop/discord-desktop-platform/src/activities/app.rs
 libdiscord/desktop/discord-desktop-platform/src/activities/cloud_play.rs
 libdiscord/desktop/discord-desktop-platform/src/activities/frame_start.rs
