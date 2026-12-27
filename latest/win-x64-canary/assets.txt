@@ -310,6 +310,7 @@ web/audit_log/ic_widget_white_24px.svg
 web/certified/img_certified_badge_dark.svg
 web/certified/img_certified_badge_light.svg
 web/changelog/special-template/update-badge.svg
+web/channel_permissions/unsynced.svg
 web/channel_settings/dark-overview-category.svg
 web/channel_settings/dark-overview-channel.svg
 web/channel_settings/light-overview-category.svg
