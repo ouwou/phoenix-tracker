@@ -989,6 +989,7 @@ libdiscord/crates/intl/src/currency.rs
 libdiscord/crates/intl/src/dates.rs
 libdiscord/crates/intl/src/flat_json.rs
 libdiscord/crates/intl/src/intl_text.rs
+libdiscord/crates/intl/src/js_number.rs
 libdiscord/crates/intl/src/lib.rs
 libdiscord/crates/intl/src/message.rs
 libdiscord/crates/intl/src/message/markdown.rs
@@ -1881,7 +1882,6 @@ libdiscord/crates/types-models/src/external_streaming.rs
 libdiscord/crates/types-models/src/message.rs
 libdiscord/crates/types-models/src/premium_discount.rs
 libdiscord/crates/types-models/src/user/discriminator.rs
-libdiscord/crates/types/src/js_number.rs
 libdiscord/crates/types/src/url_regex.rs
 libdiscord/crates/ui-state-contract/src/retained.rs
 libdiscord/crates/user-settings/src/frecency.rs
@@ -3622,6 +3622,7 @@ libdiscord/desktop/discord-desktop-guild-settings-view/src/safety_setup/controls
 libdiscord/desktop/discord-desktop-guild-settings-view/src/safety_setup/modals.rs
 libdiscord/desktop/discord-desktop-guild-settings-view/src/safety_setup/moderation.rs
 libdiscord/desktop/discord-desktop-guild-settings-view/src/safety_setup/unsafe_notice.rs
+libdiscord/desktop/discord-desktop-guild-settings-view/src/server_integrations.rs
 libdiscord/desktop/discord-desktop-guild-settings-view/src/server_profile.rs
 libdiscord/desktop/discord-desktop-guild-settings-view/src/server_profile/games.rs
 libdiscord/desktop/discord-desktop-guild-settings-view/src/server_profile/staging.rs
@@ -5278,6 +5279,7 @@ libdiscord/desktop/discord-desktop-voice/src/voice/user_volume.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/vc_commerce.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/video.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/video_background.rs
+libdiscord/desktop/discord-desktop-voice/src/voice/video_guard.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/video_surfaces.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/video_wants.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/voice_motion.rs
