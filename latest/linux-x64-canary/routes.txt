@@ -415,7 +415,6 @@
 /guilds/{}/welcome-screen
 /guilds/{}/widget
 /hub-waitlist/signup
-/i
 /index/servers/{}
 /integrations/{}/join
 /interactions
