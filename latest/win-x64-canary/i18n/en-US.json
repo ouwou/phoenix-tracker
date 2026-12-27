@@ -8643,6 +8643,7 @@
   "DESKTOP_GAME_LIBRARY_HIDDEN_ANNOUNCEMENT": "{name} hidden from library",
   "DESKTOP_GAME_LIBRARY_OVERLAY_ENABLED_ANNOUNCEMENT": "Overlay Enabled",
   "DESKTOP_GAME_LIBRARY_SHOWN_ANNOUNCEMENT": "{name} shown in library",
+  "DESKTOP_GAME_SERVER_HOSTING_BANNER_DESCRIPTION_WITH_LINK": "{description} [{learnMore}]({url})",
   "DESKTOP_GLOW": "Glow",
   "DESKTOP_GO_LIVE_CHOOSE_DIFFERENT_SCREEN": "Choose a different screen",
   "DESKTOP_GO_LIVE_CHOOSE_DIFFERENT_WINDOW": "Choose a different window",
