@@ -3264,7 +3264,6 @@ libdiscord/desktop/discord-desktop-features-ui/src/features_ui/video_play_pill.r
 libdiscord/desktop/discord-desktop-features-ui/src/features_ui/voice_user_summary.rs
 libdiscord/desktop/discord-desktop-features-ui/src/game_organization_link_account.rs
 libdiscord/desktop/discord-desktop-features-ui/src/gift_icon.rs
-libdiscord/desktop/discord-desktop-features-ui/src/picker_pointer.rs
 libdiscord/desktop/discord-desktop-features-ui/src/premium_churn_offer.rs
 libdiscord/desktop/discord-desktop-features-ui/src/profile_frame.rs
 libdiscord/desktop/discord-desktop-features-ui/src/quest_copy_text.rs
@@ -4220,6 +4219,7 @@ libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_analytics.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_campaign_perks.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_clips_ea_card.rs
+libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_marketing.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_name_hold.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_referral_banner.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_scroll.rs
@@ -5106,7 +5106,6 @@ libdiscord/desktop/discord-desktop-voice/src/features_ui/video_guard.rs
 libdiscord/desktop/discord-desktop-voice/src/lib.rs
 libdiscord/desktop/discord-desktop-voice/src/rows.rs
 libdiscord/desktop/discord-desktop-voice/src/rows/activity_popouts.rs
-libdiscord/desktop/discord-desktop-voice/src/rows/hangout_window.rs
 libdiscord/desktop/discord-desktop-voice/src/rows/voice_glue.rs
 libdiscord/desktop/discord-desktop-voice/src/rows/voice_join_call.rs
 libdiscord/desktop/discord-desktop-voice/src/rows/workspace_actions.rs
