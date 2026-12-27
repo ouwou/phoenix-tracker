@@ -490,8 +490,6 @@
 /ra/{}
 /redeem?code={}
 /referrals/{}
-/reject-ip
-/reject-mfa
 /releases
 /reporting/menu/{}
 /reporting/review
