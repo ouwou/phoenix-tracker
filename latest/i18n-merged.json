@@ -8,9 +8,9 @@
     "osx-x64": {"build": "2.0.102043", "channel": "development", "build_timestamp": "2026-12-20T04:59:57Z"},
     "win-x64-canary": {"build": "2.0.102230", "channel": "canary", "build_timestamp": "2026-12-26T20:23:10Z"},
     "win-arm64-canary": {"build": "2.0.102230", "channel": "canary", "build_timestamp": "2026-12-26T20:23:10Z"},
-    "linux-x64-canary": {"build": "20261226202310", "channel": "canary", "build_timestamp": "2026-12-26T20:23:10Z"},
-    "osx-arm64-canary": {"build": "2.0.102230", "channel": "canary", "build_timestamp": "2026-12-26T20:23:10Z"},
-    "osx-x64-canary": {"build": "2.0.102230", "channel": "canary", "build_timestamp": "2026-12-26T20:23:10Z"}
+    "linux-x64-canary": {"build": "20261226222324", "channel": "canary", "build_timestamp": "2026-12-26T22:23:24Z"},
+    "osx-arm64-canary": {"build": "2.0.102235", "channel": "canary", "build_timestamp": "2026-12-26T22:23:24Z"},
+    "osx-x64-canary": {"build": "2.0.102235", "channel": "canary", "build_timestamp": "2026-12-26T22:23:24Z"}
   },
   "keys": {
     "A11Y_ANNOUNCEMENT_AVATAR_UPDATED": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Avatar updated"},
@@ -1890,6 +1890,7 @@
     "CHANNEL_PERMISSIONS_ADD_MEMBERS_TOOLTIP_OWNER": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Server owner cannot be removed."},
     "CHANNEL_PERMISSIONS_ADD_MODERATOR_TITLE": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Add Stage moderators"},
     "CHANNEL_PERMISSIONS_ADVANCED_PERMISSIONS": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Advanced permissions"},
+    "CHANNEL_PERMISSIONS_CANNOT_REMOVE_PERMISSIONS": {"os": ["osx", "linux"], "channels": ["canary"], "en-US": "Cannot remove permissions"},
     "CHANNEL_PERMISSIONS_EVERYONE_CAN_NOT_VIEW_WARNING": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Heads up, @everyone does not have permission to view or connect to channels in this server. All channels will be default hidden to members. Use the Advanced View to give specific roles or members access to this channel."},
     "CHANNEL_PERMISSIONS_EVERYONE_IS_ADMIN_WARNING": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "All members can view this channel because @everyone has Administrator permissions. You can change this in Roles via Server Settings."},
     "CHANNEL_PERMISSIONS_MEMBER_ACTIONS_MENU_LABEL": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Channel Permissions Member Actions"},
@@ -1902,6 +1903,7 @@
     "CHANNEL_PERMISSIONS_PRIVATE_CHANNEL_DESCRIPTION": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "By making a channel private, only select members and roles will be able to view this channel."},
     "CHANNEL_PERMISSIONS_PRIVATE_CHANNEL_DESCRIPTION_NEW": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Only selected members and roles will be able to view this channel."},
     "CHANNEL_PERMISSIONS_PRIVATE_CHANNEL_DESCRIPTION_VOICE": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "By making a channel private, only select members and roles will have access to view or connect to this channel."},
+    "CHANNEL_PERMISSIONS_REMOVE_MODERATOR_TOOLTIP": {"os": ["osx", "linux"], "channels": ["canary"], "en-US": "Remove Stage moderator from channel."},
     "CHANNEL_PERMISSIONS_ROLE_ACTIONS_MENU_LABEL": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Channel Permissions Role Actions"},
     "CHANNEL_PERMISSIONS_SUBTITLE": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Use permissions to customize who can do what in this channel."},
     "CHANNEL_PINNED_A11Y_HINT": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Pinned"},
