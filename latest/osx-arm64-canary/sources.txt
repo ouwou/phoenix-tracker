@@ -2093,6 +2093,7 @@ libdiscord/desktop/discord-desktop-app-api/src/ui/authorize.rs
 libdiscord/desktop/discord-desktop-app-api/src/ui/frame_notices.rs
 libdiscord/desktop/discord-desktop-app-api/src/ui/game_shop.rs
 libdiscord/desktop/discord-desktop-app-api/src/ui/launcher.rs
+libdiscord/desktop/discord-desktop-app-api/src/ui/member_column.rs
 libdiscord/desktop/discord-desktop-app-api/src/ui/menus.rs
 libdiscord/desktop/discord-desktop-app-api/src/ui/rail.rs
 libdiscord/desktop/discord-desktop-app-api/src/ui/shop_cards.rs
