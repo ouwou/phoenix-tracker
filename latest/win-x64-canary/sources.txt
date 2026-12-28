@@ -2102,6 +2102,7 @@ libdiscord/desktop/discord-desktop-app-api/src/ui/text_region.rs
 libdiscord/desktop/discord-desktop-app-api/src/voice.rs
 libdiscord/desktop/discord-desktop-app-api/src/voice/account_buttons.rs
 libdiscord/desktop/discord-desktop-app-api/src/voice/device_menu.rs
+libdiscord/desktop/discord-desktop-app-api/src/voice/hangout_shared.rs
 libdiscord/desktop/discord-desktop-app-api/src/voice/not_friend.rs
 libdiscord/desktop/discord-desktop-app-api/src/voice/participants.rs
 libdiscord/desktop/discord-desktop-app-api/src/voice/rtc_panel_text.rs
@@ -2811,7 +2812,6 @@ libdiscord/desktop/discord-desktop-conjure-view/src/features_ui/conjure/inline_i
 libdiscord/desktop/discord-desktop-conjure-view/src/features_ui/conjure/linked_apps_tab.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/features_ui/conjure/linked_apps_tab/database_tab.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/features_ui/conjure/message_row.rs
-libdiscord/desktop/discord-desktop-conjure-view/src/features_ui/conjure/name_after_icon.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/features_ui/conjure/overlay_widget.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/features_ui/conjure/project_event_line.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/features_ui/conjure/publish_history.rs
@@ -3716,6 +3716,7 @@ libdiscord/desktop/discord-desktop-kit-view/src/image_preview.rs
 libdiscord/desktop/discord-desktop-kit-view/src/invite_header.rs
 libdiscord/desktop/discord-desktop-kit-view/src/lottie_sticker.rs
 libdiscord/desktop/discord-desktop-kit-view/src/message_popout.rs
+libdiscord/desktop/discord-desktop-kit-view/src/name_after_icon.rs
 libdiscord/desktop/discord-desktop-kit-view/src/name_parts.rs
 libdiscord/desktop/discord-desktop-kit-view/src/nameplate_preview.rs
 libdiscord/desktop/discord-desktop-kit-view/src/nav/account_link_notifiers.rs
