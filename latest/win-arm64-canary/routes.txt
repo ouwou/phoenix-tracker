@@ -468,7 +468,6 @@
 /premium-marketing/promotions/{}/components
 /privacy
 /private/clip-feedback
-/q
 /quest-home
 /quest-preview
 /quests/creatives/{}/claim-reward
