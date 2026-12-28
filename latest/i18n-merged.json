@@ -8,9 +8,9 @@
     "osx-x64": {"build": "2.0.102043", "channel": "development", "build_timestamp": "2026-12-20T04:59:57Z"},
     "win-x64-canary": {"build": "2.0.102249", "channel": "canary", "build_timestamp": "2026-12-27T21:23:25Z"},
     "win-arm64-canary": {"build": "2.0.102249", "channel": "canary", "build_timestamp": "2026-12-27T21:23:25Z"},
-    "linux-x64-canary": {"build": "20261227212325", "channel": "canary", "build_timestamp": "2026-12-27T21:23:25Z"},
+    "linux-x64-canary": {"build": "20261227232310", "channel": "canary", "build_timestamp": "2026-12-27T23:23:10Z"},
     "osx-arm64-canary": {"build": "2.0.102249", "channel": "canary", "build_timestamp": "2026-12-27T21:23:25Z"},
-    "osx-x64-canary": {"build": "2.0.102249", "channel": "canary", "build_timestamp": "2026-12-27T21:23:25Z"}
+    "osx-x64-canary": {"build": "2.0.102250", "channel": "canary", "build_timestamp": "2026-12-27T23:23:10Z"}
   },
   "keys": {
     "A11Y_ANNOUNCEMENT_AVATAR_UPDATED": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Avatar updated"},
@@ -4614,7 +4614,7 @@
     "CONJURE_PUBLISH_DESTINATION_TITLE": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Run This App On"},
     "CONJURE_PUBLISH_DESTINATION_YOUR_ACCOUNT": {"os": ["linux"], "channels": ["development"]},
     "CONJURE_PUBLISH_EDIT_CHANNEL_NAMES": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Edit Channel Names"},
-    "CONJURE_PUBLISH_ENROLL_APPROVAL_REQUIRED_BODY": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"]},
+    "CONJURE_PUBLISH_ENROLL_APPROVAL_REQUIRED_BODY": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Employee apps must be registered before going live. Open the link in your browser and sign in to register this app. Once that finishes, you'll approve this version."},
     "CONJURE_PUBLISH_ENROLL_APPROVAL_REQUIRED_TITLE": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Register This App"},
     "CONJURE_PUBLISH_EVAL_DESCRIPTION": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "How'd this build turn out?"},
     "CONJURE_PUBLISH_EVAL_FEEDBACK_LABEL": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "What could have gone better?"},
