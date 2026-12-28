@@ -2795,6 +2795,7 @@
   "CLIPS_SETTINGS_STORAGE_LOCATION": "Storage Location",
   "CLIPS_SETTINGS_STORAGE_LOCATION_EDIT": "Edit Location",
   "CLIPS_SETTINGS_STORAGE_LOCATION_HELP": "Choose where to store your clips.",
+  "CLIPS_SETTINGS_STORAGE_LOCATION_LABEL": "Storage Location, {storageLocation}",
   "CLIPS_SETTINGS_UNDER_MIN_SPECS": "Your computer doesn't meet the minimum specifications for Clips, performance may be impacted if you enable Clips.",
   "CLIPS_SHARE_ALL": "Share all",
   "CLIPS_SHARE_A_CLIP": "Share a Clip",
