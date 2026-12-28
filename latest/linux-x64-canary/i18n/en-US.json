@@ -878,7 +878,6 @@
   "APP_DIRECTORY_PROFILE_DATA_ACCESS_INTENTS_LIST_HEADING": "This app can access the following data in the server:",
   "APP_DIRECTORY_PROFILE_DATA_ACCESS_MESSAGE_CONTENT_BODY": "Can access messages in the server and read their contents.",
   "APP_DIRECTORY_PROFILE_DATA_ACCESS_MESSAGE_CONTENT_HEADING": "Read Messages",
-  "APP_DIRECTORY_PROFILE_DATA_ACCESS_PRIVACY_POLICY_V2": "For more information about this app's privacy practices, see the developer's [privacy policy](onClick).",
   "APP_DIRECTORY_PROFILE_DESCRIPTION_HEADING": "Overview",
   "APP_DIRECTORY_PROFILE_EMBED_GUILD_COUNT": "in {guildCount} servers",
   "APP_DIRECTORY_PROFILE_EMBED_INVALID_HEADER": "Oops, this link doesn't work...",

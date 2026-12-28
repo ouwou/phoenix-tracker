@@ -415,6 +415,7 @@
 /guilds/{}/welcome-screen
 /guilds/{}/widget
 /hub-waitlist/signup
+/i
 /index/servers/{}
 /integrations/{}/join
 /interactions
@@ -456,7 +457,6 @@
 /oauth2/tokens/{}
 /outbound-promotions/{}/claim
 /outbound/audio
-/p
 /partner-sdk/applications/{}/application-storefront
 /partner-sdk/applications/{}/storefront/skus/{}
 /partner-sdk/applications/{}/storefront/skus/{}/eligibility
