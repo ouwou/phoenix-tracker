@@ -6349,6 +6349,7 @@
   "DESKTOP_DEVTOOLS_CONJURE_DESCRIPTION": "PNG snapshots of the detected game. Frames from anything else being captured are dropped. 0x0 is the source resolution.",
   "DESKTOP_DEVTOOLS_CONJURE_ENCODE_FAILED": "Snapshots turned off because PNG encoding failed. Turn capture on to try again.",
   "DESKTOP_DEVTOOLS_CONJURE_HEIGHT": "Height",
+  "DESKTOP_DEVTOOLS_CONJURE_INTERVAL": "Interval (ms)",
   "DESKTOP_DEVTOOLS_CONJURE_LATEST": "Latest snapshot",
   "DESKTOP_DEVTOOLS_CONJURE_LOG": "Log",
   "DESKTOP_DEVTOOLS_CONJURE_NO_SNAPSHOT": "No snapshot yet.",
