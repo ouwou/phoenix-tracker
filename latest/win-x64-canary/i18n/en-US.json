@@ -7021,7 +7021,6 @@
   "DESKTOP_DEVTOOLS_MEDIA_RTX_VSR_PROCESSOR_FAILED": "Not available: no D3D11 video processor on the RTX GPU ({hresult})",
   "DESKTOP_DEVTOOLS_MEDIA_SEARCH": "Search fields and tables",
   "DESKTOP_DEVTOOLS_MEDIA_SEARCH_ELIDED": "…",
-  "DESKTOP_DEVTOOLS_MEDIA_SEARCH_ELIDED_HINT": "Sections with no match. Clears the search.",
   "DESKTOP_DEVTOOLS_MEDIA_SEARCH_LABEL": "Search fields and tables",
   "DESKTOP_DEVTOOLS_MEDIA_SECONDS_AGO": "-{n} s",
   "DESKTOP_DEVTOOLS_MEDIA_SECTIONS": "Sections",
