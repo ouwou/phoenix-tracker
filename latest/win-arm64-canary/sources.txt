@@ -2420,6 +2420,7 @@ libdiscord/desktop/discord-desktop-chat-model/src/markup/file_pills.rs
 libdiscord/desktop/discord-desktop-chat-model/src/pane_loads.rs
 libdiscord/desktop/discord-desktop-chat-model/src/perf.rs
 libdiscord/desktop/discord-desktop-chat-model/src/prepare.rs
+libdiscord/desktop/discord-desktop-chat-model/src/reveal_bases.rs
 libdiscord/desktop/discord-desktop-chat-model/src/reveal_scope.rs
 libdiscord/desktop/discord-desktop-chat-model/src/row_cx.rs
 libdiscord/desktop/discord-desktop-chat-model/src/row_holds.rs
