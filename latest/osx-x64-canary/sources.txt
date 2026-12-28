@@ -2435,6 +2435,7 @@ libdiscord/desktop/discord-desktop-chat-composer-view/src/draft_coachmark.rs
 libdiscord/desktop/discord-desktop-chat-composer-view/src/eclair.rs
 libdiscord/desktop/discord-desktop-chat-composer-view/src/forum_add_media.rs
 libdiscord/desktop/discord-desktop-chat-composer-view/src/launcher_run.rs
+libdiscord/desktop/discord-desktop-chat-composer-view/src/lib.rs
 libdiscord/desktop/discord-desktop-chat-composer-view/src/uploads/attach_invites.rs
 libdiscord/desktop/discord-desktop-chat-composer-view/src/voice_draft_prompt.rs
 libdiscord/desktop/discord-desktop-chat-editor-view/src/autocomplete.rs
@@ -3316,6 +3317,7 @@ libdiscord/desktop/discord-desktop-forums/src/nav/forum_modals.rs
 libdiscord/desktop/discord-desktop-forums/src/nav/forum_post_form.rs
 libdiscord/desktop/discord-desktop-forums/src/nav/forum_shared.rs
 libdiscord/desktop/discord-desktop-forums/src/nav/game_invite_list_row.rs
+libdiscord/desktop/discord-desktop-forums/src/nav/game_invite_post.rs
 libdiscord/desktop/discord-desktop-forums/src/nav/media_channel_education.rs
 libdiscord/desktop/discord-desktop-forums/src/nav/report_to_mod_education.rs
 libdiscord/desktop/discord-desktop-forums/src/nav/report_to_mod_empty_state.rs
@@ -3723,6 +3725,7 @@ libdiscord/desktop/discord-desktop-kit-view/src/features_ui/shop_entry_points.rs
 libdiscord/desktop/discord-desktop-kit-view/src/features_ui/system_service.rs
 libdiscord/desktop/discord-desktop-kit-view/src/features_ui/trial_attribution.rs
 libdiscord/desktop/discord-desktop-kit-view/src/features_ui/wishlist.rs
+libdiscord/desktop/discord-desktop-kit-view/src/forum_tag_pill.rs
 libdiscord/desktop/discord-desktop-kit-view/src/frame_preview.rs
 libdiscord/desktop/discord-desktop-kit-view/src/game_icon.rs
 libdiscord/desktop/discord-desktop-kit-view/src/game_server_setup.rs
@@ -3815,6 +3818,7 @@ libdiscord/desktop/discord-desktop-kit/src/ui/focus_jump_section.rs
 libdiscord/desktop/discord-desktop-kit/src/ui/profile_effect.rs
 libdiscord/desktop/discord-desktop-kit/src/ui/roving.rs
 libdiscord/desktop/discord-desktop-kit/src/while_drawn.rs
+libdiscord/desktop/discord-desktop-markup/src/chat/cell_fit.rs
 libdiscord/desktop/discord-desktop-markup/src/chat/file_rich.rs
 libdiscord/desktop/discord-desktop-markup/src/chat/markup.rs
 libdiscord/desktop/discord-desktop-markup/src/chat/markup/block_layout.rs
