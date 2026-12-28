@@ -553,7 +553,6 @@
 /surveys/{}/session
 /surveys/{}/session/submit
 /system/proxy/{}
-/t
 /template/{}
 /tenor
 /terms

@@ -19348,6 +19348,7 @@
   "ROLES_LIST": "{numRoles, plural, =0 {No Roles} one {Role} other {Roles}}",
   "ROLES_MATCHING": "Roles matching **{prefix}**",
   "ROLE_ADD_MEMBERS_BUTTON": "Add Members",
+  "ROLE_ADD_MEMBERS_DESCRIPTION": "",
   "ROLE_ADD_MEMBERS_ROLE_DESCRIPTION": "Select up to {numMembers} members to add to role **{roleName}**",
   "ROLE_ADD_MEMBERS_SEARCH": "Search members",
   "ROLE_ADD_MEMBERS_TITLE": "Add members",
