@@ -1,6 +1,8 @@
 discord_desktop_kit::clip_comments::ClipCommentMessages
 discord_desktop_kit::content_image::UnknownGame
 discord_desktop_kit::fn_view::FnView
+discord_desktop_kit::hover_stop::HoverStop
+discord_desktop_kit::scrolled::Placed
 discord_desktop_kit::settings::kit::NoticeBar
 discord_desktop_kit::settings::kit::SlideSlot
 discord_desktop_kit::settings::sticky::StickyHeader
@@ -9,6 +11,7 @@ discord_desktop_kit::sidebar_holds::ActionRowsReads
 discord_desktop_kit::slowmode::EmphasisWatch
 discord_desktop_kit::slowmode::SlowmodeEmphasis
 discord_desktop_kit::text_layout::inline_flow::InlineFlow
+discord_desktop_kit::ui::list_focus::Hearing
 discord_desktop_kit::while_drawn::InWindow
 mana_foundation::components::a11y_relations::A11yAnchor
 mana_foundation::components::a11y_relations::A11yGroupMembers
@@ -156,6 +159,7 @@ mana_gpui::components::rive::Rive
 mana_gpui::components::rive::State
 mana_gpui::components::rive::files::Cache
 mana_gpui::components::scroll_rows::ScrollRows
+mana_gpui::components::scroller::GutterHold
 mana_gpui::components::scroller::ManaScrollbar
 mana_gpui::components::selectable::CarriedRoot
 mana_gpui::components::selectable::CarryLeaves
@@ -188,3 +192,4 @@ mana_gpui::components::tooltip_trigger::TooltipTriggerElement
 mana_gpui::components::virtual_list::element::VirtualList
 mana_gpui::components::virtual_list::row_clips::RowPart
 mana_gpui::components::virtual_list::views::FitProbe
+mana_gpui::components::virtual_list::views::OrderMark
