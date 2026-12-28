@@ -34,7 +34,6 @@ canary.discordapp.com
 cash.app
 cdn.discord.com
 cdn.discordapp.com
-cdn.disordapp.com
 challenges.cloudflare.com
 challenges.cloudflare.comttps
 checkout.discord.com
@@ -43,7 +42,6 @@ checkoutshopper-test.adyen.com
 client.vibeyard.tools
 clips.twitch.tv
 cloudflareaccess.com
-cn.discordapp.com
 conjure.city
 conjure.town
 creator-support.discord.com

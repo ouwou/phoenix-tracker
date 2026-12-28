@@ -236,6 +236,7 @@
 /events/{}
 /events/{}/{}
 /events/{}/{}/{}
+/f
 /family-center
 /family-center/more-activity/{}/{}/{}/{}
 /family-center/share-iar-with-parents
