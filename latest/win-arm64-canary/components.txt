@@ -1,7 +1,6 @@
 discord_desktop_kit::clip_comments::ClipCommentMessages
 discord_desktop_kit::content_image::UnknownGame
 discord_desktop_kit::fn_view::FnView
-discord_desktop_kit::forms::RowMsg
 discord_desktop_kit::settings::kit::NoticeBar
 discord_desktop_kit::settings::kit::SlideSlot
 discord_desktop_kit::settings::sticky::StickyHeader
