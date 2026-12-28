@@ -1974,6 +1974,7 @@ libdiscord/desktop/discord-desktop-app-api/src/chat/dm_welcome.rs
 libdiscord/desktop/discord-desktop-app-api/src/chat/emoji_button.rs
 libdiscord/desktop/discord-desktop-app-api/src/chat/empty_messages.rs
 libdiscord/desktop/discord-desktop-app-api/src/chat/expression_picker.rs
+libdiscord/desktop/discord-desktop-app-api/src/chat/gif_favorited.rs
 libdiscord/desktop/discord-desktop-app-api/src/chat/gif_shared.rs
 libdiscord/desktop/discord-desktop-app-api/src/chat/hosted_emoji.rs
 libdiscord/desktop/discord-desktop-app-api/src/chat/invite/resolving.rs
@@ -2609,10 +2610,10 @@ libdiscord/desktop/discord-desktop-chat/src/chat/announcement_slots.rs
 libdiscord/desktop/discord-desktop-chat/src/chat/app_calls.rs
 libdiscord/desktop/discord-desktop-chat/src/chat/autocomplete.rs
 libdiscord/desktop/discord-desktop-chat/src/chat/burst.rs
+libdiscord/desktop/discord-desktop-chat/src/chat/channel_open.rs
 libdiscord/desktop/discord-desktop-chat/src/chat/channel_topic.rs
 libdiscord/desktop/discord-desktop-chat/src/chat/command_tiles.rs
 libdiscord/desktop/discord-desktop-chat/src/chat/composer.rs
-libdiscord/desktop/discord-desktop-chat/src/chat/composer_slots.rs
 libdiscord/desktop/discord-desktop-chat/src/chat/context_menu.rs
 libdiscord/desktop/discord-desktop-chat/src/chat/cosmetics.rs
 libdiscord/desktop/discord-desktop-chat/src/chat/dialogs.rs
@@ -3793,6 +3794,7 @@ libdiscord/desktop/discord-desktop-kit/src/files.rs
 libdiscord/desktop/discord-desktop-kit/src/forms.rs
 libdiscord/desktop/discord-desktop-kit/src/guild_page_icons.rs
 libdiscord/desktop/discord-desktop-kit/src/held_clip.rs
+libdiscord/desktop/discord-desktop-kit/src/hover_stop.rs
 libdiscord/desktop/discord-desktop-kit/src/image_picker.rs
 libdiscord/desktop/discord-desktop-kit/src/load_failed.rs
 libdiscord/desktop/discord-desktop-kit/src/lobby_tag.rs
@@ -3803,6 +3805,7 @@ libdiscord/desktop/discord-desktop-kit/src/name_style.rs
 libdiscord/desktop/discord-desktop-kit/src/no_search_results.rs
 libdiscord/desktop/discord-desktop-kit/src/official_highlight.rs
 libdiscord/desktop/discord-desktop-kit/src/profile_parts.rs
+libdiscord/desktop/discord-desktop-kit/src/scrolled.rs
 libdiscord/desktop/discord-desktop-kit/src/settings/kit.rs
 libdiscord/desktop/discord-desktop-kit/src/settings/sticky.rs
 libdiscord/desktop/discord-desktop-kit/src/settings/subnav.rs
@@ -4980,6 +4983,7 @@ libdiscord/desktop/discord-desktop-voice-view/src/call_echoes.rs
 libdiscord/desktop/discord-desktop-voice-view/src/call_feedback.rs
 libdiscord/desktop/discord-desktop-voice-view/src/call_grid.rs
 libdiscord/desktop/discord-desktop-voice-view/src/call_header_activity.rs
+libdiscord/desktop/discord-desktop-voice-view/src/call_header_stream.rs
 libdiscord/desktop/discord-desktop-voice-view/src/call_more.rs
 libdiscord/desktop/discord-desktop-voice-view/src/call_sounds.rs
 libdiscord/desktop/discord-desktop-voice-view/src/chat/sound_button.rs
@@ -5040,7 +5044,9 @@ libdiscord/desktop/discord-desktop-voice-view/src/stage_start.rs
 libdiscord/desktop/discord-desktop-voice-view/src/stage_topic.rs
 libdiscord/desktop/discord-desktop-voice-view/src/stage_user_menu.rs
 libdiscord/desktop/discord-desktop-voice-view/src/stage_welcome.rs
+libdiscord/desktop/discord-desktop-voice-view/src/stream_screens.rs
 libdiscord/desktop/discord-desktop-voice-view/src/stream_tile.rs
+libdiscord/desktop/discord-desktop-voice-view/src/stream_watch.rs
 libdiscord/desktop/discord-desktop-voice-view/src/tile_color.rs
 libdiscord/desktop/discord-desktop-voice-view/src/ui/accessories/stream_request.rs
 libdiscord/desktop/discord-desktop-voice-view/src/verify_code.rs
@@ -5069,6 +5075,7 @@ libdiscord/desktop/discord-desktop-voice/src/features_ui/video_guard.rs
 libdiscord/desktop/discord-desktop-voice/src/lib.rs
 libdiscord/desktop/discord-desktop-voice/src/rows.rs
 libdiscord/desktop/discord-desktop-voice/src/rows/activity_popouts.rs
+libdiscord/desktop/discord-desktop-voice/src/rows/push_to_mute.rs
 libdiscord/desktop/discord-desktop-voice/src/rows/voice_glue.rs
 libdiscord/desktop/discord-desktop-voice/src/rows/voice_join_call.rs
 libdiscord/desktop/discord-desktop-voice/src/rows/workspace_actions.rs
