@@ -46,7 +46,6 @@ checkoutshopper-test.adyen.comhttps
 client.vibeyard.tools
 clips.twitch.tv
 cloudflareaccess.com
-cn.discordapp.com
 conjure.city
 conjure.town
 creator-support.discord.com
