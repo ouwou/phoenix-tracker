@@ -11,6 +11,7 @@
 /age-verification/manual-review
 /age-verification/verify
 /ai/summarize-thread/{}
+/am
 /api/guilds/{}/widget.json
 /app/features
 /app/invite-with-guild-onboarding/{}
