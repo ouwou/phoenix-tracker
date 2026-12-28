@@ -2159,6 +2159,7 @@ libdiscord/desktop/discord-desktop-apps/src/nav/game_library/updates.rs
 libdiscord/desktop/discord-desktop-apps/src/nav/game_profile/commerce.rs
 libdiscord/desktop/discord-desktop-apps/src/nav/game_profile/communities.rs
 libdiscord/desktop/discord-desktop-apps/src/nav/game_profile/extras.rs
+libdiscord/desktop/discord-desktop-apps/src/nav/game_profile/parts.rs
 libdiscord/desktop/discord-desktop-apps/src/nav/game_profile/view.rs
 libdiscord/desktop/discord-desktop-apps/src/nav/game_server_share_embed.rs
 libdiscord/desktop/discord-desktop-apps/src/nav/game_servers.rs
@@ -3301,9 +3302,9 @@ libdiscord/desktop/discord-desktop-friends-view/src/list.rs
 libdiscord/desktop/discord-desktop-friends-view/src/nav/friend_request.rs
 libdiscord/desktop/discord-desktop-friends-view/src/nav/guild_friends.rs
 libdiscord/desktop/discord-desktop-friends-view/src/nav/now_playing_menu.rs
-libdiscord/desktop/discord-desktop-friends-view/src/nav/row_action.rs
 libdiscord/desktop/discord-desktop-friends-view/src/other_requests.rs
 libdiscord/desktop/discord-desktop-friends-view/src/popout.rs
+libdiscord/desktop/discord-desktop-friends-view/src/request_line.rs
 libdiscord/desktop/discord-desktop-friends-view/src/restricted_notice.rs
 libdiscord/desktop/discord-desktop-friends-view/src/sidebar_rows.rs
 libdiscord/desktop/discord-desktop-friends-view/src/steam_card.rs
@@ -3694,6 +3695,7 @@ libdiscord/desktop/discord-desktop-kit-view/src/nav/checkout_load_error.rs
 libdiscord/desktop/discord-desktop-kit-view/src/nav/gift_selection.rs
 libdiscord/desktop/discord-desktop-kit-view/src/nav/nitro_tab_labs_popover.rs
 libdiscord/desktop/discord-desktop-kit-view/src/nav/settings_kit.rs
+libdiscord/desktop/discord-desktop-kit-view/src/nav/settings_kit/layer_scroll.rs
 libdiscord/desktop/discord-desktop-kit-view/src/nitro_heart.rs
 libdiscord/desktop/discord-desktop-kit-view/src/nitro_tab_badge.rs
 libdiscord/desktop/discord-desktop-kit-view/src/notice_banner.rs
@@ -5669,6 +5671,7 @@ libdiscord/desktop/mana-gpui/src/components/rive/gpu_report.rs
 libdiscord/desktop/mana-gpui/src/components/rive/mod.rs
 libdiscord/desktop/mana-gpui/src/components/scroller.rs
 libdiscord/desktop/mana-gpui/src/components/selectable.rs
+libdiscord/desktop/mana-gpui/src/components/selected_ink.rs
 libdiscord/desktop/mana-gpui/src/components/shine.rs
 libdiscord/desktop/mana-gpui/src/components/spellcheck.rs
 libdiscord/desktop/mana-gpui/src/components/stacked_avatars.rs
@@ -5709,6 +5712,7 @@ libdiscord/desktop/mana-gpui/src/native_window.rs
 libdiscord/desktop/mana-gpui/src/palette.rs
 libdiscord/desktop/mana-gpui/src/press_drops.rs
 libdiscord/desktop/mana-gpui/src/press_probe.rs
+libdiscord/desktop/mana-gpui/src/scrolled_view.rs
 libdiscord/desktop/mana-gpui/src/spoiler_box.rs
 libdiscord/desktop/mana-gpui/src/text_runs.rs
 libdiscord/desktop/mana-gpui/src/theme.rs
