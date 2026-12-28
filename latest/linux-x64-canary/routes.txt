@@ -415,7 +415,6 @@
 /guilds/{}/welcome-screen
 /guilds/{}/widget
 /hub-waitlist/signup
-/i
 /index/servers/{}
 /integrations/{}/join
 /interactions
@@ -554,6 +553,7 @@
 /surveys/{}/session
 /surveys/{}/session/submit
 /system/proxy/{}
+/t
 /template/{}
 /tenor
 /terms
