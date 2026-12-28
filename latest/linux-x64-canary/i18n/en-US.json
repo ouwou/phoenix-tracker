@@ -4294,6 +4294,7 @@
   "CONJURE_PUBLISH_DESTINATION_CONTINUE": "Continue",
   "CONJURE_PUBLISH_DESTINATION_TITLE": "Run This App On",
   "CONJURE_PUBLISH_EDIT_CHANNEL_NAMES": "Edit Channel Names",
+  "CONJURE_PUBLISH_ENROLL_APPROVAL_REQUIRED_BODY": "Employee apps must be registered before going live. Open the link in your browser and sign in to register this app. Once that finishes, you'll approve this version.",
   "CONJURE_PUBLISH_ENROLL_APPROVAL_REQUIRED_TITLE": "Register This App",
   "CONJURE_PUBLISH_EVAL_DESCRIPTION": "How'd this build turn out?",
   "CONJURE_PUBLISH_EVAL_FEEDBACK_LABEL": "What could have gone better?",
