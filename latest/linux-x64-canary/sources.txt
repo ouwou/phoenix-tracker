@@ -3676,6 +3676,7 @@ libdiscord/desktop/discord-desktop-kit-view/src/features_ui/shop_entry_points.rs
 libdiscord/desktop/discord-desktop-kit-view/src/features_ui/system_service.rs
 libdiscord/desktop/discord-desktop-kit-view/src/features_ui/trial_attribution.rs
 libdiscord/desktop/discord-desktop-kit-view/src/features_ui/wishlist.rs
+libdiscord/desktop/discord-desktop-kit-view/src/forum_tag_pill.rs
 libdiscord/desktop/discord-desktop-kit-view/src/frame_preview.rs
 libdiscord/desktop/discord-desktop-kit-view/src/game_icon.rs
 libdiscord/desktop/discord-desktop-kit-view/src/game_server_setup.rs
@@ -3770,6 +3771,7 @@ libdiscord/desktop/discord-desktop-kit/src/ui/focus_jump_section.rs
 libdiscord/desktop/discord-desktop-kit/src/ui/profile_effect.rs
 libdiscord/desktop/discord-desktop-kit/src/ui/roving.rs
 libdiscord/desktop/discord-desktop-kit/src/while_drawn.rs
+libdiscord/desktop/discord-desktop-markup/src/chat/cell_fit.rs
 libdiscord/desktop/discord-desktop-markup/src/chat/file_rich.rs
 libdiscord/desktop/discord-desktop-markup/src/chat/markup.rs
 libdiscord/desktop/discord-desktop-markup/src/chat/markup/block_layout.rs
