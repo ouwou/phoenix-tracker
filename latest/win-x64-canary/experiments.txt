@@ -440,6 +440,7 @@
 2026-12-call-live-reporting-v1
 2026-12-chat-layout-setting
 2026-12-community-account-link-onboarding
+2026-12-conjure-connected-apps-panel
 2026-12-contextual-mention-badge-colors
 2026-12-custom-typing-indicator-desktop
 2026-12-desktop-channel-tabs

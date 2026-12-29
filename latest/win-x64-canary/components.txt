@@ -8,6 +8,7 @@ discord_desktop_kit::settings::kit::SlideSlot
 discord_desktop_kit::settings::sticky::StickyHeader
 discord_desktop_kit::settings::sticky::StickySide
 discord_desktop_kit::sidebar_holds::ActionRowsReads
+discord_desktop_kit::sidebar_holds::ConjureCollaboratorFace
 discord_desktop_kit::slowmode::EmphasisWatch
 discord_desktop_kit::slowmode::SlowmodeEmphasis
 discord_desktop_kit::text_layout::inline_flow::InlineFlow
@@ -167,6 +168,7 @@ mana_gpui::components::selectable::HeldRoot
 mana_gpui::components::selectable::HeldScoped
 mana_gpui::components::selectable::MarkScope
 mana_gpui::components::selectable::OfferInk
+mana_gpui::components::selectable::OwnForcedColors
 mana_gpui::components::selectable::OwnPart
 mana_gpui::components::selectable::RecordedSelection
 mana_gpui::components::selectable::Selectable
