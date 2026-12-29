@@ -35,7 +35,6 @@ mana_gpui::components::autofocus::ActionSlot
 mana_gpui::components::autofocus::Autofocus
 mana_gpui::components::autoscroll::Hook
 mana_gpui::components::avatar::Avatar
-mana_gpui::components::avatar::VoiceStatus
 mana_gpui::components::avatar_status::Pulse
 mana_gpui::components::avatar_status::StatusRefs
 mana_gpui::components::badge_motion::Slot
@@ -163,6 +162,8 @@ mana_gpui::components::scroller::ManaScrollbar
 mana_gpui::components::selectable::CarriedRoot
 mana_gpui::components::selectable::CarryLeaves
 mana_gpui::components::selectable::DocScope
+mana_gpui::components::selectable::HeldRoot
+mana_gpui::components::selectable::HeldScoped
 mana_gpui::components::selectable::MarkScope
 mana_gpui::components::selectable::OfferInk
 mana_gpui::components::selectable::OwnPart
