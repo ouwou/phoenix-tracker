@@ -945,7 +945,6 @@ libdiscord/crates/intl/src/currency.rs
 libdiscord/crates/intl/src/dates.rs
 libdiscord/crates/intl/src/flat_json.rs
 libdiscord/crates/intl/src/intl_text.rs
-libdiscord/crates/intl/src/js_chars.rs
 libdiscord/crates/intl/src/js_number.rs
 libdiscord/crates/intl/src/lib.rs
 libdiscord/crates/intl/src/message.rs
@@ -1947,6 +1946,7 @@ libdiscord/desktop/discord-desktop-app-api/src/chat/pins/popout.rs
 libdiscord/desktop/discord-desktop-app-api/src/chat/profile_chat.rs
 libdiscord/desktop/discord-desktop-app-api/src/chat/reaction_write.rs
 libdiscord/desktop/discord-desktop-app-api/src/chat/row_parts.rs
+libdiscord/desktop/discord-desktop-app-api/src/chat/row_ui.rs
 libdiscord/desktop/discord-desktop-app-api/src/chat/sample_message.rs
 libdiscord/desktop/discord-desktop-app-api/src/chat/scheduled.rs
 libdiscord/desktop/discord-desktop-app-api/src/chat/status_interaction.rs
@@ -4210,6 +4210,7 @@ libdiscord/desktop/discord-desktop-private-channels/src/ui/sidebar/dm_row_view.r
 libdiscord/desktop/discord-desktop-private-channels/src/ui/sidebar/dms.rs
 libdiscord/desktop/discord-desktop-profile-view/src/add_roles.rs
 libdiscord/desktop/discord-desktop-profile-view/src/banner_buttons.rs
+libdiscord/desktop/discord-desktop-profile-view/src/bot_buttons.rs
 libdiscord/desktop/discord-desktop-profile-view/src/card.rs
 libdiscord/desktop/discord-desktop-profile-view/src/checkpoint.rs
 libdiscord/desktop/discord-desktop-profile-view/src/choose_gif.rs
@@ -4251,6 +4252,7 @@ libdiscord/desktop/discord-desktop-profile-view/src/linked_guild_invite.rs
 libdiscord/desktop/discord-desktop-profile-view/src/menus.rs
 libdiscord/desktop/discord-desktop-profile-view/src/model.rs
 libdiscord/desktop/discord-desktop-profile-view/src/mutuals.rs
+libdiscord/desktop/discord-desktop-profile-view/src/nav/badge_directory/unlock_clock.rs
 libdiscord/desktop/discord-desktop-profile-view/src/nav/badge_nux.rs
 libdiscord/desktop/discord-desktop-profile-view/src/nav/board_clips.rs
 libdiscord/desktop/discord-desktop-profile-view/src/nav/board_tab.rs
