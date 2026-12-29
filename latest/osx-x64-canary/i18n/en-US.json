@@ -18409,7 +18409,6 @@
   "QUESTS_REWARD_ORBS_MODAL_EARNED_LABEL": "{count, plural, one {# Orb earned} other {# Orbs earned}}",
   "QUESTS_REWARD_ORBS_MODAL_SUBTEXT": "Your Orbs balance is now $[**{orbsBalance, number}**](orbsBalanceHook). Great work, let's get spending.",
   "QUESTS_REWARD_VERIFICATION_BODY": "We have sent a verification email to: [{emailAddress}]({emailAddressLink})",
-  "QUESTS_REWARD_VERIFICATION_ERROR": "Uh oh! We failed to send you a verification email.",
   "QUESTS_REWARD_VERIFICATION_TITLE": "Verify your account to claim rewards!",
   "QUESTS_REWATCH": "Rewatch",
   "QUESTS_SEE_CODE": "See Code",
