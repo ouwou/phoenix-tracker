@@ -14699,6 +14699,7 @@
   "INVITE_NOTICE_MESSAGE_PART_2": "Let's add some friends!",
   "INVITE_PERMISSION_MODAL_TEXT": "To add a friend to this server, ask someone with invite permissions for help.",
   "INVITE_PERMISSION_MODAL_TITLE": "Invite permission required",
+  "INVITE_PRIVATE_CHANNEL_WARNING": "This channel is private, only select members and roles can view this channel.",
   "INVITE_SEARCH_FOR_FRIENDS": "Search for friends",
   "INVITE_SENDING": "Sending invite",
   "INVITE_SENT": "Invite Sent",

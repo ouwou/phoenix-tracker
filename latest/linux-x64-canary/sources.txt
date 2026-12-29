@@ -114,7 +114,6 @@ libdiscord/crates/api/src/stage.rs
 libdiscord/crates/api/src/views/friends_sidebar.rs
 libdiscord/crates/api/src/views/members.rs
 libdiscord/crates/api/src/views/members_sparse.rs
-libdiscord/crates/api/src/views/timeline.rs
 libdiscord/crates/api/src/voice.rs
 libdiscord/crates/api/src/voice_sounds.rs
 libdiscord/crates/app-chrome/src/changelog/store.rs
@@ -609,6 +608,7 @@ libdiscord/crates/clips/src/signals/team_fight.rs
 libdiscord/crates/clips/src/speaker_volume.rs
 libdiscord/crates/conjure-model/src/agent_activity.rs
 libdiscord/crates/conjure-model/src/annotate.rs
+libdiscord/crates/conjure-model/src/app_channel_header.rs
 libdiscord/crates/conjure-model/src/browser.rs
 libdiscord/crates/conjure-model/src/cards.rs
 libdiscord/crates/conjure-model/src/cards/plan_automod.rs
@@ -2098,6 +2098,7 @@ libdiscord/desktop/discord-desktop-apps-view/src/game_server_setup.rs
 libdiscord/desktop/discord-desktop-apps-view/src/game_servers.rs
 libdiscord/desktop/discord-desktop-apps-view/src/iframe_modal.rs
 libdiscord/desktop/discord-desktop-apps-view/src/interaction_modal.rs
+libdiscord/desktop/discord-desktop-apps-view/src/nav/app_channel_title.rs
 libdiscord/desktop/discord-desktop-apps-view/src/nav/app_guild_picker.rs
 libdiscord/desktop/discord-desktop-apps-view/src/nav/app_storefront.rs
 libdiscord/desktop/discord-desktop-apps-view/src/nav/apps/app_description.rs
@@ -2137,6 +2138,7 @@ libdiscord/desktop/discord-desktop-apps/src/launchable_games.rs
 libdiscord/desktop/discord-desktop-apps/src/lib.rs
 libdiscord/desktop/discord-desktop-apps/src/nav/app_channel.rs
 libdiscord/desktop/discord-desktop-apps/src/nav/app_channel/page.rs
+libdiscord/desktop/discord-desktop-apps/src/nav/app_channel/page/header_overlay.rs
 libdiscord/desktop/discord-desktop-apps/src/nav/apps/authorize_modal.rs
 libdiscord/desktop/discord-desktop-apps/src/nav/apps/authorize_page.rs
 libdiscord/desktop/discord-desktop-apps/src/nav/apps/directory.rs
@@ -5189,6 +5191,7 @@ libdiscord/desktop/discord-desktop-workspace/src/message_menu.rs
 libdiscord/desktop/discord-desktop-workspace/src/modal.rs
 libdiscord/desktop/discord-desktop-workspace/src/models.rs
 libdiscord/desktop/discord-desktop-workspace/src/nav.rs
+libdiscord/desktop/discord-desktop-workspace/src/nav/app_header_overlay.rs
 libdiscord/desktop/discord-desktop-workspace/src/nav/app_links.rs
 libdiscord/desktop/discord-desktop-workspace/src/nav/apps.rs
 libdiscord/desktop/discord-desktop-workspace/src/nav/apps/discover_sidebar.rs
