@@ -645,6 +645,8 @@ libdiscord/crates/conjure-model/src/preview/native_capture.rs
 libdiscord/crates/conjure-model/src/preview/native_cdp.rs
 libdiscord/crates/conjure-model/src/preview/native_surfaces.rs
 libdiscord/crates/conjure-model/src/preview/relay.rs
+libdiscord/crates/conjure-model/src/preview/surface_order.rs
+libdiscord/crates/conjure-model/src/preview/targets.rs
 libdiscord/crates/conjure-model/src/project.rs
 libdiscord/crates/conjure-model/src/publish.rs
 libdiscord/crates/conjure-model/src/remix.rs
@@ -1258,6 +1260,7 @@ libdiscord/crates/ops-conjure/src/conjure/shared_project.rs
 libdiscord/crates/ops-conjure/src/conjure/stored_attachments.rs
 libdiscord/crates/ops-conjure/src/conjure/streaming.rs
 libdiscord/crates/ops-conjure/src/conjure/streaming/feed.rs
+libdiscord/crates/ops-conjure/src/conjure/surface_order.rs
 libdiscord/crates/ops-conjure/src/conjure/voice_acoustics.rs
 libdiscord/crates/ops-conjure/src/conjure/voice_channel_app.rs
 libdiscord/crates/ops-conjure/src/conjure/voice_channel_pin.rs
@@ -4215,6 +4218,7 @@ libdiscord/desktop/discord-desktop-profile-view/src/card.rs
 libdiscord/desktop/discord-desktop-profile-view/src/checkpoint.rs
 libdiscord/desktop/discord-desktop-profile-view/src/choose_gif.rs
 libdiscord/desktop/discord-desktop-profile-view/src/custom_status_modal.rs
+libdiscord/desktop/discord-desktop-profile-view/src/custom_status_preview.rs
 libdiscord/desktop/discord-desktop-profile-view/src/dm_user_menu.rs
 libdiscord/desktop/discord-desktop-profile-view/src/edit_image.rs
 libdiscord/desktop/discord-desktop-profile-view/src/editor.rs
