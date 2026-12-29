@@ -171,6 +171,7 @@ mana_gpui::components::selectable::OfferInk
 mana_gpui::components::selectable::OwnPart
 mana_gpui::components::selectable::RecordedSelection
 mana_gpui::components::selectable::Selectable
+mana_gpui::components::selectable::SelectablePainted
 mana_gpui::components::selectable::SelectableText
 mana_gpui::components::selectable::SelectionArea
 mana_gpui::components::selectable::SelectionScope
