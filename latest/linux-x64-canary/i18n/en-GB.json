@@ -857,6 +857,7 @@
   "APP_CHANNEL_RELOAD_APP": "Reload App",
   "APP_CHANNEL_RELOAD_FOR_NEW_TRACE": "Reload for new trace",
   "APP_CHANNEL_SELECT_APPLICATION": "Select app",
+  "APP_CHANNEL_STOP_APP": "",
   "APP_CHANNEL_TYPE": "App",
   "APP_CHANNEL_VIEW_LAUNCH_TRACE": "View Launch Trace",
   "APP_DIRECTORY": "App Directory",
