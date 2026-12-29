@@ -988,7 +988,6 @@ libdiscord/crates/intl/src/currency.rs
 libdiscord/crates/intl/src/dates.rs
 libdiscord/crates/intl/src/flat_json.rs
 libdiscord/crates/intl/src/intl_text.rs
-libdiscord/crates/intl/src/js_chars.rs
 libdiscord/crates/intl/src/js_number.rs
 libdiscord/crates/intl/src/lib.rs
 libdiscord/crates/intl/src/message.rs
@@ -1986,6 +1985,7 @@ libdiscord/desktop/discord-desktop-app-api/src/chat/pins/popout.rs
 libdiscord/desktop/discord-desktop-app-api/src/chat/profile_chat.rs
 libdiscord/desktop/discord-desktop-app-api/src/chat/reaction_write.rs
 libdiscord/desktop/discord-desktop-app-api/src/chat/row_parts.rs
+libdiscord/desktop/discord-desktop-app-api/src/chat/row_ui.rs
 libdiscord/desktop/discord-desktop-app-api/src/chat/sample_message.rs
 libdiscord/desktop/discord-desktop-app-api/src/chat/scheduled.rs
 libdiscord/desktop/discord-desktop-app-api/src/chat/speech_macos.rs
@@ -3393,6 +3393,7 @@ libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/channel_
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/editor.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/image_text_edit.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/leaderboard.rs
+libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/leaderboard/podium.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/leaderboard_expand.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/nux.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/pointer_reorder.rs
@@ -4255,6 +4256,7 @@ libdiscord/desktop/discord-desktop-private-channels/src/ui/sidebar/dm_row_view.r
 libdiscord/desktop/discord-desktop-private-channels/src/ui/sidebar/dms.rs
 libdiscord/desktop/discord-desktop-profile-view/src/add_roles.rs
 libdiscord/desktop/discord-desktop-profile-view/src/banner_buttons.rs
+libdiscord/desktop/discord-desktop-profile-view/src/bot_buttons.rs
 libdiscord/desktop/discord-desktop-profile-view/src/card.rs
 libdiscord/desktop/discord-desktop-profile-view/src/checkpoint.rs
 libdiscord/desktop/discord-desktop-profile-view/src/choose_gif.rs
@@ -4296,6 +4298,7 @@ libdiscord/desktop/discord-desktop-profile-view/src/linked_guild_invite.rs
 libdiscord/desktop/discord-desktop-profile-view/src/menus.rs
 libdiscord/desktop/discord-desktop-profile-view/src/model.rs
 libdiscord/desktop/discord-desktop-profile-view/src/mutuals.rs
+libdiscord/desktop/discord-desktop-profile-view/src/nav/badge_directory/unlock_clock.rs
 libdiscord/desktop/discord-desktop-profile-view/src/nav/badge_nux.rs
 libdiscord/desktop/discord-desktop-profile-view/src/nav/board_clips.rs
 libdiscord/desktop/discord-desktop-profile-view/src/nav/board_tab.rs
@@ -4675,7 +4678,6 @@ libdiscord/desktop/discord-desktop-shop-view/src/features_ui/slayer_storefront/g
 libdiscord/desktop/discord-desktop-shop-view/src/features_ui/slayer_storefront/gift_step.rs
 libdiscord/desktop/discord-desktop-shop-view/src/features_ui/slayer_storefront/offer_banner.rs
 libdiscord/desktop/discord-desktop-shop-view/src/features_ui/slayer_storefront/popover.rs
-libdiscord/desktop/discord-desktop-shop-view/src/features_ui/slayer_storefront/promotion_banner.rs
 libdiscord/desktop/discord-desktop-shop-view/src/features_ui/slayer_storefront/promotion_text.rs
 libdiscord/desktop/discord-desktop-shop-view/src/game_server_plan.rs
 libdiscord/desktop/discord-desktop-shop-view/src/game_server_shop.rs
@@ -4685,7 +4687,6 @@ libdiscord/desktop/discord-desktop-shop-view/src/gift_analytics.rs
 libdiscord/desktop/discord-desktop-shop-view/src/guild_shop.rs
 libdiscord/desktop/discord-desktop-shop-view/src/jumble.rs
 libdiscord/desktop/discord-desktop-shop-view/src/jumble_rail.rs
-libdiscord/desktop/discord-desktop-shop-view/src/nav/game_shop_launch_announcement.rs
 libdiscord/desktop/discord-desktop-shop-view/src/nav/settings/hexagon_name_style_modal.rs
 libdiscord/desktop/discord-desktop-shop-view/src/nav/shop_collected.rs
 libdiscord/desktop/discord-desktop-shop-view/src/navigation.rs
