@@ -420,6 +420,7 @@
 /guilds/{}/welcome-screen
 /guilds/{}/widget
 /hub-waitlist/signup
+/ik
 /index/servers/{}
 /integrations/{}/join
 /interactions
