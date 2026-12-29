@@ -2482,7 +2482,6 @@ libdiscord/desktop/discord-desktop-chat-timeline-view/src/jump_bar.rs
 libdiscord/desktop/discord-desktop-chat-timeline-view/src/link_lookups.rs
 libdiscord/desktop/discord-desktop-chat-timeline-view/src/media.rs
 libdiscord/desktop/discord-desktop-chat-timeline-view/src/message/header.rs
-libdiscord/desktop/discord-desktop-chat-timeline-view/src/message/preview.rs
 libdiscord/desktop/discord-desktop-chat-timeline-view/src/message_menu.rs
 libdiscord/desktop/discord-desktop-chat-timeline-view/src/message_row.rs
 libdiscord/desktop/discord-desktop-chat-timeline-view/src/message_row/edit_box.rs
@@ -3718,7 +3717,6 @@ libdiscord/desktop/discord-desktop-kit-view/src/shop_embed.rs
 libdiscord/desktop/discord-desktop-kit-view/src/shop_external_preview.rs
 libdiscord/desktop/discord-desktop-kit-view/src/sidebar_rows.rs
 libdiscord/desktop/discord-desktop-kit-view/src/sticker_previews.rs
-libdiscord/desktop/discord-desktop-kit-view/src/surfaces.rs
 libdiscord/desktop/discord-desktop-kit-view/src/switcher_rows.rs
 libdiscord/desktop/discord-desktop-kit-view/src/toolbar.rs
 libdiscord/desktop/discord-desktop-kit-view/src/ui/empty_state.rs
@@ -4301,6 +4299,7 @@ libdiscord/desktop/discord-desktop-profile-view/src/nav/profile_widgets.rs
 libdiscord/desktop/discord-desktop-profile-view/src/new_content.rs
 libdiscord/desktop/discord-desktop-profile-view/src/notices.rs
 libdiscord/desktop/discord-desktop-profile-view/src/overflow_menu.rs
+libdiscord/desktop/discord-desktop-profile-view/src/popout.rs
 libdiscord/desktop/discord-desktop-profile-view/src/provisional.rs
 libdiscord/desktop/discord-desktop-profile-view/src/recent_avatars.rs
 libdiscord/desktop/discord-desktop-profile-view/src/request_banner.rs
@@ -4557,6 +4556,7 @@ libdiscord/desktop/discord-desktop-search-view/src/filters.rs
 libdiscord/desktop/discord-desktop-search-view/src/filters_dialog.rs
 libdiscord/desktop/discord-desktop-search-view/src/nav/search_memory/indexing_animation.rs
 libdiscord/desktop/discord-desktop-search-view/src/popout.rs
+libdiscord/desktop/discord-desktop-search-view/src/results/layout.rs
 libdiscord/desktop/discord-desktop-search-view/src/rules.rs
 libdiscord/desktop/discord-desktop-search-view/src/search_run.rs
 libdiscord/desktop/discord-desktop-search-view/src/smart.rs
