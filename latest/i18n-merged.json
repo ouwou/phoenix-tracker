@@ -7,10 +7,10 @@
     "linux-arm64": {"build": "20261202182935", "channel": "development", "build_timestamp": "2026-12-02T18:29:35Z"},
     "osx-x64": {"build": "2.0.102043", "channel": "development", "build_timestamp": "2026-12-20T04:59:57Z"},
     "win-x64-canary": {"build": "2.0.102275", "channel": "canary", "build_timestamp": "2026-12-29T15:25:27Z"},
-    "win-arm64-canary": {"build": "2.0.102275", "channel": "canary", "build_timestamp": "2026-12-29T15:25:27Z"},
-    "linux-x64-canary": {"build": "20261229152527", "channel": "canary", "build_timestamp": "2026-12-29T15:25:27Z"},
-    "osx-arm64-canary": {"build": "2.0.102275", "channel": "canary", "build_timestamp": "2026-12-29T15:25:27Z"},
-    "osx-x64-canary": {"build": "2.0.102275", "channel": "canary", "build_timestamp": "2026-12-29T15:25:27Z"}
+    "win-arm64-canary": {"build": "2.0.102276", "channel": "canary", "build_timestamp": "2026-12-29T17:23:41Z"},
+    "linux-x64-canary": {"build": "20261229172341", "channel": "canary", "build_timestamp": "2026-12-29T17:23:41Z"},
+    "osx-arm64-canary": {"build": "2.0.102276", "channel": "canary", "build_timestamp": "2026-12-29T17:23:41Z"},
+    "osx-x64-canary": {"build": "2.0.102276", "channel": "canary", "build_timestamp": "2026-12-29T17:23:41Z"}
   },
   "keys": {
     "A11Y_ANNOUNCEMENT_AVATAR_UPDATED": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Avatar updated"},
@@ -17477,6 +17477,7 @@
     "OUTPUT_SEARCH_TERM_SPEAKERS": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Speakers"},
     "OVERLAY": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Game Overlay"},
     "OVERLAY_ACTIONS_MENU_LABEL": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Overlay Actions"},
+    "OVERLAY_BUG_REPORT_ARIA_LABEL": {"os": ["win", "osx", "linux"], "channels": ["canary"], "en-US": "Report a problem you're experiencing with overlay"},
     "OVERLAY_BUG_REPORT_DETAILS_HEADER": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Steps & Details"},
     "OVERLAY_BUG_REPORT_DETAILS_HINT": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "More information helps us fix the problem quickly"},
     "OVERLAY_BUG_REPORT_DETAILS_PLACEHOLDER": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "I alt-tabbed the game and when I tabbed back it minimized."},
