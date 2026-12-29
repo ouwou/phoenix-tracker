@@ -16893,6 +16893,7 @@
   "OUTPUT_SEARCH_TERM_SPEAKERS": "",
   "OVERLAY": "Game Overlay",
   "OVERLAY_ACTIONS_MENU_LABEL": "Overlay Actions",
+  "OVERLAY_BUG_REPORT_ARIA_LABEL": "",
   "OVERLAY_BUG_REPORT_DETAILS_HEADER": "Steps & Details",
   "OVERLAY_BUG_REPORT_DETAILS_HINT": "More information helps us fix the problem quickly",
   "OVERLAY_BUG_REPORT_DETAILS_PLACEHOLDER": "I alt-tabbed the game and when I tabbed back, it minimised.",
