@@ -1969,6 +1969,7 @@ libdiscord/desktop/discord-desktop-app-api/src/feature_hooks/safety.rs
 libdiscord/desktop/discord-desktop-app-api/src/feature_slots.rs
 libdiscord/desktop/discord-desktop-app-api/src/features_ui/voice_invite.rs
 libdiscord/desktop/discord-desktop-app-api/src/forwarding/open.rs
+libdiscord/desktop/discord-desktop-app-api/src/guild_saves.rs
 libdiscord/desktop/discord-desktop-app-api/src/inbox_toast.rs
 libdiscord/desktop/discord-desktop-app-api/src/kit.rs
 libdiscord/desktop/discord-desktop-app-api/src/kit/grid.rs
@@ -2816,6 +2817,7 @@ libdiscord/desktop/discord-desktop-conjure/src/conjure/cards_view.rs
 libdiscord/desktop/discord-desktop-conjure/src/conjure/change_list.rs
 libdiscord/desktop/discord-desktop-conjure/src/conjure/chat/attach.rs
 libdiscord/desktop/discord-desktop-conjure/src/conjure/chat/attachment_thumbs.rs
+libdiscord/desktop/discord-desktop-conjure/src/conjure/chat/collaborator_bar.rs
 libdiscord/desktop/discord-desktop-conjure/src/conjure/chat/floating.rs
 libdiscord/desktop/discord-desktop-conjure/src/conjure/chat/log_window.rs
 libdiscord/desktop/discord-desktop-conjure/src/conjure/chat/mentions.rs
@@ -3171,13 +3173,11 @@ libdiscord/desktop/discord-desktop-expressions/src/nav/settings/trait_emoji_pick
 libdiscord/desktop/discord-desktop-expressions/src/nav/sticker_popout.rs
 libdiscord/desktop/discord-desktop-expressions/src/sticker_picker.rs
 libdiscord/desktop/discord-desktop-expressions/src/ui/accessories/stickers.rs
-libdiscord/desktop/discord-desktop-features-ui/src/app_shelf.rs
 libdiscord/desktop/discord-desktop-features-ui/src/checkout/gift_card_link.rs
 libdiscord/desktop/discord-desktop-features-ui/src/checkout/modal.rs
 libdiscord/desktop/discord-desktop-features-ui/src/checkout/store_country.rs
 libdiscord/desktop/discord-desktop-features-ui/src/clip_drag.rs
 libdiscord/desktop/discord-desktop-features-ui/src/default_app_icon.rs
-libdiscord/desktop/discord-desktop-features-ui/src/dm_list_rows.rs
 libdiscord/desktop/discord-desktop-features-ui/src/features_ui/account_link_prompt_header.rs
 libdiscord/desktop/discord-desktop-features-ui/src/features_ui/animated_border_card.rs
 libdiscord/desktop/discord-desktop-features-ui/src/features_ui/app_icons.rs
