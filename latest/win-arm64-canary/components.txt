@@ -167,6 +167,7 @@ mana_gpui::components::selectable::CarriedRoot
 mana_gpui::components::selectable::CarryLeaves
 mana_gpui::components::selectable::DocScope
 mana_gpui::components::selectable::MarkScope
+mana_gpui::components::selectable::OfferInk
 mana_gpui::components::selectable::OwnPart
 mana_gpui::components::selectable::RecordedSelection
 mana_gpui::components::selectable::Selectable
