@@ -7,10 +7,10 @@
     "linux-arm64": {"build": "20261202182935", "channel": "development", "build_timestamp": "2026-12-02T18:29:35Z"},
     "osx-x64": {"build": "2.0.102043", "channel": "development", "build_timestamp": "2026-12-20T04:59:57Z"},
     "win-x64-canary": {"build": "2.0.102279", "channel": "canary", "build_timestamp": "2026-12-29T23:23:58Z"},
-    "win-arm64-canary": {"build": "2.0.102279", "channel": "canary", "build_timestamp": "2026-12-29T23:23:58Z"},
-    "linux-x64-canary": {"build": "20261229232358", "channel": "canary", "build_timestamp": "2026-12-29T23:23:58Z"},
-    "osx-arm64-canary": {"build": "2.0.102279", "channel": "canary", "build_timestamp": "2026-12-29T23:23:58Z"},
-    "osx-x64-canary": {"build": "2.0.102279", "channel": "canary", "build_timestamp": "2026-12-29T23:23:58Z"}
+    "win-arm64-canary": {"build": "2.0.102280", "channel": "canary", "build_timestamp": "2026-12-30T01:23:48Z"},
+    "linux-x64-canary": {"build": "20261230012348", "channel": "canary", "build_timestamp": "2026-12-30T01:23:48Z"},
+    "osx-arm64-canary": {"build": "2.0.102280", "channel": "canary", "build_timestamp": "2026-12-30T01:23:48Z"},
+    "osx-x64-canary": {"build": "2.0.102280", "channel": "canary", "build_timestamp": "2026-12-30T01:23:48Z"}
   },
   "keys": {
     "A11Y_ANNOUNCEMENT_AVATAR_UPDATED": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Avatar updated"},
@@ -3443,6 +3443,9 @@
     "CONJURE_ATTACHMENT_TOO_MANY": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "I can only carry {count} files at a time."},
     "CONJURE_ATTACHMENT_UNAVAILABLE": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "{name} - no longer available"},
     "CONJURE_ATTACHMENT_UPLOAD_FAILED": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "This one didn’t make it through. Remove it and try again."},
+    "CONJURE_AUDIO_LOADING": {"os": ["win", "osx", "linux"], "channels": ["canary"], "en-US": "Loading {name}"},
+    "CONJURE_AUDIO_PAUSE": {"os": ["win", "osx", "linux"], "channels": ["canary"], "en-US": "Pause {name}"},
+    "CONJURE_AUDIO_PLAY": {"os": ["win", "osx", "linux"], "channels": ["canary"], "en-US": "Play {name}"},
     "CONJURE_AVAILABLE_WIDGETS": {"os": ["win", "osx", "linux"], "channels": ["canary"], "en-US": "Available Widgets"},
     "CONJURE_AVAILABLE_WIDGETS_DISMISS_ALL": {"os": ["win", "osx", "linux"], "channels": ["canary"], "en-US": "Dismiss All"},
     "CONJURE_AVAILABLE_WIDGET_CREATOR": {"os": ["win", "osx", "linux"], "channels": ["canary"], "en-US": "Conjured by $[{name}](creatorHook)"},
@@ -5131,6 +5134,8 @@
     "CONJURE_VERSION_HISTORY_RESTORE_FAILED": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "I couldn’t restore that version. Try again in a moment."},
     "CONJURE_VERSION_HISTORY_RESTORING": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Restoring your previous version…"},
     "CONJURE_VERSION_HISTORY_RESTORING_ACTIVITY": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Loading…"},
+    "CONJURE_VIDEO_LOADING": {"os": ["win", "osx", "linux"], "channels": ["canary"], "en-US": "Loading {name}"},
+    "CONJURE_VIDEO_PLAY": {"os": ["win", "osx", "linux"], "channels": ["canary"], "en-US": "Play {name}"},
     "CONJURE_VIEW_ADD_APP_CHANNEL_ARIA": {"os": ["win", "osx", "linux"], "channels": ["canary"], "en-US": "Add App Channel for {view}"},
     "CONJURE_VIEW_ADD_APP_CHANNEL_MESSAGE": {"os": ["win", "osx", "linux"], "channels": ["canary"], "en-US": "Add an App Channel for the {view} view"},
     "CONJURE_VIEW_PLACEMENT_ACTIVITY": {"os": ["linux"], "channels": ["development"]},
