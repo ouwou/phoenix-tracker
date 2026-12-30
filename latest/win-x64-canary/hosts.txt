@@ -29,6 +29,7 @@ c6.paypal.com
 c61286f0e8f34f8abfd58b0f2d440f99.k2.cloudflarestorage.com
 calendar.google.com
 calendar.yahoo.com
+canary.discorapp.com
 canary.discord.com
 canary.discordapp.com
 cash.app
@@ -36,9 +37,11 @@ cdn.discord.com
 cdn.discordapp.com
 cdn.dscordapp.com
 challenges.cloudflare.com
+challenges.cloudflare.comhttps
 challenges.cloudflare.comttps
 checkout.discord.com
 checkoutshopper-live.adyen.com
+checkoutshopper-live.adyen.comhttps
 checkoutshopper-test.adyen.com
 client.vibeyard.tools
 clips.twitch.tv
@@ -94,6 +97,7 @@ gateway.discord.gg
 giphy.com
 github.com
 gitlab.com
+hcaptcha.cmhttps
 hcaptcha.com
 hcaptcha.comhttps
 hooks.slack.com
@@ -116,7 +120,7 @@ itunes.apple.com
 js.braintreegateway.com
 js.hcaptcha.com
 js.stripe.comhttps
-kit.cash.app
+kit.cash.apphttps
 klipy.com
 latency.discord.media
 learn.microsoft.com

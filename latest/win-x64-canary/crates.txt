@@ -232,6 +232,7 @@ windows-strings@0.5.1
 windows@0.61.3
 windows@0.62.2
 xmlwriter@0.1.0
+zeno@0.3.3
 zerotrie@0.2.5
 zip@2.6.1
 zopfli@0.8.4
