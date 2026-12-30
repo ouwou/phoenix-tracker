@@ -3239,7 +3239,6 @@
   "CONJURE_APP_COVER_HINT": "16:9 recommended",
   "CONJURE_APP_COVER_NO_SCREENSHOT": "No app preview yet. Open its preview or upload a cover.",
   "CONJURE_APP_COVER_REMOVE": "Remove Cover",
-  "CONJURE_APP_COVER_REQUEST_MESSAGE": "Make a cover image for this app.",
   "CONJURE_APP_COVER_SCREENSHOT_FAILED": "Couldn’t capture a preview of your app. Try again.",
   "CONJURE_APP_COVER_SCREENSHOT_PUBLIC": "Generated from your app preview. Once you save it, anyone can see it.",
   "CONJURE_APP_COVER_UPLOAD": "Upload Cover",
