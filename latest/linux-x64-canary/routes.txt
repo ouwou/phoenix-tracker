@@ -502,7 +502,6 @@
 /reporting/unauthenticated/{}/verify
 /reporting/{}
 /reset
-/s
 /safety-flows/task
 /safety-hub/request-review/{}
 /safety-hub/suspended/request-review/{}
