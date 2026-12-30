@@ -255,6 +255,7 @@
 /feature/family-center/my-family/{}/{}
 /feedback-reports
 /friend-suggestions/{}
+/g
 /game-organization-invites/{}
 /game-organization-invites/{}/characters
 /game-organization-invites/{}/join
