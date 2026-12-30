@@ -20758,7 +20758,6 @@
   "SUBSCRIPTION_SETTINGS_BRAND_REFRESH_PENDING_PLAN_DESCRIPTION": "{subscriptionName} stays until then. After that, you’ll pay {price}.",
   "SUBSCRIPTION_SETTINGS_BRAND_REFRESH_PENDING_PLAN_DESCRIPTION_NO_PRICE": "{subscriptionName} stays until then.",
   "SUBSCRIPTION_SETTINGS_BRAND_REFRESH_PENDING_PLAN_DESCRIPTION_TAX_EXCLUSIVE": "{subscriptionName} stays until then. After that, you’ll pay {price} + applicable taxes.",
-  "SUBSCRIPTION_SETTINGS_BRAND_REFRESH_PENDING_PLAN_TITLE": "{subscriptionName} starts {date, date, ::MMMMd}",
   "SUBSCRIPTION_SETTINGS_BRAND_REFRESH_REVERSE_TRIAL_DESCRIPTION": "Enjoy {duration} of Nitro on us. No payment method required.",
   "SUBSCRIPTION_SETTINGS_BRAND_REFRESH_TRIAL_ENDS": "Trial ends {date, date, medium}",
   "SUBSCRIPTION_SETTINGS_BRAND_REFRESH_TRIAL_TITLE": "Enjoy your Nitro trial!",

@@ -1,5 +1,4 @@
 /@me/{}
-/a
 /activate
 /activities
 /activities/shelf
@@ -463,6 +462,7 @@
 /oauth2/tokens/{}
 /outbound-promotions/{}/claim
 /outbound/audio
+/p
 /partner-sdk/applications/{}/application-storefront
 /partner-sdk/applications/{}/storefront/skus/{}
 /partner-sdk/applications/{}/storefront/skus/{}/eligibility
