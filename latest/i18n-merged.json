@@ -7,10 +7,10 @@
     "linux-arm64": {"build": "20261202182935", "channel": "development", "build_timestamp": "2026-12-02T18:29:35Z"},
     "osx-x64": {"build": "2.0.102043", "channel": "development", "build_timestamp": "2026-12-20T04:59:57Z"},
     "win-x64-canary": {"build": "2.0.102289", "channel": "canary", "build_timestamp": "2026-12-30T08:23:18Z"},
-    "win-arm64-canary": {"build": "2.0.102289", "channel": "canary", "build_timestamp": "2026-12-30T08:23:18Z"},
-    "linux-x64-canary": {"build": "20261230082318", "channel": "canary", "build_timestamp": "2026-12-30T08:23:18Z"},
-    "osx-arm64-canary": {"build": "2.0.102289", "channel": "canary", "build_timestamp": "2026-12-30T08:23:18Z"},
-    "osx-x64-canary": {"build": "2.0.102289", "channel": "canary", "build_timestamp": "2026-12-30T08:23:18Z"}
+    "win-arm64-canary": {"build": "2.0.102290", "channel": "canary", "build_timestamp": "2026-12-30T10:24:01Z"},
+    "linux-x64-canary": {"build": "20261230102401", "channel": "canary", "build_timestamp": "2026-12-30T10:24:01Z"},
+    "osx-arm64-canary": {"build": "2.0.102290", "channel": "canary", "build_timestamp": "2026-12-30T10:24:01Z"},
+    "osx-x64-canary": {"build": "2.0.102290", "channel": "canary", "build_timestamp": "2026-12-30T10:24:01Z"}
   },
   "keys": {
     "A11Y_ANNOUNCEMENT_AVATAR_UPDATED": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Avatar updated"},
@@ -4741,6 +4741,8 @@
     "CONJURE_PUBLISH_SCHEDULE_TURN_ON": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Turn On"},
     "CONJURE_PUBLISH_SCHEDULE_TURN_ON_ERROR": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Could not turn on automatic updates. Try again."},
     "CONJURE_PUBLISH_SCHEDULE_UNKNOWN_ERROR": {"os": ["linux"], "channels": ["development"]},
+    "CONJURE_PUBLISH_SHOW_IN_APP_LAUNCHER": {"os": ["win", "osx", "linux"], "channels": ["canary"], "en-US": "Show in App Launcher"},
+    "CONJURE_PUBLISH_SHOW_IN_APP_LAUNCHER_DESCRIPTION": {"os": ["win", "osx", "linux"], "channels": ["canary"], "en-US": "Allow anyone in this server to open your app from the App Launcher."},
     "CONJURE_PUBLISH_STAGE_ACTIVATING": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Going live…"},
     "CONJURE_PUBLISH_STAGE_APPROVAL": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Waiting for browser approval…"},
     "CONJURE_PUBLISH_STAGE_APPROVED_BY_GRANT": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Approved…"},
@@ -4879,7 +4881,7 @@
     "CONJURE_SERVER_HOME_SECTION_COUNT": {"os": ["win", "osx", "linux"], "channels": ["development"], "en-US": "{title} - {count}"},
     "CONJURE_SERVER_HOME_SECTION_COUNT_A11Y": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "{title}, {count, plural, one {# project} other {# projects}}"},
     "CONJURE_SERVER_HOME_SECTION_IN_SERVER": {"os": ["win", "osx", "linux"], "channels": ["canary"], "en-US": "{title} in {server}"},
-    "CONJURE_SERVER_HOME_SHARED_PROJECTS": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Shared Projects"},
+    "CONJURE_SERVER_HOME_SHARED_PROJECTS": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Other Shared Projects"},
     "CONJURE_SERVER_HOME_SHOW_ALL": {"os": ["win", "osx", "linux"], "channels": ["canary"], "en-US": "Show All ({count})"},
     "CONJURE_SERVER_HOME_SHOW_LESS": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Show Less"},
     "CONJURE_SERVER_HOME_TITLE_PREFIX": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Conjure for"},
