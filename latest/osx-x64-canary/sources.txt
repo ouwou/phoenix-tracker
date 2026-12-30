@@ -2285,6 +2285,7 @@ libdiscord/desktop/discord-desktop-base/src/perk_card_spec.rs
 libdiscord/desktop/discord-desktop-boosting-view/src/add_boosts.rs
 libdiscord/desktop/discord-desktop-boosting-view/src/apply.rs
 libdiscord/desktop/discord-desktop-boosting-view/src/boost_goal_menu.rs
+libdiscord/desktop/discord-desktop-boosting-view/src/chat/boost_easter_egg.rs
 libdiscord/desktop/discord-desktop-boosting-view/src/marketing.rs
 libdiscord/desktop/discord-desktop-boosting-view/src/marketing/model.rs
 libdiscord/desktop/discord-desktop-boosting-view/src/nav/boosting/marketing/promotion_banner.rs
@@ -2405,7 +2406,6 @@ libdiscord/desktop/discord-desktop-channel-list-view/src/voice_waveform.rs
 libdiscord/desktop/discord-desktop-channel-list/src/action_menus.rs
 libdiscord/desktop/discord-desktop-channel-list/src/background_menu.rs
 libdiscord/desktop/discord-desktop-channel-list/src/banner.rs
-libdiscord/desktop/discord-desktop-channel-list/src/banner_ink.rs
 libdiscord/desktop/discord-desktop-channel-list/src/channel_dnd.rs
 libdiscord/desktop/discord-desktop-channel-list/src/channel_menu.rs
 libdiscord/desktop/discord-desktop-channel-list/src/channel_menu/favorites_dm.rs
@@ -2421,7 +2421,6 @@ libdiscord/desktop/discord-desktop-channel-list/src/mana_row_host.rs
 libdiscord/desktop/discord-desktop-channel-list/src/notices.rs
 libdiscord/desktop/discord-desktop-channel-list/src/rows.rs
 libdiscord/desktop/discord-desktop-channel-list/src/server_menu.rs
-libdiscord/desktop/discord-desktop-channel-list/src/user_limit.rs
 libdiscord/desktop/discord-desktop-channel-list/src/waveform_styles.rs
 libdiscord/desktop/discord-desktop-channel-members-view/src/cloud_play_coachmark.rs
 libdiscord/desktop/discord-desktop-channel-members-view/src/dom_list.rs
@@ -3418,7 +3417,6 @@ libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/channel_
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/editor.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/image_text_edit.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/leaderboard.rs
-libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/leaderboard/podium.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/leaderboard_expand.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/nux.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/pointer_reorder.rs
@@ -3588,6 +3586,7 @@ libdiscord/desktop/discord-desktop-guild-settings-view/src/onboarding_guide_moda
 libdiscord/desktop/discord-desktop-guild-settings-view/src/onboarding_option.rs
 libdiscord/desktop/discord-desktop-guild-settings-view/src/onboarding_page.rs
 libdiscord/desktop/discord-desktop-guild-settings-view/src/onboarding_questions.rs
+libdiscord/desktop/discord-desktop-guild-settings-view/src/profile_fetch.rs
 libdiscord/desktop/discord-desktop-guild-settings-view/src/question_editor.rs
 libdiscord/desktop/discord-desktop-guild-settings-view/src/rejected.rs
 libdiscord/desktop/discord-desktop-guild-settings-view/src/role_subscriptions/basic_info.rs
