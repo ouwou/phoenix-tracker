@@ -140,6 +140,7 @@ message ConjureProjectSettings {
 
 message ConjureSettings {
   map<fixed64, ConjureProjectSettings> projects = 1;
+  repeated fixed64 pinned_project_ids = 2;
 }
 
 message CustomCallSound {
