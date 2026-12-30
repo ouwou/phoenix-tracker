@@ -33,6 +33,7 @@ canary.discordapp.com
 cash.app
 cdn.discord.com
 cdn.discordapp.com
+cdn.discordapp.comsession.jsonsession
 challenges.cloudflare.com
 checkout.discord.com
 checkoutshopper-live.adyen.com
@@ -177,7 +178,6 @@ session-share.playstation.com
 sessionshare.sp-int.playstation.com
 shockbyte.com
 shop-asset-preview.libdiscord.invalid
-sketchfab.com
 soundcloud.com
 squarecdn.com
 staging-cdn.discord.co
