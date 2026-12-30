@@ -614,7 +614,6 @@ libdiscord/crates/conjure-model/src/cards.rs
 libdiscord/crates/conjure-model/src/cards/plan_automod.rs
 libdiscord/crates/conjure-model/src/cards/plan_bot.rs
 libdiscord/crates/conjure-model/src/cards/plan_sections.rs
-libdiscord/crates/conjure-model/src/chat/audio_waveform.rs
 libdiscord/crates/conjure-model/src/chat/history.rs
 libdiscord/crates/conjure-model/src/chat/mentions.rs
 libdiscord/crates/conjure-model/src/chat/mod.rs
@@ -1880,7 +1879,6 @@ libdiscord/crates/views/src/menus.rs
 libdiscord/crates/views/src/menus/manage_relationship.rs
 libdiscord/crates/views/src/menus/move_to.rs
 libdiscord/crates/views/src/settings_search/index.rs
-libdiscord/crates/views/src/views/channel_browser.rs
 libdiscord/crates/views/src/views/channel_jump.rs
 libdiscord/crates/views/src/views/rail_dms.rs
 libdiscord/crates/views/src/views/threads.rs
@@ -2791,6 +2789,7 @@ libdiscord/desktop/discord-desktop-conjure-view/src/features_ui/conjure/conjure_
 libdiscord/desktop/discord-desktop-conjure-view/src/features_ui/conjure/control_bar.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/features_ui/conjure/design_feedback_card.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/features_ui/conjure/device_permissions.rs
+libdiscord/desktop/discord-desktop-conjure-view/src/features_ui/conjure/dither.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/features_ui/conjure/helper_mark.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/features_ui/conjure/home_featured.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/features_ui/conjure/inline_images.rs
@@ -4830,6 +4829,7 @@ libdiscord/desktop/discord-desktop-user-settings-view/src/notifications/overview
 libdiscord/desktop/discord-desktop-user-settings-view/src/notifications/sounds.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/page_nav.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/platform/app_icon_editor.rs
+libdiscord/desktop/discord-desktop-user-settings-view/src/profile_card.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/registered_games/add_game.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/registered_games/mod.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/registered_games/model.rs
@@ -5644,6 +5644,7 @@ libdiscord/desktop/mana-gpui/src/components/legacy_root.rs
 libdiscord/desktop/mana-gpui/src/components/line_clamp.rs
 libdiscord/desktop/mana-gpui/src/components/lottie_animation.rs
 libdiscord/desktop/mana-gpui/src/components/lottie_icon.rs
+libdiscord/desktop/mana-gpui/src/components/menu_backdrop.rs
 libdiscord/desktop/mana-gpui/src/components/min_content.rs
 libdiscord/desktop/mana-gpui/src/components/misc.rs
 libdiscord/desktop/mana-gpui/src/components/modal_card_box.rs
