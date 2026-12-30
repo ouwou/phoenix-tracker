@@ -4214,7 +4214,6 @@
   "CONJURE_PREVIEW_TAB_MOVED_ANNOUNCEMENT": "{label} moved to position {position} of {total}",
   "CONJURE_PREVIEW_TAB_MOVE_LEFT": "Move Left",
   "CONJURE_PREVIEW_TAB_MOVE_RIGHT": "Move Right",
-  "CONJURE_PREVIEW_TAB_REORDER_FAILED": "Couldn't save the new order. Try again once reconnected.",
   "CONJURE_PREVIEW_TAB_SET_FIRST": "Set as First",
   "CONJURE_PREVIEW_TARGET_BOT_DM": "Bot DM",
   "CONJURE_PREVIEW_TARGET_GAME_OVERLAY": "Game Overlay",
