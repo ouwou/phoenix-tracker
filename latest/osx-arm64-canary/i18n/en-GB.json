@@ -20365,6 +20365,7 @@
   "SETTINGS_PERMISSIONS_DELETE_TITLE": "Delete Permission Settings",
   "SETTINGS_PERMISSIONS_REMOVE_ROLE": "Remove Role",
   "SETTINGS_PERMISSIONS_REMOVE_USER": "Remove User",
+  "SETTINGS_PROFILE_CARD_A11Y_LABEL": "",
   "SETTINGS_ROLES_DELETE_BODY": "Are you sure you want to delete the **{name}** role? This action cannot be undone.",
   "SETTINGS_ROLES_DELETE_TITLE": "Delete Role",
   "SETTINGS_ROLES_DELETE_VERIFICATION_ROLE_WARNING": "This role is set as the server’s verification role. Deleting it will remove the verification role requirement.",
