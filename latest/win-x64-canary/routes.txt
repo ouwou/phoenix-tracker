@@ -426,7 +426,6 @@
 /invites/{}
 /join-requests/{}
 /join-requests/{}/interview
-/k
 /library
 /library/{}/test-mode
 /library/{}/{}
