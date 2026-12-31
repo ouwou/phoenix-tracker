@@ -4870,6 +4870,7 @@ libdiscord/desktop/discord-desktop-user-settings-view/src/profile_card.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/registered_games/add_game.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/registered_games/mod.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/registered_games/model.rs
+libdiscord/desktop/discord-desktop-user-settings-view/src/registered_games/name.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/settings/sidebar_badges.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/settings_menu.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/settings_menu_quick.rs

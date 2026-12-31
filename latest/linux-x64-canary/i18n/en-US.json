@@ -13500,6 +13500,7 @@
   "GUILD_SETTINGS_MEMBER_VERIFICATION_PARAGRAPH_DESCRIPTION": "A free-form response with a 1,000 character limit. Let them go wild.",
   "GUILD_SETTINGS_MEMBER_VERIFICATION_PENDING": "Pending",
   "GUILD_SETTINGS_MEMBER_VERIFICATION_PENDING_COUNT": "Pending ({count})",
+  "GUILD_SETTINGS_MEMBER_VERIFICATION_QUESTION_LIMIT": "You can add up to 5 questions.",
   "GUILD_SETTINGS_MEMBER_VERIFICATION_REJECTED": "Rejected",
   "GUILD_SETTINGS_MEMBER_VERIFICATION_REQUIREMENTS": "Member Requirements",
   "GUILD_SETTINGS_MEMBER_VERIFICATION_REVIEW_WARNING_DESCRIPTION": "Before you can disable Member Requirements, you have to either approve or reject all applications.",
