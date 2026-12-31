@@ -557,7 +557,6 @@ libdiscord/crates/client/src/rpc/identify_tokens.rs
 libdiscord/crates/client/src/rpc/key_codes.rs
 libdiscord/crates/client/src/rpc/local.rs
 libdiscord/crates/client/src/rpc/members.rs
-libdiscord/crates/client/src/rpc/modals.rs
 libdiscord/crates/client/src/rpc/origin.rs
 libdiscord/crates/client/src/rpc/overlay.rs
 libdiscord/crates/client/src/rpc/payload.rs
@@ -3424,7 +3423,6 @@ libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/channel_
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/editor.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/image_text_edit.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/leaderboard.rs
-libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/leaderboard/podium.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/leaderboard_edit.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/leaderboard_expand.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/nux.rs
@@ -3754,6 +3752,7 @@ libdiscord/desktop/discord-desktop-kit-view/src/nav/settings_kit.rs
 libdiscord/desktop/discord-desktop-kit-view/src/nav/settings_kit/layer_scroll.rs
 libdiscord/desktop/discord-desktop-kit-view/src/nitro_heart.rs
 libdiscord/desktop/discord-desktop-kit-view/src/nitro_tab_badge.rs
+libdiscord/desktop/discord-desktop-kit-view/src/notice_banner.rs
 libdiscord/desktop/discord-desktop-kit-view/src/overlay_guild_channel_icon.rs
 libdiscord/desktop/discord-desktop-kit-view/src/own_nameplate.rs
 libdiscord/desktop/discord-desktop-kit-view/src/page_parts.rs
@@ -4231,7 +4230,6 @@ libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_analytics.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_campaign_perks.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_clips_ea_card.rs
-libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_marketing.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_name_hold.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_referral_banner.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_scroll.rs
@@ -4738,7 +4736,6 @@ libdiscord/desktop/discord-desktop-shop-view/src/nav/game_shop_claimed.rs
 libdiscord/desktop/discord-desktop-shop-view/src/nav/game_shop_coupon_complete.rs
 libdiscord/desktop/discord-desktop-shop-view/src/nav/game_shop_eligibility.rs
 libdiscord/desktop/discord-desktop-shop-view/src/nav/game_shop_gift_claim.rs
-libdiscord/desktop/discord-desktop-shop-view/src/nav/game_shop_launch_announcement.rs
 libdiscord/desktop/discord-desktop-shop-view/src/nav/guild_product_info.rs
 libdiscord/desktop/discord-desktop-shop-view/src/nav/guild_product_purchased.rs
 libdiscord/desktop/discord-desktop-shop-view/src/nav/role_subscriptions.rs

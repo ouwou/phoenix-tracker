@@ -3,36 +3,36 @@
   "os": "win",
   "arch": "x64",
   "channel": "canary",
-  "build": "2.0.102305",
-  "file_version": "2.0.36769.0",
-  "git_sha": "fcf64267706f46a4ebd9445bb916a459a283cb28",
-  "build_timestamp": "2026-12-31T09:24:23Z",
+  "build": "2.0.102306",
+  "file_version": "2.0.36770.0",
+  "git_sha": "545a8134bda911992c91d423642c8a5be824000d",
+  "build_timestamp": "2026-12-31T11:25:10Z",
   "rustc_commits": ["739adecd444342128b4ef32cbbd8352856cb1651"],
-  "host_version": "2.0.102305",
-  "package": {"sha256": "992793e7f0d1ebc36b3813f4fcfc8f633c33b155f25c3dee280c25c4f19bcdca", "size": 256715250},
+  "host_version": "2.0.102306",
+  "package": {"sha256": "75c372de6f226d3a15eb77ed38f647ba9ff5d652e242c3825160e274d7428bb5", "size": 256855518},
   "files": {
     "Discord Canary Helper (Crash Handler).exe": {
-      "sha256": "4edc63bde3e4f34441205e13b807b0ddf982fb7552e70846e1cb14972c37d2a9",
-      "file_version": "0.1.0.3951"
+      "sha256": "9566a2bb1753beff9b9fe0c1cd5017c1a7ff1403574c642c0e0f2c7e98ff4d64",
+      "file_version": "0.1.0.3955"
     },
     "DiscordCanary.exe": {
-      "sha256": "58707659aabd8c919c903c805748b2289bd1f2f612ab3a781c72159bb141940a",
-      "file_version": "2.0.36769.0"
+      "sha256": "5c0d8751fb220fab381adc1c94b0a26e1a6c059ec3a0f2a6cce5093c1c5a6742",
+      "file_version": "2.0.36770.0"
     },
     "DiscordHook.dll": {
-      "sha256": "34018e30c387d631ab2c0d6349eebf071039bfb2be6741887a797687ea524836",
+      "sha256": "1771c0a85b3400380ba4483fed96a6d779a68a6fa13a1db6d7bf7055fb9dda0c",
       "file_version": "0.1.0.0"
     },
     "DiscordHook64.dll": {
-      "sha256": "d8fc63200cca19a209242f756be43c2f70eab0aa6de926ffb6b028517b0ba4bc",
+      "sha256": "a835d887236a2a1b6ec86f0a5da0361f75e3aa1dc95b6e84e8318e2eb4811f8a",
       "file_version": "0.1.0.0"
     },
     "DiscordHookHelper.exe": {
-      "sha256": "26854dad87893ed9174a53f9912889c73258e80c5b378ce3e07f1f45c4b02c19",
+      "sha256": "5f7b235b03e8ad719984b07b04d000fb4b160ba517c05fcce3ff6e462af8d172",
       "file_version": "0.1.0.0"
     },
     "DiscordHookHelper64.exe": {
-      "sha256": "a48ffdd132464823d54f15b2c189fb7cc26758b29e5d1d20ebbc19ac66b75908",
+      "sha256": "8acd457b8541ac33352f8a13d75b7be99df3a542dcf0142dcfd59986ad00cd8d",
       "file_version": "0.1.0.0"
     },
     "DiscordSystemHelper.exe": {
@@ -43,21 +43,21 @@
     "app.ico": {"sha256": "2dcb94cc54982584dd3137bf32c0757ae246757a66e8b45b9ac27829de729ea2"},
     "discord-packaging.json": {"sha256": "c37a2de179a57131739177dc8d698d4c5064ff35ed10696139ab374edab2597b"},
     "discord_media.exe": {
-      "sha256": "ca8b8255f81f256960dfafd552b939d8ec5cf9aef2e8f23b5a0ef5c12caf4c75",
-      "file_version": "0.1.0.3951"
+      "sha256": "2d26fe49429e67edff475a0d9ffc8273285406244c34459a37071b68e6da2696",
+      "file_version": "0.1.0.3955"
     },
-    "discord_media_core.dll": {"sha256": "f10ef70154e4ab7df9799d545339846fde951a63930223ad96c7e9f8648afc9a", "file_version": null},
-    "discord_wer.dll": {"sha256": "ef6f2ea93cfb82cd469b5bb2f5aed705c0a305f50fadaf3d23368af8b2321a65", "file_version": null},
+    "discord_media_core.dll": {"sha256": "eeb42d4bb53fdedcff120d24fd7887f050ef7ed5cacc737d5508227e24ee7770", "file_version": null},
+    "discord_wer.dll": {"sha256": "48924a477b031ba4ccc89c9df242419926b3cc3542c6178cbb26a2ff4f1e38e3", "file_version": null},
     "krisp-bvc-o-pro-v3.kef": {"sha256": "3f65d975ee4487931aff462e71e740a37b581817f9bad860590b194409688859"},
     "krisp-nc-o-lite-v1.kef": {"sha256": "7fdff67057090f402fb7688b29bf0afbd65cb1ed6a6956d2e304b5f3d84afa48"},
     "krisp-nc-o-med-v7.kef": {"sha256": "1b421bd27f892c6aef041496c939da4f31360fda36d55b83e48435cae89d246f"},
     "krisp-nc-o-nb-v2.kef": {"sha256": "b3d2737fae2e6f900f7efb33aa17a3b6e6548e48ebcfbf5bd2f0746eec04c086"},
     "krisp-vad-o-v2.kef": {"sha256": "092c397f12443e5f2bdd07428b9e193ce359f6a08bfb403807c540f18647b3f3"},
     "modules/discord_clips-0/discord_clips/discord_clips.exe": {
-      "sha256": "d8aa6408d8d4e2054ab1c1c05529fec742d33c168dfffbc337ec576867213511",
+      "sha256": "2f6c365cfe907444883837ea9ad4527bd83163bb68067e62c4fa06d849bbdd42",
       "file_version": "1.0.0.0"
     },
-    "modules/discord_clips-0/discord_clips/discord_clips_wer.dll": {"sha256": "2af841c72bd746960e33e3de181d77aa6883174e6485f0d70b3a7bdc815eae6b", "file_version": null},
+    "modules/discord_clips-0/discord_clips/discord_clips_wer.dll": {"sha256": "db36be37b44d0f25e42e85b918502825abb788d0df3f20dc9993e994695251f9", "file_version": null},
     "modules/discord_clips-0/discord_clips/msvcp140.dll": {
       "sha256": "0f885b509a685d2bbfa652fed26b5fb31d88fbdab0a978c641d1c7b8aa460aa9",
       "file_version": "14.44.35211.0"
@@ -78,6 +78,6 @@
       "sha256": "1f2d41c4aa5db0bc33ebf7b66d72943a817d7ce6cbe880502a9403823633093f",
       "file_version": "14.44.35211.0"
     },
-    "video-codec-probe.exe": {"sha256": "f6a9f7501fb02d1fa9a22d9338e63c72e86f09b7ea4cca4124042d6e0a8ce00f", "file_version": null}
+    "video-codec-probe.exe": {"sha256": "928a1493e3761a5cd819362ac05911063e7ac9e6c6b7c3fb059e082dceed6d85", "file_version": null}
   }
 }
