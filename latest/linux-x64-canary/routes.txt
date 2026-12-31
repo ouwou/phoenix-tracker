@@ -237,6 +237,7 @@
 /events/{}
 /events/{}/{}
 /events/{}/{}/{}
+/f
 /family-center
 /family-center/more-activity/{}/{}/{}/{}
 /family-center/share-iar-with-parents
@@ -268,7 +269,6 @@
 /gifts
 /gifts/{}/login
 /giphy
-/gravity-content
 /guilds
 /guilds/automations/email-domain-lookup
 /guilds/automations/email-domain-lookup/verify-code
@@ -502,7 +502,6 @@
 /reporting/unauthenticated/{}/verify
 /reporting/{}
 /reset
-/s
 /safety-flows/task
 /safety-hub/request-review/{}
 /safety-hub/suspended/request-review/{}
