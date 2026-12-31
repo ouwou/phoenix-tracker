@@ -266,7 +266,6 @@
 /gifs/select
 /gifts
 /gifts/{}/login
-/gravity-content
 /guidelines
 /guilds
 /guilds/automations/email-domain-lookup
