@@ -237,7 +237,6 @@
 /events/{}
 /events/{}/{}
 /events/{}/{}/{}
-/f
 /family-center
 /family-center/more-activity/{}/{}/{}/{}
 /family-center/share-iar-with-parents
@@ -469,6 +468,7 @@
 /premium-marketing/promotions/{}/components
 /privacy
 /private/clip-feedback
+/q
 /quest-home
 /quest-home?filter=reward_virtual_currency
 /quest-home?open_hexagon_perks_modal=true
