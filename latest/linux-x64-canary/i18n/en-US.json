@@ -6044,7 +6044,6 @@
   "DESKTOP_CONJURE_OVERLAY_NO_WEB_VIEW": "Apps can’t run in the overlay in this build.",
   "DESKTOP_CONJURE_PREVIEW_KEEP_BUILDING": "You can keep building it in the chat.",
   "DESKTOP_CONJURE_PREVIEW_OPEN_DEVTOOLS": "Open DevTools",
-  "DESKTOP_CONJURE_PREVIEW_TAB_REORDER_FAILED": "Couldn't save the new order. Try again once reconnected.",
   "DESKTOP_CONJURE_SELECT_CAPTURE_FAILED": "Couldn’t get your app ready to select in. Try again.",
   "DESKTOP_CONJURE_TRACE_EXPORT_FAILED": "Couldn't save the traces: {e}",
   "DESKTOP_CONJURE_USAGE_DETAIL": "{input} in · {output} out · {write} cache write · {read} cache read",
