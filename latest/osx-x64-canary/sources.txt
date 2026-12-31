@@ -565,6 +565,7 @@ libdiscord/crates/client/src/rpc/identify_tokens.rs
 libdiscord/crates/client/src/rpc/key_codes.rs
 libdiscord/crates/client/src/rpc/local.rs
 libdiscord/crates/client/src/rpc/members.rs
+libdiscord/crates/client/src/rpc/modals.rs
 libdiscord/crates/client/src/rpc/origin.rs
 libdiscord/crates/client/src/rpc/overlay.rs
 libdiscord/crates/client/src/rpc/payload.rs
@@ -2448,6 +2449,8 @@ libdiscord/desktop/discord-desktop-chat-composer-view/src/draft_coachmark.rs
 libdiscord/desktop/discord-desktop-chat-composer-view/src/eclair.rs
 libdiscord/desktop/discord-desktop-chat-composer-view/src/forum_add_media.rs
 libdiscord/desktop/discord-desktop-chat-composer-view/src/launcher_run.rs
+libdiscord/desktop/discord-desktop-chat-composer-view/src/lib.rs
+libdiscord/desktop/discord-desktop-chat-composer-view/src/typing_indicator.rs
 libdiscord/desktop/discord-desktop-chat-composer-view/src/uploads/attach_invites.rs
 libdiscord/desktop/discord-desktop-chat-composer-view/src/voice_draft_prompt.rs
 libdiscord/desktop/discord-desktop-chat-composer-view/src/voice_recorder.rs
@@ -2469,6 +2472,7 @@ libdiscord/desktop/discord-desktop-chat-editor-view/src/metrics.rs
 libdiscord/desktop/discord-desktop-chat-editor-view/src/schedule.rs
 libdiscord/desktop/discord-desktop-chat-editor-view/src/soundmoji_chips.rs
 libdiscord/desktop/discord-desktop-chat-editor-view/src/sticker_command.rs
+libdiscord/desktop/discord-desktop-chat-editor-view/src/text_area_ring.rs
 libdiscord/desktop/discord-desktop-chat-editor-view/src/timestamp_modal.rs
 libdiscord/desktop/discord-desktop-chat-editor-view/src/timestamp_open.rs
 libdiscord/desktop/discord-desktop-chat-editor-view/src/voice_status.rs
@@ -2583,6 +2587,7 @@ libdiscord/desktop/discord-desktop-chat-timeline-view/src/text_preview_slot.rs
 libdiscord/desktop/discord-desktop-chat-timeline-view/src/text_row.rs
 libdiscord/desktop/discord-desktop-chat-timeline-view/src/text_whole.rs
 libdiscord/desktop/discord-desktop-chat-timeline-view/src/thread_card.rs
+libdiscord/desktop/discord-desktop-chat-timeline-view/src/thread_tracker.rs
 libdiscord/desktop/discord-desktop-chat-timeline-view/src/topic_modal.rs
 libdiscord/desktop/discord-desktop-chat-timeline-view/src/topical_nav/actions.rs
 libdiscord/desktop/discord-desktop-chat-timeline-view/src/topical_nav/rail.rs
@@ -2592,6 +2597,7 @@ libdiscord/desktop/discord-desktop-chat-timeline-view/src/videos.rs
 libdiscord/desktop/discord-desktop-chat-timeline-view/src/voice_invite.rs
 libdiscord/desktop/discord-desktop-chat-timeline-view/src/voice_message.rs
 libdiscord/desktop/discord-desktop-chat-timeline-view/src/welcome.rs
+libdiscord/desktop/discord-desktop-chat-timeline-view/src/welcome_view.rs
 libdiscord/desktop/discord-desktop-chat-timeline-view/src/workspace_message_menu.rs
 libdiscord/desktop/discord-desktop-chat-uploads/src/drag_log.rs
 libdiscord/desktop/discord-desktop-chat-uploads/src/drop_area.rs
@@ -3205,6 +3211,7 @@ libdiscord/desktop/discord-desktop-expressions-view/src/expression_picker_refres
 libdiscord/desktop/discord-desktop-expressions-view/src/expression_picker_refresh/skeleton.rs
 libdiscord/desktop/discord-desktop-expressions-view/src/features_ui/emoji_packs_view.rs
 libdiscord/desktop/discord-desktop-expressions-view/src/features_ui/premium_upsell_picker_overlay.rs
+libdiscord/desktop/discord-desktop-expressions-view/src/gif_picker.rs
 libdiscord/desktop/discord-desktop-expressions-view/src/nav/message_popout.rs
 libdiscord/desktop/discord-desktop-expressions-view/src/sticker_popout.rs
 libdiscord/desktop/discord-desktop-expressions-view/src/view_reactions.rs
@@ -3240,7 +3247,6 @@ libdiscord/desktop/discord-desktop-expressions/src/features_ui/gif_fav_button.rs
 libdiscord/desktop/discord-desktop-expressions/src/gif_picker.rs
 libdiscord/desktop/discord-desktop-expressions/src/lib.rs
 libdiscord/desktop/discord-desktop-expressions/src/nav/emoji_popout.rs
-libdiscord/desktop/discord-desktop-expressions/src/nav/settings/guild/emoji_uploads.rs
 libdiscord/desktop/discord-desktop-expressions/src/nav/settings/guild/emoji_uploads_shared.rs
 libdiscord/desktop/discord-desktop-expressions/src/nav/settings/trait_emoji_picker.rs
 libdiscord/desktop/discord-desktop-expressions/src/nav/sticker_popout.rs
@@ -3434,6 +3440,7 @@ libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/channel_
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/editor.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/image_text_edit.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/leaderboard.rs
+libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/leaderboard_edit.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/leaderboard_expand.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/nux.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/pointer_reorder.rs
@@ -3456,6 +3463,7 @@ libdiscord/desktop/discord-desktop-guild-discovery-view/src/nav/guild_space_slot
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/nav/lurker_popouts.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/nav/settings/guild/pinot_summaries.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/new_user_age_gate.rs
+libdiscord/desktop/discord-desktop-guild-discovery-view/src/new_user_onboarding.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/nuf_modal.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/pinot_member_coachmark.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/pinot_notice.rs
@@ -4227,7 +4235,6 @@ libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_analytics.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_campaign_perks.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_clips_ea_card.rs
-libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_marketing.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_name_hold.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_referral_banner.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_scroll.rs
@@ -4690,6 +4697,7 @@ libdiscord/desktop/discord-desktop-shop-view/src/commerce/guild_shop.rs
 libdiscord/desktop/discord-desktop-shop-view/src/features_ui/checkout/accordion.rs
 libdiscord/desktop/discord-desktop-shop-view/src/features_ui/checkout/error.rs
 libdiscord/desktop/discord-desktop-shop-view/src/features_ui/checkout/order_summary.rs
+libdiscord/desktop/discord-desktop-shop-view/src/features_ui/checkout/payment_select.rs
 libdiscord/desktop/discord-desktop-shop-view/src/features_ui/checkout/payment_steps.rs
 libdiscord/desktop/discord-desktop-shop-view/src/features_ui/checkout/plan_select.rs
 libdiscord/desktop/discord-desktop-shop-view/src/features_ui/checkout/purchase_item.rs
@@ -4728,9 +4736,18 @@ libdiscord/desktop/discord-desktop-shop-view/src/gift_analytics.rs
 libdiscord/desktop/discord-desktop-shop-view/src/guild_shop.rs
 libdiscord/desktop/discord-desktop-shop-view/src/jumble.rs
 libdiscord/desktop/discord-desktop-shop-view/src/jumble_rail.rs
-libdiscord/desktop/discord-desktop-shop-view/src/nav/game_shop_launch_announcement.rs
+libdiscord/desktop/discord-desktop-shop-view/src/nav/game_shop_account_link.rs
+libdiscord/desktop/discord-desktop-shop-view/src/nav/game_shop_claimed.rs
+libdiscord/desktop/discord-desktop-shop-view/src/nav/game_shop_coupon_complete.rs
+libdiscord/desktop/discord-desktop-shop-view/src/nav/game_shop_eligibility.rs
+libdiscord/desktop/discord-desktop-shop-view/src/nav/game_shop_gift_claim.rs
+libdiscord/desktop/discord-desktop-shop-view/src/nav/guild_product_info.rs
+libdiscord/desktop/discord-desktop-shop-view/src/nav/guild_product_purchased.rs
+libdiscord/desktop/discord-desktop-shop-view/src/nav/role_subscriptions.rs
+libdiscord/desktop/discord-desktop-shop-view/src/nav/settings/collectibles_picker.rs
 libdiscord/desktop/discord-desktop-shop-view/src/nav/settings/hexagon_name_style_modal.rs
 libdiscord/desktop/discord-desktop-shop-view/src/nav/shop_collected.rs
+libdiscord/desktop/discord-desktop-shop-view/src/nav/storefront_banner.rs
 libdiscord/desktop/discord-desktop-shop-view/src/navigation.rs
 libdiscord/desktop/discord-desktop-shop-view/src/promotion_indicator.rs
 libdiscord/desktop/discord-desktop-shop-view/src/review_store.rs
@@ -4754,7 +4771,6 @@ libdiscord/desktop/discord-desktop-shop/src/nav/game_exit_promo.rs
 libdiscord/desktop/discord-desktop-shop/src/nav/game_server_checkout.rs
 libdiscord/desktop/discord-desktop-shop/src/nav/game_server_plan.rs
 libdiscord/desktop/discord-desktop-shop/src/nav/game_shop.rs
-libdiscord/desktop/discord-desktop-shop/src/nav/game_shop_account_link.rs
 libdiscord/desktop/discord-desktop-shop/src/nav/game_shop_details.rs
 libdiscord/desktop/discord-desktop-shop/src/nav/game_shop_gift_claim.rs
 libdiscord/desktop/discord-desktop-shop/src/nav/game_shop_page.rs
@@ -4762,7 +4778,6 @@ libdiscord/desktop/discord-desktop-shop/src/nav/guild_product_checkout.rs
 libdiscord/desktop/discord-desktop-shop/src/nav/guild_shop.rs
 libdiscord/desktop/discord-desktop-shop/src/nav/role_subscription_checkout.rs
 libdiscord/desktop/discord-desktop-shop/src/nav/role_subscriptions.rs
-libdiscord/desktop/discord-desktop-shop/src/nav/settings/collectibles_picker.rs
 libdiscord/desktop/discord-desktop-shop/src/nav/settings/name_style_picker.rs
 libdiscord/desktop/discord-desktop-shop/src/nav/settings/name_style_picker/hexagon_section.rs
 libdiscord/desktop/discord-desktop-shop/src/nav/settings/name_style_preview.rs
@@ -4984,10 +4999,12 @@ libdiscord/desktop/discord-desktop-video/src/vt_vp9.rs
 libdiscord/desktop/discord-desktop-video/src/webm.rs
 libdiscord/desktop/discord-desktop-video/src/window_shown.rs
 libdiscord/desktop/discord-desktop-voice-view/src/activity_card.rs
+libdiscord/desktop/discord-desktop-voice-view/src/activity_invite.rs
 libdiscord/desktop/discord-desktop-voice-view/src/activity_join_tile.rs
 libdiscord/desktop/discord-desktop-voice-view/src/activity_popouts.rs
 libdiscord/desktop/discord-desktop-voice-view/src/activity_select.rs
 libdiscord/desktop/discord-desktop-voice-view/src/call.rs
+libdiscord/desktop/discord-desktop-voice-view/src/call_chat_button.rs
 libdiscord/desktop/discord-desktop-voice-view/src/call_echo_motion.rs
 libdiscord/desktop/discord-desktop-voice-view/src/call_echoes.rs
 libdiscord/desktop/discord-desktop-voice-view/src/call_feedback.rs
@@ -4995,6 +5012,7 @@ libdiscord/desktop/discord-desktop-voice-view/src/call_grid.rs
 libdiscord/desktop/discord-desktop-voice-view/src/call_header_activity.rs
 libdiscord/desktop/discord-desktop-voice-view/src/call_header_stream.rs
 libdiscord/desktop/discord-desktop-voice-view/src/call_more.rs
+libdiscord/desktop/discord-desktop-voice-view/src/call_participants.rs
 libdiscord/desktop/discord-desktop-voice-view/src/call_sounds.rs
 libdiscord/desktop/discord-desktop-voice-view/src/chat/sound_button.rs
 libdiscord/desktop/discord-desktop-voice-view/src/chat/sound_face.rs
@@ -5276,7 +5294,6 @@ libdiscord/desktop/discord-desktop-workspace/src/nav.rs
 libdiscord/desktop/discord-desktop-workspace/src/nav/app_header_overlay.rs
 libdiscord/desktop/discord-desktop-workspace/src/nav/app_links.rs
 libdiscord/desktop/discord-desktop-workspace/src/nav/apps.rs
-libdiscord/desktop/discord-desktop-workspace/src/nav/apps/discover_sidebar.rs
 libdiscord/desktop/discord-desktop-workspace/src/nav/apps/launcher_entry.rs
 libdiscord/desktop/discord-desktop-workspace/src/nav/bounty_video_modal.rs
 libdiscord/desktop/discord-desktop-workspace/src/nav/channel_bell.rs
@@ -5530,7 +5547,6 @@ libdiscord/desktop/leyline/src/hosted/list_item.rs
 libdiscord/desktop/leyline/src/hosted/masonry_list.rs
 libdiscord/desktop/leyline/src/hosted/menu.rs
 libdiscord/desktop/leyline/src/hosted/modal.rs
-libdiscord/desktop/leyline/src/hosted/multi_step_modal.rs
 libdiscord/desktop/leyline/src/hosted/notices.rs
 libdiscord/desktop/leyline/src/hosted/popout.rs
 libdiscord/desktop/leyline/src/hosted/popover.rs
