@@ -1203,6 +1203,7 @@ libdiscord/crates/ops-conjure/src/conjure/device_permissions.rs
 libdiscord/crates/ops-conjure/src/conjure/devtools_snapshots.rs
 libdiscord/crates/ops-conjure/src/conjure/discord_access.rs
 libdiscord/crates/ops-conjure/src/conjure/dm_app.rs
+libdiscord/crates/ops-conjure/src/conjure/dm_app_view.rs
 libdiscord/crates/ops-conjure/src/conjure/edit_app.rs
 libdiscord/crates/ops-conjure/src/conjure/game_capture.rs
 libdiscord/crates/ops-conjure/src/conjure/game_setting.rs
@@ -3273,6 +3274,7 @@ libdiscord/desktop/discord-desktop-features/src/lib.rs
 libdiscord/desktop/discord-desktop-forums-view/src/add_tags.rs
 libdiscord/desktop/discord-desktop-forums-view/src/browser.rs
 libdiscord/desktop/discord-desktop-forums-view/src/card.rs
+libdiscord/desktop/discord-desktop-forums-view/src/card/frame.rs
 libdiscord/desktop/discord-desktop-forums-view/src/card_pills.rs
 libdiscord/desktop/discord-desktop-forums-view/src/checklist.rs
 libdiscord/desktop/discord-desktop-forums-view/src/game_invite_post.rs
