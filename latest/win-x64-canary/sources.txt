@@ -1248,6 +1248,7 @@ libdiscord/crates/ops-conjure/src/conjure/device_permissions.rs
 libdiscord/crates/ops-conjure/src/conjure/devtools_snapshots.rs
 libdiscord/crates/ops-conjure/src/conjure/discord_access.rs
 libdiscord/crates/ops-conjure/src/conjure/dm_app.rs
+libdiscord/crates/ops-conjure/src/conjure/dm_app_view.rs
 libdiscord/crates/ops-conjure/src/conjure/edit_app.rs
 libdiscord/crates/ops-conjure/src/conjure/game_capture.rs
 libdiscord/crates/ops-conjure/src/conjure/game_setting.rs
@@ -3302,6 +3303,7 @@ libdiscord/desktop/discord-desktop-features/src/lib.rs
 libdiscord/desktop/discord-desktop-forums-view/src/add_tags.rs
 libdiscord/desktop/discord-desktop-forums-view/src/browser.rs
 libdiscord/desktop/discord-desktop-forums-view/src/card.rs
+libdiscord/desktop/discord-desktop-forums-view/src/card/frame.rs
 libdiscord/desktop/discord-desktop-forums-view/src/card_pills.rs
 libdiscord/desktop/discord-desktop-forums-view/src/checklist.rs
 libdiscord/desktop/discord-desktop-forums-view/src/game_invite_post.rs
@@ -3752,7 +3754,6 @@ libdiscord/desktop/discord-desktop-kit-view/src/nav/settings_kit.rs
 libdiscord/desktop/discord-desktop-kit-view/src/nav/settings_kit/layer_scroll.rs
 libdiscord/desktop/discord-desktop-kit-view/src/nitro_heart.rs
 libdiscord/desktop/discord-desktop-kit-view/src/nitro_tab_badge.rs
-libdiscord/desktop/discord-desktop-kit-view/src/notice_banner.rs
 libdiscord/desktop/discord-desktop-kit-view/src/overlay_guild_channel_icon.rs
 libdiscord/desktop/discord-desktop-kit-view/src/own_nameplate.rs
 libdiscord/desktop/discord-desktop-kit-view/src/page_parts.rs
@@ -5124,7 +5125,6 @@ libdiscord/desktop/discord-desktop-voice/src/voice.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/account_buttons.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/activities_mini_shelf.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/activity_badges.rs
-libdiscord/desktop/discord-desktop-voice/src/voice/activity_invite.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/activity_panel.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/alerts.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/call_body.rs
