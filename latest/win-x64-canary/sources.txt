@@ -1317,6 +1317,7 @@ libdiscord/crates/ops-conjure/src/conjure/work.rs
 libdiscord/crates/ops-conjure/src/conjure/worker_http.rs
 libdiscord/crates/ops-conjure/src/experiments.rs
 libdiscord/crates/ops-conjure/src/gate_exposure.rs
+libdiscord/crates/ops-conjure/src/hooks.rs
 libdiscord/crates/ops-devtools/src/storefront_preview.rs
 libdiscord/crates/ops-discovery/src/discovery.rs
 libdiscord/crates/ops-discovery/src/discovery_page.rs
@@ -2804,6 +2805,7 @@ libdiscord/desktop/discord-desktop-conjure-view/src/conjure/builder_layout.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/conjure/chat_toasts.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/conjure/collaborator_bar.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/conjure/contextual_composer.rs
+libdiscord/desktop/discord-desktop-conjure-view/src/conjure/drawn_stores.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/conjure/entry.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/conjure/flight_layer.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/conjure/history_dialog.rs
@@ -2819,6 +2821,7 @@ libdiscord/desktop/discord-desktop-conjure-view/src/conjure/publish_changes.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/conjure/publish_dialogs.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/conjure/publish_notes_dialog.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/conjure/publish_review.rs
+libdiscord/desktop/discord-desktop-conjure-view/src/conjure/publish_review/field_rows.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/conjure/rating.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/conjure/remix.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/conjure/remix/calls.rs
@@ -5584,6 +5587,7 @@ libdiscord/desktop/leyline/src/hosted/video.rs
 libdiscord/desktop/leyline/src/hosted/void_tooltip.rs
 libdiscord/desktop/leyline/src/hover_roll.rs
 libdiscord/desktop/leyline/src/image_loading_overlay.rs
+libdiscord/desktop/leyline/src/in_sight.rs
 libdiscord/desktop/leyline/src/inline_name.rs
 libdiscord/desktop/leyline/src/inline_trail.rs
 libdiscord/desktop/leyline/src/layout_slide.rs
