@@ -6,11 +6,11 @@
     "osx-arm64": {"build": "2.0.102043", "channel": "development", "build_timestamp": "2026-12-20T04:59:57Z"},
     "linux-arm64": {"build": "20261202182935", "channel": "development", "build_timestamp": "2026-12-02T18:29:35Z"},
     "osx-x64": {"build": "2.0.102043", "channel": "development", "build_timestamp": "2026-12-20T04:59:57Z"},
-    "win-x64-canary": {"build": "2.0.102309", "channel": "canary", "build_timestamp": "2026-12-31T17:23:51Z"},
-    "win-arm64-canary": {"build": "2.0.102309", "channel": "canary", "build_timestamp": "2026-12-31T17:23:51Z"},
+    "win-x64-canary": {"build": "2.0.102310", "channel": "canary", "build_timestamp": "2026-12-31T19:24:00Z"},
+    "win-arm64-canary": {"build": "2.0.102310", "channel": "canary", "build_timestamp": "2026-12-31T19:24:00Z"},
     "linux-x64-canary": {"build": "20261231192400", "channel": "canary", "build_timestamp": "2026-12-31T19:24:00Z"},
     "osx-arm64-canary": {"build": "2.0.102310", "channel": "canary", "build_timestamp": "2026-12-31T19:24:00Z"},
-    "osx-x64-canary": {"build": "2.0.102309", "channel": "canary", "build_timestamp": "2026-12-31T17:23:51Z"}
+    "osx-x64-canary": {"build": "2.0.102310", "channel": "canary", "build_timestamp": "2026-12-31T19:24:00Z"}
   },
   "keys": {
     "A11Y_ANNOUNCEMENT_AVATAR_UPDATED": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Avatar updated"},
@@ -14340,7 +14340,7 @@
     "GUILD_SETTINGS_MEMBER_VERIFICATION_PARAGRAPH_DESCRIPTION": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "A free-form response with a 1,000 character limit. Let them go wild."},
     "GUILD_SETTINGS_MEMBER_VERIFICATION_PENDING": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Pending"},
     "GUILD_SETTINGS_MEMBER_VERIFICATION_PENDING_COUNT": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Pending ({count})"},
-    "GUILD_SETTINGS_MEMBER_VERIFICATION_QUESTION_LIMIT": {"os": ["osx", "linux"], "channels": ["canary"], "en-US": "You can add up to 5 questions."},
+    "GUILD_SETTINGS_MEMBER_VERIFICATION_QUESTION_LIMIT": {"os": ["win", "osx", "linux"], "channels": ["canary"], "en-US": "You can add up to 5 questions."},
     "GUILD_SETTINGS_MEMBER_VERIFICATION_REJECTED": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Rejected"},
     "GUILD_SETTINGS_MEMBER_VERIFICATION_REQUIREMENTS": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Member Requirements"},
     "GUILD_SETTINGS_MEMBER_VERIFICATION_REVIEW_WARNING_DESCRIPTION": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Before you can disable Member Requirements, you have to either approve or reject all applications."},
