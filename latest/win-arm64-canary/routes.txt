@@ -553,7 +553,6 @@
 /threads/bulk
 /thumbnails/high/url
 /tutorial/indicators/{}
-/u
 /unfurler/embed-urls
 /user-attachments
 /user-offers/create/{}/{}
