@@ -179,6 +179,7 @@ mana_gpui::components::selectable::SelectablePainted
 mana_gpui::components::selectable::SelectableText
 mana_gpui::components::selectable::SelectionArea
 mana_gpui::components::selectable::SelectionScope
+mana_gpui::components::selectable::text_menu::TextMenuRoot
 mana_gpui::components::spellcheck::Spellcheck
 mana_gpui::components::stacked_avatars::StackedAvatars
 mana_gpui::components::stacked_guild_icons::StackedGuildIcons
