@@ -2284,6 +2284,7 @@ libdiscord/desktop/discord-desktop-base/src/perk_card_spec.rs
 libdiscord/desktop/discord-desktop-boosting-view/src/add_boosts.rs
 libdiscord/desktop/discord-desktop-boosting-view/src/apply.rs
 libdiscord/desktop/discord-desktop-boosting-view/src/boost_goal_menu.rs
+libdiscord/desktop/discord-desktop-boosting-view/src/chat/boost_easter_egg.rs
 libdiscord/desktop/discord-desktop-boosting-view/src/marketing.rs
 libdiscord/desktop/discord-desktop-boosting-view/src/marketing/model.rs
 libdiscord/desktop/discord-desktop-boosting-view/src/nav/boosting/marketing/promotion_banner.rs
@@ -4920,6 +4921,7 @@ libdiscord/desktop/discord-desktop-user-settings-view/src/profile_card.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/registered_games/add_game.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/registered_games/mod.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/registered_games/model.rs
+libdiscord/desktop/discord-desktop-user-settings-view/src/registered_games/name.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/settings/sidebar_badges.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/settings_menu.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/settings_menu_quick.rs
@@ -5117,6 +5119,7 @@ libdiscord/desktop/discord-desktop-voice/src/voice.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/account_buttons.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/activities_mini_shelf.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/activity_badges.rs
+libdiscord/desktop/discord-desktop-voice/src/voice/activity_invite.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/activity_panel.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/alerts.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/call_body.rs
