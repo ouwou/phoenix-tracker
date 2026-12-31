@@ -3716,6 +3716,7 @@ libdiscord/desktop/discord-desktop-kit-view/src/nitro_tab_badge.rs
 libdiscord/desktop/discord-desktop-kit-view/src/notice_banner.rs
 libdiscord/desktop/discord-desktop-kit-view/src/overlay_guild_channel_icon.rs
 libdiscord/desktop/discord-desktop-kit-view/src/own_nameplate.rs
+libdiscord/desktop/discord-desktop-kit-view/src/page_parts.rs
 libdiscord/desktop/discord-desktop-kit-view/src/panel_parts.rs
 libdiscord/desktop/discord-desktop-kit-view/src/quest_video_notice.rs
 libdiscord/desktop/discord-desktop-kit-view/src/reaction.rs
