@@ -6,8 +6,8 @@
     "osx-arm64": {"build": "2.0.102043", "channel": "development", "build_timestamp": "2026-12-20T04:59:57Z"},
     "linux-arm64": {"build": "20261202182935", "channel": "development", "build_timestamp": "2026-12-02T18:29:35Z"},
     "osx-x64": {"build": "2.0.102043", "channel": "development", "build_timestamp": "2026-12-20T04:59:57Z"},
-    "win-x64-canary": {"build": "2.0.102308", "channel": "canary", "build_timestamp": "2026-12-31T15:24:04Z"},
-    "win-arm64-canary": {"build": "2.0.102308", "channel": "canary", "build_timestamp": "2026-12-31T15:24:04Z"},
+    "win-x64-canary": {"build": "2.0.102309", "channel": "canary", "build_timestamp": "2026-12-31T17:23:51Z"},
+    "win-arm64-canary": {"build": "2.0.102309", "channel": "canary", "build_timestamp": "2026-12-31T17:23:51Z"},
     "linux-x64-canary": {"build": "20261231172351", "channel": "canary", "build_timestamp": "2026-12-31T17:23:51Z"},
     "osx-arm64-canary": {"build": "2.0.102309", "channel": "canary", "build_timestamp": "2026-12-31T17:23:51Z"},
     "osx-x64-canary": {"build": "2.0.102309", "channel": "canary", "build_timestamp": "2026-12-31T17:23:51Z"}
@@ -6599,7 +6599,6 @@
     "DESKTOP_CONJURE_PAGES_NEW_PROJECT": {"os": ["linux"], "channels": ["development"]},
     "DESKTOP_CONJURE_PREVIEW_KEEP_BUILDING": {"os": ["linux"], "channels": ["development", "canary"], "en-US": "You can keep building it in the chat."},
     "DESKTOP_CONJURE_PREVIEW_OPEN_DEVTOOLS": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Open DevTools"},
-    "DESKTOP_CONJURE_PREVIEW_TAB_REORDER_FAILED": {"os": ["win"], "channels": ["canary"], "en-US": "Couldn't save the new order. Try again once reconnected."},
     "DESKTOP_CONJURE_PROJECT_LIST_EMPTY": {"os": ["linux"], "channels": ["development"]},
     "DESKTOP_CONJURE_SELECT_CAPTURE_FAILED": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Couldn’t get your app ready to select in. Try again."},
     "DESKTOP_CONJURE_TRACE_COLLAPSE_ALL": {"os": ["linux"], "channels": ["development"]},
