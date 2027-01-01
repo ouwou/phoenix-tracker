@@ -6,7 +6,6 @@ discord_desktop_kit::scrolled::Placed
 discord_desktop_kit::settings::kit::NoticeBar
 discord_desktop_kit::settings::kit::SlideSlot
 discord_desktop_kit::settings::sticky::StickyHeader
-discord_desktop_kit::settings::sticky::StickySide
 discord_desktop_kit::settings::subnav::HearsScroll
 discord_desktop_kit::sidebar_holds::ActionRowsReads
 discord_desktop_kit::sidebar_holds::ConjureCollaboratorFace
@@ -74,8 +73,6 @@ mana_gpui::components::field::FieldScope
 mana_gpui::components::field::InFloatingSurface
 mana_gpui::components::field::InHorizontalField
 mana_gpui::components::field::InVerticalField
-mana_gpui::components::field::inline_tail::InlineTail
-mana_gpui::components::field::status_slide::StatusSlide
 mana_gpui::components::floating::FixedContainingBlock
 mana_gpui::components::floating::Floating
 mana_gpui::components::floating::host::Host
