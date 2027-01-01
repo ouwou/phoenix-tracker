@@ -32,8 +32,12 @@ calendar.yahoo.com
 canary.discord.com
 canary.discordapp.com
 cash.app
+cdn.discorapp.com
 cdn.discord.com
+cdn.discordapp.cm
 cdn.discordapp.com
+cdn.discordapp.comassets
+cdn.discrdapp.com
 challenges.cloudflare.com
 challenges.cloudflare.comttps
 checkout.discord.com
