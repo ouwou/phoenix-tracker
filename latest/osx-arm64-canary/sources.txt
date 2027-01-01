@@ -3003,6 +3003,7 @@ libdiscord/desktop/discord-desktop-conjure/src/features_ui/conjure/debug_log.rs
 libdiscord/desktop/discord-desktop-conjure/src/features_ui/conjure/debug_log/agent.rs
 libdiscord/desktop/discord-desktop-conjure/src/features_ui/conjure/debug_log/trace.rs
 libdiscord/desktop/discord-desktop-conjure/src/features_ui/conjure/discord_access_card.rs
+libdiscord/desktop/discord-desktop-conjure/src/features_ui/conjure/floating_activity.rs
 libdiscord/desktop/discord-desktop-conjure/src/features_ui/conjure/home.rs
 libdiscord/desktop/discord-desktop-conjure/src/features_ui/conjure/host_approval_card.rs
 libdiscord/desktop/discord-desktop-conjure/src/features_ui/conjure/ideas_card.rs
@@ -4914,6 +4915,7 @@ libdiscord/desktop/discord-desktop-user-settings-view/src/nav/settings/user/over
 libdiscord/desktop/discord-desktop-user-settings-view/src/nav/settings/user/overlay_shared.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/nav/settings/user/party_mode.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/nav/settings/user/phoenix.rs
+libdiscord/desktop/discord-desktop-user-settings-view/src/notice_slide.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/notifications/advanced.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/notifications/email.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/notifications/mod.rs
@@ -5807,6 +5809,7 @@ libdiscord/desktop/mana-gpui/src/lost_drag.rs
 libdiscord/desktop/mana-gpui/src/media/layout_image.rs
 libdiscord/desktop/mana-gpui/src/media/mana_art.rs
 libdiscord/desktop/mana-gpui/src/native_window.rs
+libdiscord/desktop/mana-gpui/src/native_window/full_screen_exit.rs
 libdiscord/desktop/mana-gpui/src/palette.rs
 libdiscord/desktop/mana-gpui/src/press_drops.rs
 libdiscord/desktop/mana-gpui/src/press_probe.rs
