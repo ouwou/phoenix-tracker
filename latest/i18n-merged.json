@@ -8,9 +8,9 @@
     "osx-x64": {"build": "2.0.102043", "channel": "development", "build_timestamp": "2026-12-20T04:59:57Z"},
     "win-x64-canary": {"build": "2.0.102346", "channel": "canary", "build_timestamp": "2027-01-01T12:24:10Z"},
     "win-arm64-canary": {"build": "2.0.102346", "channel": "canary", "build_timestamp": "2027-01-01T12:24:10Z"},
-    "linux-x64-canary": {"build": "20270101122410", "channel": "canary", "build_timestamp": "2027-01-01T12:24:10Z"},
-    "osx-arm64-canary": {"build": "2.0.102346", "channel": "canary", "build_timestamp": "2027-01-01T12:24:10Z"},
-    "osx-x64-canary": {"build": "2.0.102346", "channel": "canary", "build_timestamp": "2027-01-01T12:24:10Z"}
+    "linux-x64-canary": {"build": "20270101140934", "channel": "canary", "build_timestamp": "2027-01-01T14:09:34Z"},
+    "osx-arm64-canary": {"build": "2.0.102347", "channel": "canary", "build_timestamp": "2027-01-01T14:09:34Z"},
+    "osx-x64-canary": {"build": "2.0.102347", "channel": "canary", "build_timestamp": "2027-01-01T14:09:34Z"}
   },
   "keys": {
     "A11Y_ANNOUNCEMENT_AVATAR_UPDATED": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Avatar updated"},
@@ -3924,6 +3924,14 @@
     "CONJURE_DEVICE_PERMISSION_SETTINGS_MENU_ITEM": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Device Permissions"},
     "CONJURE_DEVICE_PERMISSION_SETTINGS_NOT_ASKED": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Not asked yet"},
     "CONJURE_DEVICE_PERMISSION_SETTINGS_TITLE": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Device Permissions"},
+    "CONJURE_DICTATION_CANCEL": {"os": ["osx", "linux"], "channels": ["canary"], "en-US": "Cancel Dictation"},
+    "CONJURE_DICTATION_CONFIRM": {"os": ["osx", "linux"], "channels": ["canary"], "en-US": "Use This Text"},
+    "CONJURE_DICTATION_ENDED_MAX_LENGTH": {"os": ["osx", "linux"], "channels": ["canary"], "en-US": "Dictation stops after 10 minutes. Start again to keep going."},
+    "CONJURE_DICTATION_ENDED_SILENCE": {"os": ["osx", "linux"], "channels": ["canary"], "en-US": "We stopped listening after a minute without words"},
+    "CONJURE_DICTATION_FAILED": {"os": ["osx", "linux"], "channels": ["canary"], "en-US": "Dictation stopped unexpectedly. Try again."},
+    "CONJURE_DICTATION_LISTENING": {"os": ["osx", "linux"], "channels": ["canary"], "en-US": "Listening"},
+    "CONJURE_DICTATION_NO_MICROPHONE": {"os": ["osx", "linux"], "channels": ["canary"], "en-US": "We couldn’t use your microphone. Check that it’s connected and allowed."},
+    "CONJURE_DICTATION_START": {"os": ["osx", "linux"], "channels": ["canary"], "en-US": "Dictate"},
     "CONJURE_DISCORD_ACCESS_ALLOW": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Allow"},
     "CONJURE_DISCORD_ACCESS_BODY": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Let Conjure and this app read your Discord? They can see your mentions, DMs, servers, channels, friends, and message search."},
     "CONJURE_DISCORD_ACCESS_DECLINE": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Not Now"},
