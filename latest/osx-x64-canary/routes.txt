@@ -102,7 +102,6 @@
 /channels/{}/application-command-index
 /channels/{}/attachments
 /channels/{}/blocked-user-warning-dismissal
-/channels/{}/boosts
 /channels/{}/call
 /channels/{}/call/ring
 /channels/{}/call/stop-ringing
@@ -271,6 +270,7 @@
 /gifs/select
 /gifts
 /gifts/{}/login
+/giphy
 /guidelines
 /guilds
 /guilds/automations/email-domain-lookup
@@ -426,6 +426,7 @@
 /invites/{}
 /join-requests/{}
 /join-requests/{}/interview
+/klipy
 /library
 /library/{}/test-mode
 /library/{}/{}
@@ -556,6 +557,7 @@
 /surveys/{}/session
 /surveys/{}/session/submit
 /template/{}
+/tenor
 /terms
 /threads/bulk
 /thumbnails/high/url

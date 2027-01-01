@@ -9345,6 +9345,7 @@
   "DISPLAY_NAME_STYLES_COLOR_PRESET_A11Y_LABEL": "Color option {number}: {hexList}",
   "DISPLAY_NAME_STYLES_FLYWHEEL_COACHMARK_NITRO_SUBTITLE_V2": "Switch things up with new fonts and effects for your display name. Only with Nitro.",
   "DISPLAY_NAME_STYLES_FLYWHEEL_COACHMARK_NON_NITRO_SUBTITLE_V2": "Give your display name some flair with new fonts and effects. Only with Nitro.",
+  "DISPLAY_NAME_STYLES_FLYWHEEL_COACHMARK_TITLE": "Fresh styles just dropped",
   "DISPLAY_NAME_STYLES_FONT_EFFECT": "{fontName} + {effectName}",
   "DISPLAY_NAME_STYLES_MODAL_CHAT_PREVIEW": "does anyone read this?",
   "DISPLAY_NAME_STYLES_MODAL_CHOOSE_COLOR": "Choose Color",
