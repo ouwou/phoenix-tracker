@@ -86,6 +86,7 @@ mana_gpui::components::floating::host::windows::PopupWindows
 mana_gpui::components::floating::layers::Layer
 mana_gpui::components::floating::motion::HiddenDraw
 mana_gpui::components::focus_jump_section::LayerStop
+mana_gpui::components::focus_memory::FocusAround
 mana_gpui::components::focus_reveal::Hook
 mana_gpui::components::focus_reveal::Measure
 mana_gpui::components::focus_ring::CarriedRingScope
@@ -144,6 +145,7 @@ mana_gpui::components::motion::reveal::Measured
 mana_gpui::components::motion::reveal::MotionReveal
 mana_gpui::components::motion::transform::DrawnThrough
 mana_gpui::components::motion::transform::Transformed
+mana_gpui::components::padding_box_scroll::PaddingBoxScroll
 mana_gpui::components::pseudo_state::PseudoState
 mana_gpui::components::radio_indicator::Circles
 mana_gpui::components::radio_indicator::RadioIndicator
