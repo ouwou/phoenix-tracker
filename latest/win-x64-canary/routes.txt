@@ -66,6 +66,7 @@
 /auth/sessions/logout
 /auth/verify
 /auth/verify/resend
+/b
 /beaker
 /billing/gift-card/create-on-demand-pin
 /billing/gift-card/redeem
