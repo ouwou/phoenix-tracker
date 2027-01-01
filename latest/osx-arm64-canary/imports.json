@@ -169,6 +169,7 @@
     "_NSWindowDidChangeScreenNotification",
     "_NSWindowDidEnterFullScreenNotification",
     "_NSWindowDidExitFullScreenNotification",
+    "_NSWindowWillEnterFullScreenNotification",
     "_NSWindowWillExitFullScreenNotification",
     "_NSWorkspaceDidWakeNotification",
     "_NSWorkspaceWillSleepNotification"
