@@ -78,6 +78,7 @@ libdiscord/crates/analytics/src/lib.rs
 libdiscord/crates/analytics/src/perf.rs
 libdiscord/crates/analytics/src/perf/screen_jank.rs
 libdiscord/crates/analytics/src/queue.rs
+libdiscord/crates/analytics/src/sent_log.rs
 libdiscord/crates/analytics/src/telemetry.rs
 libdiscord/crates/annotate/src/lib.rs
 libdiscord/crates/api/src/activity_entry_point.rs
@@ -151,6 +152,7 @@ libdiscord/crates/channels/src/voice_hoisting.rs
 libdiscord/crates/chat-model/src/poll_draft.rs
 libdiscord/crates/chat-model/src/raging_demon.rs
 libdiscord/crates/chrono-node/src/common.rs
+libdiscord/crates/chrono-node/src/lib.rs
 libdiscord/crates/chrono-node/src/moment.rs
 libdiscord/crates/chrono-node/src/regex.rs
 libdiscord/crates/client-integrity/src/collect/mod.rs
@@ -4385,7 +4387,6 @@ libdiscord/desktop/discord-desktop-profile/src/nav/cosmetics.rs
 libdiscord/desktop/discord-desktop-profile/src/nav/orb_void.rs
 libdiscord/desktop/discord-desktop-profile/src/nav/orb_void/shop_hotspot.rs
 libdiscord/desktop/discord-desktop-profile/src/nav/orb_void/sound.rs
-libdiscord/desktop/discord-desktop-profile/src/nav/orb_void/sound/score.rs
 libdiscord/desktop/discord-desktop-profile/src/nav/orb_void/stage.rs
 libdiscord/desktop/discord-desktop-profile/src/nav/profile.rs
 libdiscord/desktop/discord-desktop-profile/src/nav/profile/about.rs
