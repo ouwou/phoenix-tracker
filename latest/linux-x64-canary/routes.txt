@@ -99,7 +99,6 @@
 /channels/{}/application-command-index
 /channels/{}/attachments
 /channels/{}/blocked-user-warning-dismissal
-/channels/{}/boosts
 /channels/{}/call
 /channels/{}/call/ring
 /channels/{}/call/stop-ringing
@@ -251,7 +250,6 @@
 /feature/family-center/my-family/{}/{}
 /feedback-reports
 /friend-suggestions/{}
-/g
 /game-organization-invites/{}
 /game-organization-invites/{}/characters
 /game-organization-invites/{}/join
@@ -423,7 +421,6 @@
 /invites/{}
 /join-requests/{}
 /join-requests/{}/interview
-/kr
 /library
 /library/{}/test-mode
 /library/{}/{}
