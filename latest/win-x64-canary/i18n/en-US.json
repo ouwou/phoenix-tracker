@@ -10241,6 +10241,7 @@
   "FAMILY_CENTER_REQUESTS_LINKING_BANNER_HEADER_TEEN": "Easily connect with your parents!",
   "FAMILY_CENTER_REQUESTS_LINKING_BANNER_PARENT_STEP_1_DESCRIPTION": "Your teen can find this by going to Family Center in user settings and clicking My Family.",
   "FAMILY_CENTER_REQUESTS_LINKING_BANNER_PARENT_STEP_1_HEADER": "Ask your teen for their QR code",
+  "FAMILY_CENTER_REQUESTS_LINKING_BANNER_PARENT_STEP_2_DESCRIPTION": "This will send a connection request to your teen, like magic!",
   "FAMILY_CENTER_REQUESTS_LINKING_BANNER_PARENT_STEP_2_HEADER": "Scan the QR code with your Discord app",
   "FAMILY_CENTER_REQUESTS_LINKING_BANNER_PARENT_STEP_3_DESCRIPTION": "Once they give consent for you to view their activity data, you’re good to go.",
   "FAMILY_CENTER_REQUESTS_LINKING_BANNER_PARENT_STEP_3_HEADER": "Have your teen accept the connection request",
