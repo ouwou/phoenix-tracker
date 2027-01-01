@@ -607,6 +607,7 @@
 /users/@me/clan
 /users/@me/connections/{}/{}
 /users/@me/contextual-referral-upsell-dismissals
+/users/@me/custom-themes
 /users/@me/developer-portal/onboarding
 /users/@me/devices
 /users/@me/devices/sync-token
