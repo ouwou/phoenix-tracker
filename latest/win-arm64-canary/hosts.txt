@@ -30,17 +30,15 @@ c61286f0e8f34f8abfd58b0f2d440f99.k2.cloudflarestorage.com
 calendar.google.com
 calendar.yahoo.com
 canary.discord.com
-canary.discordap.com
 canary.discordapp.com
 cash.app
 cdn.discord.com
 cdn.discordapp.com
+cdn.discordapp.comblurlocalexternal
 challenges.cloudflare.com
-challenges.cloudflare.comhttps
 challenges.cloudflare.comttps
 checkout.discord.com
 checkoutshopper-live.adyen.com
-checkoutshopper-live.adyen.comhttps
 checkoutshopper-test.adyen.com
 client.vibeyard.tools
 clips.twitch.tv
@@ -118,8 +116,7 @@ itunes.apple.com
 js.braintreegateway.com
 js.hcaptcha.com
 js.stripe.comhttps
-kit.cas.apphttps
-kit.cash.apphttps
+kit.cash.app
 klipy.com
 latency.discord.media
 learn.microsoft.com
@@ -141,7 +138,6 @@ musc.amazon.in
 musi.amazon.com.br
 music.amaon.com.au
 music.amazn.co.uk
-music.amazo.co.uk
 music.amazon.ca
 music.amazon.co.br
 music.amazon.co.jp
@@ -181,7 +177,6 @@ platorm.x.com
 play.google.com
 playbpsr.com
 player.twitch.tvhttps
-player.vimeo.cmhttps
 player.vimeo.comhttps
 player.vimeo.omhttps
 project-phoenix.vibeyard.tools

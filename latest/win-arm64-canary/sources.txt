@@ -3726,7 +3726,6 @@ libdiscord/desktop/discord-desktop-kit-view/src/nav/settings_kit.rs
 libdiscord/desktop/discord-desktop-kit-view/src/nav/settings_kit/layer_scroll.rs
 libdiscord/desktop/discord-desktop-kit-view/src/nitro_heart.rs
 libdiscord/desktop/discord-desktop-kit-view/src/nitro_tab_badge.rs
-libdiscord/desktop/discord-desktop-kit-view/src/notice_banner.rs
 libdiscord/desktop/discord-desktop-kit-view/src/overlay_guild_channel_icon.rs
 libdiscord/desktop/discord-desktop-kit-view/src/own_nameplate.rs
 libdiscord/desktop/discord-desktop-kit-view/src/page_parts.rs
@@ -5213,7 +5212,6 @@ libdiscord/desktop/discord-desktop-voice/src/voice/tile_popout_controls.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/tile_popout_ui.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/ui_parts.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/user_menus.rs
-libdiscord/desktop/discord-desktop-voice/src/voice/user_volume.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/vc_commerce.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/video.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/video_background.rs
