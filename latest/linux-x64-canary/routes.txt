@@ -228,7 +228,6 @@
 /dismissible-content/arbitrate
 /download
 /downloads
-/e
 /embeds/video-frame
 /emojis/{}/source
 /entitlements/gift-codes/{}
@@ -252,6 +251,7 @@
 /feature/family-center/my-family/{}/{}
 /feedback-reports
 /friend-suggestions/{}
+/g
 /game-organization-invites/{}
 /game-organization-invites/{}/characters
 /game-organization-invites/{}/join
@@ -423,6 +423,7 @@
 /invites/{}
 /join-requests/{}
 /join-requests/{}/interview
+/kr
 /library
 /library/{}/test-mode
 /library/{}/{}
