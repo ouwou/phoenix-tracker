@@ -5198,7 +5198,6 @@ libdiscord/desktop/discord-desktop-voice/src/voice/tile_popout_controls.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/tile_popout_ui.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/ui_parts.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/user_menus.rs
-libdiscord/desktop/discord-desktop-voice/src/voice/user_volume.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/vc_commerce.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/video.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/video_background.rs
