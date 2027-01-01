@@ -418,6 +418,7 @@
 /invite-proxy/{}
 /invite/{}
 /invites/{}
+/j
 /join-requests/{}
 /join-requests/{}/interview
 /library
