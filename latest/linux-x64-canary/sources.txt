@@ -5590,6 +5590,7 @@ libdiscord/desktop/leyline/src/slider/parts.rs
 libdiscord/desktop/leyline/src/source_reads.rs
 libdiscord/desktop/leyline/src/spinner.rs
 libdiscord/desktop/leyline/src/spinner_native.rs
+libdiscord/desktop/leyline/src/spoiler_ink.rs
 libdiscord/desktop/leyline/src/sprite.rs
 libdiscord/desktop/leyline/src/stacked_avatars.rs
 libdiscord/desktop/leyline/src/stacked_guild_icons.rs
