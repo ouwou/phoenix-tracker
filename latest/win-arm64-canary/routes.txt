@@ -99,7 +99,6 @@
 /channels/{}/application-command-index
 /channels/{}/attachments
 /channels/{}/blocked-user-warning-dismissal
-/channels/{}/boosts
 /channels/{}/call
 /channels/{}/call/ring
 /channels/{}/call/stop-ringing

@@ -4048,6 +4048,7 @@ libdiscord/desktop/discord-desktop-platform/src/lifecycle/accessibility.rs
 libdiscord/desktop/discord-desktop-platform/src/lifecycle/mod.rs
 libdiscord/desktop/discord-desktop-platform/src/lifecycle/network.rs
 libdiscord/desktop/discord-desktop-platform/src/lifecycle/session.rs
+libdiscord/desktop/discord-desktop-platform/src/lifecycle/viewport.rs
 libdiscord/desktop/discord-desktop-platform/src/logs.rs
 libdiscord/desktop/discord-desktop-platform/src/main_watchdog.rs
 libdiscord/desktop/discord-desktop-platform/src/mem.rs
@@ -4873,6 +4874,7 @@ libdiscord/desktop/discord-desktop-user-settings-view/src/nav/settings/user/over
 libdiscord/desktop/discord-desktop-user-settings-view/src/nav/settings/user/overlay_shared.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/nav/settings/user/party_mode.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/nav/settings/user/phoenix.rs
+libdiscord/desktop/discord-desktop-user-settings-view/src/notice_slide.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/notifications/advanced.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/notifications/email.rs
 libdiscord/desktop/discord-desktop-user-settings-view/src/notifications/mod.rs
