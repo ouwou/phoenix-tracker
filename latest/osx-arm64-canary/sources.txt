@@ -2286,7 +2286,6 @@ libdiscord/desktop/discord-desktop-base/src/perk_card_spec.rs
 libdiscord/desktop/discord-desktop-boosting-view/src/add_boosts.rs
 libdiscord/desktop/discord-desktop-boosting-view/src/apply.rs
 libdiscord/desktop/discord-desktop-boosting-view/src/boost_goal_menu.rs
-libdiscord/desktop/discord-desktop-boosting-view/src/chat/boost_easter_egg.rs
 libdiscord/desktop/discord-desktop-boosting-view/src/marketing.rs
 libdiscord/desktop/discord-desktop-boosting-view/src/marketing/model.rs
 libdiscord/desktop/discord-desktop-boosting-view/src/nav/boosting/marketing/promotion_banner.rs
@@ -2808,7 +2807,6 @@ libdiscord/desktop/discord-desktop-conjure-view/src/conjure/collaborator_bar.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/conjure/contextual_composer.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/conjure/contextual_showcase.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/conjure/copy_notice_layer.rs
-libdiscord/desktop/discord-desktop-conjure-view/src/conjure/device_permissions.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/conjure/drawn_stores.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/conjure/entry.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/conjure/flight_layer.rs
@@ -2878,6 +2876,7 @@ libdiscord/desktop/discord-desktop-conjure-view/src/features_ui/conjure/publish_
 libdiscord/desktop/discord-desktop-conjure-view/src/features_ui/conjure/queued_bar.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/features_ui/conjure/remove_everything.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/features_ui/conjure/reply_bar.rs
+libdiscord/desktop/discord-desktop-conjure-view/src/features_ui/conjure/rewind_time.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/features_ui/conjure/select_layer.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/features_ui/conjure/server_unavailable.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/features_ui/conjure/settings_frame.rs
@@ -3439,6 +3438,7 @@ libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/channel_
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/editor.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/image_text_edit.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/leaderboard.rs
+libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/leaderboard/podium.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/leaderboard_edit.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/leaderboard_expand.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/nux.rs
@@ -5633,6 +5633,7 @@ libdiscord/desktop/leyline/src/slider/parts.rs
 libdiscord/desktop/leyline/src/source_reads.rs
 libdiscord/desktop/leyline/src/spinner.rs
 libdiscord/desktop/leyline/src/spinner_native.rs
+libdiscord/desktop/leyline/src/spoiler_ink.rs
 libdiscord/desktop/leyline/src/sprite.rs
 libdiscord/desktop/leyline/src/stacked_avatars.rs
 libdiscord/desktop/leyline/src/stacked_guild_icons.rs
