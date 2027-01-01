@@ -86,7 +86,6 @@ libdiscord/crates/api/src/app_directory.rs
 libdiscord/crates/api/src/appearance_randomizer.rs
 libdiscord/crates/api/src/audit_log_rows.rs
 libdiscord/crates/api/src/calls.rs
-libdiscord/crates/api/src/devtools_overlay.rs
 libdiscord/crates/api/src/event_notices.rs
 libdiscord/crates/api/src/forwarding.rs
 libdiscord/crates/api/src/info.rs
