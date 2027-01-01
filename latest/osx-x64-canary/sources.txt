@@ -2285,6 +2285,7 @@ libdiscord/desktop/discord-desktop-base/src/perk_card_spec.rs
 libdiscord/desktop/discord-desktop-boosting-view/src/add_boosts.rs
 libdiscord/desktop/discord-desktop-boosting-view/src/apply.rs
 libdiscord/desktop/discord-desktop-boosting-view/src/boost_goal_menu.rs
+libdiscord/desktop/discord-desktop-boosting-view/src/chat/boost_easter_egg.rs
 libdiscord/desktop/discord-desktop-boosting-view/src/marketing.rs
 libdiscord/desktop/discord-desktop-boosting-view/src/marketing/model.rs
 libdiscord/desktop/discord-desktop-boosting-view/src/nav/boosting/marketing/promotion_banner.rs
@@ -2805,6 +2806,7 @@ libdiscord/desktop/discord-desktop-conjure-view/src/conjure/builder_layout.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/conjure/chat_toasts.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/conjure/collaborator_bar.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/conjure/contextual_composer.rs
+libdiscord/desktop/discord-desktop-conjure-view/src/conjure/contextual_showcase.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/conjure/copy_notice_layer.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/conjure/drawn_stores.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/conjure/entry.rs
@@ -3364,6 +3366,7 @@ libdiscord/desktop/discord-desktop-forwarding/src/dialog_preview.rs
 libdiscord/desktop/discord-desktop-forwarding/src/lib.rs
 libdiscord/desktop/discord-desktop-friends-view/src/active_now_card.rs
 libdiscord/desktop/discord-desktop-friends-view/src/add.rs
+libdiscord/desktop/discord-desktop-friends-view/src/add_popout.rs
 libdiscord/desktop/discord-desktop-friends-view/src/anniversary.rs
 libdiscord/desktop/discord-desktop-friends-view/src/content_shown.rs
 libdiscord/desktop/discord-desktop-friends-view/src/features_ui/friend_request_note.rs
@@ -3374,6 +3377,7 @@ libdiscord/desktop/discord-desktop-friends-view/src/nav/friend_request.rs
 libdiscord/desktop/discord-desktop-friends-view/src/nav/guild_friends.rs
 libdiscord/desktop/discord-desktop-friends-view/src/nav/now_playing_menu.rs
 libdiscord/desktop/discord-desktop-friends-view/src/other_requests.rs
+libdiscord/desktop/discord-desktop-friends-view/src/outgoing_popout.rs
 libdiscord/desktop/discord-desktop-friends-view/src/popout.rs
 libdiscord/desktop/discord-desktop-friends-view/src/request_line.rs
 libdiscord/desktop/discord-desktop-friends-view/src/restricted_notice.rs
