@@ -512,6 +512,7 @@ web/safety/thumbs_up.svg
 web/skeletons/profile-modalv2-skeleton.svg
 web/skeletons/profile-popout-skeleton.svg
 web/skeletons/profile-sidebar-skeleton.svg
+web/stickers/img_premium_guild_sticker_upsell.svg
 web/stickers/img_stickers_settings_placeholder.svg
 web/system_dm/system-dm-illustration.svg
 web/tiny_bronco/age-notice-spot.svg
