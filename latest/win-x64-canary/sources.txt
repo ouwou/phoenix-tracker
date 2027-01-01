@@ -78,6 +78,7 @@ libdiscord/crates/analytics/src/lib.rs
 libdiscord/crates/analytics/src/perf.rs
 libdiscord/crates/analytics/src/perf/screen_jank.rs
 libdiscord/crates/analytics/src/queue.rs
+libdiscord/crates/analytics/src/sent_log.rs
 libdiscord/crates/analytics/src/telemetry.rs
 libdiscord/crates/annotate/src/lib.rs
 libdiscord/crates/api/src/activity_entry_point.rs
@@ -151,6 +152,7 @@ libdiscord/crates/channels/src/voice_hoisting.rs
 libdiscord/crates/chat-model/src/poll_draft.rs
 libdiscord/crates/chat-model/src/raging_demon.rs
 libdiscord/crates/chrono-node/src/common.rs
+libdiscord/crates/chrono-node/src/lib.rs
 libdiscord/crates/chrono-node/src/moment.rs
 libdiscord/crates/chrono-node/src/regex.rs
 libdiscord/crates/client-integrity/src/collect/mod.rs
@@ -3420,7 +3422,6 @@ libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/channel_
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/editor.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/image_text_edit.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/leaderboard.rs
-libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/leaderboard/podium.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/leaderboard_edit.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/leaderboard_expand.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/nux.rs
@@ -4253,6 +4254,7 @@ libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_analytics.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_campaign_perks.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_clips_ea_card.rs
+libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_marketing.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_name_hold.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_scroll.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_subscriber.rs
@@ -4424,7 +4426,6 @@ libdiscord/desktop/discord-desktop-profile/src/nav/cosmetics.rs
 libdiscord/desktop/discord-desktop-profile/src/nav/orb_void.rs
 libdiscord/desktop/discord-desktop-profile/src/nav/orb_void/shop_hotspot.rs
 libdiscord/desktop/discord-desktop-profile/src/nav/orb_void/sound.rs
-libdiscord/desktop/discord-desktop-profile/src/nav/orb_void/sound/score.rs
 libdiscord/desktop/discord-desktop-profile/src/nav/orb_void/stage.rs
 libdiscord/desktop/discord-desktop-profile/src/nav/profile.rs
 libdiscord/desktop/discord-desktop-profile/src/nav/profile/about.rs
