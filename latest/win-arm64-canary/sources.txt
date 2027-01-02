@@ -1078,6 +1078,9 @@ libdiscord/crates/members/src/lib.rs
 libdiscord/crates/members/src/subscriptions.rs
 libdiscord/crates/messaging/src/announcement_composer.rs
 libdiscord/crates/messaging/src/slowmode.rs
+libdiscord/crates/mf-container-check/src/asf.rs
+libdiscord/crates/mf-container-check/src/iso.rs
+libdiscord/crates/mf-container-check/src/read.rs
 libdiscord/crates/motion-math/src/keyframes.rs
 libdiscord/crates/mux-data/src/util.rs
 libdiscord/crates/net-seam/src/context.rs
@@ -2752,6 +2755,7 @@ libdiscord/desktop/discord-desktop-commerce/src/lib.rs
 libdiscord/desktop/discord-desktop-conference-mode-view/src/landing.rs
 libdiscord/desktop/discord-desktop-conference-mode/src/lib.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/conjure/activity.rs
+libdiscord/desktop/discord-desktop-conjure-view/src/conjure/app_hover.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/conjure/app_identity.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/conjure/browser.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/conjure/builder_layout.rs
@@ -2760,6 +2764,7 @@ libdiscord/desktop/discord-desktop-conjure-view/src/conjure/collaborator_bar.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/conjure/contextual_composer.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/conjure/contextual_showcase.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/conjure/copy_notice_layer.rs
+libdiscord/desktop/discord-desktop-conjure-view/src/conjure/device_permissions.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/conjure/drawn_stores.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/conjure/entry.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/conjure/flight_layer.rs
@@ -3677,7 +3682,6 @@ libdiscord/desktop/discord-desktop-inbox/src/nav/inbox/row_view.rs
 libdiscord/desktop/discord-desktop-inbox/src/nav/inbox/scheduled.rs
 libdiscord/desktop/discord-desktop-inbox/src/nav/inbox/sticky.rs
 libdiscord/desktop/discord-desktop-inbox/src/nav/notifications_inbox.rs
-libdiscord/desktop/discord-desktop-inbox/src/reaction_notifications.rs
 libdiscord/desktop/discord-desktop-inbox/src/ui/favorites.rs
 libdiscord/desktop/discord-desktop-inbox/src/ui/favorites/actions.rs
 libdiscord/desktop/discord-desktop-inbox/src/ui/inbox_toast.rs
@@ -4110,6 +4114,7 @@ libdiscord/desktop/discord-desktop-platform/src/private_folder.rs
 libdiscord/desktop/discord-desktop-platform/src/proxy/mod.rs
 libdiscord/desktop/discord-desktop-platform/src/proxy/windows.rs
 libdiscord/desktop/discord-desktop-platform/src/quit.rs
+libdiscord/desktop/discord-desktop-platform/src/reaction_notifications.rs
 libdiscord/desktop/discord-desktop-platform/src/relaunch.rs
 libdiscord/desktop/discord-desktop-platform/src/restricted_hours.rs
 libdiscord/desktop/discord-desktop-platform/src/ring_toasts.rs
