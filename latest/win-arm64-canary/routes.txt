@@ -5,7 +5,6 @@
 /activities/{}
 /activities/{}/test-mode
 /activities/{}/{}
-/activity
 /age-verification/incode/interview
 /age-verification/incode/session
 /age-verification/manual-review
@@ -173,6 +172,7 @@
 /conference-mode/events
 /conference-mode/guilds
 /conference-mode/{}/channels
+/conjure
 /conjure/app/{}
 /conjure/applications/{}/channels
 /conjure/projects
@@ -235,7 +235,6 @@
 /events/{}
 /events/{}/{}
 /events/{}/{}/{}
-/family-center
 /family-center/more-activity/{}/{}/{}/{}
 /family-center/share-iar-with-parents
 /family-center/{}/activity
@@ -245,7 +244,6 @@
 /family-center/{}/settings-and-consents
 /family-center/{}/settings-proto
 /feature
-/feature/boost
 /feature/family-center/my-family/{}/{}
 /feedback-reports
 /friend-suggestions/{}
@@ -434,7 +432,6 @@
 /member-verification-for-hub/{}
 /member-verification-for-hub/{}/{}
 /member-verification/{}
-/message-requests
 /messages-log/guild-channels/get
 /messages-log/private-channels/get
 /messages/explicit-media
@@ -525,7 +522,6 @@
 /sticker-packs/{}
 /stickers/{}
 /stickers/{}/guild
-/store
 /store/email/resend-payment-verification
 /store/eulas/{}
 /store/published-listings/skus
