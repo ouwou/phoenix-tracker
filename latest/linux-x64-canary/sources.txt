@@ -206,6 +206,7 @@ libdiscord/crates/client/src/net_throttle/io.rs
 libdiscord/crates/client/src/net_throttle/mod.rs
 libdiscord/crates/client/src/net_throttle/voice.rs
 libdiscord/crates/client/src/notification_icons.rs
+libdiscord/crates/client/src/ops/../quick_switcher_conjure.rs
 libdiscord/crates/client/src/ops/a11y_announcements.rs
 libdiscord/crates/client/src/ops/account.rs
 libdiscord/crates/client/src/ops/account_linking.rs
@@ -2804,6 +2805,7 @@ libdiscord/desktop/discord-desktop-conjure-view/src/features_ui/conjure/backgrou
 libdiscord/desktop/discord-desktop-conjure-view/src/features_ui/conjure/browser_card.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/features_ui/conjure/canvas.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/features_ui/conjure/card_frame.rs
+libdiscord/desktop/discord-desktop-conjure-view/src/features_ui/conjure/composer_hint.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/features_ui/conjure/conjure_card.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/features_ui/conjure/control_bar.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/features_ui/conjure/design_feedback_card.rs
@@ -2818,6 +2820,7 @@ libdiscord/desktop/discord-desktop-conjure-view/src/features_ui/conjure/inline_i
 libdiscord/desktop/discord-desktop-conjure-view/src/features_ui/conjure/inline_media.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/features_ui/conjure/linked_apps_tab.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/features_ui/conjure/linked_apps_tab/database_tab.rs
+libdiscord/desktop/discord-desktop-conjure-view/src/features_ui/conjure/mention_autocomplete.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/features_ui/conjure/message_row.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/features_ui/conjure/overlay_widget.rs
 libdiscord/desktop/discord-desktop-conjure-view/src/features_ui/conjure/popout.rs
@@ -2940,7 +2943,6 @@ libdiscord/desktop/discord-desktop-conjure/src/features_ui/conjure/bot_permissio
 libdiscord/desktop/discord-desktop-conjure/src/features_ui/conjure/builder_header.rs
 libdiscord/desktop/discord-desktop-conjure/src/features_ui/conjure/channel_row.rs
 libdiscord/desktop/discord-desktop-conjure/src/features_ui/conjure/clarification_card.rs
-libdiscord/desktop/discord-desktop-conjure/src/features_ui/conjure/composer_hint.rs
 libdiscord/desktop/discord-desktop-conjure/src/features_ui/conjure/copy_bar.rs
 libdiscord/desktop/discord-desktop-conjure/src/features_ui/conjure/debug_log.rs
 libdiscord/desktop/discord-desktop-conjure/src/features_ui/conjure/debug_log/agent.rs
@@ -2950,7 +2952,6 @@ libdiscord/desktop/discord-desktop-conjure/src/features_ui/conjure/floating_acti
 libdiscord/desktop/discord-desktop-conjure/src/features_ui/conjure/home.rs
 libdiscord/desktop/discord-desktop-conjure/src/features_ui/conjure/host_approval_card.rs
 libdiscord/desktop/discord-desktop-conjure/src/features_ui/conjure/ideas_card.rs
-libdiscord/desktop/discord-desktop-conjure/src/features_ui/conjure/mention_autocomplete.rs
 libdiscord/desktop/discord-desktop-conjure/src/features_ui/conjure/plan_automod.rs
 libdiscord/desktop/discord-desktop-conjure/src/features_ui/conjure/plan_card.rs
 libdiscord/desktop/discord-desktop-conjure/src/features_ui/conjure/preview_pane.rs
