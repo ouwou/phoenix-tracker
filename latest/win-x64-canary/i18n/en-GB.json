@@ -14444,6 +14444,7 @@
   "GUILD_TAG_AVAILABLE_COACHMARK_ADOPT_TAG": "Adopt Tag",
   "GUILD_TAG_AVAILABLE_COACHMARK_DESCRIPTION": "Adopt this tag to display it next to your name across Discord.",
   "GUILD_TAG_AVAILABLE_COACHMARK_HEADER": "You can now wear a tag from {guildName}",
+  "GUILD_TAG_COPY_ONLY": "",
   "GUILD_TAG_CREATE_SELECT_GUILD_DESCRIPTION": "Unlock a Server Tag using Boosts. Pick a server to get started.",
   "GUILD_TAG_CREATE_SELECT_GUILD_TITLE": "Create a Server Tag",
   "GUILD_TAG_UPDATED_COACHMARK_HEADER": "{guildName} has updated its Server Tag",
