@@ -5023,6 +5023,7 @@ libdiscord/desktop/discord-desktop-video/src/vp9_loop.rs
 libdiscord/desktop/discord-desktop-video/src/vt_vp9.rs
 libdiscord/desktop/discord-desktop-video/src/webm.rs
 libdiscord/desktop/discord-desktop-video/src/window_shown.rs
+libdiscord/desktop/discord-desktop-voice-view/src/activities_mini_shelf.rs
 libdiscord/desktop/discord-desktop-voice-view/src/activity_card.rs
 libdiscord/desktop/discord-desktop-voice-view/src/activity_invite.rs
 libdiscord/desktop/discord-desktop-voice-view/src/activity_join_tile.rs
