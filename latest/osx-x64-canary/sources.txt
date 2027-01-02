@@ -86,7 +86,6 @@ libdiscord/crates/analytics/src/lib.rs
 libdiscord/crates/analytics/src/perf.rs
 libdiscord/crates/analytics/src/perf/screen_jank.rs
 libdiscord/crates/analytics/src/queue.rs
-libdiscord/crates/analytics/src/sent_log.rs
 libdiscord/crates/analytics/src/telemetry.rs
 libdiscord/crates/annotate/src/lib.rs
 libdiscord/crates/api/src/activity_entry_point.rs
@@ -2948,6 +2947,7 @@ libdiscord/desktop/discord-desktop-conjure/src/conjure/overlay_preview.rs
 libdiscord/desktop/discord-desktop-conjure/src/conjure/overlay_settings.rs
 libdiscord/desktop/discord-desktop-conjure/src/conjure/page.rs
 libdiscord/desktop/discord-desktop-conjure/src/conjure/pages.rs
+libdiscord/desktop/discord-desktop-conjure/src/conjure/pages_view.rs
 libdiscord/desktop/discord-desktop-conjure/src/conjure/plan_sketches.rs
 libdiscord/desktop/discord-desktop-conjure/src/conjure/preview.rs
 libdiscord/desktop/discord-desktop-conjure/src/conjure/preview_presence.rs
@@ -3440,6 +3440,7 @@ libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/channel_
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/editor.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/image_text_edit.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/leaderboard.rs
+libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/leaderboard/podium.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/leaderboard_edit.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/leaderboard_expand.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/nux.rs
@@ -4245,7 +4246,6 @@ libdiscord/desktop/discord-desktop-premium/src/features_ui/premium_cancellation.
 libdiscord/desktop/discord-desktop-premium/src/features_ui/premium_cancellation/profile_card.rs
 libdiscord/desktop/discord-desktop-premium/src/lib.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/direct_fulfillment_accounts.rs
-libdiscord/desktop/discord-desktop-premium/src/nav/gift_cards_marketing.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/gift_coachmark.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/gift_code_page_host.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/gift_confirmation.rs
@@ -4261,7 +4261,6 @@ libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_analytics.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_campaign_perks.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_clips_ea_card.rs
-libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_marketing.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_name_hold.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_scroll.rs
 libdiscord/desktop/discord-desktop-premium/src/nav/nitro_home_subscriber.rs
@@ -4641,7 +4640,6 @@ libdiscord/desktop/discord-desktop-safety/src/nav/safety_tools_button.rs
 libdiscord/desktop/discord-desktop-safety/src/nav/settings/guild/automod/regex_chips.rs
 libdiscord/desktop/discord-desktop-safety/src/nav/settings/guild/safety.rs
 libdiscord/desktop/discord-desktop-safety/src/nav/settings/user/standing/page.rs
-libdiscord/desktop/discord-desktop-safety/src/nav/settings/user/standing/system_dm.rs
 libdiscord/desktop/discord-desktop-safety/src/nav/urgent_system_dm.rs
 libdiscord/desktop/discord-desktop-sdk-devtools-view/src/panel.rs
 libdiscord/desktop/discord-desktop-search-view/src/filters.rs
