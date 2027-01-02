@@ -3441,7 +3441,6 @@ libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/channel_
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/editor.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/image_text_edit.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/leaderboard.rs
-libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/leaderboard/podium.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/leaderboard_edit.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/leaderboard_expand.rs
 libdiscord/desktop/discord-desktop-guild-discovery-view/src/guild_space/nux.rs
@@ -5023,6 +5022,7 @@ libdiscord/desktop/discord-desktop-video/src/vp9_loop.rs
 libdiscord/desktop/discord-desktop-video/src/vt_vp9.rs
 libdiscord/desktop/discord-desktop-video/src/webm.rs
 libdiscord/desktop/discord-desktop-video/src/window_shown.rs
+libdiscord/desktop/discord-desktop-voice-view/src/activities_mini_shelf.rs
 libdiscord/desktop/discord-desktop-voice-view/src/activity_card.rs
 libdiscord/desktop/discord-desktop-voice-view/src/activity_invite.rs
 libdiscord/desktop/discord-desktop-voice-view/src/activity_join_tile.rs
@@ -5143,6 +5143,7 @@ libdiscord/desktop/discord-desktop-voice/src/voice.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/account_buttons.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/activities_mini_shelf.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/activity_badges.rs
+libdiscord/desktop/discord-desktop-voice/src/voice/activity_invite.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/activity_panel.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/alerts.rs
 libdiscord/desktop/discord-desktop-voice/src/voice/call_body.rs
