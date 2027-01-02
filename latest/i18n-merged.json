@@ -7,10 +7,10 @@
     "linux-arm64": {"build": "20261202182935", "channel": "development", "build_timestamp": "2026-12-02T18:29:35Z"},
     "osx-x64": {"build": "2.0.102043", "channel": "development", "build_timestamp": "2026-12-20T04:59:57Z"},
     "win-x64-canary": {"build": "2.0.102365", "channel": "canary", "build_timestamp": "2027-01-02T10:24:41Z"},
-    "win-arm64-canary": {"build": "2.0.102365", "channel": "canary", "build_timestamp": "2027-01-02T10:24:41Z"},
-    "linux-x64-canary": {"build": "20270102102441", "channel": "canary", "build_timestamp": "2027-01-02T10:24:41Z"},
-    "osx-arm64-canary": {"build": "2.0.102365", "channel": "canary", "build_timestamp": "2027-01-02T10:24:41Z"},
-    "osx-x64-canary": {"build": "2.0.102365", "channel": "canary", "build_timestamp": "2027-01-02T10:24:41Z"}
+    "win-arm64-canary": {"build": "2.0.102366", "channel": "canary", "build_timestamp": "2027-01-02T12:23:51Z"},
+    "linux-x64-canary": {"build": "20270102122351", "channel": "canary", "build_timestamp": "2027-01-02T12:23:51Z"},
+    "osx-arm64-canary": {"build": "2.0.102366", "channel": "canary", "build_timestamp": "2027-01-02T12:23:51Z"},
+    "osx-x64-canary": {"build": "2.0.102366", "channel": "canary", "build_timestamp": "2027-01-02T12:23:51Z"}
   },
   "keys": {
     "A11Y_ANNOUNCEMENT_AVATAR_UPDATED": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Avatar updated"},
@@ -17221,7 +17221,7 @@
     "NITRO_SOUNDS_COUNT_SENTENCE_CASE": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "{count} new Nitro Sounds"},
     "NITRO_SOUNDS_POPOVER_HEADER": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "{count} new sounds, take your pick"},
     "NITRO_SOUNDS_POPOVER_SUBHEADER": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Bonk, Knock, Oof, and more new sounds to react with. Only with Nitro."},
-    "NITRO_SOUNDS_SOUND_NAME_BONK": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Bonk"},
+    "NITRO_SOUNDS_SOUND_NAME_BONK": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"]},
     "NITRO_SOUNDS_SOUND_NAME_DING_DONG": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"]},
     "NITRO_SOUNDS_SOUND_NAME_DUN_DUN_DUN": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"]},
     "NITRO_SOUNDS_SOUND_NAME_FLUSH": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"]},
@@ -17229,7 +17229,7 @@
     "NITRO_SOUNDS_SOUND_NAME_HYPE": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"]},
     "NITRO_SOUNDS_SOUND_NAME_KNOCK": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"]},
     "NITRO_SOUNDS_SOUND_NAME_LEVEL_UP": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"]},
-    "NITRO_SOUNDS_SOUND_NAME_MEOW": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"], "en-US": "Meow"},
+    "NITRO_SOUNDS_SOUND_NAME_MEOW": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"]},
     "NITRO_SOUNDS_SOUND_NAME_OOF": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"]},
     "NITRO_SOUNDS_SOUND_NAME_WHAT_THE_BLEEP": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"]},
     "NITRO_SOUNDS_SOUND_NAME_WOW": {"os": ["win", "osx", "linux"], "channels": ["development", "canary"]},
